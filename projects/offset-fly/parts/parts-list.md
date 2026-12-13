@@ -17,13 +17,13 @@ Drawings and data sheets go in `<project>/parts/drawings/` when downloaded. Sour
 | Body blank | Two-piece alder, 8/4, `blank_stock` [D-035] | chosen (OPEN-10: Josh floated maple) | — | **gate** | | about 3.7 kg as bought / |
 | Bridge | **Wilkinson/Gotoh VS-100N**, chrome, 41 × 63 mm block [D-093]; backup Gotoh 510TS-FE1 with the 42 mm block | chosen, Tier 1 | Gotoh VS100N drawing (`research/downloads/F2/`), StewMac template #2270 | **gate** | | |
 | Vibrato springs and claw | Supplied with the bridge | chosen | — | — | | in the bridge weight / |
-| Pickups (×2) | P-90 soapbars, standard Gibson size, brand open [D-051]; ask for a matched pair, bridge RWRP (OPEN-14) | to choose | Lollar diagram (H1 §2); Seymour Duncan Vintage P90 at StewMac (C2 §2.3) | **gate** | | 0.13–0.23 kg each / |
+| Pickups (×2) | P-90 soapbars, brand open [D-051]. P35 options (F4, 13 Dec): **StewMac Modern Soapbar pair**, RWRP neck #101578 + original bridge #101577, 84.5 × 35 mm, 50 mm spread, Tier 2, $155.98 (recommended); SD SP90-1n/b, Tier 2, neck backordered, $230; Lollar with the F-spaced bridge (52.3 mm), Tier 2, lead time unknown, $280; Fralin hum-cancelling F-spaced set (50/52 mm), Tier 2, 2–3 weeks, $350. **One** of the pair RWRP (OPEN-14) | to choose (OPEN-14) | Lollar diagram (H1 §2); StewMac Modern and SD listings (F4-1, F4-2) | **gate** | | 0.13–0.23 kg each / |
 | Pickup mounting screws and springs | Supplied with the pickups | to choose | — | — | | — |
-| Pots (×2) | CTS 500 kΩ audio taper, long ¾" split-shaft bushing (StewMac #0117, CTS 450S 3486) [D-052] | chosen | CTS 450G data sheet (H1 §5) | **gate** | | |
+| Pots (×2) | CTS 500 kΩ audio taper, long ¾" split-shaft bushing: StewMac #0117 (CTS 450S 3486), Tier 1; backup Allparts EP-0686-000 [D-052, F4-6] | chosen | CTS 450G data sheet (H1 §5) | **gate** | | |
 | Tone capacitor | 0.022 µF [D-052] | chosen | — | — | | — |
-| Selector | 3-way mini toggle, on-on-on [D-055] (check C-1 in OPEN) | to choose (model) | maker's sheet when chosen; Switchcraft 12120X short frame is the alternative (H1 §3) | **gate** | | |
-| Toggle tip | To match the selector | to choose | — | — | | — |
-| Output jack | Side jack, type open (OPEN-08): Switchcraft 151 / Allparts EP-0151 barrel (recommended) or Switchcraft L11 long-thread #11 | to choose | Switchcraft 151 sheet (C2 §2.5); #11 drawing and spec sheet (H1 §4) | — | | 16.5 g (151) / |
+| Selector | 3-way mini toggle, on-on-on DPDT [D-055] (check C-1): StewMac #1224 (black) or Allparts EP-0080-010 (chrome); Tier 1 black, Tier 2 chrome. Identify the internal type with a meter before wiring [F4-7] | to choose (finish) | no maker sheet; StewMac specs (F4-7) | **gate** | | |
+| Toggle tip | Not needed: both candidates have a fixed flat or round bat [F4-7] | not needed | — | — | | — |
+| Output jack | Side jack, type open (OPEN-08): Allparts EP-0151 (Switchcraft 151 barrel), Tier 2 (one US seller confirmed 13 Dec); backup Switchcraft 152 stereo barrel; the #11 long-thread is a design change [F4-8] | to choose | Switchcraft 151 sheet (C2 §2.5); #11 drawing and spec sheet (H1 §4) | — | | 16.5 g (151) / |
 | Knobs (×2) | Not chosen | to choose | H1 §6 (sizes) | — | | |
 | Strap locks | Schaller S-Lock [D-057]; screw size S, M or L | chosen | Schaller size sheet (H1 §7) | — | | |
 | Control cavity cover | CNC-cut [D-058]; material open (OPEN-06) | to choose | — | — | | in 0.15 kg electronics and cover / |
@@ -37,14 +37,14 @@ Drawings and data sheets go in `<project>/parts/drawings/` when downloaded. Sour
 
 | Part | Chosen model | Status | Drawing / data source | Gate | Measured | Weight: estimate / weighed |
 |---|---|---|---|---|---|---|
-| Neck blank | Quartersawn roasted maple, at least 24 × 100 × 760 mm [D-062] | to choose (supplier) | E4 §P1.4 | — | | |
-| Fretboard | StewMac pre-slotted 25.5" Fender-style [D-061]; wood and radius open (OPEN-05) | to choose | StewMac listing (B3·19–21) | **gate** (the nut position the stud line is measured from) | | in the 0.59 kg neck / |
+| Neck blank | Quartersawn roasted maple, at least 24 × 100 × 760 mm [D-062]. **No Tier 1–2 source on 13 Dec:** StewMac torrefied #5140–5142 are out, flatsawn and 23.81 mm thick [F4-13] | to choose (open: Josh) | E4 §P1.4 | — | | |
+| Fretboard | StewMac pre-slotted 25.5" Fender-style [D-061], Tier 2 (one seller; in stock 13 Dec [F1-14]); wood and radius open (OPEN-05) | to choose | StewMac listing (B3·19–21) | **gate** (the nut position the stud line is measured from) | | in the 0.59 kg neck / |
 | Truss rod | Two-way, adjusted at the headstock [D-064]; model open: StewMac Hot Rod Low-profile 18" #2652, or a 6 × 9 mm rod (OPEN-05) | to choose | StewMac channel table (E4 §2.2) | — | | |
 | Frets | Jumbo stainless, `fret_w` × `fret_h` crown (StewMac Wide/highest stainless #0150-S, 3 × 2 ft; #0150 is nickel-silver [F1-15]) [D-063] | chosen | B3 §4.4, E4 §P1.4 | — | | |
-| Tuners (×6) | Locking [D-065]; model and layout open (OPEN-05) | to choose | maker's drawing when chosen | — | | 0.22 kg set / |
-| Nut | Bone or Tusq; pre-slotted or blank (OPEN-05) | to choose | — | — | | — |
-| Neck screws (×4) | Length worked out, not standard: `neck_screw_len` [E6 §1 #4] | to choose | StewMac ferrule screws are 38 mm (E6 §2.7) | — | | in 0.08 kg / |
-| Ferrules (×4) | Recessed neck ferrules [D-067]; model open (OPEN-23) | to choose | Koch p.23 (15 mm round, 4 mm thick) | — | | |
+| Tuners (×6) | Locking [D-065]; layout open (OPEN-05). Feasible both ways (F4-15): six in line, Hipshot Grip-Lock at StewMac; 3+3, Gotoh SG381-MGT 3×3 at Allparts | to choose | maker's drawing when chosen | — | | 0.22 kg set / |
+| Nut | Bone or Tusq; pre-slotted or blank (OPEN-05). Allparts BN-0297 or BN-2205 in stock [F4-14] | to choose | — | — | | — |
+| Neck screws (×4) | `neck_screw_len` 32–35 mm: Allparts GS-3005, #8 × 1-3/8" (34.9 mm); alternative StewMac #4183, 11/64" × 1-1/2" (38 mm) oval head [F4-10] | to choose | — | — | | in 0.08 kg / |
+| Ferrules (×4) | Recessed [D-067]: StewMac #4184 (12-pack; 5/8" counterbore, 3/16" recess), Tier 1 chrome; backup Allparts AP-5260 (black out) (OPEN-23) [F4-9] | to choose | StewMac listing (F4-9); Koch p.23 | — | | |
 | Side dots | Rod, same diameter as the drill bit | to choose | E4 §P1.4 | — | | — |
 
 ## Totals
@@ -72,9 +72,33 @@ Tools and consumables for the build (radius blocks, fret press, files, aircraft 
 | Gotoh 510TS-FE1, 42 mm block | 1 if Sweetwater is confirmed | Amplified Parts in stock; Sweetwater and Warmoth snippets only | $126–160 | 42 × 64 mm | Backup to the VS-100N; route one envelope for both |
 | Fender American Professional two-point (#0992004000) | 2–3 | Fender store; dealers intermittent | $161–179 | not published | 52.4 mm spread, the best match for P-90s |
 
+## Stock risk, re-check (F4, 13 Dec)
+
+- **Buy early (F4, 13 Dec):** the P-90 pair once chosen (the SD neck is backordered; StewMac's Modern pair is in stock); the mini toggle in wave 1 (a gate part; chrome is out at StewMac); the ferrules if the counterbores are machined (OPEN-23).
+- **Below Tier 2: the roasted, quartersawn neck blank.** No US seller has one that meets D-062; F1's "in stock" was a snippet [F4-13]. Josh decides (relax roasted or quartersawn, or OK a Tier 3–4 seller).
+
 ## Stock checks
 
 | Date | Part | Seller | Result | Price | Method |
 |---|---|---|---|---|---|
 | 2026-12-13 | Wilkinson/Gotoh VS-100N (chrome shown; chrome, black and gold offered) | StewMac | "In stock, ready to ship!"; site banner "Ships tomorrow" | $104.09 | Browser pane (P35 step 9) |
-
+| 2026-12-13 | StewMac Modern Soapbar P-90, neck RWRP #101578 / #101574, bridge #101577 / #101575 | StewMac | all four "In stock, ready to ship!" | $77.99 each | WebFetch |
+| 2026-12-13 | SD SP90-1 Vintage P90, neck #2390 / bridge #2391 | StewMac | neck "Email when available"; bridge "In stock, ready to ship!" | $115 each | WebFetch |
+| 2026-12-13 | SD SP90-1n, black (SP901NBlk) | Sweetwater | "Backordered - More On The Way!", estimated 22 Dec 2026 | $115 | Browser pane (no human check) |
+| 2026-12-13 | SD SP90-1n, black | Guitar Center | "Add to Cart", no stock text: unknown | $115 | WebFetch |
+| 2026-12-13 | Lollar P-90 Soapbar (neck, bridge, F-spaced bridge) | Lollar (maker) | "Add to Cart"; no stock or lead text: unknown | $140 each | WebFetch + browser pane |
+| 2026-12-13 | Fralin Hum-Cancelling P-90 with Alnico Rods, F-spaced set option | Fralin (maker) | "Estimated Lead Time: 2-3 Weeks" | $175–350 | Browser pane (WebFetch 403) |
+| 2026-12-13 | CTS 500K long split shaft, #0117 (450S 3486) | StewMac | "In stock, ready to ship!" | $10.89 | WebFetch |
+| 2026-12-13 | CTS 500K long split shaft audio, EP-0686-000 | Allparts | "In stock"; `available: true` | $12.59 | Browser pane + `.js` |
+| 2026-12-13 | Mini toggle on-on-on, chrome #1223 / black #1224 | StewMac | chrome "Email when available"; black "In stock, ready to ship!" | $5.49 | WebFetch |
+| 2026-12-13 | On-On-On mini switch EP-0080 (chrome -010, black -003, gold -002) | Allparts | all `available: true` | $17.14 / 20.34 / 21.39 | Browser pane + `.js` |
+| 2026-12-13 | Switchcraft 151, EP-0151-000 | Allparts | "In stock"; `available: true` | $16.79 | Browser pane + `.js` |
+| 2026-12-13 | Switchcraft 151 | Mouser | blocked (timeout, then 403): unknown | — | WebFetch, browser pane |
+| 2026-12-13 | Switchcraft 151 | Amplified Parts | not listed (site search 404; domain search found no 151) | — | Browser pane, web search |
+| 2026-12-13 | Neck Mounting Ferrules, #4184 (chrome, -B, -G) | StewMac | all "In stock, ready to ship!" | $9.79 / 10.79 / 11.29 per 12 | WebFetch |
+| 2026-12-13 | Recessed neck screw bushings, AP-5260 | Allparts | chrome and gold available; black out | $6.44 / 8.54 per 4 | Browser pane + `.js` |
+| 2026-12-13 | Ferrule screws #4183, 11/64" × 1-1/2" | StewMac | all finishes "In stock, ready to ship!" | $0.39 each | WebFetch |
+| 2026-12-13 | Short neck plate screws GS-3005, #8 × 1-3/8" | Allparts | chrome, black, gold available; 50-pack out | $6.44 per 4 (chrome) | Browser pane + `.js` |
+| 2026-12-13 | Torrefied maple neck blanks #5140 / #5141 / #5142 | StewMac | all "unavailable for purchase or backorder"; flatsawn; 23.81 × 101.6 × 762 mm | $88.99 / 133.49 / 207.49 | WebFetch |
+| 2026-12-13 | Hipshot Grip-Lock open gear 6-in-line, 4202-C / 4202-CS / 4203-BS | StewMac | all "In stock, ready to ship!" | $96.99 / 96.99 / 105.99 | WebFetch |
+| 2026-12-13 | Locking tuners (Gotoh SG381-MGT 3×3 and 6-in-line; Grover 502 / 505; Top Lock) and bone nut blanks | Allparts | SG381-MGT 3×3 available, 6-in-line out; Grover and Top Lock available; BN-0297 and BN-2205 available | see F4-14, F4-15 | Browser pane, store search JSON |

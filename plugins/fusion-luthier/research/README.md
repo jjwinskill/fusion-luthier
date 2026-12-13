@@ -30,6 +30,7 @@ The evidence behind the playbooks. Playbooks cite it; read a research file only 
 | F1 | `F1-parts-availability.md` | Parts availability and stock risk (learning loop): buy-early list, drop-ins, ordering waves | 13 Dec 2026 |
 | F2 | `F2-bridge-sourcing-us.md` | US bridge sourcing under P35: ranked shortlist, block-height finding, US seller access | 13 Dec 2026 |
 | F3 | `F3-fusion-finish-visualisation.md` | Finish visualisation on the Personal licence: appearances, local renders, decals, the API, hardware models | 13 Dec 2026 |
+| F4 | `F4-parts-us-recheck.md` | P35 US re-check of the offset fly's chosen parts: pickups, pots, toggle, jack, ferrules, neck-stage feasibility | 13 Dec 2026 |
 
 **Briefs:** `C-round-brief-common.md`, `D-round-brief-common.md` and `E-round-brief-common.md` hold the rules each round worked to, including how sources are weighted.
 

@@ -23,7 +23,7 @@ Values are named, not quoted: see `<project>/design/parameters.md`. Finding IDs 
 | OPEN-11 | Weight: is about 7.1–7.3 lb fine? | At the dome stage (P15) |
 | OPEN-12 | Float or deck the vibrato | Set-up; routes allow both |
 | OPEN-13 | Outline source of truth after the rebuild | First outline edit after the rebuild (P7) |
-| OPEN-14 | Pickup purchase details | When buying pickups (P11, P17) |
+| OPEN-14 | Pickup purchase details | When buying pickups (P11, P17) **Options (F4, 13 Dec):** StewMac Modern Soapbar pair ($156, in stock, 4.9 rating, Tier 2), Seymour Duncan SP90-1 ($230, neck backordered), Lollar with an F-spaced bridge ($280, lead time unknown), Fralin hum-cancelling (2–3 weeks, a brighter voice). |
 | OPEN-15 | Rolled edge versus a fillet's edge angle | Round-over stage (P5) |
 | OPEN-16 | Neck-pocket side walls beside the shelves | Dome stage (P5) |
 | OPEN-17 | Handover extras: contour map, station sheet | Before P18 |
