@@ -107,4 +107,8 @@ IDs are grouped by topic, with gaps left for additions.
 | D-086 | 2026-12-13 | **Present options; cheapest isn't the default.** Show 2–3 qualified options with fit, tier, price and review reputation, especially where reviews differ. Josh chooses. | Sourcing S7 | the "prefer the cheaper" proposal |
 | D-087 | 2026-12-13 | P35, "Source a part", is a shared core procedure; the buyer's settings live in each project's PROJECT.md. | Sourcing S8 | — |
 | D-088 | 2026-12-13 | After the bridge, run P35 on every fitted part already chosen. | Sourcing S9 | — |
+| D-089 | 2026-12-13 | Keep the top at the full `t_blank` (44 mm) over the bridge plate and block, as a flat bridge seat, so a 41–42 mm block keeps 2–3 mm of margin. | Bridge B2 | the carve at about 42.9 mm at the saddles |
+| D-090 | 2026-12-13 | Accept about 1.35 mm from each E string to a standard bridge P-90's outer pole with a 54 mm bridge. Settle it when the pickups are sourced (F-spaced if available). | Bridge B3 | — |
+| D-091 | 2026-12-13 | Hardware finish defaults to chrome, because it has the widest stock. The final choice waits for the finish decisions (OPEN-03) and the Fusion visualisation options (F3). | Bridge B4 | — |
+| D-092 | 2026-12-13 | Buy the chosen bridge soon, once OPEN-27 is settled, after a fresh stock check (P35 step 9). Josh buys. | Bridge B5 | — |
 
