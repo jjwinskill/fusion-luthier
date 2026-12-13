@@ -16,7 +16,7 @@ Claude plus Autodesk Fusion for designing and building electric guitars. Claude 
 4. **Before you stop:**
    - log what happened (`<project>/decisions/log/`);
    - rewrite `<project>/STATUS.md`;
-   - run the privacy check in `docs/publishing.md`;
+   - run `scripts/privacy-check.sh` after staging (it must pass; see `docs/publishing.md`);
    - then commit and push. Josh has given a standing OK for both in this repo [D-069].
 
 ## Where things live
