@@ -20,7 +20,7 @@ The point of this loop is that Claude learns something once, writes it down, and
    - **CAD (computer-aided design) or guitar-building method:** continue, for the method part only, once any decision label above is answered or logged.
    Done when: the question has its labels, and each label's action is done or started.
 4. **Size it, then tell Josh the plan in one line:** the question, roughly how many web calls (15–30 for a narrow question), and whether files will be downloaded. Free public downloads are approved [D-015].
-   - **Large scope: ask first and wait** [D-068]. That's any job expected to use more than 2% of the weekly plan limit. Rough guide: more than one research subagent, a single agent past about 40 web calls, or rewriting more than one playbook file.
+   - **Large scope: ask first and wait** [D-068]. That's any job expected to use more than 2% of the weekly plan limit. Rough guide, measured on 13 Dec 2026: one research agent of about 40 web calls costs about 0.3–0.5% of the weekly limit, so more than about four such agents at once, or a multi-file restructure, is large. Measure each job and update this line.
    - Read the weekly percentage with the usage tool (`get_usage`, where the app offers it) before and after. Report the actual cost.
    Done when: for a small job, the line is sent (then proceed unless he redirects); for a large job, Josh has said yes.
 5. **Research, professional sources first,** in this order (`research/E-round-brief-common.md`):

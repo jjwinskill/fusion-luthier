@@ -31,6 +31,8 @@ The evidence behind the playbooks. Playbooks cite it; read a research file only 
 | F2 | `F2-bridge-sourcing-us.md` | US bridge sourcing under P35: ranked shortlist, block-height finding, US seller access | 13 Dec 2026 |
 | F3 | `F3-fusion-finish-visualisation.md` | Finish visualisation on the Personal licence: appearances, local renders, decals, the API, hardware models | 13 Dec 2026 |
 | F4 | `F4-parts-us-recheck.md` | P35 US re-check of the offset fly's chosen parts: pickups, pots, toggle, jack, ferrules, neck-stage feasibility | 13 Dec 2026 |
+| F5 | `F5-erlewine-play-great.md` | Book pass: Erlewine, *How to Make Your Electric Guitar Play Great!*, against the set-up and assembly playbook | 13 Dec 2026 |
+| F6 | `F6-erlewine-finishing.md` | Book pass: Erlewine and MacRostie, *Guitar Finishing Step-by-Step*, against the finishing playbook | 13 Dec 2026 |
 
 **Briefs:** `C-round-brief-common.md`, `D-round-brief-common.md` and `E-round-brief-common.md` hold the rules each round worked to, including how sources are weighted.
 
@@ -94,6 +96,8 @@ One row per finding that a later round, a decision or our own testing replaced. 
 | D2-D2 | The slope threshold is a CAM setting | 30°/45° bands for now; re-band at the shop's angle (P20) | D2 §2 |
 
 ### Other superseded items
+
+- **E6 §3.6 (the mock-up's fail cases) → F5:** E6 had the causes swapped. Strings too high means the pocket is too deep, so shim it; the playbook follows F5 [Erlewine-PG]. The full lists of steps superseded by the book passes are in F5 §5 and F6 §5.
 
 | Old | It said | What holds now | Source of the change |
 |---|---|---|---|
