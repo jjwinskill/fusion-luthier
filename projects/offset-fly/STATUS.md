@@ -19,7 +19,7 @@
 
 ## Next three actions
 
-1. **Buy the bridge:** the Wilkinson/Gotoh VS-100N, chrome (D-093). Re-check stock first (P35 step 9); Josh orders. It unblocks the parts gate for the vibrato.
+1. **Wave 1 to buy** (Josh orders after a stock re-check): the VS-100N bridge (D-093), the StewMac Modern P-90 pair (D-094), and the chrome mini toggle (Allparts). Measuring them clears the parts gate for the body.
 2. **Acceptance test 1** [D-074]: a fresh session in this repo asks "what's next?". It should reach P0, then P34 step 0, from the repo alone. Fix whatever it stumbles on.
 3. **Rebuild, step 0** (P34 step 0, `playbooks/body/method-timeline.md`): the reference design, the names (OPEN-20), the new saved design, the first-session tests. Then stages S1–S5.
 
