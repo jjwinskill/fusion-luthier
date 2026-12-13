@@ -21,7 +21,7 @@ Drawings and data sheets go in `<project>/parts/drawings/` when downloaded. Sour
 | Pickup mounting screws and springs | Supplied with the pickups | to choose | — | — | | — |
 | Pots (×2) | CTS 500 kΩ audio taper, long ¾" split-shaft bushing: StewMac #0117 (CTS 450S 3486), Tier 1; backup Allparts EP-0686-000 [D-052, F4-6] | chosen | CTS 450G data sheet (H1 §5) | **gate** | | |
 | Tone capacitor | 0.022 µF [D-052] | chosen | — | — | | — |
-| Selector | 3-way mini toggle, on-on-on DPDT [D-055] (check C-1): StewMac #1224 (black) or Allparts EP-0080-010 (chrome); Tier 1 black, Tier 2 chrome. Identify the internal type with a meter before wiring [F4-7] | to choose (finish) | no maker sheet; StewMac specs (F4-7) | **gate** | | |
+| Selector | 3-way mini toggle, on-on-on DPDT [D-055]: StewMac #1224 (black) or Allparts EP-0080-010 (chrome); Tier 1 black, Tier 2 chrome. Identify the internal type with a meter before wiring [F4-7]. **Reopened 13 Dec (check C-1):** the alternative is the Switchcraft short straight 3-way, StewMac #1242 chrome or Allparts EP-4066-000, Tier 1, with a 12.7 mm hole | to choose (C-1) | no maker sheet; StewMac specs (F4-7) | **gate** | | |
 | Toggle tip | Not needed: both candidates have a fixed flat or round bat [F4-7] | not needed | — | — | | — |
 | Output jack | Side jack, type open (OPEN-08): Allparts EP-0151 (Switchcraft 151 barrel), Tier 2 (one US seller confirmed 13 Dec); backup Switchcraft 152 stereo barrel; the #11 long-thread is a design change [F4-8] | to choose | Switchcraft 151 sheet (C2 §2.5); #11 drawing and spec sheet (H1 §4) | — | | 16.5 g (151) / |
 | Knobs (×2) | Not chosen | to choose | H1 §6 (sizes) | — | | |
@@ -102,3 +102,9 @@ Tools and consumables for the build (radius blocks, fret press, files, aircraft 
 | 2026-12-13 | Torrefied maple neck blanks #5140 / #5141 / #5142 | StewMac | all "unavailable for purchase or backorder"; flatsawn; 23.81 × 101.6 × 762 mm | $88.99 / 133.49 / 207.49 | WebFetch |
 | 2026-12-13 | Hipshot Grip-Lock open gear 6-in-line, 4202-C / 4202-CS / 4203-BS | StewMac | all "In stock, ready to ship!" | $96.99 / 96.99 / 105.99 | WebFetch |
 | 2026-12-13 | Locking tuners (Gotoh SG381-MGT 3×3 and 6-in-line; Grover 502 / 505; Top Lock) and bone nut blanks | Allparts | SG381-MGT 3×3 available, 6-in-line out; Grover and Top Lock available; BN-0297 and BN-2205 available | see F4-14, F4-15 | Browser pane, store search JSON |
+| 2026-12-13 | Wave 1 re-check: VS-100N chrome #3533 (black -B, gold -G) | StewMac | all "In stock, ready to ship!" | $104.09 / 124.89 / 134.49 | WebFetch |
+| 2026-12-13 | Wave 1 re-check: Modern Soapbar P-90, #101578 / #101577 (black), #101574 / #101575 (cream) | StewMac | all four "In stock, ready to ship!" | $77.99 each | WebFetch |
+| 2026-12-13 | Wave 1 re-check: mini toggle on-on-on, chrome #1223 / black #1224 | StewMac | chrome "Email when available"; black "In stock, ready to ship!" | $5.49 | WebFetch |
+| 2026-12-13 | Wave 1 re-check: On-On-On mini switch EP-0080 (chrome -010, black -003, gold -002) | Allparts | all `available: true`; black 15-pack out | $17.14 / 20.34 / 21.39 | Browser pane + `.js` |
+| 2026-12-13 | Switchcraft toggles: Short chrome #1242, Short gold #1244, Tall chrome #1240, Tall gold #1241 | StewMac | all "In stock, ready to ship!"; Short: 1/2" hole, thread height 8.74 mm, cavity depth 22.23 mm; 88 reviews | $36.99 / 38.99 / 29.99 / 36.49 | WebFetch |
+| 2026-12-13 | Switchcraft short straight toggle EP-4066-000 (nickel, black tip, knurled nut; 11/16" wide × 2" overall) | Allparts | "In stock", "Add to cart"; `available: true` | $41.99 | Browser pane + `.js` |

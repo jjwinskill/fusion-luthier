@@ -36,6 +36,7 @@ Respect a site's terms: read pages as a shopper would. Don't scrape catalogues i
 | Lollar (lollarguitars.com) | Maker store | Automated read works | No stock or lead-time text; "Add to Cart" only | Lead time unknown: ask Lollar. Maker-only, so Tier 2 at best |
 | Fralin (fralinpickups.com) | Maker store | 403 to automated reads; the browser works | "Estimated Lead Time: N Weeks" (made to order) | `/product/p-90/` redirects to the humbucker-cover model; the soapbar is `/product/p90/` |
 | Seymour Duncan (seymourduncan.com) | Maker site | Automated read works on `/pickup/<model>`; `/single-product/<name>` can land on the home page | No stock signal | Gives specs; buy at dealers |
+| Switchcraft (switchcraft.com) | Maker site | Automated read returns an empty page (13 Dec 2026); untested in the browser pane | No stock signal | Drawings for the toggles and jacks; StewMac and Allparts pages give the key toggle dimensions. Mouser stocks Switchcraft but is blocked |
 | Exotic Wood Zone (exoticwoodzone.com) | Wood dealer | Untested | "In stock - N items available" (snippet) | Quartersawn hard maple neck blanks; no roasted ones seen |
 
 ### Reading US stock signals (F2, Dec 2026)

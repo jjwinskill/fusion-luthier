@@ -1,6 +1,6 @@
 # Status
 
-**Updated:** 13 Dec 2026, after acceptance test 1. Rewrite this file at the end of every session (P0).
+**Updated:** 13 Dec 2026, after the wave 1 stock re-check. Rewrite this file at the end of every session (P0).
 
 ## Stage
 
@@ -8,17 +8,17 @@
 
 ## Last thing done
 
+- 13 Dec: **wave 1 stock re-checked**, all in stock at StewMac except the chrome mini toggle; **the selector reopened** at Josh's request (check C-1, options A–C).
 - 13 Dec: **acceptance test 1 passed** [D-074]. A fresh session asked "what's next?" followed P0 from the repo alone and proposed wave 1, then P34 step 0. Its three record slips are fixed (log, 13 Dec).
 - 13 Dec, sourcing (D-080 to D-094):
   - the sourcing policy (P35, `playbooks/sourcing.md`) and the site catalogue (`playbooks/sourcing-sites.md`);
-  - the bridge is now the Wilkinson/Gotoh VS-100N (D-093). It replaces the Gotoh 510 block, which failed US sourcing;
-  - the pickups are the StewMac Modern Soapbar P-90 pair (D-094); hardware is chrome by default (D-091); the finishes playbook (P36) is written.
+  - the bridge is now the Wilkinson/Gotoh VS-100N (D-093), replacing the Gotoh 510 block, which failed US sourcing; the pickups are the StewMac Modern Soapbar P-90 pair (D-094); hardware is chrome by default (D-091); the finishes playbook (P36) is written.
 - 13 Dec, grill rounds 1–2 (D-068 to D-079): the 2% scope rule, standing commit and push, the horn minimum (39 / 30 / 27 mm), the repo renamed fusion-luthier and published under MIT, the acceptance tests planned.
 - 13 Dec: the public git history was rewritten to remove library file names, and `scripts/privacy-check.sh` now blocks commits that stage private terms. The email to the shop is drafted in `private/` (never tracked).
 
 ## Next three actions
 
-1. **Confirm the selector, then order wave 1.** Check C-1 in `<project>/decisions/OPEN.md`: keep the 3-way mini toggle (D-055), or switch to the Switchcraft 12120X. Then Josh orders after a stock re-check (P35, "Order waves"): the VS-100N bridge (D-093), the StewMac Modern P-90 pair (D-094), and the selector. Measuring them clears the parts gate for the body.
+1. **Josh picks the selector, then orders wave 1.** Check C-1 in `<project>/decisions/OPEN.md` has options A (keep the mini), B (Switchcraft short straight) and C (mini hole, cavity routed for both); record the pick through P33 and update the toggle parameters. Stock was re-checked on 13 Dec (P35, "Order waves"): the VS-100N bridge (D-093), the StewMac Modern P-90 pair (D-094), the pots and the selector, all at StewMac. Measuring them clears the parts gate for the body.
 2. **Rebuild, step 0** (P34 step 0, `playbooks/body/method-timeline.md`): the reference design, the names (OPEN-20), the new saved design, the first-session tests.
 3. **Rebuild, stages S1–S5** (P34).
 
