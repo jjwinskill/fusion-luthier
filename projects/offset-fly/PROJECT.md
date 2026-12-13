@@ -1,6 +1,6 @@
 # Offset fly
 
-Josh's first guitar built from scratch: an offset body in the spirit of the Parker Fly. It has a carved alder top, a bolt-on roasted maple neck, a Gotoh 510TS-FE1 two-point vibrato, two P-90 soapbars, and volume, tone, a 3-way mini toggle and a side jack on the treble side. All settled choices are in `decisions/DECISIONS.md`, and every number is in `design/parameters.md`.
+Josh's first guitar built from scratch: an offset body in the spirit of the Parker Fly. It has a carved alder top, a bolt-on roasted maple neck, a Wilkinson/Gotoh VS-100N two-point vibrato, two P-90 soapbars, and volume, tone, a 3-way mini toggle and a side jack on the treble side. All settled choices are in `decisions/DECISIONS.md`, and every number is in `design/parameters.md`.
 
 ## Rules for this guitar
 

@@ -42,7 +42,7 @@ Each stage is one script through P3, following the rules below. Finish each with
 
 ## Vibrato routes, all from the stud line (S11–S13)
 
-The bridge is the Gotoh 510TS-FE1 with the 37 mm block [D-050]. **Place every vibrato route from `stud_y`, never from y = 0** [C2-S2]. The stud line sits on the nut side of the scale point, at `stud_y` (negative): StewMac's template puts it `stud_to_nut` from the nut for a 25.5" scale [C2·1]. Don't "correct" it to StewMac's 25" row, which is for locking vibratos (OPEN.md check C-6). Size every route from Gotoh's drawing (`plate_*`, `trem_*`, `spring_*`, status "drawing") [C2·2]. The old Fender sizes don't fit the Gotoh's 64 mm block (OPEN.md check C-5) [C3-S1].
+The offset fly's bridge is the Wilkinson/Gotoh VS-100N (41 mm block), with the Gotoh 510TS-FE1 (42 mm block) as the backup; the routes take the envelope of both [D-093, F2-16]. **Place every vibrato route from `stud_y`, never from y = 0** [C2-S2]. The stud line sits on the nut side of the scale point, at `stud_y` (negative): StewMac's template puts it `stud_to_nut` from the nut for a 25.5" scale [C2·1]. Don't "correct" it to StewMac's 25" row, which is for locking vibratos (OPEN.md check C-6). Size every route from Gotoh's drawing (`plate_*`, `trem_*`, `spring_*`, status "drawing") [C2·2]. The old Fender sizes don't fit the Gotoh's 64 mm block (OPEN.md check C-5) [C3-S1].
 
 | Feature | Side | Rule |
 |---|---|---|

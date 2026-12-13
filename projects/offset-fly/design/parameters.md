@@ -47,7 +47,7 @@ The one place this guitar's numbers live, apart from the outline's points, which
 | `body_w` × `body_l` | 310.5 × 438.4 | mm | no | decision D-030 | outline bounding box (`check.json`) |
 | `body_area` | 865.6 | cm² | no | decision D-030 | outline area (`check.json`) |
 | `bbox_offset_x` | 2.3, bass side | mm | no | estimate | bounding-box centre vs the string centreline, from `outline.svg`'s extents (C1 got about 1.9 from the knot points alone [C1-S1]): never zero on "centre of stock" |
-| `bridge_min` | 40 | mm | no | decision D-050 | body needed at the bridge for the 37 mm block |
+| `bridge_min` | 44 | mm | no | decision D-089, D-093 | flat bridge seat at `t_blank` over the plate and block: about 3 mm under a 41 mm block (VS-100N), 2 mm under the 42 mm backup |
 | `z_top_saddle` | 42.94 | mm | no | estimate | carved top at (0, 0) in drafts 10–11; feeds the stack-up. Re-measure on the Fusion body |
 | `rho_alder` | 0.45 | g/cm³ | no | decision D-043 | red alder about 450 kg/m³ [B2·23]. Weigh the blank and correct it [C3-N-J]. `design.json`'s 0.38 is stale (OPEN, check C-3) |
 | `wood_alder` | SG 0.41, MOE 9.5, MOR 68 | —, GPa, MPa | no | estimate | Wood Handbook at 12% moisture (`tools/strength/fea.py`) |
@@ -139,20 +139,20 @@ The one place this guitar's numbers live, apart from the outline's points, which
 | `chan_slopes` | neck→bridge well 14.4–16.0; bridge→cavity 16.5–24.9; ground about 9 (rising) | ° | no | C2 §2.4 | drillable windows; neck→bridge isn't drillable without the well (OPEN check C-8) |
 | **Gotoh 510TS-FE1** (stud frame unless marked) | | | | | |
 | `stud_y` | −6.35 | mm | yes | C2-B2 | design y of the stud line (StewMac: 25-1/4" from the nut). Final from the measured saddle travel; if the rear limit is short by Δ, move it Δ toward the tail [C2-B4] |
-| `stud_sp` | 56 | mm | yes | drawing | H1 §1 |
+| `stud_sp` | 56 (measure: 55.6–56.8) | mm | yes | drawing | StewMac gives 55.56, Gotoh's drawing 56.8 at the notch centres; knife edges accept about 55.5–57. Measure the bought VS-100N [F2-16] |
 | `stud` | M6 × 23.5 | mm | no | drawing | |
 | `insert` | Ø10 × 22.5, knurled | mm | no | drawing | |
 | `insert_d` | 9.5–9.8 | mm | no | estimate | hole for the insert: measure the knurl [C2 §2.5] |
 | `insert_depth` | 24 | mm | yes | C2 §2.5 | from the plate seat, insert flush; CNC from the top |
 | `plate_w` / `plate_l` / `plate_t` | 73.5 (83.5 with the arm boss) / 40 / 2.6 | mm | yes | drawing | arm boss 10 wide on the treble side, rear 23.5 only |
-| `plate_seat` | design y −10.15 to +29.85; x −36.75 to +46.75 | mm | no | drawing | flat seat; ≥ 1 mm under the plate's front edge at 12° of dive [C2-B6] |
+| `plate_seat` | union of VS-100N (x about −41.2 to +47.6) and 510 (x −36.75 to +46.75); y from the stud line | mm | no | drawing | flat seat at `t_blank` [D-089]; confirm with P13 on both drawings [F2-16] |
 | `pivot_from_front` | 3.8 | mm | yes | drawing | stud notch behind the plate front edge |
 | `saddle_pitch` | 10.8 (54 E to E) | mm | yes | drawing | saddle 10.8 × 20 × 6 tall |
-| `block_w` / `block_h` | 64 / 37 | mm | yes | decision D-050 | drawing; 37 mm option |
+| `block_w` / `block_h` | 64 / 42 (shared envelope) | mm | yes | decision D-093 | VS-100N block 63 × 41; backup 510TS-FE1 64 × 42. Route the envelope of both [F2-16] |
 | `block_y` | front 13.7 at the plate (15.7 below the chamfer); rear about 28.7 | mm | no | drawing | rear and thickness (about 13) are scaled estimates |
 | `arm_socket` | centre about +39.0, +25.2; nut envelope to x +44.9, y +31.2; insert about 28 below the plate | mm | no | drawing | centre and depth are scaled estimates [H1 §1] |
 | `arm_d` | 5.5 | mm | yes | drawing | |
-| `trem_top_route` | x ±34, y +11.5 to +35 (68 × 23.5), 28.6 deep | mm | no | estimate | **stale:** H1 §1 sized it for the 42 mm block, superseded by the 37 mm block [D-050]. Re-size from the drawing before S11, and confirm on the bridge |
+| `trem_top_route` | start x ±34, y +11.5 to +35 (68 × 23.5), 28.6 deep | mm | no | estimate | H1's 42 mm-block size, the closer start for the 41/42 envelope; re-size from the VS-100N drawing [F2-16] |
 | `trem_arm_notch` | x +34 to +46, y +17 to +36, 31–32 deep | mm | no | estimate | H1 §1, C3 §3 #2 |
 | `trem_block_cav` | x ±36 (72 wide; ≥ 66), y +8 to +42, to 4.8 under the top | mm | no | estimate | from the back [H1 §1, C2 §2.1] |
 | `spring_cav_d` | 15.9 | mm | yes | C2-B1 | from the back (StewMac i-2270) |

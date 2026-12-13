@@ -111,4 +111,4 @@ IDs are grouped by topic, with gaps left for additions.
 | D-090 | 2026-12-13 | Accept about 1.35 mm from each E string to a standard bridge P-90's outer pole with a 54 mm bridge. Settle it when the pickups are sourced (F-spaced if available). | Bridge B3 | — |
 | D-091 | 2026-12-13 | Hardware finish defaults to chrome, because it has the widest stock. The final choice waits for the finish decisions (OPEN-03) and the Fusion visualisation options (F3). | Bridge B4 | — |
 | D-092 | 2026-12-13 | Buy the chosen bridge soon, once OPEN-27 is settled, after a fresh stock check (P35 step 9). Josh buys. | Bridge B5 | — |
-
+| D-093 | 2026-12-13 | **Bridge: Wilkinson/Gotoh VS-100N** (two-point knife edge, 41 mm block), Tier 1 (StewMac and Amplified Parts in stock 13 Dec). Backup: Gotoh 510TS-FE1 with the 42 mm block; route the shared envelope [F2]. Chrome by default (D-091). | "we'll go with Wilkinson/Gotoh VS-100N Tremolo" | D-050 (Gotoh 510TS-FE1, 37 mm block) |

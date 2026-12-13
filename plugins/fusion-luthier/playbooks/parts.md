@@ -10,7 +10,7 @@ Acronyms and names in this file: CNC (computer numerical control); CTS (CTS Corp
 
 | Part | Irreversible cut it sets | Safe side if it can't be measured in time |
 |---|---|---|
-| Gotoh 510TS-FE1 | `pocket_d` (through the string-height stack-up), `stud_y`, every trem route, `insert_d` | Pocket depth: OPEN-01, deferred until the rebuild models the pocket; its trade-offs are there [C2-S1]. Trem routes with full dive clearance [C2-B6] |
+| Bridge (VS-100N for the offset fly) | `pocket_d` (through the string-height stack-up), `stud_y`, every trem route, `insert_d` | Pocket depth: OPEN-01, deferred until the rebuild models the pocket; its trade-offs are there [C2-S1]. Trem routes with full dive clearance [C2-B6] |
 | P-90s | `pu_d_bridge`, `pu_d_neck`, route size | Depth at the deep end of the pickup window [C2-P3] |
 | Mini toggle | `lid_toggle`, `toggle_relief_d` | Keep the back relief [C2-Ho3] |
 | Pots | wood over the cavity at the pots | Long bushings leave a wide margin [C3-S6] |
@@ -34,7 +34,7 @@ Acronyms in this section: CNC (computer numerical control); CTS (the pot maker);
 
 | Wave | Part | First choice | Drop-in if it's out | Stock risk | Answer first |
 |---|---|---|---|---|---|
-| 1 | Vibrato | **Re-sourcing (OPEN-27).** The Gotoh 510TS-FE1 37 mm failed US sourcing: Thomann-only, with 13–17 weeks' lead at one store [F1-1] | — | **Blocked** | OPEN-27 |
+| 1 | Vibrato | The offset fly: Wilkinson/Gotoh VS-100N, chosen through P35 (D-093) [F2-2] | Gotoh 510TS-FE1 with the 42 mm block, routed in the shared envelope [F2-16] | Tier 1 | — |
 | 1 | P-90 pair | StewMac Modern Soapbar: RWRP neck + original bridge [F1-7][F1-8] | Seymour Duncan SP90-1n/b; check the cover size against the route [F1-7] | **Buy early** | OPEN-14 (brand, RWRP) |
 | 1 | Fretboard | StewMac pre-slotted 25.5", 9-1/2" or compound [F1-14] | Another maker's pre-slotted 25.5" board with 0.023" slots | Watch | OPEN-05 (radius, wood) |
 | 1 | Mini toggle, on-on-on | StewMac DPDT mini, either finish [F1-11] | Any mini with a 6.35 mm hole and the right lug map [E6 §1 #2] | Watch | C-1 |
@@ -90,7 +90,7 @@ If a wave-1 part can't arrive before the cut files go out, use the safe side in 
 
 Each value feeds the parameters named; their values live only in `<project>/design/parameters.md`. Names marked * are new (see the note at the end).
 
-**Gotoh 510TS-FE1 vibrato** [C2-Q][C3-Q][H1 §1]
+**Two-point vibrato (the offset fly: VS-100N; the measure list was written for the Gotoh 510, which shares studs and inserts)** [C2-Q][C3-Q][H1 §1][F2-2]
 
 | Measure | Feeds |
 |---|---|

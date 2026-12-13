@@ -15,7 +15,7 @@ Drawings and data sheets go in `<project>/parts/drawings/` when downloaded. Sour
 | Part | Chosen model | Status | Drawing / data source | Gate | Measured | Weight: estimate / weighed |
 |---|---|---|---|---|---|---|
 | Body blank | Two-piece alder, 8/4, `blank_stock` [D-035] | chosen (OPEN-10: Josh floated maple) | — | **gate** | | about 3.7 kg as bought / |
-| Bridge | Gotoh 510TS-FE1, 37 mm steel block [D-050] | chosen | Gotoh drawing 510TS-FE1-Dim.pdf (H1 §1); StewMac i-2270 | **gate** | | 0.60 kg (NS510 637 g; the 37 mm block is lighter) / |
+| Bridge | **Wilkinson/Gotoh VS-100N**, chrome, 41 × 63 mm block [D-093]; backup Gotoh 510TS-FE1 with the 42 mm block | chosen, Tier 1 | Gotoh VS100N drawing (`research/downloads/F2/`), StewMac template #2270 | **gate** | | |
 | Vibrato springs and claw | Supplied with the bridge | chosen | — | — | | in the bridge weight / |
 | Pickups (×2) | P-90 soapbars, standard Gibson size, brand open [D-051]; ask for a matched pair, bridge RWRP (OPEN-14) | to choose | Lollar diagram (H1 §2); Seymour Duncan Vintage P90 at StewMac (C2 §2.3) | **gate** | | 0.13–0.23 kg each / |
 | Pickup mounting screws and springs | Supplied with the pickups | to choose | — | — | | — |
@@ -59,7 +59,7 @@ Tools and consumables for the build (radius blocks, fret press, files, aircraft 
 
 ## Stock risk (13 Dec 2026, F1)
 
-- **Buy early: the Gotoh 510TS-FE1 with the 37 mm block.** Only Thomann sells it, in chrome only. In stock at its UK and international stores, but 13–17 weeks at its German store. There's no exact drop-in: Gotoh's EV510T-FE 37 mm is also Thomann-only, with a slightly different plate. Buying it unblocks the pocket depth, stud position and trem routes [F1-1, F1-5].
+- **Superseded (D-093):** the Gotoh 510TS-FE1 with the 37 mm block was dropped for US sourcing. History: Only Thomann sells it, in chrome only. In stock at its UK and international stores, but 13–17 weeks at its German store. There's no exact drop-in: Gotoh's EV510T-FE 37 mm is also Thomann-only, with a slightly different plate. Buying it unblocks the pocket depth, stud position and trem routes [F1-1, F1-5].
 - **Buy early: the P-90 pair, once the model is chosen (OPEN-14).** The Seymour Duncan neck pickup is out or low at three US sellers; StewMac's own Modern Soapbar pair is in stock. Covers vary by about 2 mm between brands, so the route waits on the choice [F1-7, F1-8].
 - **Watch:** the fretboard, the mini toggle, the alder blank, 3+3 locking tuners, and the neck blank. **Always available:** everything else.
 - The order in waves, and the live-stock check before ordering: `playbooks/parts.md`, "What to order next".
@@ -71,4 +71,10 @@ Tools and consumables for the build (radius blocks, fret press, files, aircraft 
 | Wilkinson/Gotoh VS-100N | 1 | StewMac in stock (chrome, black, gold); Amplified Parts in stock | $88–130 | 41 × 63 mm | Same studs and inserts as the 510; 4.87/5 from 47 reviews; Gotoh drawing downloaded |
 | Gotoh 510TS-FE1, 42 mm block | 1 if Sweetwater is confirmed | Amplified Parts in stock; Sweetwater and Warmoth snippets only | $126–160 | 42 × 64 mm | Backup to the VS-100N; route one envelope for both |
 | Fender American Professional two-point (#0992004000) | 2–3 | Fender store; dealers intermittent | $161–179 | not published | 52.4 mm spread, the best match for P-90s |
+
+## Stock checks
+
+| Date | Part | Seller | Result | Price | Method |
+|---|---|---|---|---|---|
+| 2026-12-13 | Wilkinson/Gotoh VS-100N (chrome shown; chrome, black and gold offered) | StewMac | "In stock, ready to ship!"; site banner "Ships tomorrow" | $104.09 | Browser pane (P35 step 9) |
 
