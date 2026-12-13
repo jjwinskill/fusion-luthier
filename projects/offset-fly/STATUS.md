@@ -1,21 +1,21 @@
 # Status
 
-**Updated:** 13 Dec 2026, after grill round 2 and the restructure into fusion-luthier. Rewrite this file at the end of every session (P0).
+**Updated:** 13 Dec 2026, after sourcing was settled and the public history was cleaned. Rewrite this file at the end of every session (P0).
 
 ## Stage
 
-**Playbooks done, before the rebuild.** Research rounds A–E are done; the playbooks are in the fusion-luthier plugin (`plugins/fusion-luthier/`); and the grill of the playbook system has reached round 2. No hardware is bought.
+**Playbooks done, sourcing settled, before the rebuild.** Research rounds A–F are done; the playbooks are in the fusion-luthier plugin (`plugins/fusion-luthier/`). Wave 1 parts are chosen; none are bought yet.
 
 ## Last thing done
 
-- 13 Dec, grill rounds 1–2 (D-068 to D-078):
-  - the 2% scope rule;
-  - standing commit and push;
-  - the horn reference is the uncarved pre-C horn (39 / 30 / 27 mm, aiming for sleek horns);
-  - the repo renamed to fusion-luthier, with per-guitar projects, a plugin, and public on GitHub, with the private items kept out (`docs/publishing.md`);
-  - acceptance tests planned.
-- 13 Dec: the email to the shop is drafted in `private/` (never tracked), and the parts-availability research (F1) is running.
-- 13 Dec: the fresh-session review's 49 findings worked through (`archive/review-2026-12-13.md`).
+- 13 Dec, sourcing (D-080 to D-094):
+  - the sourcing policy (P35, `playbooks/sourcing.md`) and the site catalogue (`playbooks/sourcing-sites.md`);
+  - the bridge is now the Wilkinson/Gotoh VS-100N (D-093). It replaces the Gotoh 510 block, which failed US sourcing;
+  - the pickups are the StewMac Modern Soapbar P-90 pair (D-094); hardware is chrome by default (D-091);
+  - the finishes playbook (P36) and the finish schedules are written.
+- 13 Dec, grill rounds 1–2 (D-068 to D-079): the 2% scope rule, standing commit and push, the horn minimum (39 / 30 / 27 mm), the repo renamed fusion-luthier and published under MIT, the acceptance tests planned.
+- 13 Dec: the public git history was rewritten to remove library file names; `scripts/privacy-check.sh` now blocks any commit that stages private terms.
+- 13 Dec: the email to the shop is drafted in `private/` (never tracked).
 
 ## Next three actions
 
