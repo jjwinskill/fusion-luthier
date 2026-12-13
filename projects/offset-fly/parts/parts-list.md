@@ -40,7 +40,7 @@ Drawings and data sheets go in `<project>/parts/drawings/` when downloaded. Sour
 | Neck blank | Quartersawn roasted maple, at least 24 × 100 × 760 mm [D-062] | to choose (supplier) | E4 §P1.4 | — | | |
 | Fretboard | StewMac pre-slotted 25.5" Fender-style [D-061]; wood and radius open (OPEN-05) | to choose | StewMac listing (B3·19–21) | **gate** (the nut position the stud line is measured from) | | in the 0.59 kg neck / |
 | Truss rod | Two-way, adjusted at the headstock [D-064]; model open: StewMac Hot Rod Low-profile 18" #2652, or a 6 × 9 mm rod (OPEN-05) | to choose | StewMac channel table (E4 §2.2) | — | | |
-| Frets | Jumbo stainless, `fret_w` × `fret_h` crown (StewMac Wide/highest #0150, 3 × 2 ft) [D-063] | chosen | B3 §4.4, E4 §P1.4 | — | | |
+| Frets | Jumbo stainless, `fret_w` × `fret_h` crown (StewMac Wide/highest stainless #0150-S, 3 × 2 ft; #0150 is nickel-silver [F1-15]) [D-063] | chosen | B3 §4.4, E4 §P1.4 | — | | |
 | Tuners (×6) | Locking [D-065]; model and layout open (OPEN-05) | to choose | maker's drawing when chosen | — | | 0.22 kg set / |
 | Nut | Bone or Tusq; pre-slotted or blank (OPEN-05) | to choose | — | — | | — |
 | Neck screws (×4) | Length worked out, not standard: `neck_screw_len` [E6 §1 #4] | to choose | StewMac ferrule screws are 38 mm (E6 §2.7) | — | | in 0.08 kg / |
@@ -56,3 +56,10 @@ Drawings and data sheets go in `<project>/parts/drawings/` when downloaded. Sour
 | Whole guitar | about 3.2–3.3 kg (7.1–7.3 lb) [C3]; target `target_guitar_kg` [D-043, OPEN-11] | |
 
 Tools and consumables for the build (radius blocks, fret press, files, aircraft bits) are listed in the after-the-cut playbooks, from E4 §P1.4, E5 §2.7 and E6 §P11. Drill bits for the channels: 305 mm (12") aircraft bits, 1/8" and 1/4" [C2-W2, E6 §1].
+
+## Stock risk (13 Dec 2026, F1)
+
+- **Buy early: the Gotoh 510TS-FE1 with the 37 mm block.** Only Thomann sells it, in chrome only. In stock at its UK and international stores, but 13–17 weeks at its German store. There's no exact drop-in: Gotoh's EV510T-FE 37 mm is also Thomann-only, with a slightly different plate. Buying it unblocks the pocket depth, stud position and trem routes [F1-1, F1-5].
+- **Buy early: the P-90 pair, once the model is chosen (OPEN-14).** The Seymour Duncan neck pickup is out or low at three US sellers; StewMac's own Modern Soapbar pair is in stock. Covers vary by about 2 mm between brands, so the route waits on the choice [F1-7, F1-8].
+- **Watch:** the fretboard, the mini toggle, the alder blank, 3+3 locking tuners, and the neck blank. **Always available:** everything else.
+- The order in waves, and the live-stock check before ordering: `playbooks/parts.md`, "What to order next".

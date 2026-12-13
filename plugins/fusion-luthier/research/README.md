@@ -27,6 +27,7 @@ The evidence behind the playbooks. Playbooks cite it; read a research file only 
 | E4 | `E4-neck-build.md` | Building the bolt-on neck by hand: order, truss rod, fretboard, carving, stainless frets, nut, template pack | 13 Dec 2026 |
 | E5 | `E5-body-prep-finishing.md` | Body off the CNC to finished body and neck: inspection, sanding, finish options and schedules, masking, safety | 13 Dec 2026 |
 | E6 | `E6-electronics-assembly-setup.md` | Wiring, shielding, wire channels, assembly, set-up targets, tuning stability | 13 Dec 2026 |
+| F1 | `F1-parts-availability.md` | Parts availability and stock risk (learning loop): buy-early list, drop-ins, ordering waves | 13 Dec 2026 |
 
 **Briefs:** `C-round-brief-common.md`, `D-round-brief-common.md` and `E-round-brief-common.md` hold the rules each round worked to, including how sources are weighted.
 

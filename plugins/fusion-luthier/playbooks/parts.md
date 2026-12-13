@@ -18,6 +18,41 @@ Acronyms and names in this file: CNC (computer numerical control); CTS (CTS Corp
 | Alder blank | the depth-table header, `rho_alder` | No safe side: measure it [C1-L13][C3-N-J] |
 | Jack, channels, strap buttons, ferrules | nothing on the machine if done by hand | Drill by hand afterwards (P27, P26) |
 
+## What to order next: the gate first, then stock risk
+
+Acronyms in this section: CNC (computer numerical control); CTS (the pot maker); RWRP (reverse-wound, reverse-polarity); US (United States).
+
+**Rule:** order in waves. Wave 1 holds every gate part and every part ranked "buy early", because buying them early also unblocks the cut files [F1 ranking]. Choose parts that stay in stock, over custom or boutique ones [D-075]. Stock notes are from 13 Dec 2026: before Josh orders, check live stock at the first-choice seller and at one other [F1-4].
+
+**Before suggesting an order:**
+1. Check that the open item for each part (column below) is answered, or log it in `<project>/decisions/OPEN.md` for Josh.
+   Done when: every part in the wave has its open item answered or logged.
+2. Check live stock and price for each part, and write them with the date in `<project>/parts/parts-list.md`.
+   Done when: each row has a dated stock note.
+3. Group the wave by seller, give Josh the total before shipping, and say which part is the long pole.
+   Done when: Josh has the list, the total and the long pole. Josh buys; Claude never orders.
+
+| Wave | Part | First choice | Drop-in if it's out | Stock risk | Answer first |
+|---|---|---|---|---|---|
+| 1 | Vibrato | Gotoh 510TS-FE1, 37 mm block, chrome (Thomann only) [F1-1] | None exact. Gotoh EV510T-FE 37 mm: same studs, inserts and block width, slightly different plate. Run P13 on its drawing, then P11 [F1-5] | **Buy early** | — |
+| 1 | P-90 pair | StewMac Modern Soapbar: RWRP neck + original bridge [F1-7][F1-8] | Seymour Duncan SP90-1n/b; check the cover size against the route [F1-7] | **Buy early** | OPEN-14 (brand, RWRP) |
+| 1 | Fretboard | StewMac pre-slotted 25.5", 9-1/2" or compound [F1-14] | Another maker's pre-slotted 25.5" board with 0.023" slots | Watch | OPEN-05 (radius, wood) |
+| 1 | Mini toggle, on-on-on | StewMac DPDT mini, either finish [F1-11] | Any mini with a 6.35 mm hole and the right lug map [E6 §1 #2] | Watch | C-1 |
+| 1 | Pots × 2 | StewMac #0117, CTS 500 kΩ audio, long bushing [F1-9] | Allparts EP-0686 (the same CTS part) | Always | — |
+| 1 | Cover sheet | Pickguard blank or offcut [F1-19] | Any 2–3 mm sheet | Always | OPEN-06 |
+| 1 | Alder blank (if Josh supplies it) | StewMac 2-piece stock blank [F1-20] | A local 8/4 alder board, measured | Watch | OPEN-10 |
+| 1 | Ferrules (only if the counterbores are machined) | StewMac neck ferrules [F1-17] | Allparts recessed bushings | Always | OPEN-23 |
+| 2 | Barrel side jack | Allparts EP-0151 (Switchcraft 151) [F1-12] | Switchcraft 152 (stereo), same barrel | Always | OPEN-08 |
+| 2 | Strap locks | Schaller S-Lock, size chosen by `strap_pilot_d` [F1-18] | Another S-Lock finish | Always | — |
+| 3 | Truss rod | StewMac Hot Rod Low-profile 18" #2652 [F1-16] | A 6 × 9 mm two-way rod (a different channel) | Always | OPEN-05 |
+| 3 | Fret wire | StewMac stainless wide/highest **#0150-S** × 3 (not #0150, which is nickel-silver) [F1-15] | Jescar FW57110-S | Always | — |
+| 3 | Tuners | 6-in-line: Hipshot Grip-Lock or Gotoh SG381-07 MG-T; 3+3: Graph Tech Ratio locking [F1-13] | Any locking set with 10 mm bushings, bought before drilling | Watch (3+3) | OPEN-05 (layout) |
+| 3 | Neck blank | StewMac torrefied maple, if quartersawn and big enough [F1-21] | Another roasted, quartersawn blank | Watch | D-062 size check |
+| 3 | Neck screws, nut, side dots | — | — | Always | `neck_screw_len` after the ferrules are measured |
+| 4 | Tone capacitor, knobs, wire, foil, cover screws, strings | — | — | Always | — |
+
+If a wave-1 part can't arrive before the cut files go out, use the safe side in the gate table above, and get Josh's yes in writing.
+
 ## P17. Parts arrived, or Josh measured something
 
 **When:**
