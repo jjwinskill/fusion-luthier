@@ -63,3 +63,12 @@ Tools and consumables for the build (radius blocks, fret press, files, aircraft 
 - **Buy early: the P-90 pair, once the model is chosen (OPEN-14).** The Seymour Duncan neck pickup is out or low at three US sellers; StewMac's own Modern Soapbar pair is in stock. Covers vary by about 2 mm between brands, so the route waits on the choice [F1-7, F1-8].
 - **Watch:** the fretboard, the mini toggle, the alder blank, 3+3 locking tuners, and the neck blank. **Always available:** everything else.
 - The order in waves, and the live-stock check before ordering: `playbooks/parts.md`, "What to order next".
+
+## Bridge candidates (P35, 13 Dec 2026, F2)
+
+| Option | Tier | Evidence (US) | Price | Block | Notes |
+|---|---|---|---|---|---|
+| Wilkinson/Gotoh VS-100N | 1 | StewMac in stock (chrome, black, gold); Amplified Parts in stock | $88–130 | 41 × 63 mm | Same studs and inserts as the 510; 4.87/5 from 47 reviews; Gotoh drawing downloaded |
+| Gotoh 510TS-FE1, 42 mm block | 1 if Sweetwater is confirmed | Amplified Parts in stock; Sweetwater and Warmoth snippets only | $126–160 | 42 × 64 mm | Backup to the VS-100N; route one envelope for both |
+| Fender American Professional two-point (#0992004000) | 2–3 | Fender store; dealers intermittent | $161–179 | not published | 52.4 mm spread, the best match for P-90s |
+
