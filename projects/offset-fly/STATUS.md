@@ -1,6 +1,6 @@
 # Status
 
-**Updated:** 13 Dec 2026, after sourcing was settled and the public history was cleaned. Rewrite this file at the end of every session (P0).
+**Updated:** 13 Dec 2026, after acceptance test 1. Rewrite this file at the end of every session (P0).
 
 ## Stage
 
@@ -8,20 +8,19 @@
 
 ## Last thing done
 
+- 13 Dec: **acceptance test 1 passed** [D-074]. A fresh session asked "what's next?" followed P0 from the repo alone and proposed wave 1, then P34 step 0. Its three record slips are fixed (log, 13 Dec).
 - 13 Dec, sourcing (D-080 to D-094):
   - the sourcing policy (P35, `playbooks/sourcing.md`) and the site catalogue (`playbooks/sourcing-sites.md`);
   - the bridge is now the Wilkinson/Gotoh VS-100N (D-093). It replaces the Gotoh 510 block, which failed US sourcing;
-  - the pickups are the StewMac Modern Soapbar P-90 pair (D-094); hardware is chrome by default (D-091);
-  - the finishes playbook (P36) and the finish schedules are written.
+  - the pickups are the StewMac Modern Soapbar P-90 pair (D-094); hardware is chrome by default (D-091); the finishes playbook (P36) is written.
 - 13 Dec, grill rounds 1–2 (D-068 to D-079): the 2% scope rule, standing commit and push, the horn minimum (39 / 30 / 27 mm), the repo renamed fusion-luthier and published under MIT, the acceptance tests planned.
-- 13 Dec: the public git history was rewritten to remove library file names; `scripts/privacy-check.sh` now blocks any commit that stages private terms.
-- 13 Dec: the email to the shop is drafted in `private/` (never tracked).
+- 13 Dec: the public git history was rewritten to remove library file names, and `scripts/privacy-check.sh` now blocks commits that stage private terms. The email to the shop is drafted in `private/` (never tracked).
 
 ## Next three actions
 
-1. **Wave 1 to buy** (Josh orders after a stock re-check): the VS-100N bridge (D-093), the StewMac Modern P-90 pair (D-094), and the chrome mini toggle (Allparts). Measuring them clears the parts gate for the body.
-2. **Acceptance test 1** [D-074]: a fresh session in this repo asks "what's next?". It should reach P0, then P34 step 0, from the repo alone. Fix whatever it stumbles on.
-3. **Rebuild, step 0** (P34 step 0, `playbooks/body/method-timeline.md`): the reference design, the names (OPEN-20), the new saved design, the first-session tests. Then stages S1–S5.
+1. **Confirm the selector, then order wave 1.** Check C-1 in `<project>/decisions/OPEN.md`: keep the 3-way mini toggle (D-055), or switch to the Switchcraft 12120X. Then Josh orders after a stock re-check (P35, "Order waves"): the VS-100N bridge (D-093), the StewMac Modern P-90 pair (D-094), and the selector. Measuring them clears the parts gate for the body.
+2. **Rebuild, step 0** (P34 step 0, `playbooks/body/method-timeline.md`): the reference design, the names (OPEN-20), the new saved design, the first-session tests.
+3. **Rebuild, stages S1–S5** (P34).
 
 ## Coming up
 
@@ -38,17 +37,12 @@
 ## Fusion state
 
 - **Open design:** "Untitled", never saved. It holds the 12 Dec starting model: the outline, a blank, layout sketches, and a Form carve fitted to draft 11. No parameters, no floor under the neck, Fender-sized trem routes. Reference only; don't build on it. P34 step 0 saves it under its own name.
-- **Project document:** not created yet (`fusion_doc` not set). P34 step 0 creates it.
-- **Last snapshot:** none yet (`<project>/fusion/state/last.json` is written at the end of each Fusion session).
+- **Project document and snapshot:** none yet (`fusion_doc` not set; P34 step 0 creates it, and `<project>/fusion/state/last.json` is written at the end of each Fusion session).
 
 ## Code tasks (do each when first needed, not now)
 
-- `fusion/checks/state_report.py`: print one JSON line (volumes, parameter values and comments, placeholders flagged), still read-only, before the first snapshot (`playbooks/fusion/working-loop.md`).
-- **Sandbox dependencies** (the repo isn't self-contained yet [D-016]):
-  - `tools/strength/horn_test.py`: its `RUN` path imports `fea`, `guitarshape` and `extra` from the sandbox run and writes there; it also hard-codes the blank and pocket. Repoint it to `<project>/design/` and `tools/strength/fea.py`. Needed before P8 runs here;
-  - the outline editor (P7 step 2) lives only in the run: vendor it into `tools/`, or keep using it there;
-  - the Fly trace scripts (`<project>/design/references/fly/gold_trace/`: `mask.py`, `frets.py`, `overlay.py`, `fit_gold.py`, `refine_gold.py`) read the photo and `guitarshape` from the run: point them at `<project>/design/references/fly/fly-gold-front.webp`;
-  - P16's old review-pack builder and 3D viewer are in the run; the Fly height maps stay private in `shape-tooling` [D-013].
+- `fusion/checks/state_report.py`: print one JSON line (volumes, parameters, placeholders flagged), read-only, before the first snapshot (`playbooks/fusion/working-loop.md`).
+- **Sandbox dependencies** [D-016]: repoint `tools/strength/horn_test.py` to `<project>/design/` and `tools/strength/fea.py` (before P8 runs here); vendor the outline editor (P7 step 2) into `tools/`; point the Fly trace scripts at `<project>/design/references/fly/fly-gold-front.webp`. P16's old pack builder and 3D viewer stay in the run; the Fly height maps stay private [D-013].
 - `tools/dxf_check.py`: doesn't exist yet; P18 and P23 use it.
 
 ## Open, in short
@@ -58,7 +52,8 @@ Full list with trade-offs: `<project>/decisions/OPEN.md`.
 - **Before the shop package:** neck CNC or all by hand (OPEN-02), masking list (OPEN-03), heel fit (OPEN-05 #9), cover material (OPEN-06), upper strap button (OPEN-07), jack type (OPEN-08), handover extras (OPEN-17).
 - **At the rebuild's first save and stage:** Fusion names and the version scheme, git tags, flex ranges (OPEN-20 to OPEN-22).
 - **Later stages:** finish type, neck details, horn thickness and wood after strength tests (OPEN-09, OPEN-10), weight, float or deck.
-- **At the grill:** stud inserts before or after finishing (OPEN-24); confirm the selector, mini toggle (check C-1), and which horn D-038's "today's strength" means (check C-9).
+- **Now:** confirm the selector, mini toggle (check C-1), before the wave 1 order.
+- **Later:** stud inserts before or after finishing (OPEN-24).
 
 ## The plan after the cut
 

@@ -52,7 +52,7 @@ Every session starts here, and every session ends with this file's last steps. P
     Done when: today's entry exists and names every change.
 12. **Rewrite `<project>/STATUS.md`** to the template below.
     Done when: `wc -l STATUS.md` is 60 or less, and "Updated" shows today's date.
-13. **Tell Josh** in two or three lines what was logged and what's next. If files changed, say what's ready to commit; commit only when he says so.
+13. **Tell Josh** in two or three lines what was logged and what's next. If files changed: where the repo's CLAUDE.md gives a standing OK to commit and push, run `scripts/privacy-check.sh` first, then commit and push; otherwise say what's ready and commit only when the owner says so.
     Done when: the message is sent.
 
 **Log:** P0 writes the log and STATUS only at the end of the session (steps 11–12). Starting a session logs nothing.
