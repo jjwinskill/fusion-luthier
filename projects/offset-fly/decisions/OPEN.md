@@ -31,7 +31,7 @@ Values are named, not quoted: see `<project>/design/parameters.md`. Finding IDs 
 | OPEN-19 | Build-stage questions | At each stage |
 | OPEN-20 | Fusion names and the version scheme (follows OPEN-25's repo name) | At the rebuild's first save (P31, test T5) |
 | OPEN-25 | (Settled 13 Dec as D-078.) Repo name, structure, plugin, privacy | — |
-| OPEN-26 | Licence for the public repo (MIT, CC BY-SA for the docs, or other) | Before the first push |
+| OPEN-26 | (Settled 13 Dec as D-079: MIT.) | — |
 | OPEN-21 | Git tags for each Fusion version | At the first version (P31) |
 | OPEN-22 | Flex ranges to test | Before the first flex test (after rebuild stage 1) |
 | OPEN-23 | Neck ferrule model | Before the shop package if the counterbores are machined; else at the neck fit |

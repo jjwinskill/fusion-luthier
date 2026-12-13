@@ -14,5 +14,6 @@
     "cad",
     "cnc",
     "mcp"
-  ]
+  ],
+  "license": "MIT"
 }

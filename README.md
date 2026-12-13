@@ -49,3 +49,7 @@ The playbooks draw on:
 - the standard building books (Melvyn Hiscock, *Make Your Own Electric Guitar*; Martin Koch, *Building Electric Guitars*).
 
 Each playbook step cites its source. The research notes summarise these sources in our own words; the books and downloaded files aren't included.
+
+## Licence
+
+MIT. See `LICENSE`.
