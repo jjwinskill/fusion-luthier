@@ -1,0 +1,12 @@
+{
+  "name": "fusion-luthier",
+  "owner": { "name": "Josh Winskill", "url": "https://github.com/jjwinskill" },
+  "description": "Electric-guitar design and build playbooks for Claude and Autodesk Fusion.",
+  "plugins": [
+    {
+      "name": "fusion-luthier",
+      "source": "./plugins/fusion-luthier",
+      "description": "Claude + Autodesk Fusion for designing and building electric guitars."
+    }
+  ]
+}

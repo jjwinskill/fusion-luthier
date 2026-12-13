@@ -1,0 +1,252 @@
+{
+ "name": "Parker Fly (seed: fitted to a real outline)",
+ "scale_mm": 647.7,
+ "landmarks": {
+  "mouth_bass": {
+   "x": -27.85,
+   "y": -225.23,
+   "tension": 8.735950295882294e+16
+  },
+  "horn_bass_inner": {
+   "x": -88.16,
+   "y": -242.42,
+   "dir": -96.0,
+   "tension": 1.048
+  },
+  "horn_bass_tip": {
+   "x": -80.54,
+   "y": -320.44,
+   "dir": -191.8,
+   "tension": 1.338
+  },
+  "shoulder_bass": {
+   "x": -139.11,
+   "y": -208.33,
+   "dir": 101.4,
+   "tension": 2.788
+  },
+  "waist_bass": {
+   "x": -89.56,
+   "y": -156.71,
+   "dir": 103.9,
+   "tension": 1.477
+  },
+  "bout_bass": {
+   "x": -157.29,
+   "y": 5.39,
+   "dir": 86.8,
+   "tension": 0.999
+  },
+  "tail": {
+   "x": 30.43,
+   "y": 133.1,
+   "dir": 1.2,
+   "tension": 0.955
+  },
+  "bout_treble": {
+   "x": 166.82,
+   "y": 49.12,
+   "dir": -81.4,
+   "tension": 0.876
+  },
+  "waist_treble": {
+   "x": 108.3,
+   "y": -112.8,
+   "dir": -91.4,
+   "tension": 0.884
+  },
+  "shoulder_treble": {
+   "x": 154.04,
+   "y": -210.13,
+   "dir": -66.6,
+   "tension": 5.151
+  },
+  "horn_treble_tip": {
+   "x": 125.03,
+   "y": -223.79,
+   "dir": 162.4,
+   "tension": 1.558
+  },
+  "cutaway_treble": {
+   "x": 64.85,
+   "y": -171.32,
+   "dir": 165.8,
+   "tension": 0.877
+  },
+  "mouth_treble": {
+   "x": 28.27,
+   "y": -194.32,
+   "tension": 1.9741786090154184e+16
+  }
+ },
+ "extra": [
+  {
+   "x": -33.18,
+   "y": -217.19,
+   "dir": -199.2,
+   "tension": 3.057,
+   "after": "mouth_bass",
+   "name": "detail_1"
+  },
+  {
+   "x": -60.28,
+   "y": -312.5,
+   "dir": -75.1,
+   "tension": 2.929,
+   "after": "horn_bass_inner",
+   "name": "detail_3"
+  },
+  {
+   "x": -98.5,
+   "y": -189.63,
+   "dir": 84.7,
+   "tension": 17.127,
+   "after": "shoulder_bass",
+   "name": "detail_2"
+  },
+  {
+   "x": 132.35,
+   "y": -54.79,
+   "dir": -125.5,
+   "tension": 1.907,
+   "after": "bout_treble",
+   "name": "detail_4"
+  },
+  {
+   "x": 130.21,
+   "y": -56.46,
+   "dir": -142.3,
+   "tension": 17.642,
+   "after": "bout_treble",
+   "name": "detail_5"
+  }
+ ],
+ "pocket_width_mm": 56.0,
+ "carve": {
+  "thickness_mm": 36.6,
+  "wedge": {
+   "x_per_100mm": 3.06,
+   "y_per_100mm": 0.97
+  },
+  "top_edge": {
+   "profile": "smooth",
+   "stations": {
+    "mouth_bass": {
+     "width": 3.0,
+     "drop": 0.0
+    },
+    "horn_bass_inner": {
+     "width": 40.1,
+     "drop": 1.1
+    },
+    "horn_bass_tip": {
+     "width": 140.0,
+     "drop": 22.1
+    },
+    "shoulder_bass": {
+     "width": 77.9,
+     "drop": 15.3
+    },
+    "waist_bass": {
+     "width": 29.1,
+     "drop": 6.5
+    },
+    "bout_bass": {
+     "width": 88.3,
+     "drop": 19.3
+    },
+    "tail": {
+     "width": 72.2,
+     "drop": 4.6
+    },
+    "bout_treble": {
+     "width": 98.9,
+     "drop": 10.8
+    },
+    "waist_treble": {
+     "width": 72.9,
+     "drop": 8.2
+    },
+    "shoulder_treble": {
+     "width": 140.0,
+     "drop": 13.9
+    },
+    "horn_treble_tip": {
+     "width": 140.0,
+     "drop": 20.9
+    },
+    "cutaway_treble": {
+     "width": 106.6,
+     "drop": 5.4
+    },
+    "mouth_treble": {
+     "width": 139.9,
+     "drop": 0.0
+    }
+   }
+  },
+  "back_edge": {
+   "profile": "smooth",
+   "stations": {
+    "mouth_bass": {
+     "width": 140.0,
+     "drop": 33.6
+    },
+    "horn_bass_inner": {
+     "width": 22.8,
+     "drop": 29.5
+    },
+    "horn_bass_tip": {
+     "width": 3.0,
+     "drop": 0.0
+    },
+    "shoulder_bass": {
+     "width": 3.0,
+     "drop": 0.0
+    },
+    "waist_bass": {
+     "width": 140.0,
+     "drop": 14.9
+    },
+    "bout_bass": {
+     "width": 140.0,
+     "drop": 3.4
+    },
+    "tail": {
+     "width": 140.0,
+     "drop": 0.7
+    },
+    "bout_treble": {
+     "width": 140.0,
+     "drop": 0.0
+    },
+    "waist_treble": {
+     "width": 140.0,
+     "drop": 0.1
+    },
+    "shoulder_treble": {
+     "width": 140.0,
+     "drop": 0.0
+    },
+    "horn_treble_tip": {
+     "width": 140.0,
+     "drop": 17.4
+    },
+    "cutaway_treble": {
+     "width": 85.7,
+     "drop": 26.4
+    },
+    "mouth_treble": {
+     "width": 114.5,
+     "drop": 17.9
+    }
+   }
+  },
+  "heel": {
+   "length_mm": 90.0,
+   "width_mm": 90.0,
+   "drop_mm": 18.6
+  },
+  "density_g_cm3": 0.42
+ }
+}

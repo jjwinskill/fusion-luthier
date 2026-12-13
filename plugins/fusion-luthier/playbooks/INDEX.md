@@ -1,0 +1,48 @@
+# Request index
+
+Match what Josh says, or means, to a procedure. Then read that procedure's file and follow it. If nothing matches, use **P32**, the learning loop.
+
+| Josh says (or means) | Do | File |
+|---|---|---|
+| "Where are we?", "what's next?", or the start of any session | **P0** | `playbooks/session.md` |
+| "Start a new guitar" | **P1** | `playbooks/new-project.md` |
+| "Set Fusion up", "connect Claude to Fusion" | **P2** | `playbooks/fusion/setup.md` |
+| "Build the body", "rebuild it in Fusion", "start the rebuild" | **P34** | `playbooks/body/method-timeline.md` |
+| Any change Claude makes in Fusion | **P3** | `playbooks/fusion/working-loop.md` |
+| "Walk me through this dialog", "what should I pull?" | **P4** | `playbooks/fusion/working-loop.md` |
+| "Tweak the dome", or after any Form edit | **P5** | `playbooks/body/dome-crease-edges.md` |
+| "Change the crease or the scoop" | **P6** | `playbooks/body/dome-crease-edges.md` |
+| "Move this line or point", "change the outline" | **P7** | `playbooks/body/changes.md` |
+| "Is it strong enough?", "make the arm or horn thinner" | **P8** | `playbooks/body/checks.md` |
+| "Add or remove a belly cut or forearm bevel" | **P9** | `playbooks/body/changes.md` |
+| "Add or remove a pickup or a control" | **P10** | `playbooks/body/changes.md` |
+| "Try a different bridge, pickups, jack or tuners" | **P11** | `playbooks/body/changes.md` |
+| "Change the scale, thickness or wood" | **P12** | `playbooks/body/changes.md` |
+| "Does this part fit?" | **P13** | `playbooks/body/checks.md` |
+| "Run the checks", or before any export | **P14** | `playbooks/body/checks.md` |
+| "What does it weigh?", "will it neck-dive?" | **P15** | `playbooks/body/checks.md` |
+| "Show me", "compare with the Fly", "get fresh eyes" | **P16** | `playbooks/fusion/inspection.md` |
+| "The parts arrived", "I measured X" | **P17** | `playbooks/parts.md` |
+| "Get the files ready for the shop" (before the rebuild, a first meeting: P19's "First conversation") | **P18** | `playbooks/shop/export-package.md` |
+| "What do we ask the shop?", "what do I bring to the shop meeting?" | **P19** | `playbooks/shop/questions.md` |
+| "the shop said…", "the shop came back" | **P20** | `playbooks/shop/after-feedback.md` |
+| "Design the neck", "change the neck" | **P21** | `playbooks/neck/model.md` |
+| "Neck files for the CNC" (optional: see `<project>/decisions/OPEN.md`) | **P22** | `playbooks/neck/cnc.md` |
+| "Make templates", "print the neck template" | **P23** | `playbooks/neck/templates.md` |
+| Shop day, "the body's off the machine" | **P24** | `playbooks/after-the-cut/README.md` |
+| "How do I build the neck, finish, fret, wire or set it up?" | **P25** | `playbooks/after-the-cut/README.md` routes |
+| "Build the neck by hand", "carve the neck", "fret it" | **P25** | `playbooks/after-the-cut/neck-build.md` |
+| "Sand the body", "which finish?", "finish it" | **P25** | `playbooks/after-the-cut/body-prep-finish.md` |
+| "Wire it", "solder the pickups", "shielding" | **P25** | `playbooks/after-the-cut/electronics.md` |
+| "Set it up", "intonation", "the trem won't stay in tune" | **P25** | `playbooks/after-the-cut/assembly-setup.md` |
+| "What tools do I need?", "what should I buy?" | **P25** | `playbooks/after-the-cut/tools.md` |
+| "Fit the neck", "drill the neck holes" | **P26** | `playbooks/after-the-cut/assembly-setup.md` |
+| "Drill the jack, wire channels or ground hole" | **P27** | `playbooks/after-the-cut/electronics.md` |
+| "Stock and flip geometry" (pinned: only when Josh opens it) | **P28** | `playbooks/shop/export-package.md` |
+| "The timeline's broken", "everything's red" | **P29** | `playbooks/fusion/recovery.md` |
+| "Claude can't reach Fusion", "Fusion updated" | **P30** | `playbooks/fusion/recovery.md` |
+| "Save a version", "go back to yesterday's" | **P31** | `playbooks/fusion/save-export.md` |
+| Anything not in this table | **P32** | `playbooks/P32-learning-loop.md` |
+| "Log that", "I've changed my mind" | **P33** | `playbooks/decisions.md` |
+
+How the owner likes to work: the owner's preferences file, if the repo has one (`docs/working-with-josh.md` in fusion-luthier). How playbooks are written and numbered: `playbooks/README.md`.

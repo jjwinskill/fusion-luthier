@@ -1,0 +1,260 @@
+{
+ "name": "Parker Fly (fitted to the gold photo)",
+ "scale_mm": 647.7,
+ "landmarks": {
+  "mouth_bass": {
+   "x": -27.85,
+   "y": -225.23,
+   "tension": 8.735950295882294e+16
+  },
+  "horn_bass_inner": {
+   "x": -88.15,
+   "y": -241.98,
+   "dir": -97.4,
+   "tension": 1.085
+  },
+  "horn_bass_tip": {
+   "x": -82.11,
+   "y": -320.52,
+   "dir": -193.4,
+   "tension": 1.443
+  },
+  "shoulder_bass": {
+   "x": -136.63,
+   "y": -218.3,
+   "dir": 85.4,
+   "tension": 5.572
+  },
+  "waist_bass": {
+   "x": -90.02,
+   "y": -156.69,
+   "dir": 100.8,
+   "tension": 1.495
+  },
+  "bout_bass": {
+   "x": -157.11,
+   "y": 7.72,
+   "dir": 86.9,
+   "tension": 0.923
+  },
+  "tail": {
+   "x": 29.91,
+   "y": 133.17,
+   "dir": 0.7,
+   "tension": 0.951
+  },
+  "bout_treble": {
+   "x": 167.43,
+   "y": 40.47,
+   "dir": -87.3,
+   "tension": 0.863
+  },
+  "waist_treble": {
+   "x": 108.32,
+   "y": -114.13,
+   "dir": -92.6,
+   "tension": 0.944
+  },
+  "shoulder_treble": {
+   "x": 153.69,
+   "y": -209.98,
+   "dir": -70.1,
+   "tension": 4.902
+  },
+  "horn_treble_tip": {
+   "x": 125.68,
+   "y": -223.94,
+   "dir": 163.6,
+   "tension": 1.538
+  },
+  "cutaway_treble": {
+   "x": 65.53,
+   "y": -171.36,
+   "dir": 164.4,
+   "tension": 0.881
+  },
+  "mouth_treble": {
+   "x": 28.27,
+   "y": -194.32,
+   "tension": 1.9741786090154184e+16
+  }
+ },
+ "extra": [
+  {
+   "x": -32.5,
+   "y": -217.67,
+   "dir": -204.3,
+   "tension": 2.915,
+   "after": "mouth_bass",
+   "name": "detail_1"
+  },
+  {
+   "x": -60.31,
+   "y": -312.65,
+   "dir": -73.3,
+   "tension": 2.694,
+   "after": "horn_bass_inner",
+   "name": "detail_2"
+  },
+  {
+   "x": -137.45,
+   "y": -206.87,
+   "dir": 76.0,
+   "tension": 1.255,
+   "after": "shoulder_bass",
+   "name": "detail_3"
+  },
+  {
+   "x": -103.66,
+   "y": -188.5,
+   "dir": 37.2,
+   "tension": 1.03,
+   "after": "shoulder_bass",
+   "name": "detail_4"
+  },
+  {
+   "x": -106.6,
+   "y": 93.67,
+   "dir": 34.7,
+   "tension": 1.057,
+   "after": "bout_bass",
+   "name": "detail_5"
+  },
+  {
+   "x": 125.04,
+   "y": -65.31,
+   "dir": -123.0,
+   "tension": 1.406,
+   "after": "bout_treble",
+   "name": "detail_6"
+  }
+ ],
+ "pocket_width_mm": 56.0,
+ "carve": {
+  "thickness_mm": 36.6,
+  "wedge": {
+   "x_per_100mm": 3.06,
+   "y_per_100mm": 0.97
+  },
+  "top_edge": {
+   "profile": "smooth",
+   "stations": {
+    "mouth_bass": {
+     "width": 3.0,
+     "drop": 0.0
+    },
+    "horn_bass_inner": {
+     "width": 40.1,
+     "drop": 1.1
+    },
+    "horn_bass_tip": {
+     "width": 140.0,
+     "drop": 22.1
+    },
+    "shoulder_bass": {
+     "width": 77.9,
+     "drop": 15.3
+    },
+    "waist_bass": {
+     "width": 29.1,
+     "drop": 6.5
+    },
+    "bout_bass": {
+     "width": 88.3,
+     "drop": 19.3
+    },
+    "tail": {
+     "width": 72.2,
+     "drop": 4.6
+    },
+    "bout_treble": {
+     "width": 98.9,
+     "drop": 10.8
+    },
+    "waist_treble": {
+     "width": 72.9,
+     "drop": 8.2
+    },
+    "shoulder_treble": {
+     "width": 140.0,
+     "drop": 13.9
+    },
+    "horn_treble_tip": {
+     "width": 140.0,
+     "drop": 20.9
+    },
+    "cutaway_treble": {
+     "width": 106.6,
+     "drop": 5.4
+    },
+    "mouth_treble": {
+     "width": 139.9,
+     "drop": 0.0
+    }
+   }
+  },
+  "back_edge": {
+   "profile": "smooth",
+   "stations": {
+    "mouth_bass": {
+     "width": 140.0,
+     "drop": 33.6
+    },
+    "horn_bass_inner": {
+     "width": 22.8,
+     "drop": 29.5
+    },
+    "horn_bass_tip": {
+     "width": 3.0,
+     "drop": 0.0
+    },
+    "shoulder_bass": {
+     "width": 3.0,
+     "drop": 0.0
+    },
+    "waist_bass": {
+     "width": 140.0,
+     "drop": 14.9
+    },
+    "bout_bass": {
+     "width": 140.0,
+     "drop": 3.4
+    },
+    "tail": {
+     "width": 140.0,
+     "drop": 0.7
+    },
+    "bout_treble": {
+     "width": 140.0,
+     "drop": 0.0
+    },
+    "waist_treble": {
+     "width": 140.0,
+     "drop": 0.1
+    },
+    "shoulder_treble": {
+     "width": 140.0,
+     "drop": 0.0
+    },
+    "horn_treble_tip": {
+     "width": 140.0,
+     "drop": 17.4
+    },
+    "cutaway_treble": {
+     "width": 85.7,
+     "drop": 26.4
+    },
+    "mouth_treble": {
+     "width": 114.5,
+     "drop": 17.9
+    }
+   }
+  },
+  "heel": {
+   "length_mm": 90.0,
+   "width_mm": 90.0,
+   "drop_mm": 18.6
+  },
+  "density_g_cm3": 0.42
+ }
+}

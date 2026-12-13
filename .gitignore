@@ -1,0 +1,14 @@
+# Books, PDFs and downloaded files: read locally, never tracked
+library/
+plugins/fusion-luthier/research/downloads/
+.DS_Store
+
+# Private notes, contacts and correspondence: never tracked (the repo is public)
+private/
+# Test and scratch projects (for example the Telecaster accuracy test): never tracked
+projects/_scratch/
+# Third-party photos and overlays on them stay local; derived outline data is published
+projects/*/design/references/**/*.webp
+projects/*/design/references/**/*.webp.json
+projects/*/design/references/**/*.jpg
+projects/*/design/references/fly/gold_trace/*.png

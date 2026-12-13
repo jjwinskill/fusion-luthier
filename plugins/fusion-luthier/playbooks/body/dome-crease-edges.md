@@ -1,0 +1,152 @@
+# Dome, crease and edges
+
+Stages S6–S10 of `method-timeline.md`, and the procedures for changing them later: P5 (the dome) and P6 (the crease and scoop). Josh sculpts the dome; Claude sets it up, scripts the numeric features, runs the checks and coaches [D-007]. Coaching a dialog is P4 (`playbooks/fusion/working-loop.md`); Form scripting traps are in `playbooks/fusion/script-conventions.md`.
+
+## Set up the Form (stage S6)
+
+**Why a Form.** One T-spline Form, started from a flat plane and shaped by push and pull, is smooth by construction (curvature-continuous, G2, except at star points). It stays editable: edit the Form and the split body updates [B1·3, B1·9].
+- Contour lines lofted between rings bring back lumps on a free dome [B1-M2].
+- Professionals carve a master by hand and the CNC (computer numerical control) router copies it. Josh shaping by eye is the same idea [D1-A2].
+- Class-A (automotive) surfacing isn't needed for a wooden top: G2 by construction, Zebra and sections are enough [D2-M4].
+
+Claude scripts the set-up:
+1. **Make the Form plane** centred on the outline, overhanging it by at least 25 mm all round, so the Split always crosses the whole body [B1-D1].
+   Done when: the plane's extents exceed the outline's bounding box by ≥ 25 mm on all four sides.
+2. **Give it 6 × 8 faces (7 × 9 points) or Strater's 8 × 8 (81 points),** all four-sided, symmetry off. 8 × 8 is the one known-good count, read from his file; 6 × 8 is round one's judgement [C0, B1-Rec1]. Grow only by inserting whole edge loops where a feature needs one, and stop at about 8 × 10. For scale, the failed fit had 352 points [E1-T38].
+   Done when: the cage read shows the face count, with no T-points or stars.
+3. **Set the starting heights from a few design numbers,** not a height map [D-039]:
+   - the outer rows from the `edge_h_*` parameters: draft 11's edge heights, used only as a starting point for Josh to shape from. They aren't targets, and no later check compares against them [D-006, D-039];
+   - the crest near the bridge just under `t_blank`;
+   - flat rows under the bridge plate and both pickups, and the pocket and heel zone level [B1-D2].
+
+   Done when: the cage's outer rows start at the `edge_h_*` heights (read back within 0.5 mm, which only confirms the script placed them) [judgement]. From here Josh moves them freely.
+4. **Hand over to Josh** with the coaching loop (P4).
+   Done when: Josh has the Form open in Edit Form.
+
+**This guitar's dome brief** (ideas, never data to transcribe) [D-036, D-038, D-041, E1-T19]:
+- The Fly's dome peaks near the bridge and falls about 29 mm to the bass edge and about 11 mm to the treble edge (the Fly's numbers, from the v1 playbook's notes). Our starting rows fall less (from just under `t_blank` to `edge_h_bout_bass` and `edge_h_bout_treble`); how far ours falls is Josh's to shape, not a target. Only about 5% of the Fly's top sits within 1 mm of its peak; our drafts' plateaus had 28–31%.
+- The bass horn reads as one tilted plane carrying on the upper bout's slope, never a mound. Judge it by contour pattern: straight, evenly spaced lines mean a plane; loops mean a mound [E1-T21].
+- The treble horn falls gradually and continuously, with no step. No lip along the lower treble edge.
+- Our horns sit higher than the Fly's, to keep the bass horn's strength [D-038] (P8).
+
+**Rules while Josh sculpts:**
+- Move rows and loops, not single points; single-point pulls make dimples [B1·9]. Make small moves, and check the Split after a big pull. Strater broke downstream features with "a little bit too much push pulling" [B1-Ma1].
+- Keep the rows under the bridge plate and pickups flat, and the pocket and heel zone level [B1-D2].
+- Nothing above `t_blank`, and about `bridge_min` at the bridge [D-050].
+- One height at every point seen from above: no folds, nothing facing down. A 3-axis cutter only comes from above [B1-N5].
+- Check Zebra (raking stripes, then turned 90°) every few moves [B1-S1].
+- No crease in the Form. The crease is a separate numeric cut (S8). A subdivision crease drops curvature to zero across it [B1-M3, D2-M2].
+- To finish: Utilities > Repair Body, then Make Uniform, then Finish Form. Make Uniform moves the shape, so look again after it [B1-D5].
+- Better Display mode shows star points at G1; Better Performance shows them at G0 [B1-Ma2].
+- Do the topology work (Repair Body, Make Uniform, whole-loop inserts) before the round-over exists. After that, vertex moves only: inserting edges or creases can rename the top's edges and break the fillet [judgement, from E3·3].
+
+## Split and remove (stage S7)
+
+1. **Split Body** with the blank as the target and the Form body as the tool. The Form body works directly; don't Convert it [tested 2026-12-12, E3·24]. Remove the upper piece, found by position (the higher centre of mass), not by order.
+   Done when: `Body` holds one solid, and Zebra plus a banded Gaussian Curvature Map show one colour family with no islands. Islands are dents or saddles [B1-S2].
+
+## P5. Tweak the dome (after any Form edit)
+
+**When:** "tweak the dome"; Josh has clicked OK on any Edit Form; horn rows need to move after P8.
+**Reads:** this file; `checks.md` (P14 rows named below); `<project>/design/parameters.md` (`t_blank`, `bridge_min`, `r_ball`); the last snapshot in `<project>/fusion/state/`.
+
+1. **Baseline, before Josh edits:** the state report, the thickness grid and the fixed raking screenshot (`playbooks/fusion/inspection.md`) [judgement].
+   Done when: all three are saved, labelled with the version.
+2. **Coach the edit** (P4): rows and loops, small steps, and a Split check after any big pull [B1-Ma1].
+   Done when: Josh clicks OK.
+3. **Health:** `computeAll`, then every item after the Form healthy, with zero warnings. The Split, the crease cut and the fillets fail first [E3·3 pp.22–23]. If one stays red, P29.
+   Done when: zero errors and zero warnings.
+4. **The Split still crosses everywhere:** the plane overhangs by ≥ 25 mm, the crest is ≤ `t_blank`, and Draft Analysis from +Z shows nothing facing down [B1-D1, B1-N5].
+   Done when: the crest height is printed and is ≤ `t_blank`, and Josh's Draft screenshot is clean.
+5. **Seats:** Section Analysis through the bridge, both pickups and the pocket. The seats stay flat and at their heights [B1-S4].
+   Done when: each seat's height range is printed, flat within 0.2 mm [judgement].
+6. **The surface checks in P14:** thickness probes on the 20 mm grid and the named floors, compared with the baseline; the Zebra raking shot beside the baseline; the edge-height plot round the outline [E1-M6].
+   Done when: each has a result in the check report.
+7. **Knock-on checks:**
+   - P8, if horn rows moved;
+   - P15, weight;
+   - the controls rows (seat tilt and wood over the cavity), since the dome sets them [E1-T08];
+   - Minimum Radius at `r_ball`, which Josh runs (GUI-only; below).
+
+   Done when: each named check has a result.
+8. **If Finish Form fails:** run Repair Body (it turns T-points into stars, or autorepairs), then Make Uniform, then look again. If errors stay, rebuild the cage rather than add points [B1-Ma3].
+   Done when: Finish Form completes and step 3 passes.
+9. **Before calling a shape fixed,** or showing Josh a comparison with the Fly: the fresh-eyes review (P16) [D-012].
+   Done when: the reviewer's findings are relayed.
+
+**Log:** in `<project>/decisions/log/`: which rows moved and by how much, the check results and the screenshot names. Ask Josh whether to save a version (P31).
+
+## The crease and scoop (stage S8)
+
+**What it is:** a sharp crease carrying the bass arm's underside line into the body. Outboard of it, a scoop falls to the armpit edge; inboard, the dome carries on [D-040]. Drafts 7–10 followed the Fly's 32° path, and Josh rejected it. The line comes from our own outline [E1-T27].
+
+1. **Draw the line in `LAYOUT_crease`.** Project the outline edge along the bass arm's underside. Draw the first line collinear with it, running into the body, `crease_l1` long. Join a tangent arc of `crease_r`, then a tangent line at `crease_a2` to `crease_y_end`. Never use a freeform spline: the "wonky question mark" was rejected [E1-M3].
+   Done when: the sketch is fully constrained, and flexing the outline moves the line with it.
+2. **Make the tool body.** Sweep one profile along the crease path. If the depth must change along it, loft 3–5 section profiles on planes normal to the path instead, with the crease as a rail. Rails must touch every profile exactly: use Project or Intersect [B1-C2, B1-C3].
+   Done when: one healthy tool body.
+3. **Shape the profile.** Its top edge starts at the crease and falls outboard at `crease_tilt`. For a hollow scoop, make it a concave arc of `scoop_r`, at least the finishing ball's radius (below) [B1-N4, D1-S1].
+   Done when: `scoop_r` ≥ `r_ball`, printed.
+4. **Make the tool leave cleanly.** At the horn end it runs out past the outline; at the fade end it passes just above the dome; along the crease it crosses the dome at a clear angle. Tangent intersections are where Split and Combine fail [B1-R4].
+   Done when: the Combine in step 5 succeeds.
+5. **Cut:** Combine (cut) with the body as the only participant [A2·39].
+   Done when: the body's volume drops and health is clean.
+6. **Fade it** with a variable-radius fillet on the crease edge: small in the middle (crisp), larger toward both ends (`fade_r_start`, `fade_r_mid`, `fade_r_end`). Use G1; raise to G2 only if G1 shows a line in Zebra [B1-C4, B1-R5].
+   Done when: the fillet is healthy, and Zebra runs without a break across the fade.
+7. **Judge it:** crisp near the horn, softer through the turn, by eye against the gold Fly photo [D-031].
+   - Armpit edge ≥ `floor_armpit_min`, a house rule [E1-M7].
+   - Horn strength by P8, the finite element analysis. The old "pinch mm-equivalent" index is retired [E1-M4].
+
+   Done when: P5 steps 3–7 pass, and Josh approves the look.
+
+## P6. Change the crease or scoop
+
+**When:** "change the crease", "deeper scoop", "softer fade", "start the crease further in".
+**Reads:** this file; the `crease_*`, `scoop_*` and `fade_r_*` parameters; `LAYOUT_crease`.
+
+1. **Pin the change to parameters:** the line (`crease_l1`, `crease_r`, `crease_a2`, `crease_y_end`), the profile (`crease_tilt`, `scoop_r`, `scoop_depth_edge`) or the fade radii. The first line follows the arm's edge, so moving where it starts is an outline change (P7) [E1-M3, D-040].
+   Done when: Josh confirms the parameter and its new value.
+2. **Make the change through P3:** upsert, `computeAll`, health with zero warnings, including the projection in `LAYOUT_crease` [E3·3 pp.22–23].
+   Done when: zero errors and zero warnings.
+3. **Re-run P5 steps 3–7,** and ask Josh for Minimum Radius at `r_ball` on the scoop and fade.
+   Done when: each has a result in the report.
+4. **If the crease reaches the horn root,** run P8.
+   Done when: the P8 ratio is reported, or the change is clear of the horn.
+
+**Log:** in `<project>/decisions/log/`: the parameter, old → new, the reason and the check results. Ask about a version (P31).
+
+## The round-over (stages S9 and S10)
+
+1. **Top edge (S10):** one variable fillet on the top's perimeter, smaller where it meets the neck pocket and the waist, larger at the lower bout, sized from `edge_r_top`. Josh judges it [B1·7].
+   - For scale: a Strat is 12.7 mm, a Tele about 3.2 mm; nobody publishes Fly numbers [B1-R1, B1-O1].
+   - Keep it small where it meets the pocket [B1-P5].
+
+   Done when: the fillet is healthy and Josh approves the look.
+2. **Back edge (S9):** its own feature, from `edge_r_back`, so the back's set-up can select it [B1-R6]. Stop it short of the neck-screw area: the back stays flat under the ferrules [Koch p.115].
+   Done when: a separate, healthy feature, with the back flat round every ferrule.
+
+**Autodesk's fillet rules:** fillets late; one feature per radius; big before small; concave before convex. At awkward junctions, pick edges one at a time: the edge with no preview is the culprit [B1-D3, B1-R3].
+
+**Why fillets fail on carved bodies** [B1-R4]:
+1. the dome meets the side at a shallow, nearly tangent angle;
+2. the radius is bigger than a tight concave curve (waist, scoop, horn tips);
+3. T-spline-derived faces have changing curvature;
+4. the edge chain runs into a pocket corner.
+
+Fix them upstream: give the dome a clear edge angle (about 20° or more [judgement, B1-R5]), use smaller radius points where it's tight, and split the job into several features.
+
+**Open, Josh's call:**
+- **OPEN-15:** the Fly's rolled, no-lip edge fights a fillet's need for a clear edge angle. Where they clash, show him both, with screenshots [B1-O5].
+- **Who cuts the round-over** (the ball, a round-over cutter, or Josh by hand) is a shop question (P19). Keep the fillet in the model either way [D1-F5].
+
+A rolled edge that wraps under the body splits at its widest line: the top half is cut from above, the bottom half after the flip or by hand [B1-P1, B1-R6].
+
+## Concave radii and the finishing ball
+
+Professionals finish carved tops with big ball-nose cutters: PRS (Paul Reed Smith) uses 38.1 mm, Ron Thorn 25.4 mm; hobby shops use 12.7 mm [D1·2, D1·5, D1-S1]. A ball can't finish a hollow tighter than its own radius; it leaves its radius there [B1-N4, D2-D1]. `r_ball` comes from the shop's ball; until the shop answers, check every likely size.
+
+1. **Ask Josh to run** Inspect > Minimum Radius Analysis at 6.35, 12.7 and 19.05 mm, and at `r_ball` (GUI-only, graphical user interface) [B2·21, D1-S1].
+   Done when: a screenshot for each size.
+2. **List every concave blend flagged:** the scoop, the crease fade, the dome into the hardware flats, the shelves beside the neck pocket, and any belly or forearm blend [D1-S1].
+   Done when: the list is in the check report, with each blend's radius.
+3. **For each one flagged at the shop's ball:** accept it at the ball's radius and sand, or ask the shop for a smaller ball there (P19). That's OPEN-18, raised once the shop names its ball.
+   Done when: each flagged blend has a decision or a pointer to OPEN-18.

@@ -1,0 +1,186 @@
+# Body checks: P14 (all checks), P8 (strength), P13 (fit), P15 (weight and balance)
+
+Every change procedure ends by re-running the P14 rows it names. Run the full table before any export. How to probe, measure and take screenshots is in `playbooks/fusion/inspection.md`.
+
+## P14. Run the checks
+
+**When:** "run the checks"; before any export (P18); at the end of P5–P12, for the rows they name.
+**Reads:** the check table below; `<project>/design/parameters.md`; the last report in `fusion/checks/reports/`.
+
+1. **Health first:** `computeAll`, then zero errors and zero warnings. A yellow warning is a failure: the feature is using cached geometry [E3·3 pp.22–23].
+   Done when: the state report shows zero errors and zero warnings.
+2. **Scripted rows:** read-only, one script per group in `fusion/checks/`, each printing one JSON (JavaScript Object Notation) line in mm. Write a missing script the first time its row is needed.
+   Done when: every scripted row has a value.
+3. **GUI rows** (graphical user interface only): ask Josh to run them from Inspect, then read his screenshots (P4) [A2·30].
+   Done when: every GUI row has a screenshot and a reading.
+4. **Report:** write `fusion/checks/reports/<date>_<version>.md` with one line per row: value, target, pass or fail, and the target's source tag (industry, house rule, shop's call, Josh's preference) [E1-M7].
+   Done when: the report exists, and every row has a result or says what it waits on (a measured part, P17; a shop answer, P20).
+5. **On a fail:**
+   - never change a settled input to make it pass; ask Josh, with the trade-off [E1-T28];
+   - if the fix is an open decision, point to its OPEN item, and respect its trigger;
+   - an open clash is a blocker: log it before building on it [E1-M12].
+
+   Done when: every fail is logged with its next action.
+
+**Log:** in `<project>/decisions/log/`, the report's name and its fails. If the fails change what's next, update `<project>/STATUS.md`.
+
+## The check table
+
+**Model and surface**
+
+| Row | How | Target |
+|---|---|---|
+| Health | state report | zero errors, zero warnings [E3·3 pp.22–23] |
+| Floor under the neck | ray probes at Fusion X 0, Y 230 and Y 240 (the floor ends near Y = −`tongue_tip_y`; don't probe past Y 245) | body present: top at `t_blank` before the pocket cut, `t_blank − pocket_d` after [E1-M5] |
+| Smoothness | Zebra, banded Gaussian Curvature Map (GUI); combs on sections every 40–50 mm, and on the outline sketch | long, gentle stripes; no islands; no comb spikes [B1-S1, B1-S2, B1-S3, E1-M14] |
+| Top-edge height | sample the top 2 mm inside the outline every 5 mm; plot against distance round it; both side elevations | no bump or dip that isn't designed; Zebra runs on across each horn root [E1-M6, D-041] |
+| Crest | highest point of the top | ≤ `t_blank` [B1-P4] |
+| Seats | Section Analysis through the bridge, pickups and pocket | flat, at their heights [B1-S4] |
+
+**Wood and walls**
+
+| Row | How | Target |
+|---|---|---|
+| Bridge area | probe | ≥ `bridge_min` [D-050] |
+| Under the pocket floor | probe | ≥ `floor_pocket_min`, a house rule (builders 10–18 mm; a Fender about 28.6) [E1-M7] |
+| Armpit edge | probe | ≥ `floor_armpit_min`, a house rule [E1-M7] |
+| Side-jack edge | probe at the bore | ≥ `floor_jack_min`, a house rule [E1-M7] |
+| Tongue edges and pocket mouth | probes | record them; mark "thin: tabs or a light final pass" for the shop [C1-L9] |
+| Pocket side walls | probes at each wall's outer edge | record height and contact length each side; a Fender is 15.9 mm full length. Josh judges (OPEN-16) [C3-S7] |
+| Walls between routes | `measureMinimumDistance`: pocket ↔ neck pickup, slot ↔ bridge pickup, cavity ↔ spring cavity | ≥ `min_wall` [B2-C1] |
+| Horns | P8 | ratio ≥ 1.0 [D-038] |
+
+**Strings, bridge and pickups**
+
+| Row | How | Target |
+|---|---|---|
+| String-height stack-up | H_fp = (`t_blank` − `pocket_d`) + `heel_thk` + `fret_h` + (−`heel_end_y`)·tan(`pitch`) − Z_seat | `sad_min` − 0.5 ≤ H_fp ≤ `sad_max` − `h_sad_hi`: the fret plane reaches the saddle tops at their lowest setting [C2-H4, C2·3]. Hiscock sets the neck angle with the bridge at or near its lowest, for the same reason [Hiscock pp.76–77]. While `pocket_d` and `heel_thk` are open, run it for each of OPEN-01's options and label each. A fail: the numbers in one line, plus "pocket depth is deferred (OPEN-01)"; no recommendation |
+| Stud line | nut face to the stud centres | `stud_to_nut` [C2-B5] |
+| Saddle envelope | each witness point against the measured travel | `witness_targets` inside the travel, 0.5 mm clear at each end [C2-B2] |
+| Plate seat | Section Analysis | flat; ≥ 1 mm under the plate's front edge at `dive_max` [C2-B6] |
+| Pickup floors | floor window per pickup (below) | each cut floor inside its window, at the deep end [C2-P3] |
+| String to floor | string's underside to each pickup floor | `string_to_floor` [C3-N-B] |
+| Cover rims | rim height against the carved top | `pu_rim_below_top` [C2-P4] |
+| Rod channel at the heel | `heel_thk` − rod channel depth; screw engagement (needs the Neck, P21) | wood left under the channel, and thread in the neck, both recorded [B3-T4, C3-N-A] |
+
+**Stack-up terms** [C2-H1, C2-H4]: H_fp is the fret plane's height at the saddle line above the surface the bridge plate sits on. Z_seat is that surface's height: the carved top at X 0, Y 0 (`z_top_saddle`, re-measured on the model) until the plate seat is cut, then the seat's own Z, which replaces it. `h_sad_lo`–`h_sad_hi` is the string's height above the fret plane at the saddle: twice the 12th-fret action minus the nut clearance. `sad_min` and `sad_max` are the bridge's measured string heights above the plate's underside (the same surface), with the saddles fully down and fully up (P17 step 3 says exactly what to measure).
+
+**Pickup floor window** [C2-P3]: floor_z = Z_fp(y_pu) + h_sad·(y_pu − y22)/(0 − y22) − g − p − H_below − s, and depth = `t_blank` − floor_z, where:
+- Z_fp(y) = top at the saddles + H_fp + y·tan(`pitch`);
+- y22 is the 22nd fret's design y;
+- h_sad runs `h_sad_lo`–`h_sad_hi`;
+- g is the pole gap, 1.6–3.2 mm [C2-P2];
+- p is the pole height above the cover;
+- H_below is cover top to the pickup's lowest point;
+- s is the compressed spring or foam, 3–8 mm [judgement, C2-P3].
+
+**Controls and channels**
+
+| Row | How | Target |
+|---|---|---|
+| Wood over the cavity | probes and Section Analysis | ≥ `lid_min` everywhere (the shop's call; a placeholder until it answers) [D1-A1] |
+| At each pot | probe | ≥ `lid_min` and ≤ `lid_pot_max` (the measured bushing's limit) [C3-S6] |
+| At the toggle | probe | ≤ the measured panel limit; target and fail line `lid_toggle` [C2-Ho3] |
+| Placement | sketch measurement | knobs in a line parallel to the strings; ≥ `ctrl_string_min` from the high E; rims ≥ `ctrl_edge_min` from the edge; seat tilt ≤ `knob_tilt_max` [D-053, E1-M8] |
+| Wire channels | rays along each channel line | the shank's path back out is air; ≥ `chan_cover_min` of wood over the hole; it lands above the target floor + bit radius [C2-W5] |
+| Through features | list | the vibrato opening, neck screw holes and pot holes line up from both sides [C1-L11] |
+
+**Machining** (all GUI)
+
+| Row | How | Target |
+|---|---|---|
+| Minimum radius | Minimum Radius Analysis at `min_radius_checks` and `r_ball` | flagged hollows listed, each accepted or raised (OPEN-18) [D1-S1, B2-C5] |
+| Reach | Accessibility from +Z and −Z | every face green from one side, except by-hand features [B2-C3] |
+| Undercuts | Draft Analysis from +Z | no negative draft on the carve [B2-C4] |
+| Slope map | Draft, banded at `slope_bands` | for the shop conversation; re-band at the shop's angle (P20) [C0-3, D2-D2] |
+
+**Fit, mass and shop geometry**
+
+| Row | How | Target |
+|---|---|---|
+| Interference | P13 | none at any travel state [B2-C2] |
+| Weight, balance | P15 | whole guitar against `target_guitar_kg`; t ≥ `balance_t_min` [D-043, C2-Ba2] |
+| Origin | sketch measurement | the origin on the string centreline. The body's bounding-box centre is `bbox_offset_x` bass-side of it, so "centre of stock" is the wrong zero [C1-S1]. Pins and the flip are P28, pinned (OPEN-04) |
+
+## P8. Strength: is it strong enough, can the arm or horn be thinner?
+
+**When:** "is it strong enough?"; "thin the arm"; "make the horn thinner"; Josh quotes a strength result; horn rows moved in P5; a horn or the armpit moved in P7; the wood changed in P12.
+**Reads:** this section; `tools/strength/` and its results files; `horn_t_min`, `horn_ref_force`, `horn_bass_pinch`, and "Words" in `<project>/design/parameters.md`; OPEN-09 and OPEN-10; D-038 and check C-9.
+
+**What we know** (finite element analysis, FEA, 13 Dec) [E1-T05, E1-M4]:
+- `tools/strength/fea.py` is a free solver: orthotropic wood, grain along the body, Wood Handbook values. Checked against beam theory by `check_beam.py`: deflection within about 1.4%, root stress within about 5%.
+- `horn_test.py` meshes the upper bass body (design x < 20, y < −150), held where it's cut off, with the neck pocket beside the horn. It flattens the horn to a thickness t beyond its root, blended over 30 mm, and applies 150 N at the strap button along the horn, sideways and on the face.
+- Knocks govern; strap pull is negligible (about 0.5 MPa). The weak spot is the narrow part on the cutaway side, near design (−92, −262), at the surface.
+- **The reference** is the pre-option-C horn (`og_revisited_2_final`), uncarved, in alder: it reaches the wood's bending strength at `horn_ref_force` (`horn_results_og_revisited_2_final_44.json`). That's how the tool reads D-038's "today's strength"; check C-9 confirms it with Josh.
+- **Horn C, alder, face / sideways (kN):** 44 mm 3.2 / 3.3; 36 mm 2.2 / 2.7; 30 mm 1.6 / 2.1; 26 mm 1.3 / 1.8; 22 mm 1.0 / 1.5. The 36–22 mm runs are in `horn_results.json`; the 44 mm figure is from the 13 Dec journal.
+- **To keep the reference strength,** horn C's narrow part needs at least `horn_t_min` for its wood, confirmed by direct runs on 13 Dec at four thicknesses in all three woods (`horn_results_og_revisited_2_hornC_38_40_32_28.json`). The face knock governs, interpolated between the two runs that bracket the reference; sideways knocks need less. Re-run for any design change that touches the horn.
+- **Limits:** comparative only. Wood varies 20–30% board to board, knocks aren't static loads, and the strap-button hole and grain runout aren't modelled. The horn is a flat approximation, not the carved solid. The model covers the bass horn only.
+- **Retired:** the "pinch mm-equivalent" index. It skipped short horns, measured only the treble horn's tip, and overstated carved strength by about a fifth [E1-T05].
+
+**How to run it** (outside Fusion; about 1 minute per thickness):
+```bash
+cd ~/Documents/dev/fusion-luthier
+DESIGN=og_revisited_2_hornC ~/Documents/ci-sandbox/shape-tooling/.venv/bin/python tools/strength/horn_test.py 44 38 36
+```
+- Each argument is a horn thickness t, in mm. The venv holds gmsh, scikit-fem, meshio and shapely.
+- The tool still reads the sandbox run (its `RUN` path): the outline from `editor/edits/<DESIGN>.json`, plus the editor's `guitarshape` and `extra` modules. It writes its JSON there, under `drawings/strength/`. Copy results you keep into `tools/strength/`. Repointing it is a code task in `<project>/STATUS.md`.
+- It hard-codes `t_blank` and today's pocket depth, which is open (OPEN-01). If `t_blank` changes or OPEN-01 is settled, update the tool first.
+- To test an outline that's only in `<project>/design/outline/design.json`, save it in the editor as a named edit first (P7).
+
+**Steps:**
+0. **If Josh quotes a result** ("the test says the horn can be 34 mm"), find it first: the results files in `tools/strength/`, `horn_t_min`, and the log. If his figure differs from the record, show both, say where each came from, and ask which he means (`docs/working-with-josh.md`, rule 7). Don't act on either until he answers.
+   Done when: the figure is found in the record, or Josh has said which one holds.
+1. **Pin down the request:** which horn ("the arm" is usually the bass horn: `<project>/design/parameters.md`, "Words"), thinner how (in plan, the outline's width; or in thickness, the carve), by how much, and why (look, weight, feel).
+   Done when: Josh confirms horn, kind and amount.
+2. **Measure what's there:** probe the horn's thickness across its narrow part and its root in Fusion. Take the minimum as t [judgement]. **Before the rebuild** there's no Fusion body: skip the probe, and take t from Josh's request; the tool reads the outline from the editor.
+   Done when: t is recorded, with a plan picture showing where it was measured (or, before the rebuild, the editor outline named).
+3. **Run the test** at t, for the outline in question, in the wood in question.
+   Done when: face and sideways breaking forces are recorded.
+4. **Judge it:** ratio = horn force ÷ `horn_ref_force`, for the face knock and the sideways knock. **Pass when both are ≥ 1.0:** the bass horn keeps the reference strength [D-038].
+   Done when: both ratios are reported to Josh, with the picture from step 2. Show where it measured before calling a horn weak [E1-M4].
+5. **If it passes:** make the change: the outline through P7, or the carve by coaching the horn rows (P5) or the crease parameters (P6). Then re-probe and repeat steps 2–4 on the new minimum.
+   Done when: the re-run ratio is ≥ 1.0.
+6. **If it fails and Josh still wants it thinner,** give him the options that worked before: widen the horn in plan, as options C and D did, or a stiffer wood (P12, OPEN-10). A thinner horn below 1.0 is his call, logged as an accepted risk with his words.
+   Done when: Josh has chosen, and it's logged.
+7. **The treble horn** isn't in the model. Extend the test's region before claiming anything about it [E1-T05].
+   Done when: the region is extended, or the question is logged as open.
+
+**Log:** in `<project>/decisions/log/`: horn, t, wood, both ratios, and the caveats. Update OPEN-09 if this was its trigger.
+
+## P13. Does this part fit?
+
+**When:** "does this part fit?"; a new or swapped part (P10, P11); the parts gate (P17).
+**Reads:** the part's drawing in `<project>/parts/drawings/`; its parameters and their status.
+
+1. **Build the dummy** from the drawing as its own `HW_` component, in place from layout points by script, never dragged [E3·3 pp.45–46]. Cuts leave it alone because every cut sets `participantBodies` [A2·39]. Give the vibrato its travel states: at rest, full dive, full pull-up.
+   Done when: the dummy exists at each travel state.
+2. **Interference:** ask Josh to run Inspect > Interference with each dummy at each state. Measure the clearances by script with `measureMinimumDistance`.
+   Done when: no interference, and each clearance printed.
+3. **Corners:** each route's corner radius ≤ the part's own corner radius, or the part sits proud [B2-R6].
+   Done when: each pair is listed.
+4. **Depth:** each cavity is deeper than the part's depth behind its panel or cover, with room for wires; pickup mounting screws are about floor-to-cover-top plus 10 mm [C2-P5, H1 §5].
+   Done when: each depth is printed against the part's.
+5. **Heights:** a centreline Section Analysis with the neck, board, frets and bridge dummy (the stack-up row in P14) [C2-H4].
+   Done when: the string line's height at the saddles is printed.
+
+**Log:** each clearance with the part's status tag. Values tagged "drawing" are checked again at the parts gate (P17) [D-022].
+
+## P15. Weight and balance
+
+**When:** "what does it weigh?"; "will it neck-dive?"; after any change to the dome, outline, cavities or wood.
+**Reads:** `<project>/design/parameters.md` (`rho_alder`, `kg_neck_hw`, `kg_neck_hw_real`, `target_guitar_kg`); `<project>/parts/parts-list.md` for weighed parts.
+
+1. **Density:** once the blank arrives, set `rho_alder` to its weighed mass ÷ its volume (P17) [C3-N-J]. Until then, `rho_alder` is red alder's average [D-043].
+   Done when: the density's status is stated in the report.
+2. **Body mass** = body volume × `rho_alder` (`inspection.md`).
+   Done when: printed in kg, with its density and what it includes [E1-T03].
+3. **`target_guitar_kg` is the whole guitar,** not the body [D-043, C3-S2]. Report the guitar twice: body + `kg_neck_hw` (the brief's rule), and body + `kg_neck_hw_real` (realistic) [C3-S3]. Once parts are weighed, sum the parts list instead [C2-Ba1].
+   Done when: both totals are printed against `target_guitar_kg`.
+4. **If it's over:** reaching `target_guitar_kg` with real hardware needs a body of about 1.0–1.1 kg [C3-W]. That's OPEN-11, Josh's call; don't carve wood away unasked.
+   Done when: reported, with a pointer to OPEN-11.
+5. **Balance:** centre of mass from each component's volume and density, plus point masses for the weighed parts. Strap points: A on the back of the bass horn, B at the tail. With CoM the centre of mass, t = (CoM − A)·(B − A) / |AB|². **Pass when `balance_t_min` ≤ t < 1**; the margin is judgement [C2-Ba2]. C2's estimate is in `balance_t_min`'s note.
+   Done when: t is printed, with the masses used.
+6. **After the neck is made,** find its balance point on a dowel and replace the estimate [C2-Ba4].
+   Done when: the measured point is in `<project>/parts/parts-list.md`.
+
+**Log:** in `<project>/decisions/log/`: the body mass, both totals, t and the density's status.

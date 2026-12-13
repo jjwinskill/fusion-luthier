@@ -1,0 +1,128 @@
+{
+ "pass": true,
+ "gate_fails": [],
+ "brief_fails": [],
+ "warnings": [],
+ "lock_moved": [
+  "pt_1",
+  "waist_bass"
+ ],
+ "lock_by": "outline editor, 2026-12-11 17:55",
+ "width": 310.5,
+ "height": 438.4,
+ "area_cm2": 865.6,
+ "weight_lb": 6.74,
+ "min_thickness_mm": 44.0,
+ "max_thickness_mm": 44.0,
+ "horn_tips_mm": [
+  44.0,
+  44.0
+ ],
+ "horn": {
+  "bass": {
+   "width_mm": 36.7,
+   "length_mm": 89.2,
+   "index": 3.89
+  },
+  "treble": {
+   "width_mm": 24.0,
+   "length_mm": 39.4,
+   "index": 3.82
+  }
+ },
+ "neck": {
+  "verdict": "ok",
+  "heel_mm": {
+   "bass wall": 64.0,
+   "centre": 70.5,
+   "treble wall": 25.8
+  },
+  "standard_mm": 76.2,
+  "screws": [
+   {
+    "name": "rear bass",
+    "x": -19.05,
+    "y": -185.5,
+    "edge_mm": 49.6,
+    "wood_mm": 27.5,
+    "state": "ok"
+   },
+   {
+    "name": "rear treble",
+    "x": 19.05,
+    "y": -185.5,
+    "edge_mm": 14.6,
+    "wood_mm": 27.5,
+    "state": "ok"
+   },
+   {
+    "name": "front bass",
+    "x": -14.5,
+    "y": -232.36,
+    "edge_mm": 14.0,
+    "wood_mm": 28.1,
+    "state": "ok"
+   },
+   {
+    "name": "front treble",
+    "x": 8.8,
+    "y": -216.7,
+    "edge_mm": 14.0,
+    "wood_mm": 28.0,
+    "state": "ok"
+   }
+  ],
+  "tongue": true,
+  "wood_under_pocket_mm": 27.3,
+  "pattern": {
+   "type": "arc",
+   "across": 38.1,
+   "rear_from_end": 9.5,
+   "front_bass_x": -14.5,
+   "front_treble_x": 8.8,
+   "inset": 14.0,
+   "edge_margin": 10.0
+  }
+ },
+ "seats": {
+  "volume": {
+   "x": 80.0,
+   "y": 15.0,
+   "seat_drop_mm": 0.0,
+   "lid_mm": 4.0,
+   "lid_max": 14.0,
+   "lid_src": "estimate (19 mm CTS long bushing less nut and washers)",
+   "fits_cavity": true,
+   "state": "ok"
+  },
+  "tone": {
+   "x": 80.0,
+   "y": 62.0,
+   "seat_drop_mm": 0.0,
+   "lid_mm": 4.0,
+   "lid_max": 14.0,
+   "lid_src": "estimate (19 mm CTS long bushing less nut and washers)",
+   "fits_cavity": true,
+   "state": "ok"
+  },
+  "switch": {
+   "x": 114.6,
+   "y": 38.5,
+   "seat_drop_mm": 0.0,
+   "lid_mm": 4.0,
+   "lid_max": 6.0,
+   "lid_src": "estimate (Switchcraft short frame, 8.9 mm bushing)",
+   "fits_cavity": true,
+   "state": "ok"
+  }
+ },
+ "control": {
+  "x": 96.1,
+  "y": 38.5,
+  "w": 62.0,
+  "h": 76.8,
+  "r": 16.0,
+  "depth_mm": 40
+ },
+ "thickness_mm": 44.0
+}

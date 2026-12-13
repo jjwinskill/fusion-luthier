@@ -1,0 +1,56 @@
+{
+ "tail_y": 105.0,
+ "jm_plate_rear_y": 136.6,
+ "jm_plate_overhang": 35.4,
+ "jm_route_overhang": 31.3,
+ "jm_anchor_y": 122.1,
+ "jm_anchor_off_body": 17.8,
+ "jm_plate_front_y": 45.1,
+ "jm_fit_plate_6": 42.9,
+ "jm_fit_route_10": 42.6,
+ "jm_max_slide": 33.0,
+ "jm_slid_overhang": 3.5,
+ "jm_gap_plate_volume": 50.0,
+ "jm_gap_plate_tone": 25.2,
+ "jm_gap_route_cavity": 31.4,
+ "jm_gap_bridge_pickup": 17.7,
+ "jm_afterlength": 121.0,
+ "g_plate_front_y": -10.15,
+ "g_plate_rear_y": 29.85,
+ "g_gap_bridge_pickup": 16.5,
+ "g_gap_rear_cavity": 29.1,
+ "g_block_past_slot": 4.4,
+ "g_block_vs_pocket": [
+  64.0,
+  57.0
+ ],
+ "g_rear_len": 127.5,
+ "g_gap_switch": 60.8,
+ "jm_slid_route_wood": 0.8,
+ "jm_slid_afterlength": 88.0,
+ "align_trem_bridge": [
+  1.4,
+  52.7
+ ],
+ "align_trem_bridge_f": [
+  0.2,
+  52.7
+ ],
+ "align_trem_neck": [
+  -0.1,
+  49.9
+ ],
+ "align_jm_bridge": [
+  0.4,
+  50.8
+ ],
+ "align_jm_neck": [
+  -0.8,
+  48.3
+ ],
+ "body_len": 438.4,
+ "horn_fret": 12.9,
+ "horn_fret_moved": 15.6,
+ "cut_fret": 21.7,
+ "cut_fret_moved": 26.2
+}
