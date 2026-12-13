@@ -22,6 +22,7 @@ Match what Josh says, or means, to a procedure. Then read that procedure's file 
 | "Run the checks", or before any export | **P14** | `playbooks/body/checks.md` |
 | "What does it weigh?", "will it neck-dive?" | **P15** | `playbooks/body/checks.md` |
 | "Show me", "compare with the Fly", "get fresh eyes" | **P16** | `playbooks/fusion/inspection.md` |
+| "What would it look like in gold / sunburst / satin?", "compare finishes", "show me the hardware in black" | **P36** | `playbooks/fusion/finishes.md` |
 | "Can I get X?", "is it in stock?", "choose a bridge or pickups", "what should I buy?" | **P35** | `playbooks/sourcing.md` |
 | "The parts arrived", "I measured X" | **P17** | `playbooks/parts.md` |
 | "Get the files ready for the shop" (before the rebuild, a first meeting: P19's "First conversation") | **P18** | `playbooks/shop/export-package.md` |

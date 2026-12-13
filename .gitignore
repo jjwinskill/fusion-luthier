@@ -12,3 +12,9 @@ projects/*/design/references/**/*.webp
 projects/*/design/references/**/*.webp.json
 projects/*/design/references/**/*.jpg
 projects/*/design/references/fly/gold_trace/*.png
+# Third-party hardware models and texture photos (F3): local only
+# Third-party CAD models and texture photos: local only (the repo is public)
+projects/*/parts/models/**
+!projects/*/parts/models/README.md
+projects/*/design/finish/textures/**
+!projects/*/design/finish/textures/README.md

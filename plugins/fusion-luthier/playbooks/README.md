@@ -111,3 +111,4 @@ Cite a specific source or finding, not a bare report section. Cite a research re
 | P33 | Log a decision, Josh changed his mind | `playbooks/decisions.md` |
 | P34 | Build or rebuild the body in Fusion, stages S1–S15 | `playbooks/body/method-timeline.md` |
 | P35 | Source a part: choose, check stock, rate the tier, name a backup, order waves | `playbooks/sourcing.md` |
+| P36 | Visualise finish options; get a model of each hardware part | `playbooks/fusion/finishes.md` |
