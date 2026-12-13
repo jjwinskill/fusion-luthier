@@ -10,3 +10,10 @@ Josh's first guitar built from scratch: an offset body in the spirit of the Park
 - **The horns go as sleek as strength allows.** Thin them to `horn_t_min`, the strength of the uncarved horn before option C [D-071].
 - **Parts:** choose readily available parts with a history of staying in stock, and buy early any that tend to sell out [D-075].
 - **Parked decisions** wait for their stage [D-077]. See `decisions/OPEN.md`.
+
+## Buyer settings (P35)
+
+- **Location:** United States (the city is in `private/buyer.md`, never tracked). Domestic sellers first [D-080].
+- **Tiers:** the design may depend on Tier 1–2 parts; Tier 3–4 needs Josh's explicit OK [D-082].
+- **Options, not the cheapest:** show 2–3 qualified options with fit, tier, price and reviews [D-086]. Cash is tight, but a finishing set-up will be costly, so flag big-ticket items.
+

@@ -39,6 +39,7 @@ Claude plus Autodesk Fusion for designing and building electric guitars. Claude 
 - **Professional practice leads.** Makers, Autodesk, StewMac, established builders and the standard books outrank our own past lessons. One hobby report is one data point.
 - **Fusion is Josh's.** He sculpts freeform shapes in the Form workspace. Claude scripts the numeric work, runs checks and coaches. Save, close or export in Fusion, or send anything to a shop, only when Josh says so. Use the MCP for modelling only: its `purchase` feature stays unused.
 - **Free tools.** Free software only, and no hired modellers. Parts, wood and any outside help are Josh's call.
+- **Sourcing first.** No part sets the design until it's been sourced through P35 (`playbooks/sourcing.md`), with live, dated stock evidence from sellers in the buyer's country, never from memory. The design may depend on Tier 1–2 parts; Tier 3–4 needs Josh's explicit OK [D-081, D-082].
 - **Public repo.** Shop and contact names, correspondence, third-party photos, books and downloads stay out of git (`docs/publishing.md`).
 - **Working with Josh:** `docs/working-with-josh.md` holds the full rules, numbered, with their reasons. A "rule n" anywhere in the repo means that file's number. The short form:
   - write each decision to a file in the same turn it's made;

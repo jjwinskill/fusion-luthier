@@ -5,3 +5,10 @@ One paragraph: what this guitar is (body style, wood, neck, bridge, pickups, con
 ## Rules for this guitar
 
 - <Owner's rules that apply only to this build: references to follow, things to avoid.>
+
+## Buyer settings (P35)
+
+- **Location:** <country, or a region if shipping matters>. Sourcing starts here.
+- **Tiers allowed without asking:** <usually Tier 1–2>.
+- **Budget notes:** <optional>.
+

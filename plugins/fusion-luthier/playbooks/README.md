@@ -110,3 +110,4 @@ Cite a specific source or finding, not a bare report section. Cite a research re
 | P32 | Anything not covered: the learning loop | `playbooks/P32-learning-loop.md` |
 | P33 | Log a decision, Josh changed his mind | `playbooks/decisions.md` |
 | P34 | Build or rebuild the body in Fusion, stages S1–S15 | `playbooks/body/method-timeline.md` |
+| P35 | Source a part: choose, check stock, rate the tier, name a backup, order waves | `playbooks/sourcing.md` |

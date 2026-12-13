@@ -26,5 +26,6 @@ The method lives in this plugin's playbooks, and the evidence behind it in its r
 - The user's settled decisions (`<project>/decisions/DECISIONS.md`) hold. Raise any conflict in `<project>/decisions/OPEN.md`.
 - Professional practice (makers, Autodesk, StewMac, established builders, the standard books) outranks one-off reports.
 - Save, close or export in Fusion, or send files to a shop, only when the user says so.
+- Source every fitted part through P35 (`${CLAUDE_PLUGIN_ROOT}/playbooks/sourcing.md`) before the design depends on it. Ask the user's location first, and use live, dated vendor evidence, never memory.
 
 The worked example is the "offset fly" project in the fusion-luthier repository on GitHub (`projects/offset-fly/`).
