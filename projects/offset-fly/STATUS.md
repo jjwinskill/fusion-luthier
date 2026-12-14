@@ -20,6 +20,7 @@
 
 ## Next three actions
 
+1. **Strength test of the carved horn first (Josh 14 Dec: "I'd prefer to give you more wiggle room").** Repoint `tools/strength/horn_test.py` to today's outline (D-107; it still reads the sandbox's pre-D-107 outline) and feed it a carved top h(x, y) in place of the flat horn; run a few smooth horn tilts to find how far the horn can fall at the reference strength (P8, C-12); then draw within that room. Awaiting Josh's go-ahead.
 1. **Rough in the dome (D-108, brief D-109).** First a true-scale drawing of the proposed shape (contour map plus cross-sections, against today's sheet), no Fusion change; then, with Josh's OK and the Form closed (Finish Form), move the handle rows by script, then the P5 checks and pictures; Josh fine-tunes by eye. Flats only under the bridge plate and pickups; bass horn ≥ `horn_t_min` at its narrow part; armpit edge full enough for the scoop.
 2. **Josh sculpts the dome** (P5, coached by P4): double-click "Dome (Form)" in the timeline. When he clicks Finish Form, run P5 steps 3–9 (health, the Split, seats, heights against the baseline), with P8 extended to the treble horn (C-12). Then S7, the Split. Before S11: check C-10.
 3. **Josh's errands:** order wave 1 (P35, stock re-checked 13 Dec: at StewMac the VS-100N bridge #3533, the Modern P-90 pair, two pots #0117; at Allparts the chrome mini toggle EP-0080-010); and at the shop on Wed 16 Dec, ask which bits they stock (question 8 in `playbooks/shop/questions.md`), against D-106.
