@@ -86,7 +86,7 @@ The one place this guitar's numbers live, apart from the outline's points, which
 | `edge_h_shoulder_treble` | 24.0 | mm | yes | estimate | |
 | `edge_h_horn_treble_tip` | 23.0 | mm | yes | estimate | |
 | `edge_h_cutaway_treble` | 36.0 | mm | yes | estimate | |
-| `crease_a1` | 44 | ° | yes | decision D-040 | first line along the bass arm's underside (horn C's underside runs straight at about 43° from −135, −224 to −113, −203); draw it collinear with the projected outline edge [E1 M3] |
+| `crease_a1` | 44 | ° | yes | decision D-040 | plan direction measured from the +x axis in the design frame, as B1 §2 and the v1 playbook give it (so 90 − `crease_a1` from the centreline; `crease_a2` likewise). First line along the bass arm's underside (horn C's underside runs straight at about 43° from −135, −224 to −113, −203); draw it collinear with the projected outline edge [E1 M3] |
 | `crease_l1` | 50 | mm | yes | decision D-040 | length of that first line |
 | `crease_r` | 40 | mm | yes | decision D-040 | tangent arc |
 | `crease_a2` | 112 | ° | yes | decision D-040 | second line, down the waist |
@@ -114,8 +114,10 @@ The one place this guitar's numbers live, apart from the outline's points, which
 | `screw_across` | 38.1 | mm | yes | decision D-034 | rear pair spacing |
 | `screw_rear_from_end` | 9.5 | mm | yes | decision D-034 | rear pair from the pocket end |
 | `screw_front_bass_x` / `screw_front_treble_x` | −14.5 / 8.8 | mm | yes | decision D-034 | front pair on the arc |
-| `screw_inset` / `screw_edge_margin` | 14 / 10 | mm | no | decision D-034 | `design.json` |
+| `screw_inset` | 14 | mm | yes | decision D-034 | front pair, measured from the NiteFly arc toward the body along the strings (`design.json`); split out at S4 for `LAYOUT_neck_joint` |
+| `screw_edge_margin` | 10 | mm | no | decision D-034 | `design.json` |
 | `screw_pos` | rear ±19.05, −185.5; front bass −14.5, −232.36; front treble 8.8, −216.7 | mm | no | decision D-034 | `check.json`; 27.5–28.1 mm of wood under each |
+| `screw_front_bass_y` / `screw_front_treble_y` | −232.36 / −216.7 | mm | yes | decision D-034 | front pair's design y (`check.json`), split out at S4: Fusion's API won't tie a point to the projected arc by a tangent, so `LAYOUT_neck_joint` places them by value and reports their distance to the arc (≥ `screw_inset`) |
 | `clear_d` | 4.8 | mm | yes | C2-Ho10 | body clearance (3/16"), lightly countersunk on the back |
 | `pilot_d` | 3.6 | mm | yes | B3·47 | neck pilot in roasted maple (StewMac 3.2 for plain maple) |
 | `neck_screw_len` | 32–35 | mm | no | estimate | E6 §1 #4: tip ≥ 3 mm short of the board glue line. Measure the ferrule and heel |
@@ -170,6 +172,7 @@ The one place this guitar's numbers live, apart from the outline's points, which
 | `tone_x`, `tone_y` | 80.0, 62.0 | mm | yes | decision D-053 | straight below the volume, 47 apart |
 | `toggle_x`, `toggle_y` | 114.6, 38.5 | mm | yes | decision D-053 | |
 | `cav_w` × `cav_h`, `cav_r` | 62.0 × 76.8, r 16 | mm | yes | decision D-053 | rear cavity, centre 96.1, 38.5; 16.6 mm wall to the edge, 29 to the Gotoh's rear cavity |
+| `cav_x`, `cav_y` | 96.1, 38.5 | mm | yes | decision D-053 | centre of the rear control cavity (`design.json` `hardware.control`); split out at S4 so `LAYOUT_controls` can place the cavity |
 | `cav_d` | 35 (start) | mm | yes | estimate | from the back; set from the dome so the lid fits (`design.json` says 40 on the flat body) |
 | `lid_min` | 3.2 | mm | no | D1-A1 | wood over the cavity everywhere; the shop's call |
 | `lid_pot_max` | about 12–15 | mm | no | estimate | long-bushing pot with an inner nut, about 12 [H1 §5, C3-S6] |

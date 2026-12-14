@@ -80,8 +80,8 @@ Claude scripts the set-up:
 
 **What it is:** a sharp crease carrying the bass arm's underside line into the body. Outboard of it, a scoop falls to the armpit edge; inboard, the dome carries on [D-040]. Drafts 7–10 followed the Fly's 32° path, and Josh rejected it. The line comes from our own outline [E1-T27].
 
-1. **Draw the line in `LAYOUT_crease`.** Project the outline edge along the bass arm's underside. Draw the first line collinear with it, running into the body, `crease_l1` long. Join a tangent arc of `crease_r`, then a tangent line at `crease_a2` to `crease_y_end`. Never use a freeform spline: the "wonky question mark" was rejected [E1-M3].
-   Done when: the sketch is fully constrained, and flexing the outline moves the line with it.
+1. **Draw the line in `LAYOUT_crease`.** Project the outline point where the bass arm's underside enters the body (offset-fly: `fit_14`), linked, so outline edits move the line. Draw the first line from it, running into the body at the underside's overall direction (`crease_a1`), `crease_l1` long. Fusion's API can't make a line tangent to a projected spline [tested 2026-12-13, A3]. Join a tangent arc of `crease_r`, then a tangent line at `crease_a2` to `crease_y_end`. Never use a freeform spline: the "wonky question mark" was rejected [E1-M3].
+   Done when: the sketch is fully constrained, each line reads back at its intended direction (an angle dimension can settle on the mirror-image solution: tie line 2 to line 1 by their corner angle), and moving the start point moves the line with it.
 2. **Make the tool body.** Sweep one profile along the crease path. If the depth must change along it, loft 3–5 section profiles on planes normal to the path instead, with the crease as a rail. Rails must touch every profile exactly: use Project or Intersect [B1-C2, B1-C3].
    Done when: one healthy tool body.
 3. **Shape the profile.** Its top edge starts at the crease and falls outboard at `crease_tilt`. For a hollow scoop, make it a concave arc of `scoop_r`, at least the finishing ball's radius (below) [B1-N4, D1-S1].
