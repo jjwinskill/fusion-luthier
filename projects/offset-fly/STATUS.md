@@ -20,7 +20,7 @@
 
 ## Next three actions
 
-1. **Tour given** (14 Dec; P0, "A tour"): outline, layout sketches, blank and checkpoints, the dome's start, what's next. Picture `fusion/shots/2026-12-14_tour_layout.png`.
+1. **Tour redone for a Fusion beginner** (rule 20): screen picture `fusion/shots/2026-12-14_screen_now.png`. Josh picks how to shape the dome: he sculpts with coaching (D-007 as it stands), or he describes the shape and Claude roughs it in by script for him to fine-tune (a change to how D-007 works: P33 if he picks it).
 2. **Josh sculpts the dome** (P5, coached by P4): double-click "Dome (Form)" in the timeline. When he clicks Finish Form, run P5 steps 3–9 (health, the Split, seats, heights against the baseline), with P8 extended to the treble horn (C-12). Then S7, the Split. Before S11: check C-10.
 3. **Josh's errands:** order wave 1 (P35, stock re-checked 13 Dec: at StewMac the VS-100N bridge #3533, the Modern P-90 pair, two pots #0117; at Allparts the chrome mini toggle EP-0080-010); and at the shop on Wed 16 Dec, ask which bits they stock (question 8 in `playbooks/shop/questions.md`), against D-106.
 

@@ -61,12 +61,14 @@ Every session starts here, and every session ends with this file's last steps. P
 
 **When:** "give me a tour", "walk me through where we are", usually at the start of a session at the computer, after work Josh followed from his phone.
 
-It's the longer form of step 6: a walk through the model in Fusion, in build order, so Josh sees each piece in place.
-1. **Plan the stops** from STATUS, the log since Josh last saw the model, and the timeline: one stop for each built stage or group of stages, then what's next and what's waiting on him.
-   Done when: the stops are listed, each with what to show and its picture.
-2. **At each stop,** say what it is on the guitar in one or two plain lines, show it (the item to click in Fusion's browser or timeline, or a fixed view or sheet), and say what's settled and what's still his to shape or decide. Only stops Josh asks about go deeper.
-   Done when: every stop is shown, and Josh has asked his questions.
-3. **End on the next step** (step 7).
+It answers "what's in front of me, and where are we?", not "what happened": Josh follows the history already. He's new to Fusion, so it uses no internal names and says where every button is (`docs/working-with-josh.md`, rule 20) [14 Dec: the first tour missed this].
+1. **The screen.** How to look around: turn the model (orbit), zoom, slide (pan), and go back to the start view. The parts of the window by place: the toolbar along the top, the list of everything in the model on the left, the history strip along the bottom, the view cube top right. Whether he's inside an editing mode, and how to get out.
+   Done when: he can turn the model round and knows the parts of the window.
+2. **What's in the model now,** thing by thing, named by what it is on the guitar, with a labelled picture of his own view (a read-only capture with arrows), and how to show or hide each one.
+   Done when: every visible thing has a name he understands.
+3. **Where we are in the build:** the steps from outline to finished body, marked done, now and next, and what each next step will do to what he sees (pictures where they exist).
+   Done when: he can say which step is his next and what comes after it.
+4. **His part next:** what to do first, where to click, and how we'll work on it together; then P0 step 7. History only if he asks.
 
 ---
 
