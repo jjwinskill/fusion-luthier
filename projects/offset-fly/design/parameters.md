@@ -29,8 +29,8 @@ The one place this guitar's numbers live, apart from the outline's points, which
 | Name | Value | Unit | Fusion | Source | Note |
 |---|---|---|---|---|---|
 | **Fusion project** | | | | | |
-| `fusion_project` | **not set** | — | no | OPEN-20 | Fusion project (folder) the design is saved in; chosen at the rebuild's first save |
-| `fusion_doc` | **not set** | — | no | OPEN-20 | name of the rebuild design, set at P34 step 0. "Untitled" never qualifies: the old reference design is "Untitled" today, and scripts refuse to write until the active, saved document has this name |
+| `fusion_project` | fusion-luthier | — | no | decision D-019 | Fusion project (folder) the design is saved in; chosen at the rebuild's first save |
+| `fusion_doc` | offset-fly | — | no | decision D-019 | name of the rebuild design, set at P34 step 0. "Untitled" never qualifies: the old reference design is "Untitled" today, and scripts refuse to write until the active, saved document has this name |
 | **Scale and layout** | | | | | |
 | `scale` | 647.7 | mm | yes | decision D-061 | 25.5"; nut to design y = 0 |
 | `frets` | 22 | — | yes | decision D-061 | |

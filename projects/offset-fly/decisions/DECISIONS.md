@@ -31,6 +31,7 @@ IDs are grouped by topic, with gaps left for additions.
 | D-016 | 2026-12-13 | The project lives in this self-contained repo. The sandbox run is the archive (`archive/README.md`). | TODO 13 Dec | Playbooks and research in `ci-sandbox/guitar-offset-fly/playbooks/` |
 | D-017 | 2026-12-13 | What the playbooks are for: one cohesive way to model the guitar, get to the cut, then build and finish it by hand (his first guitar from scratch). Shop CNC specifics stay light. Every research finding is integrated, and a learning loop (P32) covers anything new. | TODO 13 Dec, "what the playbooks are for" | The round-1 grill |
 | D-018 | 2026-12-13 | Fusion work restarts as a rebuild in a new, saved document, from the outline, in timeline order (parameters first). The old "Untitled" design stays as a reference until the new one matches. | Writing-round brief 13 Dec; v1 playbook Part 3; Josh's go-ahead 13 Dec | 12 Dec plan step 1, "clear the draft 11 carve" |
+| D-019 | 2026-12-13 | Fusion names: the project (`fusion_project`) is "fusion-luthier", shared by future guitars; the rebuild design (`fusion_doc`) is "offset-fly"; the 12 Dec model is kept as "offset-fly ref 2026-12-12". Version descriptions take the form `M<nn> <stage>: <one line>`; if test T5 finds no Create version on Personal, the `M<nn>` checkpoints live in our snapshots and log only. | "Use those names" | OPEN-20 |
 
 ## Shop and parts
 

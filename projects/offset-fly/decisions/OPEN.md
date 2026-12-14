@@ -29,7 +29,6 @@ Values are named, not quoted: see `<project>/design/parameters.md`. Finding IDs 
 | OPEN-17 | Handover extras: contour map, station sheet | Before P18 |
 | OPEN-18 | Hollows tighter than the shop's ball | After the shop names its ball (P20) |
 | OPEN-19 | Build-stage questions | At each stage |
-| OPEN-20 | Fusion names and the version scheme (follows the repo name, D-078) | At the rebuild's first save (P31, test T5) |
 | OPEN-21 | Git tags for each Fusion version | At the first version (P31) |
 | OPEN-22 | Flex ranges to test | Before the first flex test (after rebuild stage 1) |
 | OPEN-23 | Neck ferrule model | Before the shop package if the counterbores are machined; else at the neck fit |
@@ -218,14 +217,6 @@ Raise each at its stage:
 - **String ground protection:** Koch's option puts a 220 kΩ resistor and a 1 nF capacitor (rated at least 500 V), in parallel, in the bridge ground, so a mains fault in an amp can't reach the player through the strings [Koch pp.64–65]. Standard wiring grounds the strings directly (E6). Josh's call at wiring (P25).
 - **Tools on hand:** iron, meter, drill press, calipers, sanders, work light [E6 Q7, E5 Q7].
 - **Sanding time in the plan:** about 1 hour of careful sanding after the CNC (PRS's figure), more after a flat-cutter finish [D1 Q1, C1 Q4].
-
-### OPEN-20. Fusion names and the version scheme
-
-**Raise:** at the rebuild's first save, when Josh saves the new design (P31 and first-session test T5, `playbooks/fusion/save-export.md`).
-
-- **Names:** the Fusion project (`fusion_project`) and the design's name (`fusion_doc`). Scripts and the state check look the document up by `fusion_doc`, so it must be unique; the old reference design is also "Untitled" today.
-- **Version descriptions:** the proposal is `M<nn> <stage>: <one line>`, for example `M04 Dome shaped: Zebra clean, bridge 40.2 mm` [E3·6]. Autodesk advises clear names at each review, checkpoint, decision or hand-off. Josh may prefer another form.
-- **Depends on T5:** since Autodesk's 2026 change a plain save may not be a version, and File > Create version may not exist on the Personal licence [E3 §2.6]. If it doesn't, the `M<nn>` checkpoints live in our snapshots and log only.
 
 ### OPEN-21. Git tags for each Fusion version
 
