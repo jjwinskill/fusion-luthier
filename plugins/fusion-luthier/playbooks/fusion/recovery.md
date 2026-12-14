@@ -85,7 +85,7 @@ Acronyms here: MCP (Model Context Protocol), API (application programming interf
 5. **If the server stays down, work offline** through Fusion's Scripts and Add-ins dialog:
    - Claude writes the stage or check script. Every script is standalone (`script-conventions.md`), so the same file runs here.
    - Josh runs it from the dialog. The script writes its JSON report to `<project>/fusion/state/`, and Claude reads that file. Josh sends screenshots of anything visual.
-   - How a script must be packaged for the dialog is untested; test T11 settles it [judgement].
+   - Package it as a folder holding `<name>.py` and `<name>.manifest`, like `fusion/tests/t11_dialog_probe/` (`fusion/README.md`). A dialog run shows nothing on screen, so the report file is the only way back [tested 2026-12-13, T11].
    - Checks that don't need Fusion run outside it, on an exported STEP (Standard for the Exchange of Product model data) file.
    Done when: Josh has run the script and its report file is in `<project>/fusion/state/`.
 6. **After 28 Jan 2027,** Personal becomes "Starter", and no source says whether it keeps the MCP server or the API [A1·31]. If they go, step 5 becomes the normal way of working. Tell Josh, and log it.
@@ -115,4 +115,4 @@ Run them with Josh present and with his go-ahead: T1, T2 and T8–T10 write scra
 | T14 In-canvas across calls | Can one call `start` an advanced in-canvas render and a later call `saveImage` it? [F3-7][F3-15] | Start; wait; read `iterations`; save; stop | P36 step 9 |
 | T15 Texture mapping | Does a grain `colorTexture` map sensibly on the carved top, and can its scale and rotation be set by script? [F3-12] | Apply a grid image as the texture; take a plan view and a raking view | P36 step 6 |
 
-Done when: every row has a dated result in A3, and each step in the "Updates" column carries the tested answer.
+Done when: every row has a dated result in A3, and each step in the "Updates" column carries the tested answer. T12–T15 serve only the finish previews, so they may wait until P36 (agreed with Josh, 13 Dec 2026).

@@ -21,3 +21,4 @@ projects/*/design/finish/textures/**
 
 # Test reports written by scripts run from the Fusion dialog (they hold local paths)
 plugins/fusion-luthier/fusion/tests/**/report.json
+plugins/fusion-luthier/fusion/**/.vscode/

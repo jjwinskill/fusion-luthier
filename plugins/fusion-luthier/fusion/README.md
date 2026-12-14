@@ -28,7 +28,7 @@ So every script in `scripts/` and `checks/`:
 - never opens a dialog and never swallows an exception [A0];
 - takes every design value from the user parameters, by name, never a literal (`<project>/design/parameters.md`).
 
-How a script must be packaged for the dialog: Fusion's own new-script template is a folder holding `<name>.py` and `<name>.manifest` (`"autodeskProduct": "Fusion", "type": "script"`). Test T11's probe, `tests/t11_dialog_probe/`, copies it; record the result here once Josh has run it.
+**Packaging for the dialog** [tested 2026-12-13, T11]: a folder holding `<name>.py` and `<name>.manifest`, copied from `tests/t11_dialog_probe/` (Fusion's own template: `"autodeskProduct": "Fusion", "type": "script"`). Josh adds the folder once (UTILITIES tab > Scripts and Add-Ins, or Shift+S; "+", "Script or add-in from device"), then runs it from the list. Claude can open the dialog by script (`ScriptsManagerCommand`). A dialog run shows nothing: `print()` output goes nowhere Josh can see, so the script must write its report to a file, and Claude reads that.
 
 Run a create stage **once** per design. To change a stage that has features after it, edit it in place; don't run its script again (below, and `script-conventions.md`, "Editing what's already there").
 

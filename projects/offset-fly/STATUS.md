@@ -1,14 +1,14 @@
 # Status
 
-**Updated:** 13 Dec 2026, P34 step 0 nearly done (T11 waits on Josh). Rewrite this file at the end of every session (P0).
+**Updated:** 13 Dec 2026, after P34 step 0. Rewrite this file at the end of every session (P0).
 
 ## Stage
 
-**Playbooks done, sourcing settled, before the rebuild.** Research rounds A–F are done; the playbooks are in the fusion-luthier plugin (`plugins/fusion-luthier/`). Wave 1 parts are chosen; none are bought yet.
+**Sourcing settled; the rebuild's documents and tests are done (P34 step 0); stage S1 is next.** Research rounds A–F are done; the playbooks are in the fusion-luthier plugin (`plugins/fusion-luthier/`). Wave 1 parts are chosen; none are bought yet.
 
 ## Last thing done
 
-- 13 Dec, **P34 step 0** (log, 13 Dec): names (D-019); reference saved read-only by Josh; project "fusion-luthier" and design "offset-fly" created and saved through the MCP; tests T1–T6 and T8–T10 run and written into the playbooks (T7 skipped by choice); health checks now look inside timeline groups; guard dry run passed; `_template.py` saved with its report path fixed.
+- 13 Dec, **P34 step 0 done** (log, 13 Dec): names (D-019); reference saved read-only by Josh; project "fusion-luthier" and design "offset-fly" created and saved through the MCP; tests T1–T6 and T8–T11 run and written into the playbooks (T7 skipped by choice; T12–T15 at P36); health checks look inside timeline groups; guard dry run passed; `_template.py` saved with its report path fixed.
 - 13 Dec: **wave 1 stock re-checked** (all in stock at StewMac except the chrome mini toggle, which Allparts has). **Selector settled (D-100):** keep the mini, with the relief and cavity routed so a Switchcraft short fits if the mini fails at the mock-up.
 - 13 Dec: **acceptance test 1 passed** [D-074]; its record slips are fixed.
 - 13 Dec, sourcing (D-080 to D-094):
@@ -20,8 +20,8 @@
 ## Next three actions
 
 1. **Josh orders wave 1** (P35, "Order waves"; stock re-checked 13 Dec): at StewMac, the VS-100N bridge #3533 (D-093), the Modern P-90 pair (D-094; cover colour waits on OPEN-14) and two pots #0117; at Allparts, the chrome mini toggle EP-0080-010 (D-100, D-091). Measuring them clears the parts gate for the body.
-2. **T11, Josh's one click** (P34 step 0.4): in Fusion's Scripts and Add-ins dialog, add the folder `plugins/fusion-luthier/fusion/tests/t11_dialog_probe/` and run it; Claude reads its `report.json` and Fusion's log, and records the packaging in `fusion/README.md`. T12–T15 wait for P36.
-3. **Rebuild, stages S1–S5** (P34), from `fusion/scripts/_template.py`. Before the first flex test (after the first stage that adds features), Josh confirms the flex ranges (OPEN-22).
+2. **Rebuild, S1 parameters** (P34 step 1): upsert the Fusion "yes" rows of `<project>/design/parameters.md` from `fusion/scripts/_template.py`, then save on Josh's say-so (`M01`).
+3. **Rebuild, stages S2–S5** (P34): components, datums, layout sketches, the blank. Before the first flex test (after the first stage that adds features), Josh confirms the flex ranges (OPEN-22).
 
 ## Coming up
 
