@@ -8,7 +8,7 @@ Acronyms here: CE (collaborative editing), API (application programming interfac
 
 - **A save may no longer be a version.** Since June 2026, on Fusion's CE hubs, a save records the work in the design history with a timestamp but "does not create a version" [E3·6].
 - **File > Create version** (formerly "milestone") makes a numbered version and requires a description [E3·6][E3·7]. Milestones "aren't available for single-user (personal) storage accounts" [E3·7], and Autodesk's plan comparison ticks "Version control" only for the paid plan [E3·8].
-- **On Josh's Personal hub (test T5, 13 Dec):** there is no Create version. The menu command is hidden and disabled, and the API's `DataFile.createDataVersion` ("not applicable for this file") and `createMilestone` both fail. The first save made version 1, carrying the save's description. Whether each later save makes a new numbered version is checked at the first save after S1 [tested 2026-12-13, A3].
+- **On Josh's Personal hub (test T5, 13 Dec):** there is no Create version. The menu command is hidden and disabled, and the API's `DataFile.createDataVersion` ("not applicable for this file") and `createMilestone` both fail. Every save makes a new numbered version: the first save made version 1 with its description, and the next (through the MCP) made version 2, described "User Saved" [tested 2026-12-13, A3].
 - Autodesk's advice: save often, and create a version before a review, at a release checkpoint, at a major decision and at a hand-off, named for its purpose [E3·6].
 - Fusion's Compare Versions is unreliable by users' reports [E3·23]. Compare from our own snapshots instead (step 5 below).
 - Branching is not available today, and Configurations can't be authored on Personal [E3·5][E3·25].
@@ -39,7 +39,7 @@ Run it with Josh at the first save of the rebuild design (P34 step 0, `playbooks
    Done when: the state check shows a clean timeline.
 3. Save. The first save of a new design names and places it: a script calls `Document.saveAs(fusion_doc, <the fusion_project root folder>, <description>, "")`, which works from an MCP script [tested 2026-12-13, A3]. Later saves go through `fusion_mcp_execute` `document` `save` [A0]. Either way, only on Josh's say-so.
    Done when: the state check shows `isSaved` true and `isModified` false.
-4. Name the checkpoint. Personal has no Create version [tested 2026-12-13], so the save is the checkpoint. Its description, `M<nn> <stage>: <one line>` (D-019), goes in the log and the snapshot folder, for example `M04 Dome shaped: Zebra clean, bridge 40.2 mm` [E3·6].
+4. Name the checkpoint. Personal has no Create version, but every save is a numbered version [tested 2026-12-13], so the save is the checkpoint. Its description, `M<nn> <stage>: <one line>` (D-019), goes in the log and the snapshot folder, for example `M04 Dome shaped: Zebra clean, bridge 40.2 mm` [E3·6]. The MCP save labels the version "User Saved"; to put the `M<nn>` name into Fusion's history too, save from a script with `doc.save("M<nn> …")` (untested; first tried at M02).
    Done when: Josh confirms the version exists, or T5 says saves are the checkpoint.
 5. Write the snapshot to `<project>/fusion/state/versions/M<nn>/` [E3·23]:
    - the state report as JSON (JavaScript Object Notation);
@@ -108,6 +108,6 @@ em.execute(em.createFusionArchiveExportOptions(path_f3d))
 - **DXF:** `createDXFSketchExportOptions(path, sketch)` (January 2025, still marked preview); `Sketch.saveAsDXF` was retired in July 2025; it still works on Fusion 2707, but don't rely on it [A2·45][A2·46][A3]. Turn construction, points and projected geometry off; `units` defaults to the design's [A2·47]. On Personal, DXF comes only from sketches [B2·4].
   - Fusion may write degree-5 splines, and many low-end CAM programs read only degree-3 [B2·10]. The shop's software imports only 2D entities and drops 3D splines and 3D polylines [D2-S1].
   - So check every DXF outside Fusion with ezdxf: entity types, all Z = 0, closed profiles. Convert splines to polylines and arcs if the shop needs it [B2·10] [B2-E3]. Fusion writes a fitted spline as one degree-5 SPLINE entity (R14 DXF, mm, every Z = 0) [tested 2026-12-13, T6]: ask the shop whether its CAM reads degree 5. ezdxf isn't installed on Josh's Mac; reading the DXF text directly worked for the test.
-- **Fusion archive (`.f3d`):** `createFusionArchiveExportOptions` exists [A3]; look up its arguments before first use. The native model, for backup only; not for the shop [B2·1].
+- **Fusion archive (`.f3d`):** `createFusionArchiveExportOptions(path)` (the root component by default) + `execute`; it works from a read-only script [tested 2026-12-13, A3]. The native model, for backup only; not for the shop [B2·1]. Git-ignored.
 - **Other formats:** the API also lists IGES (Initial Graphics Exchange Specification), SAT, SMT, OBJ, 3MF and USD [A3]. IGES and 3D DXF appear paid-only on Personal [B2·4], so an API call existing doesn't mean the licence allows it.
 - **Before anything leaves:** the round-trip check (re-open the STEP and compare volume, look at the STL for facets, re-insert each DXF on Z = 0) is part of P18 [B2-C8].

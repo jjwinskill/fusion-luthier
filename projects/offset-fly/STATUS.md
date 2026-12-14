@@ -1,6 +1,6 @@
 # Status
 
-**Updated:** 13 Dec 2026, after stage S1 (not yet saved). Rewrite this file at the end of every session (P0).
+**Updated:** 13 Dec 2026, after stage S1 and checkpoint M01. Rewrite this file at the end of every session (P0).
 
 ## Stage
 
@@ -8,7 +8,7 @@
 
 ## Last thing done
 
-- 13 Dec, **S1 parameters**: 86 user parameters loaded into offset-fly from `parameters.md` by `fusion/scripts/s01_parameters.py`, values verified; not saved yet (M01 waits on Josh). Check C-10 raised: five bridge rows are still the Gotoh 510's figures.
+- 13 Dec, **S1 parameters**: 86 user parameters loaded into offset-fly from `parameters.md` by `fusion/scripts/s01_parameters.py`, values verified; saved as checkpoint M01 (Fusion version 2, with a local `.f3d` backup). Check C-10 raised: five bridge rows are still the Gotoh 510's figures.
 - 13 Dec, **P34 step 0 done** (log, 13 Dec): names (D-019); reference saved read-only by Josh; project "fusion-luthier" and design "offset-fly" created and saved through the MCP; tests T1–T6 and T8–T11 run and written into the playbooks (T7 skipped by choice; T12–T15 at P36); health checks look inside timeline groups; guard dry run passed; `_template.py` saved with its report path fixed.
 - 13 Dec: **wave 1 stock re-checked** (all in stock at StewMac except the chrome mini toggle, which Allparts has). **Selector settled (D-100):** keep the mini, with the relief and cavity routed so a Switchcraft short fits if the mini fails at the mock-up.
 - 13 Dec, sourcing (D-080 to D-094):
@@ -20,8 +20,8 @@
 ## Next three actions
 
 1. **Josh orders wave 1** (P35, "Order waves"; stock re-checked 13 Dec): at StewMac, the VS-100N bridge #3533 (D-093), the Modern P-90 pair (D-094; cover colour waits on OPEN-14) and two pots #0117; at Allparts, the chrome mini toggle EP-0080-010 (D-100, D-091). Measuring them clears the parts gate for the body.
-2. **Save M01** (P31) on Josh's say-so: the save, the `versions/M01/` snapshot and a local `.f3d` backup.
-3. **Rebuild, stages S2–S5** (P34): components, datums, layout sketches, the blank. Before S11: check C-10. Before the first flex test (after the first stage that adds features), Josh confirms the flex ranges (OPEN-22).
+2. **Rebuild, S2–S3** (P34 steps 2–3): the components (`Body`, `Neck`, `Cover`, `Checks`, `HW_*`), then the root datums (`Back`, `Top of blank`, `Centreline`).
+3. **Rebuild, S4–S5** (P34): the layout sketches, then the blank. Before S11: check C-10. Before the first flex test (after the first stage that adds features), Josh confirms the flex ranges (OPEN-22).
 
 ## Coming up
 
@@ -37,9 +37,9 @@
 
 ## Fusion state
 
-- **Project** "fusion-luthier" (`fusion_project`). **Rebuild design** "offset-fly" (`fusion_doc`), version 1: empty, parametric, Hybrid, mm. Fusion shows it as "offset-fly v1"; scripts match on the data file's name.
+- **Project** "fusion-luthier" (`fusion_project`). **Rebuild design** "offset-fly" (`fusion_doc`), version 2 = M01: 86 parameters, no geometry; parametric, Hybrid, mm. Fusion shows it as "offset-fly v1"; scripts match on the data file's name.
 - **Reference:** "ref - prev project import - read-only" in Admin Project, the 12 Dec model (outline, blank, layout sketches, Form carve to draft 11; no parameters, no floor under the neck, Fender-sized trem routes). Never build on it.
-- **Last snapshot:** 13 Dec, after S1: 86 parameters, empty timeline, unsaved changes (`<project>/fusion/state/last.json`).
+- **Last snapshot:** 13 Dec, M01 (`<project>/fusion/state/last.json` and `versions/M01/`).
 
 ## Code tasks (do each when first needed, not now)
 

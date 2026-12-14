@@ -97,3 +97,9 @@ In an unsaved scratch design created by script (`app.documents.add`), each scrip
 - **Fusion re-spaces expressions:** `scale - scale / 2 ^ (1 / 12)` is stored as `scale - scale / 2 ^ ( 1 / 12 )`. Compare expressions with whitespace removed. `^` works for powers.
 - **A macOS pop-up blocked a script for 21½ minutes.** It opened as S1 started (run through `fusion/lib/fusion_mcp.py` from the shell); Fusion stopped answering MCP calls until Josh answered it, and then the script finished normally (log: success, 1 294 826 ms). The client gave up after its own timeout; Fusion didn't. What the pop-up asked isn't recorded yet. If Fusion stops answering mid-script, look for a system dialog before anything else.
 
+## 13 Dec 2026: the first checkpoint, M01 (P31)
+
+- **Every save is a numbered version on Personal.** After S1, `computeAll()` and a clean health check, the MCP's `document` `save` made version 2, described "User Saved" (version 1 was the first save). This settles T5's open half: no Create version, but each save is a version you can go back to. `dataFile.latestVersionNumber` still read 1 straight afterwards while `versionNumber` and `versions` showed 2: trust `versions`.
+- **The MCP save can't take a description.** The API has `Document.save(description)` ("saves a version"), and `saveAs` worked from a script, so the next checkpoint tries `doc.save("M02 …")` in a script to put the `M<nn>` name into Fusion's history. Untested.
+- **A Fusion archive export works from a read-only script:** `exportManager.createFusionArchiveExportOptions(path)` + `execute` wrote `offset-fly_M01_2026-12-13.f3d` (34 778 bytes, parameters only) into `<project>/fusion/state/versions/M01/`. `.f3d` files are git-ignored.
+
