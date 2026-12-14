@@ -37,9 +37,9 @@ Run it with Josh at the first save of the rebuild design (P34 step 0, `playbooks
    Done when: Josh has said yes in this session.
 2. Run `design.computeAll()` [A3], then the health check: zero errors and zero warnings. Don't make a version of a broken model [E3·3 p. 23].
    Done when: the state check shows a clean timeline.
-3. Save. The first save of a new design names and places it: a script calls `Document.saveAs(fusion_doc, <the fusion_project root folder>, <description>, "")`, which works from an MCP script [tested 2026-12-13, A3]. Later saves go through `fusion_mcp_execute` `document` `save` [A0]. Either way, only on Josh's say-so.
+3. Save. The first save of a new design names and places it: a script calls `Document.saveAs(fusion_doc, <the fusion_project root folder>, <description>, "")`. Later saves: a script calls `doc.save("<description>")`, which puts the description into Fusion's version history; check `app.isOffLine` first. Both work from an MCP script [tested 2026-12-13, A3]. The MCP's own `document` `save` also works but labels the version "User Saved". Either way, only on Josh's say-so.
    Done when: the state check shows `isSaved` true and `isModified` false.
-4. Name the checkpoint. Personal has no Create version, but every save is a numbered version [tested 2026-12-13], so the save is the checkpoint. Its description, `M<nn> <stage>: <one line>` (D-019), goes in the log and the snapshot folder, for example `M04 Dome shaped: Zebra clean, bridge 40.2 mm` [E3·6]. The MCP save labels the version "User Saved"; to put the `M<nn>` name into Fusion's history too, save from a script with `doc.save("M<nn> …")` (untested; first tried at M02).
+4. Name the checkpoint. Personal has no Create version, but every save is a numbered version [tested 2026-12-13], so the save is the checkpoint. Its description, `M<nn> <stage>: <one line>` (D-019), goes in the log and the snapshot folder, for example `M04 Dome shaped: Zebra clean, bridge 40.2 mm` [E3·6]. Save from a script with `doc.save("M<nn> …")` so the `M<nn>` name shows in Fusion's history too [tested 2026-12-13].
    Done when: Josh confirms the version exists, or T5 says saves are the checkpoint.
 5. Write the snapshot to `<project>/fusion/state/versions/M<nn>/` [E3·23]:
    - the state report as JSON (JavaScript Object Notation);

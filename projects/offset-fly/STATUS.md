@@ -1,6 +1,6 @@
 # Status
 
-**Updated:** 13 Dec 2026, S4 part 1 done: centreline and outline in the model (S2–S4 unsaved since M01). Rewrite this file at the end of every session (P0).
+**Updated:** 13 Dec 2026, S4 part 1 done and saved (Fusion version 3). Rewrite this file at the end of every session (P0).
 
 ## Stage
 
@@ -8,7 +8,7 @@
 
 ## Last thing done
 
-- 13 Dec, **S4 part 1**: `LAYOUT_centre_scale` and `LAYOUT_outline` (43 named points, 0.82 mm worst / 0.13 mm average from the drawing, D-044; same 8 bends as the drawing), fully constrained. Not saved since M01.
+- 13 Dec, **S4 part 1**: `LAYOUT_centre_scale` and `LAYOUT_outline` (43 named points, 0.82 mm worst / 0.13 mm average from the drawing, D-044; same 8 bends as the drawing), fully constrained. Saved as Fusion version 3 (interim).
 - 13 Dec, **S2–S3**: nine components and the root datums (`Back`, `Top of blank` at `t_blank`, `Centreline`), two healthy groups; flex test on `t_blank` passed; not saved since M01. Claude now sets test settings (D-103).
 - 13 Dec, **S1 parameters**: 86 loaded from `parameters.md` (`s01_parameters.py`), verified, saved as M01 (version 2, local `.f3d`). Check C-10: five bridge rows are still the Gotoh 510's.
 - 13 Dec, **P34 step 0 done** (log, 13 Dec): names (D-019); reference saved read-only by Josh; project "fusion-luthier" and design "offset-fly" created and saved through the MCP; tests T1–T6 and T8–T11 run and written into the playbooks (T7 skipped by choice; T12–T15 at P36); health checks look inside timeline groups; guard dry run passed; `_template.py` saved with its report path fixed.
@@ -37,7 +37,7 @@
 
 ## Fusion state
 
-- **Project** "fusion-luthier" (`fusion_project`). **Rebuild design** "offset-fly" (`fusion_doc`), version 2 = M01 (86 parameters), plus unsaved S2–S3 (components, datums); parametric, Hybrid, mm. Fusion shows it as "offset-fly v1"; scripts match on the data file's name.
+- **Project** "fusion-luthier" (`fusion_project`). **Rebuild design** "offset-fly" (`fusion_doc`), version 3 (interim, after S4 part 1; M01 = version 2); parametric, Hybrid, mm. Fusion shows it as "offset-fly v1"; scripts match on the data file's name.
 - **Reference:** "ref - prev project import - read-only" in Admin Project, the 12 Dec model (outline, blank, layout sketches, Form carve to draft 11; no parameters, no floor under the neck, Fender-sized trem routes). Never build on it.
 - **Last snapshot:** 13 Dec, after S3 (`<project>/fusion/state/last.json`); M01's is in `versions/M01/`.
 
