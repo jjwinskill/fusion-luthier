@@ -1,27 +1,27 @@
 # Status
 
-**Updated:** 13 Dec 2026, after P34 step 0. Rewrite this file at the end of every session (P0).
+**Updated:** 13 Dec 2026, after stage S1 (not yet saved). Rewrite this file at the end of every session (P0).
 
 ## Stage
 
-**Sourcing settled; the rebuild's documents and tests are done (P34 step 0); stage S1 is next.** Research rounds A–F are done; the playbooks are in the fusion-luthier plugin (`plugins/fusion-luthier/`). Wave 1 parts are chosen; none are bought yet.
+**Sourcing settled; the rebuild is under way: S1 (parameters) done, S2 next.** Research rounds A–F are done; the playbooks are in the fusion-luthier plugin (`plugins/fusion-luthier/`). Wave 1 parts are chosen; none are bought yet.
 
 ## Last thing done
 
+- 13 Dec, **S1 parameters**: 86 user parameters loaded into offset-fly from `parameters.md` by `fusion/scripts/s01_parameters.py`, values verified; not saved yet (M01 waits on Josh). Check C-10 raised: five bridge rows are still the Gotoh 510's figures.
 - 13 Dec, **P34 step 0 done** (log, 13 Dec): names (D-019); reference saved read-only by Josh; project "fusion-luthier" and design "offset-fly" created and saved through the MCP; tests T1–T6 and T8–T11 run and written into the playbooks (T7 skipped by choice; T12–T15 at P36); health checks look inside timeline groups; guard dry run passed; `_template.py` saved with its report path fixed.
 - 13 Dec: **wave 1 stock re-checked** (all in stock at StewMac except the chrome mini toggle, which Allparts has). **Selector settled (D-100):** keep the mini, with the relief and cavity routed so a Switchcraft short fits if the mini fails at the mock-up.
-- 13 Dec: **acceptance test 1 passed** [D-074]; its record slips are fixed.
 - 13 Dec, sourcing (D-080 to D-094):
   - the sourcing policy (P35, `playbooks/sourcing.md`) and the site catalogue (`playbooks/sourcing-sites.md`);
   - the bridge is now the Wilkinson/Gotoh VS-100N (D-093), replacing the Gotoh 510 block, which failed US sourcing; the pickups are the StewMac Modern Soapbar P-90 pair (D-094); hardware is chrome by default (D-091); the finishes playbook (P36) is written.
 - 13 Dec, grill rounds 1–2 (D-068 to D-079): the 2% scope rule, standing commit and push, the horn minimum (39 / 30 / 27 mm), the repo renamed fusion-luthier and published under MIT, the acceptance tests planned.
-- 13 Dec: the public git history was rewritten to remove library file names, and `scripts/privacy-check.sh` now blocks commits that stage private terms. The email to the shop is drafted in `private/` (never tracked).
+- 13 Dec: acceptance test 1 passed [D-074]. The public git history was rewritten to remove library file names, and `scripts/privacy-check.sh` now blocks commits that stage private terms. The email to the shop is drafted in `private/` (never tracked).
 
 ## Next three actions
 
 1. **Josh orders wave 1** (P35, "Order waves"; stock re-checked 13 Dec): at StewMac, the VS-100N bridge #3533 (D-093), the Modern P-90 pair (D-094; cover colour waits on OPEN-14) and two pots #0117; at Allparts, the chrome mini toggle EP-0080-010 (D-100, D-091). Measuring them clears the parts gate for the body.
-2. **Rebuild, S1 parameters** (P34 step 1): upsert the Fusion "yes" rows of `<project>/design/parameters.md` from `fusion/scripts/_template.py`, then save on Josh's say-so (`M01`).
-3. **Rebuild, stages S2–S5** (P34): components, datums, layout sketches, the blank. Before the first flex test (after the first stage that adds features), Josh confirms the flex ranges (OPEN-22).
+2. **Save M01** (P31) on Josh's say-so: the save, the `versions/M01/` snapshot and a local `.f3d` backup.
+3. **Rebuild, stages S2–S5** (P34): components, datums, layout sketches, the blank. Before S11: check C-10. Before the first flex test (after the first stage that adds features), Josh confirms the flex ranges (OPEN-22).
 
 ## Coming up
 
@@ -39,7 +39,7 @@
 
 - **Project** "fusion-luthier" (`fusion_project`). **Rebuild design** "offset-fly" (`fusion_doc`), version 1: empty, parametric, Hybrid, mm. Fusion shows it as "offset-fly v1"; scripts match on the data file's name.
 - **Reference:** "ref - prev project import - read-only" in Admin Project, the 12 Dec model (outline, blank, layout sketches, Form carve to draft 11; no parameters, no floor under the neck, Fender-sized trem routes). Never build on it.
-- **Last snapshot:** 13 Dec, the empty design (`<project>/fusion/state/last.json`).
+- **Last snapshot:** 13 Dec, after S1: 86 parameters, empty timeline, unsaved changes (`<project>/fusion/state/last.json`).
 
 ## Code tasks (do each when first needed, not now)
 

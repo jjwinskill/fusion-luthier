@@ -263,6 +263,7 @@ Conflicts found between sources and a settled decision. Work to the decision; co
   - Under the other reading, horn C at its full 44 mm (3.2 kN on a face knock, against 2.49 kN for the reference), any carve on the horn's narrow part would fail. That contradicts the Fly-style carve Josh asked for.
 
   Ask it as: "Keep the strength of the horn before option C, uncarved (what the 39 / 30 / 27 mm minimums use), or something stronger?"
+- **C-10. Bridge rows still carry the Gotoh 510's figures (D-093).** Found at S1 (13 Dec): in `design/parameters.md` the bridge section is still headed "Gotoh 510TS-FE1", and `plate_w` 73.5, `plate_l` 40, `pivot_from_front` 3.8, `saddle_pitch` 10.8 and `arm_d` 5.5 are the 510's drawing values [H1 §1]. The VS-100N's plate is 88.8 × 38 [F2]. They're loaded in Fusion but no stage before S11 uses them. Before S11 and S15, re-read them from the VS-100N drawing (`research/downloads/F2/`, P13), keeping the routes on the shared envelope [D-093], and rename the section. Not Josh's call unless the drawing changes a route.
 
 ## Not Josh's calls
 

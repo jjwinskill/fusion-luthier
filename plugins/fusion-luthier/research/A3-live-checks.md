@@ -90,3 +90,10 @@ In an unsaved scratch design created by script (`app.documents.add`), each scrip
   [tested 2026-12-13]
 - **Step 0.5, the document guard's dry run:** the guard (`doc.dataFile.name` compared with `fusion_doc`) refused a fresh unsaved scratch design ("wrong document 'Untitled' (saved: False)") and passed on "offset-fly v1". Both scratch designs were closed without saving. [tested 2026-12-13]
 - **Template bug found while saving it as `fusion/scripts/_template.py`:** the report path was `REPO = "~/..."` joined with `fusion/state/`. Python's `open()` doesn't expand `~`, and the state folder moved to `<project>/fusion/state/` in the restructure (D-078), so every stage's report write would have failed. Now `PROJECT = os.path.expanduser(".../projects/<name>")`. (13 Dec 2026)
+
+## 13 Dec 2026: stage S1, the parameters
+
+- **S1 loaded 86 user parameters** into offset-fly (`fusion/scripts/s01_parameters.py`, reading `parameters.md` at run time; the Neck section is P21's). The state report matched every value; no extras, no placeholders, timeline still empty.
+- **Fusion re-spaces expressions:** `scale - scale / 2 ^ (1 / 12)` is stored as `scale - scale / 2 ^ ( 1 / 12 )`. Compare expressions with whitespace removed. `^` works for powers.
+- **A macOS pop-up blocked a script for 21½ minutes.** It opened as S1 started (run through `fusion/lib/fusion_mcp.py` from the shell); Fusion stopped answering MCP calls until Josh answered it, and then the script finished normally (log: success, 1 294 826 ms). The client gave up after its own timeout; Fusion didn't. What the pop-up asked isn't recorded yet. If Fusion stops answering mid-script, look for a system dialog before anything else.
+
