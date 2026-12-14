@@ -30,7 +30,7 @@ Values are named, not quoted: see `<project>/design/parameters.md`. Finding IDs 
 | OPEN-19 | Build-stage questions | At each stage |
 | OPEN-23 | Neck ferrule model | Before the shop package if the counterbores are machined; else at the neck fit |
 | OPEN-24 | Stud inserts before or after finishing | **Parked** (D-077); settle before the mock-up (P25) |
-| OPEN-25 | Bass horn tip: Halfway or Slim (D-105) | **Now:** Josh picks from `fusion/shots/2026-12-13_bass-horn-options-2.png`; then the outline edit (P7), before S6 |
+| OPEN-25 | Bass horn tip: Halfway, Quarter, or Quarter with an eased wrist (D-105) | **Now:** Josh picks from `fusion/shots/2026-12-13_bass-horn-options-3.png`; then the outline edit (P7), before S6 |
 
 ---
 
@@ -225,7 +225,7 @@ Recessed ferrules are settled [D-067]; the part isn't. Koch describes round ferr
 
 ---
 
-### OPEN-25. Bass horn tip: Halfway or Slim
+### OPEN-25. Bass horn tip: Halfway, Quarter, or Quarter with an eased wrist
 
 **Raise:** now (13 Dec); then the outline edit (P7), before S6.
 
@@ -234,6 +234,8 @@ Josh confirmed the knob is "A", the tip, and gave the intent (D-105): "match the
 - **2. Mirror:** the treble tip mirrored and turned onto the horn; inner tip about 13 mm; the wrist fills to 56 mm, stronger but chunkier, and the gap beside the neck narrows.
 
 **Round 2** (Josh, on round 1: "I'd like to see something that's more halfway between today and slim, with an angle that's a little closer to what we have today on the upper left of the horn"): `<project>/fusion/shots/2026-12-13_bass-horn-options-2.png` shows Today, **Halfway** and Slim. Halfway pulls the tip back half as far as Slim (tip 43 mm across at y −300; today 50, Slim 38), keeps `pt_1`'s direction so the upper-left edge stays where it is today (it moves under 0.3 mm, 121° against today's 120°; Slim's is 124° and moves 2.4 mm), wrist 44.3 mm, outer corner 6.5 mm, inner tip about 16 mm, 8 bends. Mirror is no longer offered.
+
+**Round 3** (Josh, on round 2: "halfway looks closer to what i was after but it's a little but circumsized with that big burly arm just below it"): `<project>/fusion/shots/2026-12-13_bass-horn-options-3.png` shows Today, Halfway and two fuller tips, all keeping today's upper-left edge (under 0.3 mm) and 6.5 mm outer corners, 8 bends. **Quarter:** the tip midway between today's and Halfway's (47 mm across; reaches 23 mm past the wrist, today 27, Halfway 19), wrist as today. **Quarter, eased wrist** (Claude's recommendation): the same tip, with the wrist moved 4 mm toward the neck so the arm flows into the tip; it reaches only 19 mm past the wrist, like Halfway, and the wrist is wider than today's (47.9 mm against 43.6), so D-071's strength figures hold. Slim is no longer offered.
 
 After the pick: write it into `design.json` (P7), regenerate the drawing (`tools/outline/hobby.py`), rerun the horn strength check if the horn's plan changes at the wrist (P8, D-071), then rebuild the outline in Fusion as an exact copy (D-104) and redo S5.
 

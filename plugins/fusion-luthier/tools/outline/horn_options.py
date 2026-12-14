@@ -17,6 +17,12 @@ OPTIONS = {
     "Halfway": {**COMMON, "detail_1": {"dir": -83.5, "tension": 1.2},       # halfway between today and Slim (Josh, 13 Dec),
                 "horn_bass_tip": {"x": -72.5, "y": -309.0, "dir": -90.0, "tension": 1.2},   # pt_1 keeps today's direction,
                 "pt_1": {"tension": 1.359}},                                                # so the upper-left edge stays
+    "Quarter": {**COMMON, "detail_1": {"dir": -80.0, "tension": 1.2},       # tip midway between today and Halfway
+                "horn_bass_tip": {"x": -68.75, "y": -307.8, "dir": -90.0, "tension": 1.2},  # (Josh: Halfway "a little
+                "pt_1": {"tension": 1.466}},                                                # circumsized")
+    "Quarter, eased wrist": {**COMMON, "detail_1": {"x": -87.3, "dir": -80.0, "tension": 1.0},   # wrist 4 mm toward
+                "horn_bass_tip": {"x": -68.75, "y": -307.8, "dir": -90.0, "tension": 1.2},       # the neck
+                "pt_1": {"tension": 1.466}},
     "2. Mirror": {**COMMON, "detail_1": None,
                   "horn_bass_tip": {"x": -76.2, "y": -307.5, "dir": -90.0, "tension": 1.669},
                   "pt_1": {"tension": 0.95}},
@@ -26,15 +32,21 @@ STORY = {
     "1. Slim": ["Keeps today's wrist and cutaway; the tip pulls", "back over the wrist, sharp outside, round inside."],
     "Halfway": ["Half of Slim's pull-back: the knob goes, more of", "the tip's bulk stays; today's upper-left edge kept."],
     "2. Mirror": ["The treble tip, mirrored and turned onto this", "horn (purple dotted). The wrist fills in."],
+    "Quarter": ["Tip midway between today's and Halfway's:", "a fuller head; wrist as today."],
+    "Quarter, eased wrist": ["Quarter's fuller tip; the wrist below it eases", "4 mm toward the neck, so the arm flows into it."],
 }
 STORY_END = {
     "1. Slim": ["The strength figures (D-071) were set at this", "wrist, so they still hold. Sleekest."],
     "Halfway": ["The strength figures (D-071) still hold: the", "wrist is today's."],
     "2. Mirror": ["Stronger but chunkier, against D-071's 'sleek'", "goal; the gap beside the neck narrows."],
+    "Quarter": ["Strength as today (same wrist). The knob is", "smaller than today's, bigger than Halfway's."],
+    "Quarter, eased wrist": ["Knob no bigger than Halfway's; the wrist is", "wider than today's, so strength holds."],
 }
 SHEETS = {  # key: (file name, title, options shown after Today, the question)
     "round1": ("2026-12-13_bass-horn-options", "Bass horn tip: two ways to lose the knob", ["1. Slim", "2. Mirror"], "Your call: Slim or Mirror?"),
     "round2": ("2026-12-13_bass-horn-options-2", "Bass horn tip: halfway between today and Slim", ["Halfway", "1. Slim"], "Your call: Halfway or Slim?"),
+    "round3": ("2026-12-13_bass-horn-options-3", "Bass horn tip: fuller than Halfway, to suit the arm",
+               ["Halfway", "Quarter", "Quarter, eased wrist"], "Your call: Halfway, Quarter, or Quarter with the eased wrist?"),
 }
 
 def outer_edge(P):
@@ -46,6 +58,11 @@ def top_left_angle(P):
     top = min(p[1] for p in P if p[0] < -60)
     a, b = (crossings(P, top + 5)[0], top + 5), (crossings(P, top + 20)[0], top + 20)
     return math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
+
+def knob_mm(P):
+    """How far the tip's inner side reaches past the wrist toward the neck: the knob's size."""
+    inner = [p for p in P if -320 < p[1] < -250 and -100 < p[0] < -55]
+    return max(p[0] for p in inner if p[1] < -290) - min(p[0] for p in inner if p[1] > -290)
 
 def apply(d, ov):
     d = copy.deepcopy(d)
@@ -109,7 +126,9 @@ def main(sheet="round2"):
     text(40, 50, 30, TITLE, 'font-weight="bold"')
     text(40, 82, 19, "offset-fly · drawing options for OPEN-25 (D-105, D-106), not in Fusion yet (M02 still has today's outline) · 13 Dec 2026")
     Pnow = pts(base)
-    X0, Y0, S, PW, PH = -165.0, -345.0, 3.5, 560, 650
+    n = 1 + len(SHOW)
+    PW = int((1720 - 20 * (n - 1)) / n); X0, Y0 = -165.0, -345.0; S = PW / 160.0; PH = int(185.7 * S)
+    FS, LS = (18, 25) if n <= 3 else (15, 21)
     panels = [("Today", base, None)] + [(k, *results[k]) for k in SHOW]
     for i, (title, d, c) in enumerate(panels):
         ox, oy = 40 + i * (PW + 20), 130
@@ -125,13 +144,14 @@ def main(sheet="round2"):
         text(ox + 12, oy + 32, 26, title, 'font-weight="bold"')
         T.append(f'<line x1="{ox + 15}" y1="{oy + PH - 20}" x2="{ox + 15 + 20 * S}" y2="{oy + PH - 20}" stroke="#000" stroke-width="3"/>')
         text(ox + 22 + 20 * S, oy + PH - 14, 15, "20 mm")
-        text(ox + PW - 120, oy + PH - 14, 15, "neck →")
+        text(ox + PW - 70, oy + PH - 14, 15, "neck →")
     # captions
     cap = {
         "Today": ["The knob: the tip bulges toward the neck", "past a narrower wrist, then cuts back.",
                   f"Outer corner {next(r for r, k, a in now['horn'] if k == 'outside')} mm (too tight for a round-over).",
                   f"Width across the wrist {now['wrist_mm']} mm.",
-                  f"Upper-left edge at {top_left_angle(Pnow):.0f}°."],
+                  f"Upper-left edge at {top_left_angle(Pnow):.0f}°.",
+                  f"Tip reaches {knob_mm(Pnow):.0f} mm past the wrist."],
     }
     for k, (d, c) in results.items():
         corner = min(r for r, kind, a in c["horn"] if kind == "outside")
@@ -142,11 +162,12 @@ def main(sheet="round2"):
                  f"Width across the wrist {c['wrist_mm']} mm (today {now['wrist_mm']}).",
                  f"Edge moves up to {move:.0f} mm, all in the horn's top half.",
                  f"Upper-left edge at {top_left_angle(pts(d)):.0f}° (moves up to "
-                 f"{max(abs(a[0] - b[0]) for a, b in zip(outer_edge(Pnow), outer_edge(pts(d)))):.1f} mm)."]
+                 f"{max(abs(a[0] - b[0]) for a, b in zip(outer_edge(Pnow), outer_edge(pts(d)))):.1f} mm).",
+                 f"Tip {c['tip_mm']:.0f} mm across (today {now['tip_mm']:.0f}); reaches {knob_mm(pts(d)):.0f} mm past the wrist."]
         cap[k] = STORY[k] + lines + STORY_END[k]
     for i, (title, d, c) in enumerate(panels):
         ox = 40 + i * (PW + 20)
-        for j, line in enumerate(cap[title]): text(ox, 130 + PH + 34 + j * 25, 18, line)
+        for j, line in enumerate(cap[title]): text(ox, 130 + PH + 34 + j * LS, FS, line)
     # treble corner panel
     oy2 = 1110; ox2 = 40; PW2, PH2, S2 = 420, 420, 10.0; c2 = (146.0, -232.0)
     f2 = lambda p: (ox2 + PW2 / 2 + (p[0] - c2[0]) * S2, oy2 + PH2 / 2 + (p[1] - c2[1]) * S2)
@@ -160,7 +181,7 @@ def main(sheet="round2"):
     text(ox2 + 12, oy2 + 30, 22, "Treble horn, outer corner", 'font-weight="bold"')
     mv = max(min(math.dist(p, q) for q in Pnow) for p in pts(d1) if math.dist(p, (151.6, -228.1)) < 15)
     tx = 500
-    rows = [("Both options also:", True),
+    rows = [("Both options also:" if len(SHOW) == 2 else "All options also:", True),
             (f"Open the treble horn's outer corner from 3.1 to 6.5 mm (left, 10× zoom): the edge moves at most {mv:.1f} mm.", False),
             ("Remove the drawing's one wobble, a 1 mm S at the bottom of the gap between neck and bass horn.", False),
             ("Leave every other part of the outline exactly as drawn.", False),
@@ -181,7 +202,7 @@ def main(sheet="round2"):
     text(tx + 198, oy2 + 426, 16, "today's drawing")
     T.append(f'<line x1="{tx + 340}" y1="{oy2 + 420}" x2="{tx + 380}" y2="{oy2 + 420}" stroke="#7a3db8" stroke-width="2.5" stroke-dasharray="3,4"/>')
     text(tx + 388, oy2 + 426, 16, "treble tip, mirrored")
-    text(40, H - 40, 16, "Top views, neck up, bass side on the left, true scale (3.5 px per mm; the treble corner 10×). Tools: tools/outline/horn_options.py, hobby.py.")
+    text(40, H - 40, 16, f"Top views, neck up, bass side on the left, true scale ({S:.1f} px per mm; the treble corner 10×). Tools: tools/outline/horn_options.py, hobby.py.")
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">' + "\n".join(T) + "</svg>"
     out = os.path.join(PROJECT, "fusion", "shots", NAME + ".svg")
     open(out, "w").write(svg)
