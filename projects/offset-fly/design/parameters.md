@@ -205,7 +205,7 @@ The one place this guitar's numbers live, apart from the outline's points, which
 | `sand_allow` | 0.3–0.4 | mm | no | D1-C7 | hand sanding removes this; leave no more |
 | `tol_wood` | ±0.025–0.13 | mm | no | D1-S4 | production router tolerance in wood |
 | `finish_t` | **open**: nitro 0.10; wipe-on poly 0.13; Tru-Oil 0.18 a face | mm | no | OPEN-03 | unmasked features only [E5 Proc. 12] |
-| **Flex test ranges** (E3 starting ranges, Josh's judgement to set: OPEN-22) | | | | | |
+| **Flex test ranges** (E3's starting ranges; Claude sets them, D-103) | | | | | |
 | `t_blank` flex | `flex_min` 42, `flex_max` 46 | mm | no | estimate (E3 flex list) | the range each feature must survive (`playbooks/fusion/working-loop.md`, flex test) |
 | `pocket_d` flex | `flex_min` 15.9, `flex_max` 20.5 | mm | no | estimate (E3 flex list) | covers both sides of OPEN-01 |
 | `pu_d_bridge`, `pu_d_neck` flex | `flex_min` 17, `flex_max` 21 | mm | no | estimate (E3 flex list) | E3 gives one `pu_d` range; applied to both |

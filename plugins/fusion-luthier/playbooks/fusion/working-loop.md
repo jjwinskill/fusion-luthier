@@ -86,11 +86,11 @@ Run the state check at the start of any Fusion work (P0), before every writing s
 
 Test as you go: push each parameter you expect to change across its range while the stage is fresh [E3·4]. Onshape teaches the same practice [E3·18].
 
-1. Read the flex list: the parameters in `<project>/design/parameters.md` that carry `flex_min` and `flex_max`. Josh sets the ranges [E3·4]. While OPEN-22 is open, put the ranges to Josh before the first flex test (P0's "raise now"), and use them only once he's confirmed or changed them. Skip a parameter that has no Fusion value yet.
-   Done when: you have the list for the parameters this stage uses, and OPEN-22 is settled.
+1. Read the flex list: the parameters in `<project>/design/parameters.md` that carry `flex_min` and `flex_max`. Claude sets the ranges, covering how far each value might plausibly move, and tells the owner only when a test finds a problem, unless the project's decisions give the ranges to the owner (offset-fly: D-103) [E3·4]. Skip a parameter that has no Fusion value yet.
+   Done when: you have the list for the parameters this stage uses.
 2. Record a baseline with the state check: health, body volumes, parameter values.
    Done when: the baseline is saved beside the snapshot as `<project>/fusion/state/flex_baseline.json`.
-3. For each parameter, one script per end: set it to `flex_min`, run `design.computeAll()`, record the unhealthy features (looking inside groups: `script-conventions.md`) and the volumes, then raise on purpose. The failed script rolls everything back exactly, parameter and volumes included [tested 2026-12-13, T9]. Then the same at `flex_max`.
+3. For each parameter, one script per end, `fusion/checks/flex_probe.py` with `PARAM` and `VALUE` set: set it to `flex_min`, run `design.computeAll()`, record the unhealthy features (looking inside groups: `script-conventions.md`) and the volumes, then raise on purpose. The failed script rolls everything back exactly, parameter and volumes included [tested 2026-12-13, T9]. Then the same at `flex_max`.
    Done when: each parameter has a min and a max result.
 4. Run the state check against the baseline: same volumes, same health, same parameters.
    Done when: the state matches the baseline.

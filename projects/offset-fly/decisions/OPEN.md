@@ -29,7 +29,6 @@ Values are named, not quoted: see `<project>/design/parameters.md`. Finding IDs 
 | OPEN-17 | Handover extras: contour map, station sheet | Before P18 |
 | OPEN-18 | Hollows tighter than the shop's ball | After the shop names its ball (P20) |
 | OPEN-19 | Build-stage questions | At each stage |
-| OPEN-22 | Flex ranges to test | Before the first flex test (after rebuild stage 1) |
 | OPEN-23 | Neck ferrule model | Before the shop package if the counterbores are machined; else at the neck fit |
 | OPEN-24 | Stud inserts before or after finishing | **Parked** (D-077); settle before the mock-up (P25) |
 
@@ -216,12 +215,6 @@ Raise each at its stage:
 - **String ground protection:** Koch's option puts a 220 kΩ resistor and a 1 nF capacitor (rated at least 500 V), in parallel, in the bridge ground, so a mains fault in an amp can't reach the player through the strings [Koch pp.64–65]. Standard wiring grounds the strings directly (E6). Josh's call at wiring (P25).
 - **Tools on hand:** iron, meter, drill press, calipers, sanders, work light [E6 Q7, E5 Q7].
 - **Sanding time in the plan:** about 1 hour of careful sanding after the CNC (PRS's figure), more after a flat-cutter finish [D1 Q1, C1 Q4].
-
-### OPEN-22. Flex ranges to test
-
-**Raise:** before the first flex test, which runs after the rebuild's first stage that adds features (`playbooks/fusion/working-loop.md`).
-
-E3 proposed starting ranges, its own judgement, for `t_blank`, `pocket_d`, `pu_d_bridge` and `pu_d_neck`, `cav_d`, `edge_r_top`, `edge_r_back`, and ±30% on the crease and scoop parameters [E3·4]. They're in `<project>/design/parameters.md` as `flex_min` and `flex_max`. The working loop's flex test waits for Josh's answer. Josh confirms or changes them: a wider range catches more fragile references but takes longer to run.
 
 ### OPEN-23. Neck ferrule model
 

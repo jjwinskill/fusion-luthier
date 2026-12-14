@@ -8,7 +8,7 @@
 
 ## Last thing done
 
-- 13 Dec, **S2–S3**: nine components and the root datums (`Back`, `Top of blank` at `t_blank`, `Centreline`), two healthy groups; not saved since M01. The flex test waits on OPEN-22.
+- 13 Dec, **S2–S3**: nine components and the root datums (`Back`, `Top of blank` at `t_blank`, `Centreline`), two healthy groups; flex test on `t_blank` passed; not saved since M01. Claude now sets test settings (D-103).
 - 13 Dec, **S1 parameters**: 86 loaded from `parameters.md` (`s01_parameters.py`), verified, saved as M01 (version 2, local `.f3d`). Check C-10: five bridge rows are still the Gotoh 510's.
 - 13 Dec, **P34 step 0 done** (log, 13 Dec): names (D-019); reference saved read-only by Josh; project "fusion-luthier" and design "offset-fly" created and saved through the MCP; tests T1–T6 and T8–T11 run and written into the playbooks (T7 skipped by choice; T12–T15 at P36); health checks look inside timeline groups; guard dry run passed; `_template.py` saved with its report path fixed.
 - 13 Dec: **wave 1 stock re-checked** (all in stock at StewMac except the chrome mini toggle, which Allparts has). **Selector settled (D-100):** keep the mini, with the relief and cavity routed so a Switchcraft short fits if the mini fails at the mock-up.
@@ -19,8 +19,8 @@
 ## Next three actions
 
 1. **Josh orders wave 1** (P35, "Order waves"; stock re-checked 13 Dec): at StewMac, the VS-100N bridge #3533 (D-093), the Modern P-90 pair (D-094; cover colour waits on OPEN-14) and two pots #0117; at Allparts, the chrome mini toggle EP-0080-010 (D-100, D-091). Measuring them clears the parts gate for the body.
-2. **OPEN-22, then the flex test** (`working-loop.md`): Josh confirms or changes the flex ranges; then flex `t_blank` across its range.
-3. **Rebuild, S4–S5** (P34): the layout sketches, then the blank; save `M02` after S5. Before S11: check C-10. Before the first flex test (after the first stage that adds features), Josh confirms the flex ranges (OPEN-22).
+2. **Rebuild, S4 layout sketches** (P34 step 4): `LAYOUT_centre_scale`, `LAYOUT_outline` (from `design/outline/design.json`), `LAYOUT_neck_joint`, `LAYOUT_pickups`, `LAYOUT_controls`, `LAYOUT_trem`, `LAYOUT_crease`, each fully constrained.
+3. **Rebuild, S5 the blank** (P34 step 5), flex `t_blank` again, then save `M02`. Before S11: check C-10.
 
 ## Coming up
 
@@ -50,7 +50,6 @@
 Full list with trade-offs: `<project>/decisions/OPEN.md`.
 - **Deferred or pinned:** OPEN-01 pocket depth versus pitch (until the rebuild); OPEN-04 flip and back cut (pinned: only when Josh raises it).
 - **Before the shop package:** neck CNC or all by hand (OPEN-02), masking list (OPEN-03), heel fit (OPEN-05 #9), cover material (OPEN-06), upper strap button (OPEN-07), jack type (OPEN-08), handover extras (OPEN-17).
-- **Before the first flex test:** flex ranges (OPEN-22).
 - **Later stages:** finish type, neck details, horn thickness and wood after strength tests (OPEN-09, OPEN-10), weight, float or deck.
 - **Later:** stud inserts before or after finishing (OPEN-24).
 

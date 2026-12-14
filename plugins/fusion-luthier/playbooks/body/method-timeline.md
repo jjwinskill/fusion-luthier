@@ -129,7 +129,7 @@ Draw the outline once, from the named points in `<project>/design/outline/design
 
 ## What each stage flexes
 
-P3 runs the flex test (`working-loop.md`) after each stage, on the parameters that carry `flex_min` and `flex_max` in `<project>/design/parameters.md` [E3·4]. E3's starting list is below. The ranges are E3's judgement and Josh hasn't confirmed them: raise OPEN-22 before the first flex test. A parameter with no Fusion value yet (`pocket_d`, the round-over radii) is flexed once it has one.
+P3 runs the flex test (`working-loop.md`) after each stage, on the parameters that carry `flex_min` and `flex_max` in `<project>/design/parameters.md` [E3·4]. E3's starting list is below. Claude sets the ranges from the design file (how far each value might plausibly move), unless the project's decisions give them to the owner; in offset-fly, D-103. A parameter with no Fusion value yet (`pocket_d`, the round-over radii) is flexed once it has one.
 
 | After stage | Flex these |
 |---|---|
