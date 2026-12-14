@@ -38,6 +38,8 @@ Bodies: "Carved body" (solid) and "Carve surface (Form)" (hidden surface). No us
 
 ## Still untested (needs a writing script, so it waits for Josh's go-ahead)
 
+*Answered 13 Dec by the first-session tests below: 1 by T1, 2 by T2, 3 by T3, 4 by T4, 5 by T6.*
+
 1. Is one `fusion_mcp_execute` run exactly one undo step? (Add two sketches, undo once, count.)
 2. Does a script that raises roll back everything it did, including a Form left in edit mode?
 3. Which calls does `readOnly` allow (camera changes, `saveAsImageFile`, `TemporaryBRepManager`, `computeAll`)?
@@ -100,7 +102,7 @@ In an unsaved scratch design created by script (`app.documents.add`), each scrip
 ## 13 Dec 2026: the first checkpoint, M01 (P31)
 
 - **Every save is a numbered version on Personal.** After S1, `computeAll()` and a clean health check, the MCP's `document` `save` made version 2, described "User Saved" (version 1 was the first save). This settles T5's open half: no Create version, but each save is a version you can go back to. `dataFile.latestVersionNumber` still read 1 straight afterwards while `versionNumber` and `versions` showed 2: trust `versions`.
-- **The MCP save can't take a description.** The API has `Document.save(description)` ("saves a version"), and `saveAs` worked from a script, so the next checkpoint tries `doc.save("M02 …")` in a script to put the `M<nn>` name into Fusion's history. Untested.
+- **The MCP save can't take a description.** The API has `Document.save(description)` ("saves a version"), and `saveAs` worked from a script, so the next checkpoint tries `doc.save("M02 …")` in a script to put the `M<nn>` name into Fusion's history. Untested here; it worked for M02 (13 Dec) and M03 (14 Dec).
 - **A Fusion archive export works from a read-only script:** `exportManager.createFusionArchiveExportOptions(path)` + `execute` wrote `offset-fly_M01_2026-12-13.f3d` (34 778 bytes, parameters only) into `<project>/fusion/state/versions/M01/`. `.f3d` files are git-ignored.
 
 

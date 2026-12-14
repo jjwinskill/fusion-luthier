@@ -5,6 +5,7 @@ Match what Josh says, or means, to a procedure. Then read that procedure's file 
 | Josh says (or means) | Do | File |
 |---|---|---|
 | "Where are we?", "what's next?", or the start of any session | **P0** | `playbooks/session.md` |
+| "Give me a tour", "walk me through where we are" | **P0** (a tour) | `playbooks/session.md` |
 | "Start a new guitar" | **P1** | `playbooks/new-project.md` |
 | "Set Fusion up", "connect Claude to Fusion" | **P2** | `playbooks/fusion/setup.md` |
 | "Build the body", "rebuild it in Fusion", "start the rebuild" | **P34** | `playbooks/body/method-timeline.md` |

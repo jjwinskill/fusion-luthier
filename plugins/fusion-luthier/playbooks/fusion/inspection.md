@@ -43,7 +43,7 @@ def z_hit(root, body, x_mm, y_mm, down=True):           # first hit on `body`, i
 
 Run it on a grid (every 20 mm) and at the named probe points in `playbooks/body/checks.md`. Write the grid to `<project>/fusion/state/thickness_<version>.csv`. The top heights alone (`down=True`) make the height grid used for contour images and review packs [A2-Q6c].
 
-**Weight and centre of mass.** `body.getPhysicalProperties(adsk.fusion.CalculationAccuracy.HighCalculationAccuracy)` gives `volume` in cm³ and `centerOfMass` in cm [A2·24][A3]. Weight in kg = volume × `rho_alder` (g/cm³) ÷ 1000. That avoids assigning materials by script [A2-Q6a]. The whole-guitar sum and the balance check are P15 (`playbooks/body/checks.md`).
+**Weight and centre of mass.** `body.getPhysicalProperties(adsk.fusion.CalculationAccuracy.VeryHighCalculationAccuracy)` gives `volume` in cm³ and `centerOfMass` in cm [A2·24][A3]. Weight in kg = volume × `rho_alder` (g/cm³) ÷ 1000. That avoids assigning materials by script [A2-Q6a]. The whole-guitar sum and the balance check are P15 (`playbooks/body/checks.md`).
 
 **Clearances.** `app.measureManager.measureMinimumDistance(a, b)` returns `MeasureResults` with `value` (cm), `positionOne` and `positionTwo` [A2·27][A3]. It accepts occurrences, bodies, faces, edges, construction geometry and sketch entities [A2·27]. Use it for wood between routes, bridge studs to the carve, and the cavity roof.
 
@@ -51,7 +51,7 @@ Run it on a grid (every 20 mm) and at the named probe points in `playbooks/body/
 
 **Surface quality.**
 - Section and Zebra analyses can be made by script (`design.analyses`; `SectionAnalyses.add`, `ZebraAnalyses.createInput` then `add`). They are display overlays with no numbers: add them, then take a screenshot [A2·28][A2·29][A2·31]. Adding one changes the design, so run it as a normal script, not read-only [judgement].
-- Curvature Map, Accessibility, Draft and Minimum Radius analyses are GUI-only (graphical user interface) as far as we found [A2·30]. Josh runs them from the Inspect menu (P4), and Claude reads the screenshot.
+- Curvature Map, Accessibility, Draft and Minimum Radius: the API offers them all (`design.analyses`, each with `createInput` and `add`), but only combs and Zebra have been tried by script [A3, 14 Dec; superseding A2·30's "GUI-only"]. Until a script is tested, Josh runs them from the Inspect menu (P4), and Claude reads the screenshot.
 - Judge form by the contour or Zebra pattern over the whole surface, never one cross-section: straight, evenly spaced lines mean a plane; loops mean a mound [E1-T21].
 
 **The Form cage.** Read `formFeature.tSplineBodies`: vertex count, positions, `smoothGeometry`, creased edges [A2·14] [tested 2026-12-12]. Use it to describe Josh's cage back to him in numbers.
@@ -73,11 +73,21 @@ Run it on a grid (every 20 mm) and at the named probe points in `playbooks/body/
   - side elevation from the bass side, orthographic (the crease and the waist);
   - a low raking three-quarter view, perspective, with light across the top;
   - the same raking view with Zebra on.
-- **Same size every time** (1600 × 1000 px), saved as `<project>/fusion/shots/<version>_<stage>_<view>.png`, for example `M04_s05-dome_plan.png` ("wip" before the first version).
+- **Same size every time** (1600 × 1000 px), saved as `<project>/fusion/shots/<date>_<stage>_<topic>_<view>.png`, for example `2026-12-14_S6_dome-start_plan.png`; the version goes in the caption and the log line ("M03 plus S6, not saved").
 - **Label every picture** in its file name and caption with the version, the stage and the base design ("horn C · M04 · after s05 dome"). Say what isn't modelled yet ("routes not cut, no round-over") [E1-C1][E1-T29].
 - **True scale only.** No vertical exaggeration. To show depth, use Zebra, a section or a colour height map [E1-C2][E1-T20].
 - Hide sketches, construction planes and hardware dummies before plan shots [judgement, from A2-Q7].
 - When Josh is on his phone, send the fixed-view images themselves (`docs/working-with-josh.md`, rule 8).
+
+## Drawn sheets
+
+Some pictures are drawn from our own numbers rather than taken in Fusion: plain Python writes an SVG, and macOS `qlmanage -t -s <width>` turns it into a PNG. The system Python has no PIL or numpy, so the tools use neither [tested 2026-12-13].
+- **Make the canvas square.** `qlmanage` makes a square thumbnail and crops anything else [tested 2026-12-13].
+- **True scale,** with a 100 mm bar, a title line naming the version, the outline decision and the date, and plain words in the labels (rule 11).
+- **The sheets so far**, each a pattern to copy:
+  - problem spots: `tools/outline_fit/corner_sheet.py` circles and numbers each spot on the plan, zooms in on it, and says what it means for the cut (rule 9);
+  - shape options: `tools/outline/horn_options.py` draws each option over today's, then the finalists on the whole body (rule 12);
+  - heights: `tools/dome/contour_sheet.py` draws `top_grid.json` (`fusion/checks/top_grid.py`) as a contour map, light to dark in one hue, with the cage points' heights and the edge height all the way round against draft 11's.
 
 ## P16. Show me, compare with the Fly, get fresh eyes
 

@@ -36,16 +36,17 @@ Run it with Josh at the first save of the rebuild design (P34 step 0, `playbooks
 1. Get Josh's say-so. Save only when he says so [A0-07]. When you ask, say that his yes also covers the version's snapshot exports (step 5) [judgement].
    Done when: Josh has said yes in this session.
 2. Run `design.computeAll()` [A3], then the health check: zero errors and zero warnings. Don't make a version of a broken model [E3·3 p. 23].
-   Done when: the state check shows a clean timeline.
+   Also compare a fresh state report with `<project>/fusion/state/last.json`: the same timeline, parameters and body volumes. A difference nobody logged is a hand edit, so account for it before saving [judgement; done before M03, 14 Dec].
+   Done when: the state check shows a clean timeline, and matches `last.json` or every difference is explained.
 3. Save. The first save of a new design names and places it: a script calls `Document.saveAs(fusion_doc, <the fusion_project root folder>, <description>, "")`. Later saves: a script calls `doc.save("<description>")`, which puts the description into Fusion's version history; check `app.isOffLine` first. `fusion/scripts/save_version.py` does steps 2–3 and step 5's archive in one run: set its `DESCRIPTION` [tested 2026-12-13, M02]. Both work from an MCP script [tested 2026-12-13, A3]. The MCP's own `document` `save` also works but labels the version "User Saved". Either way, only on Josh's say-so.
-   Done when: the state check shows `isSaved` true and `isModified` false.
+   Done when: the state check shows `isSaved` true and `isModified` false. Read the new number from `dataFile.versionNumber` or `versions`: `latestVersionNumber` lagged one behind straight after a save [tested 2026-12-13, A3].
 4. Name the checkpoint. Personal has no Create version, but every save is a numbered version [tested 2026-12-13], so the save is the checkpoint. Its description, `M<nn> <stage>: <one line>` (D-019), goes in the log and the snapshot folder, for example `M04 Dome shaped: Zebra clean, bridge 40.2 mm` [E3·6]. Save from a script with `doc.save("M<nn> …")` so the `M<nn>` name shows in Fusion's history too [tested 2026-12-13].
    Done when: Josh confirms the version exists, or T5 says saves are the checkpoint.
 5. Write the snapshot to `<project>/fusion/state/versions/M<nn>/` [E3·23]:
-   - the state report as JSON (JavaScript Object Notation);
-   - the thickness grid (`inspection.md`);
-   - copies of the fixed-view images from `<project>/fusion/shots/`;
-   - a Fusion archive, `M<nn>.f3d` (Exports, below);
+   - the state report as JSON (JavaScript Object Notation): `last.json` taken after the save, copied as `<fusion_doc>_M<nn>_<date>_state.json`;
+   - once there's a top to measure, its heights (`fusion/checks/top_grid.py`'s `top_grid.json`; `inspection.md`);
+   - copies of the fixed-view images from `<project>/fusion/shots/` (`fusion/checks/shots.py`), or the stage's own picture (the comb at S5);
+   - a Fusion archive, `<fusion_doc>_M<nn>_<date>.f3d`, which `save_version.py` writes (Exports, below);
    - for cut-ready versions only, the STEP (Standard for the Exchange of Product model data) and DXF (drawing exchange format) set (P18).
    This is our own comparison and backup, independent of Fusion's version tools and of the licence change on 28 Jan 2027 [E3·23][A1·31].
    Done when: the folder holds every item on the list.
@@ -84,7 +85,7 @@ Acronyms here: STEP (Standard for the Exchange of Product model data), STL (ster
 - Every export writes a file on the Mac, and needs Josh's say-so. His yes to a version covers its snapshot. Nothing goes to the shop without his go-ahead (P18) [A0-07] [judgement].
 - Export only from a saved, clean version, and put the design name, version and date in every file name, for example `offset-fly_M23_2026-12-20_TOP_neck_pocket.dxf`. After any design change, re-export the whole set and move superseded files to an `old/` folder. The first outline files once went out stale [E1-M9][E1-T09].
 - Use absolute paths. Snapshot files go to `<project>/fusion/state/versions/M<nn>/`; shop files to `<project>/shop/outbox/<date>/` (P18).
-- Exports can run past Claude Code's 5-minute wait while Fusion keeps working. Don't rerun: check that the file exists and has stopped growing [A1·10][A1·17].
+- Exports can run past the MCP call's limit (about 60 s [tested 2026-12-13, T4]) while Fusion keeps working. Don't rerun: check that the file exists and has stopped growing [A1·10][A1·17].
 
 ```python
 em = design.exportManager

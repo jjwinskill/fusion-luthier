@@ -71,7 +71,7 @@ Claude scripts the set-up: `fusion/scripts/s06_dome.py` does steps 1–3 in one 
    - P8, if horn rows moved;
    - P15, weight;
    - the controls rows (seat tilt and wood over the cavity), since the dome sets them [E1-T08];
-   - Minimum Radius at `r_ball`, which Josh runs (GUI-only; below).
+   - Minimum Radius at `r_ball`, which Josh runs (below) until a script for it is tested (the API offers it, A3).
 
    Done when: each named check has a result.
 8. **If Finish Form fails:** run Repair Body (it turns T-points into stars, or autorepairs), then Make Uniform, then look again. If errors stay, rebuild the cage rather than add points [B1-Ma3].
@@ -149,7 +149,7 @@ A rolled edge that wraps under the body splits at its widest line: the top half 
 
 Professionals finish carved tops with big ball-nose cutters: PRS (Paul Reed Smith) uses 38.1 mm, Ron Thorn 25.4 mm; hobby shops use 12.7 mm [D1·2, D1·5, D1-S1]. A ball can't finish a hollow tighter than its own radius; it leaves its radius there [B1-N4, D2-D1]. `r_ball` comes from the shop's ball; until the shop answers, check every likely size.
 
-1. **Ask Josh to run** Inspect > Minimum Radius Analysis at 6.35, 12.7 and 19.05 mm, and at `r_ball` (GUI-only, graphical user interface) [B2·21, D1-S1].
+1. **Ask Josh to run** Inspect > Minimum Radius Analysis at 6.35, 12.7 and 19.05 mm, and at `r_ball` [B2·21, D1-S1]. The API offers `minimumRadiusAnalyses`; once a script is tested, Claude runs it instead (A3).
    Done when: a screenshot for each size.
 2. **List every concave blend flagged:** the scoop, the crease fade, the dome into the hardware flats, the shelves beside the neck pocket, and any belly or forearm blend [D1-S1].
    Done when: the list is in the check report, with each blend's radius.

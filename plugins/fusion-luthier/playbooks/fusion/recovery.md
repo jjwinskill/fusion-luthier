@@ -66,7 +66,7 @@ Acronyms here: MCP (Model Context Protocol), API (application programming interf
 **Reads:** `setup.md`; `research/A0-fusion-mcp-tools-list.md`; `research/A3-live-checks.md`.
 
 1. Check in this order:
-   1. Fusion is running, with the design open in the Design workspace, not the Home tab [A1·3] [tested 2026-12-12].
+   1. Fusion is running, with the design open in the Design workspace, not the Home tab [A1·3] [tested 2026-12-12]. If it stopped answering in the middle of a script, look for a macOS pop-up first: one held a script for 21½ minutes, which finished once Josh answered it [tested 2026-12-13, A3].
    2. Preferences > General > API: the box is ticked and Applied, and the port is 27182, matching `.mcp.json` [A1·14][A1·15]. If the box or port field is missing, update Fusion [A1·3] [A1-S1].
    3. `/mcp` or `claude mcp list` shows `fusion` connected [A1·10].
    4. The session started after Fusion. If not, restart Claude Code in the repository folder [A1·10][A1·18].

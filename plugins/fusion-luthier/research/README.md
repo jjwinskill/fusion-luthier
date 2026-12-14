@@ -36,7 +36,7 @@ The evidence behind the playbooks. Playbooks cite it; read a research file only 
 
 **Briefs:** `C-round-brief-common.md`, `D-round-brief-common.md` and `E-round-brief-common.md` hold the rules each round worked to, including how sources are weighted.
 
-**Next free ID** for a new research note (P32): **F1**. Name it `F1-<slug>.md`, with findings `F1-1`, `F1-2`…
+**Next free ID** for a new research note (P32): **F7**. Name it `F7-<slug>.md`, with findings `F7-1`, `F7-2`…
 
 ## Finding IDs and tags
 
@@ -60,9 +60,10 @@ One row per finding that a later round, a decision or our own testing replaced. 
 | Old finding | It said | What holds now | Source of the change |
 |---|---|---|---|
 | A1-D4 | One parametric script file plus a loader, rerun on every change | Staged `sNN_` scripts; a full rerun would wipe Josh's Form work | v1 mcp §4; E2 |
-| A1-D8 | One script is one undo step | Untested: run the first-session test before relying on it | v1 mcp §12 |
+| A1-D8 | One script is one undo step | One script is one undo step [tested 2026-12-13, T1] | v1 mcp §12; A3 13 Dec |
 | A1-R1 | The recommended loop includes autosave | Save only when Josh says so | A0 server guidance; D-008 |
-| A3-6 | Items 1–5 untested (v1 marked rollback "tested") | "Seen once: a failed script rolled back. Full rollback, including a Form left in edit mode, is untested." Add the script timeout to the first-session tests | E2 §3.4 F8–F9 |
+| A3-6 | Items 1–5 untested (v1 marked rollback "tested") | All five answered on 13 Dec: one undo step (T1); full rollback, a Form in edit mode included (T2); `readOnly` allows camera changes and `saveAsImageFile` (T3); the call gives up at about 60 s (T4); DXF splines are true SPLINE entities (T6) (A3) | E2 §3.4 F8–F9; A3 13 Dec |
+| A2 [A2·30], analyses | Curvature Map, Draft, Minimum Radius and Accessibility are GUI-only | The API offers all of them through `design.analyses` (`createInput`, `add`); only combs and Zebra tried so far | A3, 14 Dec |
 | B1-D6 | Cut the back first, flip on dowels | Strater's choice only; side order and fixture are the shop's call | D1-S3, D2; OPEN-04 |
 | B1-St3 | Find the pocket depth by trial with the neck | The string-height stack-up sets `pocket_d` | C2-H4; OPEN-01 |
 | B1-St5 | Neck-plate holes from a plate model | NiteFly arc screws in recessed ferrules, no plate | D-034, D-067 |
@@ -101,8 +102,8 @@ One row per finding that a later round, a decision or our own testing replaced. 
 - **P34 step 0 (13 Dec):** it said only Josh could name, place and save a document, and that he would open and close the scratch design. The MCP did all of it by script (A3); his say-so is still needed (D-008).
 - **First-session tests, 13 Dec (A3):** P3 step 8 said one script's undo count was untested (it's one step). P3 step 5 and the long-jobs rule said Claude Code waits 5 minutes (the call gives up at about 60 s). The flex test put values back with undo and offered "raise on purpose" only as a shortcut to try (rollback is now the method, T9). Inspection said picture and file-writing scripts couldn't be assumed read-only (they can; `computeAll` can't). Rollback with a Form in edit mode, the insert variant, moving fit points and DXF splines were untested (now tested: T2, T10, T8, T6).
 - **P31 steps 3–4 and "Go back" step 2 → tested 13 Dec (A3):** they said the first save had to be Josh's, by hand, because scripts can't save, and that he would click File > Create version. `Document.saveAs` from an MCP script saved the new design, and Personal has no Create version, so the save is the checkpoint. The guard's untested `doc.name` comparison became `doc.dataFile.name`.
-- **P34's fitted outline (D-044) → the exact copy (D-104, A3 14 Dec):** P34 step 4 fitted a spline through 43 named points with tuned handles; it rippled. Fusion now holds the drawing's own curve (`tools/outline/hobby.py`, `outline-nurbs.json`, a fixed spline) and P7 swaps it in place (`replaceGeometry`). `tools/outline_fit/` and `fusion-handles.json` are history.
-- **A3's S4 bends check → A3's S5 section (13 Dec):** S4 said the Fusion outline "bends exactly where the drawing does (8 places)", from `tools/outline_fit/bends.py`'s ±6 mm resample, and fixed a wiggle by turning `fit_22` 4°. Fusion's exact curvature showed 18 bends (the drawing has 10 on a finer count) and that the turn forced an S-bend. Judge bends with `fusion/checks/edge_radii.py`, spot by spot against the drawing; tune with `tools/outline_fit/ring_tune.py`.
+- **P34's fitted outline (D-044) → the exact copy (D-104, A3 14 Dec):** P34 step 4 fitted a spline through 43 named points with tuned handles; it rippled. Fusion now holds the drawing's own curve (`tools/outline/hobby.py`, `outline-nurbs.json`, a fixed spline) and P7 swaps it in place (`replaceGeometry`). `fusion-handles.json` and the tuners in `tools/outline_fit/` (`ring_tune.py`, `corner_tune.py`, `bends.py`) are history; `drawing_ref.py` and `corner_sheet.py` are still used.
+- **A3's S4 bends check → A3's S5 section (13 Dec):** S4 said the Fusion outline "bends exactly where the drawing does (8 places)", from `tools/outline_fit/bends.py`'s ±6 mm resample, and fixed a wiggle by turning `fit_22` 4°. Fusion's exact curvature showed 18 bends (the drawing has 10 on a finer count) and that the turn forced an S-bend. Judge bends with `fusion/checks/edge_radii.py`, spot by spot against the drawing. (Tuning with `tools/outline_fit/ring_tune.py` was itself retired the next day by D-104.)
 - **E6 §3.6 (the mock-up's fail cases) → F5:** E6 had the causes swapped. Strings too high means the pocket is too deep, so shim it; the playbook follows F5 [Erlewine-PG]. The full lists of steps superseded by the book passes are in F5 §5 and F6 §5.
 
 | Old | It said | What holds now | Source of the change |
@@ -110,7 +111,7 @@ One row per finding that a later round, a decision or our own testing replaced. 
 | B2-R8 (iv) | An arc-floored pocket needs 3D machining | Flat pocket floor, pitch on the heel | D-033 |
 | C2-X1 (iv) | Pocket range 14.8–15.9 mm | Moot: the stack-up governs | C2-H4 |
 | C2 §2.6 | `finish_t` 0.15 mm nitro, 0.3 mm poly (judgement) | Manufacturer figures: nitro 0.10, wipe-on poly 0.13, Tru-Oil 0.18 mm a face | E5 Procedure 12 |
-| A2 §Saving [A2·48–49]; v1 mcp §9 | "Each save is a version" (`doc.save(description)` saves a version) | Unconfirmed since Autodesk's mid-2026 change: a save may not make a version, and File > Create version may not exist on Personal. First-session test T5 settles it (`playbooks/fusion/save-export.md`) | E3 §2.6 [E3·6, E3·7] |
+| A2 §Saving [A2·48–49]; v1 mcp §9 | "Each save is a version" (`doc.save(description)` saves a version) | Each save is a numbered version on Personal, and `doc.save(description)` puts the description in Fusion's history [tested 2026-12-13, A3; M02 and M03 were saved this way] | E3 §2.6 [E3·6, E3·7]; A3 13 Dec |
 | A1, early | The server has three tools | Four tools, including `fusion_mcp_electronics_read`; `execute` also has `document`, `editImage`, `generatePowerpoint`, `previewImage` | A0 |
 | TODO, drafts | Horn strength by "carved-equivalent width" and the pinch index | Comparative FEA (finite element analysis); the index is a quick screen only | E1 M4; `tools/strength/` |
 | E1 §1 #1, T05; E2 (FEA note); log 13 Dec | Horn C's narrow part needs about 38 mm in alder (interpolated) | `horn_t_min`: alder 39, from direct runs | Log 13 Dec (late); `tools/strength/horn_results_og_revisited_2_hornC_38_40_32_28.json` |

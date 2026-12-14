@@ -116,7 +116,7 @@ The one place this guitar's numbers live, apart from the outline's points, which
 | `screw_across` | 38.1 | mm | yes | decision D-034 | rear pair spacing |
 | `screw_rear_from_end` | 9.5 | mm | yes | decision D-034 | rear pair from the pocket end |
 | `screw_front_bass_x` / `screw_front_treble_x` | −14.5 / 8.8 | mm | yes | decision D-034 | front pair on the arc |
-| `screw_inset` | 14 | mm | yes | decision D-034 | front pair, measured from the NiteFly arc toward the body along the strings (`design.json`); split out at S4 for `LAYOUT_neck_joint` |
+| `screw_inset` | 14 | mm | yes | decision D-034 | front pair: the shortest distance from each screw to the NiteFly arc (`design.json`), not a distance along the strings, which put the treble screw 10 mm off [A3, 13 Dec]; split out at S4 for `LAYOUT_neck_joint` |
 | `screw_edge_margin` | 10 | mm | no | decision D-034 | `design.json` |
 | `screw_pos` | rear ±19.05, −185.5; front bass −14.5, −232.36; front treble 8.8, −216.7 | mm | no | decision D-034 | `check.json`; 27.5–28.1 mm of wood under each |
 | `screw_front_bass_y` / `screw_front_treble_y` | −232.36 / −216.7 | mm | yes | decision D-034 | front pair's design y (`check.json`), split out at S4: Fusion's API won't tie a point to the projected arc by a tangent, so `LAYOUT_neck_joint` places them by value and reports their distance to the arc (≥ `screw_inset`) |

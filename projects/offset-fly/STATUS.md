@@ -1,6 +1,6 @@
 # Status
 
-**Updated:** 14 Dec 2026, the outline changed (D-107), S4–S5 rebuilt as an exact copy (D-104) and saved as M03; S6, the dome's Form, set up for Josh to sculpt. Rewrite this file at the end of every session (P0).
+**Updated:** 14 Dec 2026, the outline changed (D-107), S4–S5 rebuilt as an exact copy (D-104) and saved as M03; S6, the dome's Form, set up for Josh to sculpt; lessons written into the playbooks. Rewrite this file at the end of every session (P0).
 
 ## Stage
 
@@ -8,6 +8,7 @@
 
 ## Last thing done
 
+- 14 Dec, **lessons pass** (Josh: crystallize the learnings before next steps): the last two days' lessons written into the playbooks: presenting shape problems and options (rules 9 and 12), P7, P1, P31, rebuilding stages from scripts, drawn sheets, a tour procedure in P0; new check C-12 (treble horn at the strength bar).
 - 14 Dec, **S6 set up**: "Dome (Form)" in `Body`, 8 × 8 faces, starting heights from the design numbers (edge ring at draft 11's heights, a level spine just under 44 mm from the bridge to the pocket). Healthy, flex passes, and a trial Split crosses. Starting shape: crest 43.9 mm, 23% of the top within 1 mm of it (the Fly about 5%); the armpit edge 33.9 mm against draft 11's 27. Sheet `fusion/shots/2026-12-14_S6_dome_start.png`, views `2026-12-14_S6_dome-start_*.png`. **Not saved** (M03 = version 5).
 - 14 Dec, **the outline**: Josh's bass-horn tip "Quarter, eased wrist" (D-107), smooth lines with no wobbles (D-104), corners sized for cabinet-shop bits (D-106: outside at least 6.5 mm, inside 7). Fusion now holds the drawing's own curve exactly (test T16), and S4–S5 were rebuilt on it: 8 bends as drawn, tightest corner 6.5 mm, all healthy. Checks C-7 and C-11 closed. Saved as **M03** (Fusion version 5), tagged in git; state in `fusion/state/versions/M03/`. Pictures in `fusion/shots/` (2026-12-13 bass-horn sheets, 2026-12-14 comb).
 - 13 Dec, **S5 and M02**: the 44 mm body blank from the outline, probes and flex test pass. The comb picture showed the outline sharper than drawn (18 bends against the drawing's 10, a 1.5 mm corner); retuned to 14 bends, tightest 2.3 mm, 0.76 mm from the drawing. Four corners are still sharper than drawn: check C-11, before S9. Saved as **M02** (Fusion version 4), tagged in git; picture `fusion/shots/2026-12-13_S5_comb_M02.png`.
@@ -15,14 +16,13 @@
 - 13 Dec, **P34 step 0 done** (log, 13 Dec): names (D-019); reference saved read-only by Josh; project "fusion-luthier" and design "offset-fly" created and saved through the MCP; tests T1–T6 and T8–T11 run and written into the playbooks (T7 skipped by choice; T12–T15 at P36); health checks look inside timeline groups; guard dry run passed; `_template.py` saved with its report path fixed.
 - 13 Dec: **wave 1 stock re-checked** (all in stock at StewMac except the chrome mini toggle, which Allparts has). **Selector settled (D-100):** keep the mini, with the relief and cavity routed so a Switchcraft short fits if the mini fails at the mock-up.
 - 13 Dec, sourcing (D-080 to D-094): the policy (P35) and site catalogue; bridge Wilkinson/Gotoh VS-100N (D-093), pickups StewMac Modern P-90 pair (D-094), chrome hardware by default (D-091); finishes playbook (P36).
-- 13 Dec, grill rounds 1–2 (D-068 to D-079): the 2% scope rule, standing commit and push, the horn minimum (39 / 30 / 27 mm), the repo renamed fusion-luthier and published under MIT, the acceptance tests planned.
-- 13 Dec: acceptance test 1 passed [D-074]. The public git history was rewritten to remove library file names, and `scripts/privacy-check.sh` now blocks commits that stage private terms. The email to the shop is drafted in `private/` (never tracked).
+- 13 Dec, grill rounds 1–2 (D-068 to D-079): the 2% scope rule, standing commit and push, the horn minimum (39 / 30 / 27 mm), the repo published under MIT; acceptance test 1 passed [D-074]; `scripts/privacy-check.sh` blocks private terms. The email to the shop is drafted in `private/` (never tracked).
 
 ## Next three actions
 
-1. **Josh orders wave 1** (P35, "Order waves"; stock re-checked 13 Dec): at StewMac, the VS-100N bridge #3533 (D-093), the Modern P-90 pair (D-094; cover colour waits on OPEN-14) and two pots #0117; at Allparts, the chrome mini toggle EP-0080-010 (D-100, D-091). Measuring them clears the parts gate for the body.
-2. **Josh sculpts the dome** (P5, coached by P4): double-click "Dome (Form)" in the timeline. When he clicks Finish Form, run P5 steps 3–9 (health, the Split, seats, heights against the baseline). Then S7, the Split. Before S11: check C-10.
-3. **Wed 16 Dec, the shop:** confirm the bits they stock (question 8 in `playbooks/shop/questions.md`), against D-106 (outside corners 6.5 mm, inside 7 mm). The outline files to bring were regenerated on D-107.
+1. **Tour, when Josh is back at his computer** (P0, "A tour of where we are", `playbooks/session.md`). Stops in build order: the outline (D-107: `LAYOUT_outline`, the whole-body sheet `2026-12-13_bass-horn-options-3_body.png`); the layout sketches (pocket and floor, pickups, controls, trem studs, crease); the blank and checkpoints M01–M03; the dome's Form and its starting shape (`2026-12-14_S6_dome_start.png`, the Zebra view); then what's next and what's waiting on him (wave 1, Wednesday's shop, check C-12).
+2. **Josh sculpts the dome** (P5, coached by P4): double-click "Dome (Form)" in the timeline. When he clicks Finish Form, run P5 steps 3–9 (health, the Split, seats, heights against the baseline), with P8 extended to the treble horn (C-12). Then S7, the Split. Before S11: check C-10.
+3. **Josh's errands:** order wave 1 (P35, stock re-checked 13 Dec: at StewMac the VS-100N bridge #3533, the Modern P-90 pair, two pots #0117; at Allparts the chrome mini toggle EP-0080-010); and at the shop on Wed 16 Dec, ask which bits they stock (question 8 in `playbooks/shop/questions.md`), against D-106.
 
 ## Coming up
 

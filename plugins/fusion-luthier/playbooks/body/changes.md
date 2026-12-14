@@ -20,12 +20,15 @@ Before any change, restate it: what moves, which way, by how much, and measured 
 **Before the rebuild** (no Fusion spline yet): do steps 1–2, then the paper checks only: P8's strength tool on the editor outline, the floors and the controls placement from the editor's `check.json`. Skip steps 3–5.
 
 1. **Pin down the change:** which named point (`design.json`'s names), which way and how far. Show a plan view with the point labelled over the gold Fly photo trace, never the EGIL 3D model [D-031, E1-T10]. A calibrated Canvas of the photo in Fusion helps Josh judge [B1-St2].
-   Done when: Josh confirms point, direction and distance.
+   - If Josh describes a look rather than a move ("less knobby"), label the parts it could mean on the plan (A, B) and ask which; then ask what he's after there (on 13 Dec: "a mirror to the angles we have on the treble horn", D-105).
+   - If the change is a new shape rather than a set move, draw options (`docs/working-with-josh.md`, rule 12). For the bass-horn tip, `tools/outline/horn_options.py` drew each option over today's outline at true scale, checked it (no unintended bend, the corner minimums, the angle Josh named) and then drew the finalists on the whole body; copy its pattern for another part. Work in rounds, and keep each round's sheet in `fusion/shots/`, so the options already tried can be named [13 Dec, D-107].
+
+   Done when: Josh confirms point, direction and distance, or picks a drawn option.
 1a. **An outline move is a decision.** Record it through P33, superseding the current outline decision (D-107 on offset-fly), with Josh's words.
    Done when: the new D-number is in `<project>/decisions/DECISIONS.md`, and the old decision's line is in the log.
 2. **Change the source of truth first:** `design.json`, the master (D-104). Its `landmarks` and `extra` are the outline editor's points (17 on offset-fly); `on_outline` holds named spots on the edge (the crease starts at `fit_14`), which aren't used to draw the curve.
    - Make the change in `design.json`: in the outline editor in the sandbox run (`archive/README.md`; its `editor/README.md`), or by script for a change Josh picked from drawn options (`tools/outline/horn_options.py`, 14 Dec).
-   - Check it exactly with `tools/outline/hobby.py` (the editor's curve maths in plain Python): no bend the design doesn't mean, outside corners at least `outline_min_r_out`, inside curves at least `outline_min_r_in` (D-106). Snap the `on_outline` spots onto the new curve.
+   - Check it exactly with `tools/outline/hobby.py` (the editor's curve maths in plain Python): no bend the design doesn't mean, outside corners at least `outline_min_r_out`, inside curves at least `outline_min_r_in` (D-106). Snap the `on_outline` spots onto the new curve. If it finds a wobble beside a point, look at that point's direction before its tension: the 13 Dec wobble at `horn_bass_inner` came from its direction, and also needed the next point's tension at 1.0 or more [A3].
    - Run the editor's `rebuild.py --flat` on a copy of the design (the editor's carve block is stale, check C-3, so judge its outline checks flat). That writes `check.json`, `outline.dxf` and `body-profile.dxf` into the editor's `edits/`. Re-save `outline_lock` with the move.
    - Copy the results back to `<project>/design/outline/`, then write the curve for Fusion: `python3 tools/outline/hobby.py nurbs` (`outline-nurbs.json`). Don't copy the points into `<project>/design/parameters.md`: `design.json` is their one source.
 

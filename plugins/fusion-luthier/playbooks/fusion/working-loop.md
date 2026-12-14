@@ -60,7 +60,7 @@ Run the state check at the start of any Fusion work (P0), before every writing s
    Done when: Josh has said yes, or his request already named the change and its numbers.
 2. Run the state check (above). Take a screenshot if the change is visual [A1·17].
    Done when: the state is accounted for, and `activeCommand` returns `null` or `isDefaultCommand: true`, so no dialog is open [A0].
-3. Look up every API (application programming interface) call you haven't used in this design, with `apiDocumentation`, or `help()` and `dir()` in a read-only script. Testers warn against trusting remembered Fusion signatures [A1·16][A1·17]. Several calls were retired in 2025–26, among them `Sketch.saveAsDXF` and the fillet input's `addConstantRadiusEdgeSet` [A2·37][A2·45][A3].
+3. Look up every API (application programming interface) call you haven't used in this design, with `apiDocumentation`, or `help()` and `dir()` in a read-only script. Testers warn against trusting remembered Fusion signatures [A1·16][A1·17]. Several calls were retired in 2025–26, among them `Sketch.saveAsDXF`, `Sketch.project` (use `project2`) and the fillet input's `addConstantRadiusEdgeSet` [A2·37][A2·45][A3].
    Done when: each new call's signature has been read in this session.
 4. Write one stage as one script, `fusion/scripts/sNN_<stage>.py`, from the template in `script-conventions.md`. One stage is one logical step: "add the parameters", "cut the neck pocket", "sweep the crease tool". To change an existing stage, edit it in place ("Editing what's already there" in `script-conventions.md`). Never run a create script a second time [E3·3 pp. 17–19].
    Done when: the file exists, carries the template's guards, and every number in it is a parameter name or a string with units.
@@ -100,7 +100,7 @@ Test as you go: push each parameter you expect to change across its range while 
 
 ## P4. Coach Josh through a dialog
 
-**When:** "walk me through this", "what should I pull?"; any Edit Form; any GUI-only check (Curvature Map, Accessibility, Draft, Minimum Radius); anything Josh does by hand in Fusion.
+**When:** "walk me through this", "what should I pull?"; any Edit Form; any check Josh runs by hand (Curvature Map, Accessibility, Draft, Minimum Radius: the API offers them, untested so far, A3 14 Dec); anything Josh does by hand in Fusion.
 **Reads:** `inspection.md` (screenshots, the Form cage read); for the dome, `playbooks/body/dome-crease-edges.md`.
 
 1. Ask Josh to open the command and make his selection.

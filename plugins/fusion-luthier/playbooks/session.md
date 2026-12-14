@@ -57,6 +57,17 @@ Every session starts here, and every session ends with this file's last steps. P
 
 **Log:** P0 writes the log and STATUS only at the end of the session (steps 11–12). Starting a session logs nothing.
 
+### A tour of where we are
+
+**When:** "give me a tour", "walk me through where we are", usually at the start of a session at the computer, after work Josh followed from his phone.
+
+It's the longer form of step 6: a walk through the model in Fusion, in build order, so Josh sees each piece in place.
+1. **Plan the stops** from STATUS, the log since Josh last saw the model, and the timeline: one stop for each built stage or group of stages, then what's next and what's waiting on him.
+   Done when: the stops are listed, each with what to show and its picture.
+2. **At each stop,** say what it is on the guitar in one or two plain lines, show it (the item to click in Fusion's browser or timeline, or a fixed view or sheet), and say what's settled and what's still his to shape or decide. Only stops Josh asks about go deeper.
+   Done when: every stop is shown, and Josh has asked his questions.
+3. **End on the next step** (step 7).
+
 ---
 
 ## Reference

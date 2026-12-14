@@ -100,6 +100,18 @@ Each stage from S1 on is one script, `fusion/scripts/sNN_<stage>.py`, run throug
 
 **Log:** after each stage, one line in `<project>/decisions/log/YYYY-MM.md`: stage, script, timeline count, health, flex result. Update `<project>/STATUS.md` with the next stage. Ask Josh whether to save a version (P31).
 
+## Re-running stages after a method change
+
+When the method for a built stage changes (on 14 Dec, the fitted outline became an exact copy, D-104), rebuild the stage from the scripts rather than patch it by hand [tested 2026-12-14, A3]:
+1. **Only script-built work may go.** Everything from that stage to the end of the timeline must be stages the scripts made. `fusion/scripts/reset_from.py` refuses a Form, and anything else Josh made is never deleted [A1·17]. So once S6 exists, an outline change goes through P7 in place (`s04_outline_sync.py`), never a rebuild.
+   Done when: the timeline from the stage on holds only script-built groups and features.
+2. **Prove nothing is lost:** the design is saved with nothing unsaved, or a fresh state report matches the last version's snapshot in everything but `modified` (a rolled-back test leaves that flag set). Only then set `reset_from.py`'s `SAME_AS_SAVED`.
+   Done when: the comparison is printed, or the design is saved.
+3. **Delete from the stage on, with Josh's OK:** say in one line what will be deleted and rebuilt (as P29 step 10 asks before deleting features), then run `reset_from.py` with `FROM` set to the stage's group.
+   Done when: its report lists what it deleted, and the timeline ends before the stage.
+4. **Rerun the stage scripts in order,** each through P3 with its checks and the flex test, and compare the numbers with the previous run's reports in `<project>/fusion/state/`.
+   Done when: every rebuilt stage is healthy, and its numbers match or differ only where the method changed. Then ask Josh about a version (P31).
+
 ## The outline, as an exact copy of the drawing (stage S4)
 
 Fusion holds the drawing's own curve, exactly, never a spline fitted through points [D-104 on offset-fly, tested 2026-12-14]. The fitted copy (43 named points, 13 Dec) sat within 0.8 mm of the drawing but rippled: 18 bends against the drawing's 10, corners down to 1.5 mm (A3). The drawing is already smooth; copy it.
@@ -120,7 +132,7 @@ P3 runs the flex test (`working-loop.md`) after each stage, on the parameters th
 | After stage | Flex these |
 |---|---|
 | S3–S5 | `t_blank` |
-| S6–S7 | `t_blank` (the Split must still cross everywhere) |
+| S6–S7 | `t_blank` (the Split must still cross everywhere). The Form doesn't follow `t_blank`: report the crest against it, since below the crest's height the dome sits above the blank there and the top goes flat [tested 2026-12-14, A3] |
 | S8 | the crease and scoop parameters, about ±30% (`crease_tilt`, `scoop_r`, `crease_r`, fade radii) |
 | S9–S10 | `edge_r_back`, `edge_r_top` |
 | S11 | `pocket_d`, `pu_d_neck`, `pu_d_bridge` |
@@ -133,7 +145,7 @@ Flex by rollback: one script sets a value, recomputes, measures, then raises on 
 ## Never do (body)
 
 General scripting don'ts are in `script-conventions.md`. For the body:
-- Never re-run the outline's create script, or delete and redraw the outline spline. Move its points in place (P7). Fusion tags each side face with its sketch curve's ID, so a redrawn curve loses every downstream reference, the round-overs first [E3·3 pp.17–19].
+- Never re-run the outline's create script, or delete and redraw the outline spline. Swap the curve in place (P7, `s04_outline_sync.py`). The one exception is rebuilding script-built stages before the Form exists ("Re-running stages after a method change"). Fusion tags each side face with its sketch curve's ID, so a redrawn curve loses every downstream reference, the round-overs first [E3·3 pp.17–19].
 - Never build the blank from the visible outline alone. The profile is outline plus floor [E1-T11, D-034].
 - Never fit the Form to scan or height-map data, add cage points to chase a shape, or make a T-spline crease [B1-N1, B1-N2, E1-T38, D-039].
 - Never measure a route depth from the carve ("To object"). Cut down from the flat datum [B2-N1].

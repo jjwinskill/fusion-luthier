@@ -26,8 +26,8 @@ These are rules learned on this project, each with the reason it exists. They co
 
 8. **Pictures are true scale and labelled** with the design version and base outline. When Josh is on his phone, send fixed-view images. He judges shape by eye, so pair every number with a picture.
    *Why:* exaggerated renders, and an out-of-date 3D page [E1 T20, T29].
-9. **Show before you warn.** Before raising a risk Josh can judge by eye, show where the check measured and what it assumes.
-   *Why:* the treble-horn false alarm [E1 T05].
+9. **Show before you warn, and point at the spot.** Before raising a risk Josh can judge by eye, show where the check measured and what it assumes. For a problem in a shape, circle and number each spot on a true-scale plan, zoom in on it, and say what it means for the guitar there: what the cutter or the round-over does, and what he'd see or feel.
+   *Why:* the treble-horn false alarm [E1 T05]; and "I don't know which specific places are the problem areas … give me a drawing with circles on it … tell me the implications of those particular areas" (13 Dec, the outline's corners).
 10. **Get a fresh-eyes review before calling a shape fixed** (P16):
     1. Build a neutral pack labelled only A (ours) and B (the reference).
     2. Freeze the pack.
@@ -40,8 +40,8 @@ These are rules learned on this project, each with the reason it exists. They co
 
 ## Options and sources
 
-12. **Give honest options.** Say which ones were already tried and how they failed. Recommend the tool the trade uses, not the one easiest for Claude to drive.
-    *Why:* "were we not just trying 4?", and the code-first detour [E1 T34, T36].
+12. **Give honest options.** Say which ones were already tried and how they failed. Recommend the tool the trade uses, not the one easiest for Claude to drive. For a shape, draw each option over today's at true scale, already smooth and within the corner rules, with a plain name (Slim, Halfway). Once Josh narrows it down, show the finalists on the whole body before he picks: a part that looks right alone can look wrong next to its neighbours.
+    *Why:* "were we not just trying 4?", and the code-first detour [E1 T34, T36]; and the bass-horn tip, where Halfway looked "a little … circumsized with that big burly arm just below it" until the whole body was shown (13 Dec, D-107).
 13. **Weigh sources by who's speaking.** Professional practice leads; one hobby build is one data point.
     *Why:* the Strater over-weighting (13 Dec) [E1 X1].
 14. **Read what Josh provides, and don't comment on where the copies came from.** He owns the standard books, and their text is in `library/`.
@@ -56,3 +56,8 @@ These are rules learned on this project, each with the reason it exists. They co
 
 18. **Sub-agents stay inside their brief.** They propose additions; they don't build them.
     *Why:* an unrequested 6° pickup slant left no wood between the pickup and the bridge plate [E1 T07].
+
+## Fusion
+
+19. **Do it through the MCP where it can be done; ask Josh only for what it can't.** Saving, closing and exporting still wait for his say-so (D-008), and the dome is his to sculpt (D-007).
+    *Why:* "use MCP where you can, ping me only on the things you can't" (13 Dec, P34 step 0).

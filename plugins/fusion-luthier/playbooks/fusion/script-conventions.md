@@ -77,7 +77,8 @@ def run(_context: str):
 - **First-session test scripts** (`recovery.md`) are the one exception, and they use the opposite guard: `if app.activeDocument.isSaved: raise RuntimeError("tests run only in an unsaved scratch design")`. So a test can never write into the reference or `fusion_doc`.
 - A timeline group can't contain another group [A2·11]. Name each group for its stage, one component's features together [E3·3 p. 6]. A group needs at least two features; a one-feature stage carries the stage's name on the feature instead [tested 2026-12-13, A3].
 - `rollTo` on a feature inside a collapsed group fails ("Associated feature is invalid"); roll to the group [tested 2026-12-13, A3].
-- **Analyses by script** (`design.analyses.curvatureCombAnalyses` and the rest): `createInput` takes a Python list of root-context entities, not an `ObjectCollection`. Comb `density` is 2–100. Add the analysis, take the picture, then raise, so the model keeps nothing (`fusion/checks/comb_shot.py`) [tested 2026-12-13, A3].
+- A feature inside a collapsed group raises on `.index`; read its group's children instead. `TimelineGroup.deleteMe(True)` deletes a group with everything in it (`reset_from.py`) [tested 2026-12-13 and 14, A3].
+- **Analyses by script:** `design.analyses` offers Zebra, Curvature Comb, Curvature Map, Draft, Minimum Radius, Section, Accessibility and Isocurve, each through `createInput` and `add`. `createInput` takes a Python list, not an `ObjectCollection`, of root-context entities: a body or edge inside a component goes in as its proxy (`createForAssemblyContext(occurrence)`), or `add` fails with "object is not in the assembly context of this component". Comb `density` is 2–100. For Zebra set `isHighQuality = True` (the fast display steps the stripes, which reads as a flaw that isn't there); `isVertical` turns the stripes 90°. Frame the camera on the body before adding a comb, or the fit takes in the comb's teeth. Add the analysis, take the picture, then raise, so the model keeps nothing (`fusion/checks/comb_shot.py`, `shots.py`). Only combs and Zebra have been tried; the others may retire some "GUI-only" checks once tested [tested 2026-12-13 and 14, A3].
 - **An exact curve:** `sketchFixedSplines.addByNurbsCurve(NurbsCurve3D.createNonRational(points, degree, knots, False))` holds a drawn curve exactly (a closed cubic with tripled knots makes one profile), and `SketchFixedSpline.replaceGeometry(curve)` swaps it in place, keeping the extrude and a round-over on its edge healthy [tested 2026-12-14, T16].
 - **Areas and volumes for comparisons:** pass `CalculationAccuracy.VeryHighCalculationAccuracy` to `areaProperties` / `getPhysicalProperties`. The default read the exact outline's area 0.8 cm² low (876.29 against 877.09) [tested 2026-12-14].
 - **A rolled-back script still sets `isModified`.** To show the model equals the last version, compare a state report with that version's snapshot (they differed only in `modified` on 14 Dec).
@@ -118,6 +119,9 @@ Never reference fillet or chamfer edges or faces, faces or edges of the carved t
 - **Fix a scripted spline's points** once placed, or it isn't fully constrained [B2-D4b][E3·3 p. 63].
 - **Prefer equal dimensions to many Equal, Symmetry or Tangent constraints;** those slow a sketch badly [E3·3 pp. 64–66]. Split one big sketch into purpose-made ones [E3·1].
 - **Big sketches:** set `sketch.isComputeDeferred = True` while adding many curves, then back to `False` (one test: 25 s down to 2 s). Projections come back empty while deferred [A2·50].
+- **Projecting:** `Sketch.project` is retired; use `sketch.project2([entities], isLinked=True)`, which returns a list. Projecting a fit point gives a linked reference point [tested 2026-12-13, A3].
+- **Angle dimensions can settle on the mirror-image solution,** even from the right starting geometry: read back each line's direction after solving, and tie one line to another by their corner angle where you can [tested 2026-12-13, A3].
+- **Don't put a radial dimension's label at the arc's centre:** it raises "Some input argument is invalid" [tested 2026-12-13, A3].
 
 ## Units
 
@@ -135,6 +139,7 @@ Never reference fillet or chamfer edges or faces, faces or edges of the carved t
 - **Names:** lowercase letters, digits and underscores, starting with a letter (`t_blank`, `pocket_d`). Avoid unit names such as `mm` or `in` [A2·5][A2·7]. Use the names in `<project>/design/parameters.md` exactly.
 - **Comment** each with its source and status, for example `src: Gotoh FE1 drawing; status: drawing` (`UserParameters.add` takes a comment) [A2·3] [judgement, from E3·1].
 - **Derive secondaries from primaries** by expression. No literals in a feature with design meaning, no mixed literals and parameters, no circular references [E3·1]. Function arguments are separated by `;` [B3·11].
+- **Fusion re-spaces expressions** (`2 ^ (1 / 12)` is stored as `2 ^ ( 1 / 12 )`): compare expressions with the whitespace removed. `^` works for powers [tested 2026-12-13, A3].
 - **After a batch of edits,** run `design.computeAll()` before measuring [A2-Q4b][A3].
 - **To undo a change,** undo. Typing the old value back may not restore the same model [E3·4].
 - Fusion can't flag unused parameters [E3·4]. Configurations can't be authored on Personal, so variants are parameter sets kept as files [E3·5].
@@ -157,7 +162,7 @@ Never reference fillet or chamfer edges or faces, faces or edges of the carved t
 - **Edit sketch geometry in place.** Fusion tags each side face with the ID of the sketch curve that made it. Delete a curve and draw a new one, and every downstream reference to that face is lost, even if it looks identical. Move or re-dimension the existing curve [E3·3 pp. 15–19].
 - **Never run a create script twice** on a design that already has its stage (`fusion/README.md` explains `s01_outline.py`) [E3·3 pp. 17–19] [A2-Q3c].
 - **Moving a fitted spline's points by script:** `spline.fitPoints.item(i).move(adsk.core.Vector3D.create(dx, dy, 0))` (cm) moves the point in place; the extrude and the fillets on it stay healthy [tested 2026-12-13, T8].
-- **Take features out with Remove or suppression,** not `deleteMe()`. Remove is a timeline entry; deleting caused timeline errors in one forum case [E3·28] [A2-Q8h].
+- **Take features out with Remove or suppression,** not `deleteMe()`. Remove is a timeline entry; deleting caused timeline errors in one forum case [E3·28] [A2-Q8h]. The one exception is rebuilding whole script-built stages from the end of the timeline, with Josh's OK and a proof that nothing unsaved is lost (`playbooks/body/method-timeline.md`, "Re-running stages after a method change"; `reset_from.py`).
 
 ## Form (T-spline) scripts
 
@@ -170,7 +175,6 @@ Never reference fillet or chamfer edges or faces, faces or edges of the carved t
 - Dense cages fitted to data copy every flaw, and inverse-smoothing a cage from target heights rippled along the waist. Keep cages coarse; Josh shapes them [E1-T38].
 - Once the round-over exists, inserting edges or creases into the Form can rename the top's edges and break the fillet. Warn Josh before any insert, and expect P29 on the round-over [judgement, from E3·3].
 
-- **Analyses by script:** `design.analyses` offers Zebra, Curvature Map, Draft, Minimum Radius, Section, Accessibility, Isocurve and Curvature Comb, each through `createInput` and `add`. An analysis takes the body in its assembly context (`body.createForAssemblyContext(occurrence)`), or `add` fails with "object is not in the assembly context of this component". For Zebra, set `isHighQuality = True`: the fast display steps the stripes, which reads as a flaw that isn't there; `isVertical` turns them 90°. Only Zebra and combs have been tried; the others may retire some "GUI-only" checks once tested [tested 2026-12-14, A3].
 - **Rays:** `findBRepUsingRay(origin, direction, BRepFaceEntityType, -1.0, False, hitPoints)` fills `hitPoints` (an `ObjectCollection`) in the same order as the faces it returns; filter on `face.body.name`. About 230 rays a second [tested 2026-12-14].
 
 ## Things that bite
@@ -181,6 +185,6 @@ Acronyms here: STEP (Standard for the Exchange of Product model data), JSON (Jav
 - **Boundary Fill:** creating its input opens a transaction. Call `add` or `cancel()`; leaving it open can crash Fusion [A2·35].
 - **Loft:** `isSolid` defaults to True; set False for a surface. Sections with different vertex counts twist [A2·36] [A2-Q8b].
 - **Offset and thicken:** past the smallest concave radius the result self-intersects and fails [A2-Q8e].
-- **Fillets:** use `edgeSetInputs`. The old add methods are retired; they still work on Fusion 2707, but retired calls can vanish in any release [A2·37][A3]. Fillets go late, one per radius [B1·7]. If corners fail, try `isRollingBallCorner = False` (setback) [A2·37] [A2-Q8g].
-- **Long jobs:** the MCP call gives up at about 60 s, while Fusion runs the script to the end; a 45 s script returns normally [tested 2026-12-13, T4]. Keep each call under about 45 s and split longer work (STEP export, interference checks, big builds) into stages. After a timeout, don't rerun; check with a read-only script [A1·17][A1·18].
+- **Fillets:** to change a built fillet's radius, `ConstantRadiusFilletEdgeSet.cast(fillet.edgeSets.item(0)).radius.expression` [tested 2026-12-13, A3]. To make one, use `edgeSetInputs`. The old add methods are retired; they still work on Fusion 2707, but retired calls can vanish in any release [A2·37][A3]. Fillets go late, one per radius [B1·7]. If corners fail, try `isRollingBallCorner = False` (setback) [A2·37] [A2-Q8g].
+- **Long jobs:** the MCP call gives up at about 60 s, while Fusion runs the script to the end; a 45 s script returns normally [tested 2026-12-13, T4]. If Fusion stops answering in the middle of a script, look for a macOS pop-up before anything else: one held S1 for 21½ minutes, and the script finished once Josh answered it [tested 2026-12-13, A3]. Keep each call under about 45 s and split longer work (STEP export, interference checks, big builds) into stages. After a timeout, don't rerun; check with a read-only script [A1·17][A1·18].
 - **"Success" with a failure inside:** read the inner JSON, not just the transport status [A1·16].
