@@ -61,6 +61,7 @@ IDs are grouped by topic, with gaps left for additions.
 | D-041 | 2026-12-12 | The treble horn falls gradually and continuously from the body along the horn, with no stepped transition. | "it's too sharp a transition" | — |
 | D-042 | 2026-12-12 | The back stays flat under the control cavity and the spring cavity, so both covers are flat. | TODO 12 Dec | — |
 | D-043 | 2026-10-26 | Weight target: 6.5 lb (2.95 kg) at 0.45 g/cm³ for the whole guitar, body plus neck and hardware. | Run brief: "raised from 6 at the person's choice"; whole-guitar reading [C3-W] (see OPEN-11) | 6 lb |
+| D-044 | 2026-12-13 | The Fusion outline may differ from the editor's drawing (`body-profile.dxf`) by up to `outline_tol`. Accepted fit: 43 named points (the 17 from the editor, the floor apex, and `fit_1`–`fit_25` added on the drawing), 0.82 mm worst, 0.13 mm average. | "Accept 0.8 mm" (13 Dec), after seeing the overlay | E1's proposed 0.5 mm |
 
 ## Hardware and electronics
 

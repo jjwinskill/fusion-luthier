@@ -117,13 +117,13 @@ Draw the outline once, from the named points in `<project>/design/outline/design
 3. **Sketch one closed fit-point spline through those points only.** Set each point's tangent from its `dir`. A point with a `dir_in` as well is a corner, and gets two tangents [E1-M1]. Then fix the points, so the sketch reads as fully constrained [E3·3 p.63].
    Done when: one closed spline with 18 fit points.
 4. **Compare it with `<project>/design/outline/body-profile.dxf`** (outline plus floor, as the editor drew it).
-   - Accept the spline if its largest deviation is within `outline_tol` (Josh's call; E1 proposed 0.5 mm) [E1-M1].
+   - Accept the spline if its largest deviation is within `outline_tol` (the owner's call; E1 proposed 0.5 mm; offset-fly accepted 0.85, D-044) [E1-M1]. Tune each tangent handle's length too: Fusion's defaults are long, and length matters as much as direction (`tools/outline_fit/`, A3 13 Dec).
    - If it misses, add one fit point at the worst spot, add it to `design.json`'s `extra` with a name, and repeat.
    - Small differences are expected. The editor draws each span as a cubic Bézier with Hobby's handles (`template/guitarshape/core.py` in the sandbox run). Fusion's fit-point spline is degree 5 [E3·17].
 
    Done when: the largest deviation is printed and is within `outline_tol`.
-5. **Show curvature combs.** No comb may flip sign, except at the horn tips and other intended corners [E1-M1, E1-M14].
-   Done when: a comb screenshot is saved, labelled with the version.
+5. **Show curvature combs.** No comb may flip sign, except at the horn tips and other intended corners [E1-M1, E1-M14]. Combs need solid edges, so at S4 count the bends numerically with `tools/outline_fit/bends.py` against the drawing's count, and take the comb screenshot on the blank's edge at S5 [tested 2026-12-13, A3].
+   Done when: the bend count matches the drawing's (S4), and a comb screenshot of the blank's top edge is saved, labelled with the version (S5).
 6. **Map the points to their names:** write fit-point index → name in the stage script's header, so "move `shoulder_bass` 3 mm out" means one point (P7) [E1-M1].
    Done when: the map is in the script, and its names match `design.json`.
 

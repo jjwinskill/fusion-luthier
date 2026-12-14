@@ -55,7 +55,7 @@ The one place this guitar's numbers live, apart from the outline's points, which
 | `wood_hard_maple` | SG 0.63, MOE 12.6, MOR 109 | —, GPa, MPa | no | estimate | same source; for OPEN-10 |
 | **Outline** | | | | | |
 | outline points | `<project>/design/outline/design.json` (`landmarks` and `extra`) | mm | no | decision D-030 | the one source for the named points (x, y, tangent direction, tension) until OPEN-13 settles it; P7 changes them. Not copied here |
-| `outline_tol` | 0.5 (proposed) | mm | no | E1-M1 | largest deviation allowed when the Fusion spline is fitted to the outline; Josh's call |
+| `outline_tol` | 0.85 | mm | no | decision D-044 | largest deviation allowed when the Fusion spline is fitted to the outline; the 13 Dec fit is 0.82 worst, 0.13 average |
 | **Horn strength** | | | | | |
 | `horn_bass_pinch` | 36.7 wide, 89.2 long, index 3.89 | mm | no | decision D-030 | `check.json`; the index is a quick screen only [E1 M4] |
 | `horn_treble_pinch` | 24.0 wide, 39.4 long, index 3.82 | mm | no | decision D-030 | `check.json`; the stub tip only, not a weakness (log 12 Dec) |

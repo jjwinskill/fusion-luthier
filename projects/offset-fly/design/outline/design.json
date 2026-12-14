@@ -83,6 +83,14 @@
  },
  "extra": [
   {
+   "x": -89.88,
+   "y": -254.64,
+   "dir": -118.3,
+   "tension": 1.0,
+   "after": "horn_bass_inner",
+   "name": "fit_2"
+  },
+  {
    "x": -91.31,
    "y": -265.78,
    "dir": -76.9,
@@ -91,12 +99,36 @@
    "name": "detail_1"
   },
   {
+   "x": -93.25,
+   "y": -330.15,
+   "dir": -177.8,
+   "tension": 1.0,
+   "after": "horn_bass_tip",
+   "name": "fit_3"
+  },
+  {
    "x": -101.99,
    "y": -327.02,
    "dir": 124.2,
    "tension": 1.662,
    "after": "horn_bass_tip",
    "name": "pt_1"
+  },
+  {
+   "x": -120.99,
+   "y": -292.76,
+   "dir": 116.6,
+   "tension": 1.0,
+   "after": "horn_bass_tip",
+   "name": "fit_4"
+  },
+  {
+   "x": 97.4,
+   "y": -101.59,
+   "dir": -92.3,
+   "tension": 1.0,
+   "after": "waist_treble",
+   "name": "fit_21"
   },
   {
    "x": 98.34,
@@ -113,6 +145,174 @@
    "tension": 1.0,
    "after": "waist_treble",
    "name": "pt_2"
+  },
+  {
+   "x": 139.68,
+   "y": -205.59,
+   "dir": -60.7,
+   "tension": 1.0,
+   "after": "waist_treble",
+   "name": "fit_10"
+  },
+  {
+   "x": 147.97,
+   "y": -220.75,
+   "dir": -66.4,
+   "tension": 1.0,
+   "after": "waist_treble",
+   "name": "fit_22"
+  },
+  {
+   "x": -45.4,
+   "y": -235.19,
+   "dir": 179.4,
+   "tension": 1.0,
+   "after": "mouth_bass",
+   "name": "fit_1"
+  },
+  {
+   "x": -142.39,
+   "y": -234.06,
+   "dir": 68.7,
+   "tension": 1.0,
+   "after": "shoulder_bass",
+   "name": "fit_13"
+  },
+  {
+   "x": -137.3,
+   "y": -226.05,
+   "dir": 50.0,
+   "tension": 1.0,
+   "after": "shoulder_bass",
+   "name": "fit_5"
+  },
+  {
+   "x": -110.05,
+   "y": -199.35,
+   "dir": 49.3,
+   "tension": 1.0,
+   "after": "shoulder_bass",
+   "name": "fit_14"
+  },
+  {
+   "x": -118.8,
+   "y": -136.86,
+   "dir": 115.7,
+   "tension": 1.0,
+   "after": "waist_bass",
+   "name": "fit_15"
+  },
+  {
+   "x": -144.46,
+   "y": -83.04,
+   "dir": 112.5,
+   "tension": 1.0,
+   "after": "waist_bass",
+   "name": "fit_6"
+  },
+  {
+   "x": -156.42,
+   "y": -42.85,
+   "dir": 98.6,
+   "tension": 1.0,
+   "after": "waist_bass",
+   "name": "fit_16"
+  },
+  {
+   "x": -105.87,
+   "y": 65.72,
+   "dir": 36.5,
+   "tension": 1.0,
+   "after": "bout_bass",
+   "name": "fit_7"
+  },
+  {
+   "x": -39.0,
+   "y": 97.06,
+   "dir": 15.6,
+   "tension": 1.0,
+   "after": "bout_bass",
+   "name": "fit_17"
+  },
+  {
+   "x": 97.39,
+   "y": 103.34,
+   "dir": -14.2,
+   "tension": 1.0,
+   "after": "tail",
+   "name": "fit_18"
+  },
+  {
+   "x": 122.76,
+   "y": 92.97,
+   "dir": -31.8,
+   "tension": 1.0,
+   "after": "tail",
+   "name": "fit_8"
+  },
+  {
+   "x": 143.63,
+   "y": 71.58,
+   "dir": -60.4,
+   "tension": 1.0,
+   "after": "tail",
+   "name": "fit_19"
+  },
+  {
+   "x": 145.91,
+   "y": -1.95,
+   "dir": -112.4,
+   "tension": 1.0,
+   "after": "bout_treble",
+   "name": "fit_9"
+  },
+  {
+   "x": 118.24,
+   "y": -47.9,
+   "dir": -123.4,
+   "tension": 1.0,
+   "after": "bout_treble",
+   "name": "fit_20"
+  },
+  {
+   "x": 35.45,
+   "y": -188.53,
+   "dir": -139.3,
+   "tension": 1.0,
+   "after": "cutaway_treble",
+   "name": "fit_11"
+  },
+  {
+   "x": 21.09,
+   "y": -223.51,
+   "dir": -114.4,
+   "tension": 1.0,
+   "after": "mouth_treble",
+   "name": "fit_12"
+  },
+  {
+   "x": 5.35,
+   "y": -243.72,
+   "dir": -146.7,
+   "tension": 1.0,
+   "after": "mouth_treble",
+   "name": "fit_25"
+  },
+  {
+   "x": 143.72,
+   "y": -237.59,
+   "dir": -151.3,
+   "tension": 1.0,
+   "after": "shoulder_treble",
+   "name": "fit_23"
+  },
+  {
+   "x": 101.84,
+   "y": -216.97,
+   "dir": 126.6,
+   "tension": 1.0,
+   "after": "horn_treble_tip",
+   "name": "fit_24"
   }
  ],
  "pocket_width_mm": 56,
