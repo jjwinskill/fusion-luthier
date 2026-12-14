@@ -12,9 +12,7 @@
 - 13 Dec, **S1 parameters**: 86 loaded from `parameters.md` (`s01_parameters.py`), verified, saved as M01 (version 2, local `.f3d`). Check C-10: five bridge rows are still the Gotoh 510's.
 - 13 Dec, **P34 step 0 done** (log, 13 Dec): names (D-019); reference saved read-only by Josh; project "fusion-luthier" and design "offset-fly" created and saved through the MCP; tests T1–T6 and T8–T11 run and written into the playbooks (T7 skipped by choice; T12–T15 at P36); health checks look inside timeline groups; guard dry run passed; `_template.py` saved with its report path fixed.
 - 13 Dec: **wave 1 stock re-checked** (all in stock at StewMac except the chrome mini toggle, which Allparts has). **Selector settled (D-100):** keep the mini, with the relief and cavity routed so a Switchcraft short fits if the mini fails at the mock-up.
-- 13 Dec, sourcing (D-080 to D-094):
-  - the sourcing policy (P35, `playbooks/sourcing.md`) and the site catalogue (`playbooks/sourcing-sites.md`);
-  - the bridge is now the Wilkinson/Gotoh VS-100N (D-093), replacing the Gotoh 510 block, which failed US sourcing; the pickups are the StewMac Modern Soapbar P-90 pair (D-094); hardware is chrome by default (D-091); the finishes playbook (P36) is written.
+- 13 Dec, sourcing (D-080 to D-094): the policy (P35) and site catalogue; bridge Wilkinson/Gotoh VS-100N (D-093), pickups StewMac Modern P-90 pair (D-094), chrome hardware by default (D-091); finishes playbook (P36).
 - 13 Dec, grill rounds 1–2 (D-068 to D-079): the 2% scope rule, standing commit and push, the horn minimum (39 / 30 / 27 mm), the repo renamed fusion-luthier and published under MIT, the acceptance tests planned.
 - 13 Dec: acceptance test 1 passed [D-074]. The public git history was rewritten to remove library file names, and `scripts/privacy-check.sh` now blocks commits that stage private terms. The email to the shop is drafted in `private/` (never tracked).
 
