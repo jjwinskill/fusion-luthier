@@ -173,10 +173,11 @@ The one place this guitar's numbers live, apart from the outline's points, which
 | `cav_d` | 35 (start) | mm | yes | estimate | from the back; set from the dome so the lid fits (`design.json` says 40 on the flat body) |
 | `lid_min` | 3.2 | mm | no | D1-A1 | wood over the cavity everywhere; the shop's call |
 | `lid_pot_max` | about 12–15 | mm | no | estimate | long-bushing pot with an inner nut, about 12 [H1 §5, C3-S6] |
-| `lid_toggle` | 3.2 target; ≤ 4.5 | mm | no | C2-Ho3 | the mini toggle sets the limit. `check.json`'s switch `lid_max` 6.0 is stale: it was for the old Switchcraft short frame |
-| `toggle_relief_d` | 18 | mm | yes | C2-Ho3 | from the back inside the cavity |
+| `lid_toggle` | 3.2 target; ≤ 4.5 | mm | no | C2-Ho3, D-100 | the mini toggle sets the limit; the Switchcraft 12120X fallback also fits it (8.89 mm bushing thread less its knurled nut, about 3 mm scaled from the drawing). `check.json`'s switch `lid_max` 6.0 is stale |
+| `toggle_relief_d` | 22 | mm | yes | decision D-100; Switchcraft 12120X drawing rev B | from the back inside the cavity. Clears the Switchcraft's 17.5 × 12.2 mm frame (21.3 mm diagonal) as well as the mini; 1.5 mm inside the cavity's side wall. The frame's 17.5 mm side and its 32.7 mm lug span run along the cavity's length (lever throws across the strings); 23.5 mm deep below the wood, inside `cav_d` |
 | `pot_hole_d` | 10 | mm | yes | C2-Ho1 | through the lid from the top, after the carve; no counterbore |
 | `toggle_hole_d` | 6.5 | mm | yes | C2-Ho3 | mini toggle, 1/4" thread |
+| `toggle_alt_hole_d` | 12.7 | mm | no | decision D-100; StewMac #1242 | drill-out for the Switchcraft short (15/32-32 bushing), only if the mini fails at the bare-wood mock-up, before the finish. Not modelled |
 | `pot_lug_d` / `pot_lug_off` | 3 / 10.4 | mm | yes | C2-Ho2 | anti-rotation lug hole from inside the cavity, or snap the lug off; estimate until the pot is in hand |
 | `ledge_w` | 7–8 | mm | no | C2-W4 | cover ledge where screws go |
 | `cover_t` | **open** | mm | no | OPEN-06 | wood 3–4, plastic 2–3 |

@@ -73,6 +73,7 @@ IDs are grouped by topic, with gaps left for additions.
 | D-057 | 2026-12-10 | Strap locks: Schaller S-Lock. | Brief | — |
 | D-058 | 2026-12-10 | The rear cavity cover is cut on the CNC. (Material: OPEN-06.) | Brief | — |
 | D-059 | 2026-12-10 | Josh drills the wire channels by hand. | Brief: "I'll drill the wiring channels by hand" | — |
+| D-100 | 2026-12-13 | **Selector: keep the mini toggle (D-055), but route for both.** The hole is the mini's (`toggle_hole_d`); the relief (`toggle_relief_d`) and cavity also fit the Switchcraft short straight 3-way (12120X), with the lever throwing across the strings. If the mini pops or feels flimsy in the bare-wood mock-up, drill out to `toggle_alt_hole_d` and fit the Switchcraft before the finish. Settles check C-1. | "C: route for both" | Check C-1's options A (mini only) and B (Switchcraft only) |
 
 ## Neck
 

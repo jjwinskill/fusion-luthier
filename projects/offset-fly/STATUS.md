@@ -8,7 +8,7 @@
 
 ## Last thing done
 
-- 13 Dec: **wave 1 stock re-checked**, all in stock at StewMac except the chrome mini toggle; **the selector reopened** at Josh's request (check C-1, options A–C).
+- 13 Dec: **wave 1 stock re-checked** (all in stock at StewMac except the chrome mini toggle, which Allparts has). **Selector settled (D-100):** keep the mini, with the relief and cavity routed so a Switchcraft short fits if the mini fails at the mock-up.
 - 13 Dec: **acceptance test 1 passed** [D-074]. A fresh session asked "what's next?" followed P0 from the repo alone and proposed wave 1, then P34 step 0. Its three record slips are fixed (log, 13 Dec).
 - 13 Dec, sourcing (D-080 to D-094):
   - the sourcing policy (P35, `playbooks/sourcing.md`) and the site catalogue (`playbooks/sourcing-sites.md`);
@@ -18,7 +18,7 @@
 
 ## Next three actions
 
-1. **Josh picks the selector, then orders wave 1.** Check C-1 in `<project>/decisions/OPEN.md` has options A (keep the mini), B (Switchcraft short straight) and C (mini hole, cavity routed for both); record the pick through P33 and update the toggle parameters. Stock was re-checked on 13 Dec (P35, "Order waves"): the VS-100N bridge (D-093), the StewMac Modern P-90 pair (D-094), the pots and the selector, all at StewMac. Measuring them clears the parts gate for the body.
+1. **Josh orders wave 1** (P35, "Order waves"; stock re-checked 13 Dec): at StewMac, the VS-100N bridge #3533 (D-093), the Modern P-90 pair (D-094; cover colour waits on OPEN-14) and two pots #0117; at Allparts, the chrome mini toggle EP-0080-010 (D-100, D-091). Measuring them clears the parts gate for the body.
 2. **Rebuild, step 0** (P34 step 0, `playbooks/body/method-timeline.md`): the reference design, the names (OPEN-20), the new saved design, the first-session tests.
 3. **Rebuild, stages S1–S5** (P34).
 
@@ -52,9 +52,8 @@ Full list with trade-offs: `<project>/decisions/OPEN.md`.
 - **Before the shop package:** neck CNC or all by hand (OPEN-02), masking list (OPEN-03), heel fit (OPEN-05 #9), cover material (OPEN-06), upper strap button (OPEN-07), jack type (OPEN-08), handover extras (OPEN-17).
 - **At the rebuild's first save and stage:** Fusion names and the version scheme, git tags, flex ranges (OPEN-20 to OPEN-22).
 - **Later stages:** finish type, neck details, horn thickness and wood after strength tests (OPEN-09, OPEN-10), weight, float or deck.
-- **Now:** confirm the selector, mini toggle (check C-1), before the wave 1 order.
 - **Later:** stud inserts before or after finishing (OPEN-24).
 
 ## The plan after the cut
 
-Body off the machine and inspected (P24) → about 1 hour of careful hand sanding [D1-C10] → neck built and fitted, every hole drilled, bare-wood strung mock-up [E6 §1 #1] → finish and cure, 3–5 weeks [E5 §1 #4] → wiring, assembly and set-up (P25).
+Body off the machine and inspected (P24) → about 1 hour of careful hand sanding [D1-C10] → neck built and fitted, every hole drilled, bare-wood strung mock-up [E6 §1 #1], including the mini toggle test (D-100) → finish and cure, 3–5 weeks [E5 §1 #4] → wiring, assembly and set-up (P25).
