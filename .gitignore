@@ -25,3 +25,4 @@ plugins/fusion-luthier/fusion/**/.vscode/
 __pycache__/
 # Fusion archives (.f3d): local backups, kept out of git unless Josh wants them (P31 step 7)
 *.f3d
+projects/*/fusion/state/*_dense.json
