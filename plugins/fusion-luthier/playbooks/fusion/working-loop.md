@@ -64,16 +64,16 @@ Run the state check at the start of any Fusion work (P0), before every writing s
    Done when: each new call's signature has been read in this session.
 4. Write one stage as one script, `fusion/scripts/sNN_<stage>.py`, from the template in `script-conventions.md`. One stage is one logical step: "add the parameters", "cut the neck pocket", "sweep the crease tool". To change an existing stage, edit it in place ("Editing what's already there" in `script-conventions.md`). Never run a create script a second time [E3·3 pp. 17–19].
    Done when: the file exists, carries the template's guards, and every number in it is a parameter name or a string with units.
-5. Run it with `fusion_mcp_execute` `script` (no `readOnly`). Read the inner result, not just the transport status: the server can return transport success with an inner `"success": false` [A1·16]. If the call times out (Claude Code waits 5 minutes for an HTTP, hypertext transfer protocol, call), don't run it again. Fusion may still be working, so check with the state check [A1·10][A1·17].
+5. Run it with `fusion_mcp_execute` `script` (no `readOnly`). Read the inner result, not just the transport status: the server can return transport success with an inner `"success": false` [A1·16]. Keep every script under about 45 s: the call gives up at about 60 s while Fusion carries on and finishes the script [tested 2026-12-13, A3]. If a call times out, don't run it again; check with the state check.
    Done when: the script's final JSON report line is in the reply, or the state check shows what it did.
 6. Verify, numbers first:
-   - **health** of the whole timeline: zero errors and zero warnings. Health errors don't raise, so a script can "succeed" with a broken feature downstream [A2·13][E3·3 p. 23];
+   - **health** of the whole timeline: zero errors and zero warnings, read feature by feature inside groups (a group's own state is always Unknown, and a collapsed group hides its features: `script-conventions.md`, `unhealthy()`) [tested 2026-12-13, A3]. Health errors don't raise, so a script can "succeed" with a broken feature downstream [A2·13][E3·3 p. 23];
    - **the numbers the stage was meant to produce:** depth, thickness, volume, clearance (`inspection.md`);
    - **a picture** from a fixed view, labelled (`inspection.md`). A picture alone hides a 2 mm mistake [A1·16].
    Done when: health is clean, and each target number is printed beside its target.
 7. After a stage that adds features, run the flex test (below). A single parameter edit skips it.
    Done when: the flex test passes, or its failures are fixed.
-8. Keep or undo. If it's wrong, undo with `fusion_mcp_update` `undo`, then run the state check: how many undo steps one script makes is untested (first-session test T1, `recovery.md`) [A2·17]. Don't write a second script to "fix it back" [A1·17]. Don't put a parameter back by typing the old value; the model may not return to the same state [E3·4].
+8. Keep or undo. If it's wrong, undo with `fusion_mcp_update` `undo`, then run the state check. One successful script is one undo step [tested 2026-12-13, A3]. Don't write a second script to "fix it back" [A1·17]. Don't put a parameter back by typing the old value; the model may not return to the same state [E3·4].
    Done when: the state check matches the expected new state, or the pre-change snapshot.
 9. Before telling Josh a visual problem is fixed, run the fresh-eyes review (P16, `inspection.md`) [E1-C3][E1-T22].
    Done when: the reviewer's report is in and relayed, or the change wasn't a visual fix.
@@ -90,14 +90,13 @@ Test as you go: push each parameter you expect to change across its range while 
    Done when: you have the list for the parameters this stage uses, and OPEN-22 is settled.
 2. Record a baseline with the state check: health, body volumes, parameter values.
    Done when: the baseline is saved beside the snapshot as `<project>/fusion/state/flex_baseline.json`.
-3. For each parameter, one script at a time: set it to `flex_min`, run `design.computeAll()` [A3], record unhealthy items. Then the same at `flex_max`.
+3. For each parameter, one script per end: set it to `flex_min`, run `design.computeAll()`, record the unhealthy features (looking inside groups: `script-conventions.md`) and the volumes, then raise on purpose. The failed script rolls everything back exactly, parameter and volumes included [tested 2026-12-13, T9]. Then the same at `flex_max`.
    Done when: each parameter has a min and a max result.
-4. Put each value back with undo, not by typing the old value [E3·4]. Then run the state check against the baseline: same volumes, same health, same parameters.
+4. Run the state check against the baseline: same volumes, same health, same parameters.
    Done when: the state matches the baseline.
 5. A feature that fails inside the range has a fragile reference. Fix it now with the reference rules in `script-conventions.md`, while the stage is fresh [E3·3 p. 20][E3·4].
    Done when: every listed parameter reaches both ends with zero errors and zero warnings.
 
-A shortcut to try once first-session test T9 (`recovery.md`) passes: one script sets a value, records health, then raises on purpose, so the server rolls it all back [judgement, from E3·4].
 
 ## P4. Coach Josh through a dialog
 

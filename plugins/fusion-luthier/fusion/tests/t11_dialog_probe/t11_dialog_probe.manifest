@@ -1,0 +1,11 @@
+{
+    "autodeskProduct": "Fusion",
+    "type": "script",
+    "author": "fusion-luthier",
+    "description": {
+        "": "First-session test T11: runs from the Scripts and Add-ins dialog, changes nothing, and writes report.json beside itself."
+    },
+    "version": "",
+    "supportedOS": "windows|mac",
+    "editEnabled": true
+}

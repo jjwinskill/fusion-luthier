@@ -11,7 +11,7 @@ Acronyms here: GUI (graphical user interface), API (application programming inte
 
 1. Stop adding features [E3·1].
    Done when: no writing script runs until step 9 passes.
-2. **If Claude's last script caused it,** undo with `fusion_mcp_update` `undo`, then run the state check to count what came back (test T1). Rethink the step. Don't write a second script to "fix it back": a broken rebuild doesn't heal [A1·17] [A1-N5].
+2. **If Claude's last script caused it,** undo with `fusion_mcp_update` `undo`, then run the state check. One script is one undo step [tested 2026-12-13]. Rethink the step. Don't write a second script to "fix it back": a broken rebuild doesn't heal [A1·17] [A1-N5].
    Done when: the state matches the snapshot from before the script.
 3. **If a parameter change caused it,** undo. If the undo history is gone (Fusion restarted), set the parameter back, run `design.computeAll()`, and compare with the snapshot. Typing a value back may not restore the same model, so check [A2-Q4b][E3·4].
    Done when: the state matches the snapshot, or the differences are listed for Josh.

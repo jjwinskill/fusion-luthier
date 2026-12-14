@@ -6,7 +6,7 @@ How Claude looks at the Fusion model without changing it, how it takes pictures 
 
 Acronyms here: API (application programming interface), JSON (JavaScript Object Notation), CSV (comma-separated values).
 
-Run each as a script with `readOnly: true` [A0]. Print one compact JSON line, give every number in mm, and write bulky results (grids) to a file in `<project>/fusion/state/` rather than printing them [A1-D9]. Whether a read-only script may write a file is test T3; until it passes, run file-writing checks as normal scripts, with no dialog open. Keep reusable checks as files in `fusion/checks/`. Pair every picture with numbers, and every number with a picture when Josh is judging shape (`docs/working-with-josh.md`, rule 8).
+Run each as a script with `readOnly: true` [A0]. Print one compact JSON line, give every number in mm, and write bulky results (grids) to a file in `<project>/fusion/state/` rather than printing them [A1-D9]. A read-only script may write files with Python's `open()` [tested 2026-12-13, T3]. It may not call `design.computeAll()`, which counts as a write. Keep reusable checks as files in `fusion/checks/`. Pair every picture with numbers, and every number with a picture when Josh is judging shape (`docs/working-with-josh.md`, rule 8).
 
 | Question | Recipe |
 |---|---|
@@ -56,7 +56,7 @@ Run it on a grid (every 20 mm) and at the named probe points in `playbooks/body/
 
 **The Form cage.** Read `formFeature.tSplineBodies`: vertex count, positions, `smoothGeometry`, creased edges [A2·14] [tested 2026-12-12]. Use it to describe Josh's cage back to him in numbers.
 
-**Scratch geometry.** `adsk.fusion.TemporaryBRepManager.get()` can copy a body and run booleans and plane intersections in memory, with no timeline entry: good for "section area at y = 120 mm" [A2·50] [A2-Q6f]. Whether `readOnly` allows it is untested (test T3, `recovery.md`).
+**Scratch geometry.** `adsk.fusion.TemporaryBRepManager.get()` can copy a body and run booleans and plane intersections in memory, with no timeline entry: good for "section area at y = 120 mm" [A2·50] [A2-Q6f]. `readOnly` allows it [tested 2026-12-13, T3]. It lives in `adsk.fusion`, not `adsk.core`.
 
 **Selections.** Josh selects and says "this"; read `app.userInterface.activeSelections` (P4, `working-loop.md`).
 
@@ -67,7 +67,7 @@ Run it on a grid (every 20 mm) and at the named probe points in `playbooks/body/
   - a `Camera` is a copy: change `eye`, `target`, `upVector` and `cameraType` (`OrthographicCameraType` for plan and side), set `isSmoothTransition = False` and `isFitView`, then **assign it back** to `viewport.camera`;
   - then `viewport.saveAsImageFile(path, w, h)`, which re-renders at that size;
   - avoid `viewOrientation` for repeatable images; the reference says it may not be consistent.
-  Whether a camera change counts as a write under `readOnly` is untested (test T3). Until it's settled, run picture scripts without `readOnly`, with no dialog open.
+  Both the camera change and `saveAsImageFile` are allowed under `readOnly` [tested 2026-12-13, T3], so picture scripts run read-only.
 - **Fixed views for the body.** Keep the camera presets in one script, `fusion/checks/shots.py`, so every image uses the same camera [judgement]:
   - plan, orthographic, looking down −Z with +Y up (for overlays) [A2·33];
   - side elevation from the bass side, orthographic (the crease and the waist);

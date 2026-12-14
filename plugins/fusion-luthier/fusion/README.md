@@ -7,7 +7,8 @@ Everything Claude runs inside Autodesk Fusion lives here, as files, so the model
 | Folder | What's in it |
 |---|---|
 | `lib/` | `fusion_mcp.py`: the shell client for Fusion's MCP server (`read`, `shot`, `script`, `undo`). Use it when the native tools don't load (P30). Planned: `common.py`, the shared helpers (`mm()`, `V()`, parameter upsert, the health check, the report writer). Helpers are pasted into each script between `# --- common.py ---` marker lines, never imported. |
-| `scripts/` | The build stages, `sNN_<stage>.py`, numbered in build order. Each makes one timeline group named `sNN <stage>`. A stage inserted later takes a letter (`s07a_belly_cut.py`). Empty until the rebuild starts. |
+| `scripts/` | The build stages, `sNN_<stage>.py`, numbered in build order. Each makes one timeline group named `sNN <stage>`. A stage inserted later takes a letter (`s07a_belly_cut.py`). Empty until the rebuild starts. `_template.py` is the template from `script-conventions.md`, guards included: copy it for each stage. |
+| `tests/` | First-session test scripts that need a file of their own: `t11_dialog_probe/` (T11, run from the Scripts and Add-ins dialog). The rest ran inline through the MCP; their results are in `research/A3-live-checks.md`. |
 | `checks/` | Read-only checks. Today: `state_report.py`, the state check P0 and P3 rely on. Planned: thickness and height probes, `shots.py` (the fixed camera presets), weight and clearance checks. `checks/reports/` holds the P14 check reports. |
 | `state/` | What the checks and scripts write: `last.json` (the snapshot P0 compares against), `sNN.json` (each stage's report), thickness grids, `flex_baseline.json`, and `versions/M<nn>/` (the snapshot taken at each Fusion version, P31). |
 | `shots/` | Fixed-view images, named `<version>_<stage>_<view>.png`, and `review/<date>_<topic>/`, the frozen A/B packs for fresh-eyes reviews (P16). |
@@ -23,11 +24,11 @@ So every script in `scripts/` and `checks/`:
 - has a top-level `def run(_context: str):` and reports through `print()` [A0];
 - imports only `adsk`, the Python standard library and nothing from this repository; Fusion's Python 3.14 has no numpy [A3];
 - carries its own guards: the active document saved and named `fusion_doc` (never "Untitled"; P34 step 0), a parametric design, the timeline marker at the end, a healthy timeline (the template in `script-conventions.md`). First-session test scripts use the opposite guard: unsaved scratch designs only;
-- prints one JSON (JavaScript Object Notation) report line and writes the same report to `state/`, so a run from the dialog can be read back [A1-D9] (for read-only checks, once test T3 shows a read-only script may write a file);
+- prints one JSON (JavaScript Object Notation) report line and writes the same report to `state/`, so a run from the dialog can be read back [A1-D9] (read-only scripts may write files [tested 2026-12-13, T3]);
 - never opens a dialog and never swallows an exception [A0];
 - takes every design value from the user parameters, by name, never a literal (`<project>/design/parameters.md`).
 
-How a script must be packaged for the dialog (a folder, a manifest file) is untested. First-session test T11 settles it; record the answer here [judgement].
+How a script must be packaged for the dialog: Fusion's own new-script template is a folder holding `<name>.py` and `<name>.manifest` (`"autodeskProduct": "Fusion", "type": "script"`). Test T11's probe, `tests/t11_dialog_probe/`, copies it; record the result here once Josh has run it.
 
 Run a create stage **once** per design. To change a stage that has features after it, edit it in place; don't run its script again (below, and `script-conventions.md`, "Editing what's already there").
 

@@ -24,17 +24,26 @@ def run(_context: str):
         "units": d.unitsManager.defaultLengthUnits,
     }
     tl = d.timeline
+
+    def row(it, i, group):
+        e = it.entity
+        return {"i": i, "name": it.name, "type": type(e).__name__ if e else None,
+                "health": it.healthState, "suppressed": it.isSuppressed, "in_group": group}
+
+    # A collapsed group hides its features from tl.item(i), and a group's own health is always
+    # Unknown (5), so list each group's features and judge health on them only [A3, 13 Dec].
     items = []
     for i in range(tl.count):
         it = tl.item(i)
-        e = it.entity
-        items.append({
-            "i": i, "name": it.name, "type": type(e).__name__ if e else None,
-            "health": it.healthState, "suppressed": it.isSuppressed,
-            "group": it.isGroup, "in_group": it.parentGroup.name if it.parentGroup else None,
-        })
+        if it.isGroup:
+            g = adsk.fusion.TimelineGroup.cast(it)
+            items.append({"i": i, "name": it.name, "type": "TimelineGroup",
+                          "collapsed": g.isCollapsed, "features": g.count})
+            items.extend(row(g.item(j), None, it.name) for j in range(g.count))
+        else:
+            items.append(row(it, i, None))
     out["timeline"] = {"count": tl.count, "marker": tl.markerPosition, "items": items}
-    out["unhealthy"] = [x["name"] for x in items if x["health"] != 0 and not x["suppressed"]]
+    out["unhealthy"] = [x["name"] for x in items if x.get("health") in (1, 2)]  # warning or error
 
     comps = []
     for c in d.allComponents:

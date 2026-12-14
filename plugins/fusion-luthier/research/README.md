@@ -97,6 +97,8 @@ One row per finding that a later round, a decision or our own testing replaced. 
 
 ### Other superseded items
 
+- **P34 step 0 (13 Dec):** it said only Josh could name, place and save a document, and that he would open and close the scratch design. The MCP did all of it by script (A3); his say-so is still needed (D-008).
+- **First-session tests, 13 Dec (A3):** P3 step 8 said one script's undo count was untested (it's one step). P3 step 5 and the long-jobs rule said Claude Code waits 5 minutes (the call gives up at about 60 s). The flex test put values back with undo and offered "raise on purpose" only as a shortcut to try (rollback is now the method, T9). Inspection said picture and file-writing scripts couldn't be assumed read-only (they can; `computeAll` can't). Rollback with a Form in edit mode, the insert variant, moving fit points and DXF splines were untested (now tested: T2, T10, T8, T6).
 - **P31 steps 3–4 and "Go back" step 2 → tested 13 Dec (A3):** they said the first save had to be Josh's, by hand, because scripts can't save, and that he would click File > Create version. `Document.saveAs` from an MCP script saved the new design, and Personal has no Create version, so the save is the checkpoint. The guard's untested `doc.name` comparison became `doc.dataFile.name`.
 - **E6 §3.6 (the mock-up's fail cases) → F5:** E6 had the causes swapped. Strings too high means the pocket is too deep, so shim it; the playbook follows F5 [Erlewine-PG]. The full lists of steps superseded by the book passes are in F5 §5 and F6 §5.
 

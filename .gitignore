@@ -18,3 +18,6 @@ projects/*/parts/models/**
 !projects/*/parts/models/README.md
 projects/*/design/finish/textures/**
 !projects/*/design/finish/textures/README.md
+
+# Test reports written by scripts run from the Fusion dialog (they hold local paths)
+plugins/fusion-luthier/fusion/tests/**/report.json

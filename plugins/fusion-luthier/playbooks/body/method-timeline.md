@@ -59,14 +59,14 @@ Export is P18 (`playbooks/shop/export-package.md`). Stock, pins and flip geometr
 
 Each stage from S1 on is one script, `fusion/scripts/sNN_<stage>.py`, run through P3 and wrapped in a timeline group named for the stage. P3 runs the flex test after each stage; the table further down says what each stage flexes.
 
-0. **S0, the documents, before any writing script.** Josh does the saving; only he can name and place a document, and saving needs his say-so [D-008, A0].
+0. **S0, the documents, before any writing script.** Saving, closing and exporting need Josh's say-so [D-008]. With it, Claude can do them through the MCP: create a project, create a design, save it under a name and folder, close a scratch design without saving [tested 2026-12-13, A3]. First check `app.isOffLine`: an offline Fusion can't create projects or save to the cloud, and a restart clears a stuck offline state (A3).
    1. **Keep the old design as a reference.** Ask Josh to save the open "Untitled" design under a name of his choosing that isn't `fusion_doc` (for example "offset-fly ref 2026-12-12"). It stays a reference until the new design matches it [D-018].
       Done when: the state check lists it as saved under that name, and `<project>/STATUS.md`'s Fusion state names it.
    2. **Names.** Raise OPEN-20: Josh picks `fusion_project` and `fusion_doc`, and the version-description form. Record them through P33 in `<project>/design/parameters.md`.
       Done when: neither row says "not set", and neither name is "Untitled".
-   3. **The new design.** Josh creates a new Hybrid design in mm (the new-design default [E3·9]) and saves it into `fusion_project` as `fusion_doc` (P31 step 3). Run first-session test T5 at this save (`save-export.md`).
+   3. **The new design.** Create the project `fusion_project` if it's new (`hub.dataProjects.add`), then a new design (`app.documents.add`), check it's parametric, Hybrid and in mm (the new-design default [E3·9]), and save it there as `fusion_doc` (P31 step 3). Run first-session test T5 at this save (`save-export.md`).
       Done when: the state check shows the active document saved (`isSaved` true) and named `fusion_doc`, and T5 has a dated result in `research/A3-live-checks.md`.
-   4. **First-session tests, in a separate scratch design.** Josh opens a new design and leaves it unsaved. Run the other tests there (`recovery.md`); each test script refuses to run in a saved document, so it can't touch the reference or `fusion_doc`. Afterwards Josh closes the scratch design without saving.
+   4. **First-session tests, in a separate scratch design.** Create a new design by script and leave it unsaved. Run the other tests there (`recovery.md`); each test script refuses to run in a saved document, so it can't touch the reference or `fusion_doc`. Afterwards close the scratch design without saving (`fusion_mcp_execute` `document` `close`, with Josh's OK).
       Done when: each test has a dated result in A3, and the scratch design is closed.
    5. **The guard.** Every writing script carries the document guard from `script-conventions.md`: it refuses to write unless the active document is saved and named `fusion_doc`. "Untitled" never passes [D-018].
       Done when: the template in `fusion/scripts/` (or the first stage script) has the guard, and a dry run in the scratch design is refused.

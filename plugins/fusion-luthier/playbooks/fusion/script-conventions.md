@@ -10,7 +10,7 @@ From the server's own description of `fusion_mcp_execute` `script` [A0], plus wh
 - **Output cap:** printed output is capped at 1 MiB per script [A0]. One user saw the cap act as cumulative for the Fusion session, after which scripts ran but returned nothing [A1·17] (test T7). Print one compact JSON (JavaScript Object Notation) line, and write the same report to a file in `<project>/fusion/state/` so it can be read back [A1·17] [A1-D9].
 - **`readOnly: true`** is for scripts that only read. They may run while Josh has a dialog open; a normal script is refused then. It is enforced: a write raises "Cannot modify the design from a read-only context". `executeTextCommand` is outside the enforcement, so a read-only script never calls it [A0].
 - **Don't catch exceptions inside `run`.** The exception is how the tool reports the failure and where it happened [A0]. Printing a traceback and re-raising is fine; swallowing it is not, and probably defeats the rollback [A2·21]. `try`/`finally` with no `except` is fine, since the exception still escapes [judgement].
-- **Rollback:** one failed script rolled back on 12 Dec [tested 2026-12-12]. Full rollback, including a Form left in edit mode, is untested (test T2, `recovery.md`).
+- **Rollback:** a script that raises rolls back everything it did, a Form it left in edit mode included, and parameter values exactly [tested 2026-12-13, T2 and T9]. While a Form is in edit mode inside a script, `design.timeline` raises "this is not a parametric design": read the timeline before `startEdit()` or after `finishEdit()`.
 - **Python only,** and don't switch to TypeScript to dodge an error [A0].
 - **No dialogs:** no `ui.messageBox`, `inputBox` or `selectEntity`, and never open or end commands from a script. Nobody is there to click, and one user's Fusion exited after a script opened and then ended an Extrude dialog [A1·17] [A2-N2].
 - **Standalone:** each script runs both through the server and from Fusion's Scripts and Add-ins dialog, so it imports only `adsk`, the standard library and nothing from this repository. Shared helpers live in `fusion/lib/common.py` and are pasted into each script between `# --- common.py ---` marker lines, after one tester's "prepend a helper library" pattern [A1·17] [judgement]. Fusion's Python has no numpy: do heavy maths outside Fusion and pass numbers in [A3].
@@ -20,10 +20,10 @@ From the server's own description of `fusion_mcp_execute` `script` [A0], plus wh
 MCP is the Model Context Protocol server; the template works the same when Josh runs it from the dialog.
 
 ```python
-"""sNN_<stage>.py: <one line>. Standalone (MCP or Scripts and Add-ins). Report: fusion/state/sNN.json"""
+"""sNN_<stage>.py: <one line>. Standalone (MCP or Scripts and Add-ins). Report: <project>/fusion/state/sNN.json"""
 import adsk.core, adsk.fusion, json, os
 
-REPO = "~/Documents/dev/fusion-luthier"  # absolute: Fusion's Python doesn't know the repo; P1 resets it
+PROJECT = os.path.expanduser("~/Documents/dev/fusion-luthier/projects/<name>")  # Fusion's Python doesn't know the repo; P1 sets <name>
 DOC_NAME = "<fusion_doc>"                       # from design/parameters.md; never "Untitled"
 STAGE, COMP = "sNN <stage>", "Body"             # COMP = None for root stages (parameters, datums, layout)
 MM = 0.1                                        # API lengths are cm: 1 mm = 0.1 cm
@@ -31,10 +31,18 @@ def mm(v): return v * MM
 def V(expr): return adsk.core.ValueInput.createByString(expr)  # "44 mm", "t_blank - pocket_d"
 H = adsk.fusion.FeatureHealthStates
 
-def unhealthy(tl):  # errors AND warnings fail; groups report Unknown, so skip them
-    return [(i, tl.item(i).name, int(tl.item(i).healthState), tl.item(i).errorOrWarningMessage)
-            for i in range(tl.count) if not tl.item(i).isGroup and tl.item(i).healthState
-            in (H.ErrorFeatureHealthState, H.WarningFeatureHealthState)]
+def features(tl):  # every feature, inside groups too: a collapsed group hides its features from tl.item(i) [A3]
+    for i in range(tl.count):
+        it = tl.item(i)
+        if it.isGroup:  # groups can't nest, so one level is enough
+            g = adsk.fusion.TimelineGroup.cast(it)
+            for j in range(g.count): yield g.item(j)
+        else:
+            yield it
+
+def unhealthy(tl):  # errors AND warnings fail; a group's own state is always Unknown (5), so test its features
+    return [(f.name, int(f.healthState), f.errorOrWarningMessage) for f in features(tl)
+            if f.healthState in (H.ErrorFeatureHealthState, H.WarningFeatureHealthState)]
 
 def run(_context: str):
     app = adsk.core.Application.get()
@@ -58,7 +66,7 @@ def run(_context: str):
         g = tl.timelineGroups.add(start, tl.count - 1); g.name = STAGE
     out.update(items=[start, tl.count - 1], unhealthy=unhealthy(tl))   # add the stage's own numbers
     txt = json.dumps(out)
-    with open(os.path.join(REPO, "fusion", "state", STAGE.split()[0] + ".json"), "w") as f: f.write(txt)
+    with open(os.path.join(PROJECT, "fusion", "state", STAGE.split()[0] + ".json"), "w") as f: f.write(txt)
     print(txt)
 ```
 
@@ -69,7 +77,7 @@ def run(_context: str):
 - A timeline group can't contain another group [A2·11]. Name each group for its stage, one component's features together [E3·3 p. 6].
 - Report the numbers the stage was meant to produce, in mm, in `out`.
 
-**Insert variant** (a feature that belongs mid-timeline, such as a belly cut): name the group to insert after, call its `timelineObject.rollTo(False)` with the group collapsed (`rollTo` fails on an expanded group), build, group the new items, then `timeline.moveToEnd()`. Drop the "rolled back" guard only in this variant [A2·12][A2·13] [judgement, from E3]. Whether the marker lands just after the group is untested (test T10).
+**Insert variant** (a feature that belongs mid-timeline, such as a belly cut): name the group to insert after, call its `timelineObject.rollTo(False)` with the group collapsed (`rollTo` fails on an expanded group), build, group the new items, then `timeline.moveToEnd()`. Drop the "rolled back" guard only in this variant [A2·12][A2·13] [judgement, from E3]. The marker lands just after the group, and new features go there [tested 2026-12-13, T10]. Find a group by iterating `timeline.timelineGroups` and matching its name.
 
 ## Model structure
 
@@ -141,7 +149,7 @@ Never reference fillet or chamfer edges or faces, faces or edges of the carved t
 
 - **Edit sketch geometry in place.** Fusion tags each side face with the ID of the sketch curve that made it. Delete a curve and draw a new one, and every downstream reference to that face is lost, even if it looks identical. Move or re-dimension the existing curve [E3·3 pp. 15–19].
 - **Never run a create script twice** on a design that already has its stage (`fusion/README.md` explains `s01_outline.py`) [E3·3 pp. 17–19] [A2-Q3c].
-- **Moving a fitted spline's points by script** needs a call nobody has confirmed (possibly `SketchFittedSpline.fitPoints` with `SketchPoint.move`). Look it up first; test T8 (`recovery.md`) checks the fillets survive [judgement, from E3·3].
+- **Moving a fitted spline's points by script:** `spline.fitPoints.item(i).move(adsk.core.Vector3D.create(dx, dy, 0))` (cm) moves the point in place; the extrude and the fillets on it stay healthy [tested 2026-12-13, T8].
 - **Take features out with Remove or suppression,** not `deleteMe()`. Remove is a timeline entry; deleting caused timeline errors in one forum case [E3·28] [A2-Q8h].
 
 ## Form (T-spline) scripts
@@ -163,5 +171,5 @@ Acronyms here: STEP (Standard for the Exchange of Product model data), JSON (Jav
 - **Loft:** `isSolid` defaults to True; set False for a surface. Sections with different vertex counts twist [A2·36] [A2-Q8b].
 - **Offset and thicken:** past the smallest concave radius the result self-intersects and fails [A2-Q8e].
 - **Fillets:** use `edgeSetInputs`. The old add methods are retired; they still work on Fusion 2707, but retired calls can vanish in any release [A2·37][A3]. Fillets go late, one per radius [B1·7]. If corners fail, try `isRollingBallCorner = False` (setback) [A2·37] [A2-Q8g].
-- **Long jobs:** Claude Code gives up on an HTTP (hypertext transfer protocol) call after 5 minutes of silence. STEP export and interference checks can run longer while Fusion keeps working. Don't rerun; check with a read-only script, and split long builds into stages [A1·10][A1·17][A1·18]. Fusion's own script timeout is unknown (test T4).
+- **Long jobs:** the MCP call gives up at about 60 s, while Fusion runs the script to the end; a 45 s script returns normally [tested 2026-12-13, T4]. Keep each call under about 45 s and split longer work (STEP export, interference checks, big builds) into stages. After a timeout, don't rerun; check with a read-only script [A1·17][A1·18].
 - **"Success" with a failure inside:** read the inner JSON, not just the transport status [A1·16].
