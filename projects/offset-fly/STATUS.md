@@ -1,13 +1,14 @@
 # Status
 
-**Updated:** 14 Dec 2026, the outline changed (D-107), S4–S5 rebuilt as an exact copy (D-104) and saved as M03; S6 next. Rewrite this file at the end of every session (P0).
+**Updated:** 14 Dec 2026, the outline changed (D-107), S4–S5 rebuilt as an exact copy (D-104) and saved as M03; S6, the dome's Form, set up for Josh to sculpt. Rewrite this file at the end of every session (P0).
 
 ## Stage
 
-**Sourcing settled; the rebuild is under way: S1–S5 done (parameters, components, datums, layout sketches, the blank), on the new outline (D-107), saved as M03; S6, the dome, is next.** Research rounds A–F are done; the playbooks are in the fusion-luthier plugin (`plugins/fusion-luthier/`). Wave 1 parts are chosen; none are bought yet.
+**Sourcing settled; the rebuild is under way: S1–S5 done and saved as M03 (parameters, components, datums, layout sketches, the blank, on the D-107 outline); S6's Form is set up, unsaved, and Josh sculpts the dome next.** Research rounds A–F are done; the playbooks are in the fusion-luthier plugin (`plugins/fusion-luthier/`). Wave 1 parts are chosen; none are bought yet.
 
 ## Last thing done
 
+- 14 Dec, **S6 set up**: "Dome (Form)" in `Body`, 8 × 8 faces, starting heights from the design numbers (edge ring at draft 11's heights, a level spine just under 44 mm from the bridge to the pocket). Healthy, flex passes, and a trial Split crosses. Starting shape: crest 43.9 mm, 23% of the top within 1 mm of it (the Fly about 5%); the armpit edge 33.9 mm against draft 11's 27. Sheet `fusion/shots/2026-12-14_S6_dome_start.png`, views `2026-12-14_S6_dome-start_*.png`. **Not saved** (M03 = version 5).
 - 14 Dec, **the outline**: Josh's bass-horn tip "Quarter, eased wrist" (D-107), smooth lines with no wobbles (D-104), corners sized for cabinet-shop bits (D-106: outside at least 6.5 mm, inside 7). Fusion now holds the drawing's own curve exactly (test T16), and S4–S5 were rebuilt on it: 8 bends as drawn, tightest corner 6.5 mm, all healthy. Checks C-7 and C-11 closed. Saved as **M03** (Fusion version 5), tagged in git; state in `fusion/state/versions/M03/`. Pictures in `fusion/shots/` (2026-12-13 bass-horn sheets, 2026-12-14 comb).
 - 13 Dec, **S5 and M02**: the 44 mm body blank from the outline, probes and flex test pass. The comb picture showed the outline sharper than drawn (18 bends against the drawing's 10, a 1.5 mm corner); retuned to 14 bends, tightest 2.3 mm, 0.76 mm from the drawing. Four corners are still sharper than drawn: check C-11, before S9. Saved as **M02** (Fusion version 4), tagged in git; picture `fusion/shots/2026-12-13_S5_comb_M02.png`.
 - 13 Dec, **S1–S4**: 91 parameters from `parameters.md` (M01 = version 2); nine components; datums `Back`, `Top of blank`, `Centreline`; the seven layout sketches (outline 43 named points, D-044; neck joint, pickups, controls, trem studs, crease), all fully constrained. Claude sets test settings (D-103). Check C-10: five bridge rows are still the Gotoh 510's.
@@ -20,7 +21,7 @@
 ## Next three actions
 
 1. **Josh orders wave 1** (P35, "Order waves"; stock re-checked 13 Dec): at StewMac, the VS-100N bridge #3533 (D-093), the Modern P-90 pair (D-094; cover colour waits on OPEN-14) and two pots #0117; at Allparts, the chrome mini toggle EP-0080-010 (D-100, D-091). Measuring them clears the parts gate for the body.
-2. **Rebuild, S6 the dome** (P34 step 6): Claude sets up the Form; Josh sculpts. Before S11: check C-10.
+2. **Josh sculpts the dome** (P5, coached by P4): double-click "Dome (Form)" in the timeline. When he clicks Finish Form, run P5 steps 3–9 (health, the Split, seats, heights against the baseline). Then S7, the Split. Before S11: check C-10.
 3. **Wed 16 Dec, the shop:** confirm the bits they stock (question 8 in `playbooks/shop/questions.md`), against D-106 (outside corners 6.5 mm, inside 7 mm). The outline files to bring were regenerated on D-107.
 
 ## Coming up
@@ -37,9 +38,9 @@
 
 ## Fusion state
 
-- **Project** "fusion-luthier" (`fusion_project`). **Rebuild design** "offset-fly" (`fusion_doc`), version 5 = **M03** (S5 on the D-107 outline; M02 = version 4, the old outline; M01 = version 2); no unsaved changes; parametric, Hybrid, mm. Scripts match on the data file's name ("offset-fly"), not the tab's.
+- **Project** "fusion-luthier" (`fusion_project`). **Rebuild design** "offset-fly" (`fusion_doc`), version 5 = **M03** (S5 on the D-107 outline; M02 = version 4, the old outline; M01 = version 2); **unsaved since**: S6's Form; parametric, Hybrid, mm. Scripts match on the data file's name ("offset-fly"), not the tab's.
 - **Reference:** "ref - prev project import - read-only" in Admin Project, the 12 Dec model (outline, blank, layout sketches, Form carve to draft 11; no parameters, no floor under the neck, Fender-sized trem routes). Never build on it.
-- **Last snapshot:** 14 Dec, at M03 (`<project>/fusion/state/last.json`): version 5, timeline 5 items (4 groups and the blank), 91 parameters, healthy, saved. Each checkpoint's is in `versions/M<nn>/`.
+- **Last snapshot:** 14 Dec, after S6 (`<project>/fusion/state/last.json`): version 5, timeline 6 items (4 groups, the blank, the Form), 91 parameters, healthy, unsaved. P5's baseline is `fusion/state/top_grid.json` and the S6 pictures. Each checkpoint's is in `versions/M<nn>/`.
 
 ## Code tasks (do each when first needed, not now)
 

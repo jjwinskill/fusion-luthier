@@ -9,18 +9,23 @@ Stages S6–S10 of `method-timeline.md`, and the procedures for changing them la
 - Professionals carve a master by hand and the CNC (computer numerical control) router copies it. Josh shaping by eye is the same idea [D1-A2].
 - Class-A (automotive) surfacing isn't needed for a wooden top: G2 by construction, Zebra and sections are enough [D2-M4].
 
-Claude scripts the set-up:
-1. **Make the Form plane** centred on the outline, overhanging it by at least 25 mm all round, so the Split always crosses the whole body [B1-D1].
+Claude scripts the set-up: `fusion/scripts/s06_dome.py` does steps 1–3 in one Form feature, "Dome (Form)", and reports the cage, the heights it set and the surface at the named spots [tested 2026-12-14, A3].
+1. **Make the Form plane** centred on the outline, overhanging it by at least 25 mm all round, so the Split always crosses the whole body [B1-D1]. The script centres it across on the strings (X = 0), so a column of points runs down the centreline, and leaves 30 mm past the outline's box, 5 mm spare for outline edits (P7). The plane input's origin is its corner, not its centre [tested 2026-12-14, A3].
    Done when: the plane's extents exceed the outline's bounding box by ≥ 25 mm on all four sides.
 2. **Give it 6 × 8 faces (7 × 9 points) or Strater's 8 × 8 (81 points),** all four-sided, symmetry off. 8 × 8 is the one known-good count, read from his file; 6 × 8 is round one's judgement [C0, B1-Rec1]. Grow only by inserting whole edge loops where a feature needs one, and stop at about 8 × 10. For scale, the failed fit had 352 points [E1-T38].
-   Done when: the cage read shows the face count, with no T-points or stars.
+   The script uses 8 × 8 (on offset-fly, faces about 47 × 62 mm).
+   Done when: the cage read shows the face count, with no T-points or stars (every face four-sided; each point meets 4 edges inside, 3 on a side, 2 at a corner).
 3. **Set the starting heights from a few design numbers,** not a height map [D-039]:
    - the outer rows from the `edge_h_*` parameters: draft 11's edge heights, used only as a starting point for Josh to shape from. They aren't targets, and no later check compares against them [D-006, D-039];
    - the crest near the bridge just under `t_blank`;
    - flat rows under the bridge plate and both pickups, and the pocket and heel zone level [B1-D2].
 
+   The script's rule: the outer ring of points (all outside the outline) takes the edge height of its nearest outline spot, read round the outline between the named spots; a level spine just under `t_blank` (0.1 mm under, so the Form never lies on the blank's top face, where a Split fails [B1-R4]) covers the rows from the bridge plate to the pocket end, in the columns within half a face of the pickups' ends, plus the centre point over the floor under the neck; every other point inside the outline eases from its nearest edge height up to the spine, steepest at the edge; points over air take their nearest edge height. On a cage this coarse the seats come out near level, not flat: the bridge plate's area varied 1.8 mm at the start [tested 2026-12-14]. Flattening them is part of Josh's shaping (P5 step 5 checks it).
+
    Done when: the cage's outer rows start at the `edge_h_*` heights (read back within 0.5 mm, which only confirms the script placed them) [judgement]. From here Josh moves them freely.
-4. **Hand over to Josh** with the coaching loop (P4).
+4. **Take the baseline** (P5 step 1) before Josh touches it: the state report; the heights, `fusion/checks/top_grid.py` (target "Dome surface"), drawn by `tools/dome/contour_sheet.py`; and the fixed views, `fusion/checks/shots.py` with `PREVIEW_SPLIT`, which splits the blank with the Form for the pictures, so it also shows the Split crosses, and rolls itself back.
+   Done when: the three are saved, labelled with the version, and Josh has the contour sheet.
+5. **Hand over to Josh** with the coaching loop (P4): he opens the Form by double-clicking "Dome (Form)" in the timeline.
    Done when: Josh has the Form open in Edit Form.
 
 **This guitar's dome brief** (ideas, never data to transcribe) [D-036, D-038, D-041, E1-T19]:
@@ -50,7 +55,7 @@ Claude scripts the set-up:
 **When:** "tweak the dome"; Josh has clicked OK on any Edit Form; horn rows need to move after P8.
 **Reads:** this file; `checks.md` (P14 rows named below); `<project>/design/parameters.md` (`t_blank`, `bridge_min`, `r_ball`); the last snapshot in `<project>/fusion/state/`.
 
-1. **Baseline, before Josh edits:** the state report, the thickness grid and the fixed raking screenshot (`playbooks/fusion/inspection.md`) [judgement].
+1. **Baseline, before Josh edits:** the state report, the heights (`fusion/checks/top_grid.py`, drawn by `tools/dome/contour_sheet.py`) and the fixed views (`fusion/checks/shots.py`; before S7, with `PREVIEW_SPLIT`) (`playbooks/fusion/inspection.md`) [judgement].
    Done when: all three are saved, labelled with the version.
 2. **Coach the edit** (P4): rows and loops, small steps, and a Split check after any big pull [B1-Ma1].
    Done when: Josh clicks OK.

@@ -74,8 +74,8 @@ The one place this guitar's numbers live, apart from the outline's points, which
 | `ctrl_string_min` | 50 | mm | no | decision D-053 | control cluster from the high E string (volume today 55) |
 | `knob_tilt_max` | 3.5 across 25 (about 8°); bad past 5 | mm | no | estimate | knob seat tilt on the carve (TODO 12 Dec) |
 | **Dome, crease and edges** | | | | | |
-| `form_plane` | about 360 × 490, overhang ≥ 25 | mm | no | B1 §8 | Form start plane |
-| `form_cage` | 6 × 8 faces (or 8 × 8); cap about 8 × 10 | faces | no | C0; B1-Rec1 | grow by whole loops only |
+| `form_plane` | about 360 × 490, overhang ≥ 25 | mm | no | B1 §8 | Form start plane. As built at S6 (14 Dec): 375.2 × 498.8, 30 past the outline's box, centred across on the strings (`s06_dome.py`) |
+| `form_cage` | 6 × 8 faces (or 8 × 8); cap about 8 × 10 | faces | no | C0; B1-Rec1 | grow by whole loops only. As built at S6: 8 × 8, with a level spine 0.1 under `t_blank` as the start (`s06_dome.py`) |
 | `edge_h_horn_bass_inner` | 40.0 | mm | yes | estimate | draft 11's edge heights above the back, before the round-over: **starting heights** for the Form's outer rows, not targets. Josh shapes from them freely, and no check compares against them [D-006, D-039] (archive v1 §1.5) |
 | `edge_h_horn_bass_tip` | 33.0 | mm | yes | estimate | as above |
 | `edge_h_shoulder_bass` | 30.0 | mm | yes | estimate | as above |

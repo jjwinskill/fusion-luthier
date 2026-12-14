@@ -161,13 +161,17 @@ Never reference fillet or chamfer edges or faces, faces or edges of the carved t
 
 ## Form (T-spline) scripts
 
-- Make a plane with `TSplineBodies.createPlaneInput(origin, xDir, yDir, xSize, ySize)` plus `addByShapeInput`. Never hand-write TSM (T-spline mesh) text: it is a half-edge format [tested 2026-12-12].
+- Make a plane with `TSplineBodies.createPlaneInput(origin, xDir, yDir, xSize, ySize)` plus `addByShapeInput`. Never hand-write TSM (T-spline mesh) text: it is a half-edge format [tested 2026-12-12]. The origin is the plane's corner (lowest X and Y), not its centre; set `xFaceCount` and `yFaceCount` (they start at 2); the symmetry flags start off [tested 2026-12-14].
+- `TSplineVertex.move(vector)` moves a point by the vector, not to it. Vertices come in no particular order: find each by its position [tested 2026-12-14].
 - `TSplineVertex.move` rejects zero-length vectors; `vertex.edges` is a plain list; `TSplineEdge.isCreased` is settable; `vertex.smoothGeometry` gives the point on the smooth surface [tested 2026-12-12].
 - Pair `startEdit()` with `finishEdit()` in `try`/`finally`. After API edits outside edit mode, call `updateBRep()`; it does nothing while in edit mode [A2·14].
 - The November 2026 editing tools (insert point or edge, subdivide, edit form) are on `formFeature.tSplineManager` [A3]. Read `EditFormInput` before writing per-vertex `move` loops: it may move many vertices in one call [A2·16] [A2-O9].
 - The Form body works directly as a Split tool; no Convert step [tested 2026-12-12][E3·24]. Never Convert the Form to a base feature: it freezes the dome [judgement, from E3·24].
 - Dense cages fitted to data copy every flaw, and inverse-smoothing a cage from target heights rippled along the waist. Keep cages coarse; Josh shapes them [E1-T38].
 - Once the round-over exists, inserting edges or creases into the Form can rename the top's edges and break the fillet. Warn Josh before any insert, and expect P29 on the round-over [judgement, from E3·3].
+
+- **Analyses by script:** `design.analyses` offers Zebra, Curvature Map, Draft, Minimum Radius, Section, Accessibility, Isocurve and Curvature Comb, each through `createInput` and `add`. An analysis takes the body in its assembly context (`body.createForAssemblyContext(occurrence)`), or `add` fails with "object is not in the assembly context of this component". For Zebra, set `isHighQuality = True`: the fast display steps the stripes, which reads as a flaw that isn't there; `isVertical` turns them 90°. Only Zebra and combs have been tried; the others may retire some "GUI-only" checks once tested [tested 2026-12-14, A3].
+- **Rays:** `findBRepUsingRay(origin, direction, BRepFaceEntityType, -1.0, False, hitPoints)` fills `hitPoints` (an `ObjectCollection`) in the same order as the faces it returns; filter on `face.body.name`. About 230 rays a second [tested 2026-12-14].
 
 ## Things that bite
 

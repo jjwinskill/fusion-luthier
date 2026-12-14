@@ -68,7 +68,7 @@ Run it on a grid (every 20 mm) and at the named probe points in `playbooks/body/
   - then `viewport.saveAsImageFile(path, w, h)`, which re-renders at that size;
   - avoid `viewOrientation` for repeatable images; the reference says it may not be consistent.
   Both the camera change and `saveAsImageFile` are allowed under `readOnly` [tested 2026-12-13, T3], so picture scripts run read-only.
-- **Fixed views for the body.** Keep the camera presets in one script, `fusion/checks/shots.py`, so every image uses the same camera [judgement]:
+- **Fixed views for the body.** Keep the camera presets in one script, `fusion/checks/shots.py`, so every image uses the same camera [judgement] (written 14 Dec at S6; it always rolls itself back):
   - plan, orthographic, looking down −Z with +Y up (for overlays) [A2·33];
   - side elevation from the bass side, orthographic (the crease and the waist);
   - a low raking three-quarter view, perspective, with light across the top;
