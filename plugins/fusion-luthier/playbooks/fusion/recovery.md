@@ -7,7 +7,7 @@ What to do when the model breaks, when Claude can't reach Fusion, or when Fusion
 Acronyms here: GUI (graphical user interface), API (application programming interface).
 
 **When:** "the timeline's broken", "everything's red"; the state check or a script's report lists an item in error or warning; a flex test fails; Josh edited the outline in Fusion and the timeline went red.
-**Reads:** the state check (`working-loop.md`); the reference rules and editing table (`script-conventions.md`); the scripts in `fusion/scripts/`; the last lines of `<project>/decisions/log/`; for an outline edit, `<project>/design/outline/design.json` and OPEN-13.
+**Reads:** the state check (`working-loop.md`); the reference rules and editing table (`script-conventions.md`); the scripts in `fusion/scripts/`; the last lines of `<project>/decisions/log/`; for an outline edit, `<project>/design/outline/design.json` and P7.
 
 1. Stop adding features [E3·1].
    Done when: no writing script runs until step 9 passes.
@@ -17,12 +17,10 @@ Acronyms here: GUI (graphical user interface), API (application programming inte
    Done when: the state matches the snapshot, or the differences are listed for Josh.
 4. **If Josh's GUI edit caused it** (often a big Form pull that stops the Split crossing the blank), ask him to undo it or pull it back, and coach him (P4). Large pulls can break downstream features; small moves, then recheck the Split [B1·3] [B1-Ma1]. Never rebuild or delete his work [A1·17].
    Done when: the timeline is healthy again, or Josh has chosen to keep the edit and fix downstream (go on to step 5).
-4a. **If Josh edited the outline in Fusion** (he moved spline points, or redrew the outline):
-   1. Ask which. A moved point is fixable in place; a deleted and redrawn spline has a new ID, and every downstream reference to the old one is lost [E3·3 pp. 17–19].
-   2. If he redrew it, ask him to undo the redraw, then coach the same change as a point move (P4).
-   3. After the repair (steps 5–9), read the moved points back into `<project>/design/outline/design.json` (P7 step 3), so the next P7 doesn't move them back.
-   4. This is OPEN-13's trigger, the first outline edit after the rebuild: raise it with Josh.
-   Done when: the spline is the original one, `design.json` matches it within 0.01 mm, and OPEN-13 has been put to Josh.
+4a. **If the outline was edited in Fusion by hand:** the outline is an exact copy of the drawing, a fixed spline that can't be dragged (D-104 on offset-fly), so a hand edit means it was redrawn or replaced.
+   1. Ask Josh what he changed and why; ask him to undo it.
+   2. Make the change in `<project>/design/outline/design.json` instead (P7), and swap the curve in place (`fusion/scripts/s04_outline_sync.py`).
+   Done when: `LAYOUT_outline` holds the original fixed spline with the new curve, and the timeline is healthy.
 5. **Otherwise, find the first failure.** Take the earliest unhealthy item in timeline order; later failures usually cascade from it [E3·1]. Read its `errorOrWarningMessage` [A2·13]:
    - "lost projections" or reference failures in a sketch: a projected entity lost its source. This causes about 90% of yellow warnings, by Strater's guess [E3·4];
    - "target body is lost" or "profile reference is lost": a feature lost its input, often after a split or a restructure [E3·4];

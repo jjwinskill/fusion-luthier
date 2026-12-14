@@ -1,17 +1,12 @@
 """s04_layout.py: the first layout sketches at the root (P34 step 4). Run once.
 - LAYOUT_centre_scale: the centreline from the scale point to the nut (`scale`) and the stud line (`stud_y`, `stud_sp`),
   construction lines, dimensioned by parameter.
-- LAYOUT_outline: one closed fit-point spline through the 43 named outline points (design.json's landmarks and extras
-  in ring order, then the floor apex from `tongue_apex_x`, `tongue_tip_y`), each tangent handle set from design.json's
-  `dir` and fusion-handles.json's length, every point and handle end fixed (D-044: within `outline_tol` of
-  body-profile.dxf). Fusion frame: X = x, Y = -y, directions -theta.
+- LAYOUT_outline: the drawing's own curve, exactly (D-104): one fixed spline built from
+  design/outline/outline-nurbs.json (written from design.json by tools/outline/hobby.py: 18 cubic pieces, the floor
+  arc included), plus fixed, named sketch points (attribute fusion-luthier/name) where other sketches start from the
+  outline (NAMED). Edit it in place with s04_outline_sync.py (replaceGeometry keeps downstream references [A3, T16]).
+  Fusion frame: X = x, Y = -y.
 The other layout sketches (neck joint, pickups, controls, trem, crease) are s04b.
-Fit-point index -> name (P7 moves a point by name):
- 0 mouth_bass, 1 fit_1, 2 horn_bass_inner, 3 fit_2, 4 detail_1, 5 horn_bass_tip, 6 fit_3, 7 pt_1, 8 fit_4,
- 9 shoulder_bass, 10 fit_13, 11 fit_5, 12 fit_14, 13 waist_bass, 14 fit_15, 15 fit_6, 16 fit_16, 17 bout_bass,
- 18 fit_7, 19 fit_17, 20 tail, 21 fit_18, 22 fit_8, 23 fit_19, 24 bout_treble, 25 fit_9, 26 fit_20, 27 waist_treble,
- 28 fit_21, 29 pt_3, 30 pt_2, 31 fit_10, 32 fit_22, 33 shoulder_treble, 34 fit_23, 35 horn_treble_tip, 36 fit_24,
- 37 cutaway_treble, 38 fit_11, 39 mouth_treble, 40 fit_12, 41 fit_25, 42 floor_apex
 Standalone (MCP or Scripts and Add-ins). Report: <project>/fusion/state/s04.json"""
 import adsk.core, adsk.fusion, json, math, os
 
@@ -37,15 +32,31 @@ def unhealthy(tl):  # errors AND warnings fail; a group's own state is always Un
     return [(f.name, int(f.healthState), f.errorOrWarningMessage) for f in features(tl)
             if f.healthState in (H.ErrorFeatureHealthState, H.WarningFeatureHealthState)]
 
-def ring(design):
-    d = json.load(open(os.path.join(OUTLINE, "design.json")))
-    pts = []
-    for n, p in d["landmarks"].items():
-        pts.append((n, p["x"], p["y"], p["dir"]))
-        pts += [(e["name"], e["x"], e["y"], e["dir"]) for e in d["extra"] if e["after"] == n]
-    ups = design.userParameters
-    pts.append(("floor_apex", ups.itemByName("tongue_apex_x").value * 10, ups.itemByName("tongue_tip_y").value * 10, 180.0))
-    return pts
+NAMED = ("fit_14",)                            # named points other sketches use: the crease starts at fit_14 (s04b)
+
+def outline_curve():
+    """The exact outline from outline-nurbs.json, refusing a file older than design.json (regenerate it first)."""
+    src, nbf = os.path.join(OUTLINE, "design.json"), os.path.join(OUTLINE, "outline-nurbs.json")
+    if os.path.getmtime(nbf) < os.path.getmtime(src):
+        raise RuntimeError("outline-nurbs.json is older than design.json: run tools/outline/hobby.py nurbs")
+    nb = json.load(open(nbf))
+    pts = [P3(x / 10, y / 10, 0) for x, y in nb["points_mm"]]
+    c = adsk.core.NurbsCurve3D.createNonRational(pts, nb["degree"], nb["knots"], False)
+    if c is None: raise RuntimeError("outline-nurbs.json doesn't make a valid curve")
+    return c, nb
+
+def bends(sp, n=6000):
+    """(bends, tightest radius mm) of a sketch curve, from Fusion's exact derivatives [A3]."""
+    ev = sp.geometry.evaluator; ok, t0, t1 = ev.getParameterExtents()
+    ts = [t0 + (t1 - t0) * k / n for k in range(n)]
+    _, d1 = ev.getFirstDerivatives(ts); _, d2 = ev.getSecondDerivatives(ts)
+    sg, kmax = [], 0.0
+    for a, b in zip(d1, d2):
+        sp_ = math.hypot(a.x, a.y)
+        k = (a.x * b.y - a.y * b.x) / sp_ ** 3 / 10 if sp_ else 0.0
+        kmax = max(kmax, abs(k))
+        if abs(k) > 1 / 3000: sg.append(1 if k > 0 else -1)
+    return sum(1 for j in range(len(sg)) if sg[j] != sg[j - 1]), round(1 / kmax, 2)
 
 def run(_context: str):
     app = adsk.core.Application.get()
@@ -63,7 +74,7 @@ def run(_context: str):
     for n in ("LAYOUT_centre_scale", "LAYOUT_outline"):
         if comp.sketches.itemByName(n): raise RuntimeError(f"{n!r} already exists; S4 runs once")
     ups = design.userParameters
-    for n in ("scale", "stud_y", "stud_sp", "tongue_apex_x", "tongue_tip_y"):
+    for n in ("scale", "stud_y", "stud_sp"):
         if ups.itemByName(n) is None: raise RuntimeError(f"{n} missing: run S1 first")
 
     # --- LAYOUT_centre_scale ---
@@ -84,41 +95,31 @@ def run(_context: str):
                            "stud_sp_mm": round((stud.endSketchPoint.geometry.x - stud.startSketchPoint.geometry.x) * 10, 3),
                            "fully_constrained": all(e.isFullyConstrained for e in (centre, stud))}
 
-    # --- LAYOUT_outline ---
-    pts = ring(design)
-    hl = json.load(open(os.path.join(OUTLINE, "fusion-handles.json")))["handle_mm"]
-    missing = [p[0] for p in pts if p[0] not in hl]
-    if missing: raise RuntimeError(f"no handle length for {missing}: re-tune with tools/outline_fit/")
+    # --- LAYOUT_outline: the drawing's curve, exactly (D-104) ---
+    crv, nb = outline_curve()
     sk2 = comp.sketches.add(comp.xYConstructionPlane); sk2.name = "LAYOUT_outline"
-    coll = adsk.core.ObjectCollection.create()
-    for n, x, y, th in pts: coll.add(P3(x / 10, -y / 10, 0))
-    sp = sk2.sketchCurves.sketchFittedSplines.add(coll)
-    sp.isClosed = True
-    if sp.fitPoints.count != len(pts): raise RuntimeError(f"spline has {sp.fitPoints.count} fit points, expected {len(pts)}")
-    handles = []
-    for i, (n, x, y, th) in enumerate(pts):
-        fp = sp.fitPoints.item(i)
-        h = sp.activateTangentHandle(fp)                      # a line pinned at its midpoint to the fit point [A3]
-        g0, a = fp.geometry, h.startSketchPoint
-        thf, L = math.radians(-th), hl[n] / 10
-        a.move(adsk.core.Vector3D.create(g0.x - math.cos(thf) * L / 2 - a.geometry.x, g0.y - math.sin(thf) * L / 2 - a.geometry.y, 0))
-        handles.append(h)
-    for i in range(len(pts)):
-        sp.fitPoints.item(i).isFixed = True
-        handles[i].startSketchPoint.isFixed = True
-        handles[i].endSketchPoint.isFixed = True
-    moved = max(math.hypot(sp.fitPoints.item(i).geometry.x * 10 - pts[i][1], sp.fitPoints.item(i).geometry.y * 10 + pts[i][2]) for i in range(len(pts)))
-    out["outline"] = {"fit_points": sp.fitPoints.count, "closed": sp.isClosed, "max_point_shift_mm": round(moved, 4),
-                      "fully_constrained": sp.isFullyConstrained, "names": [p[0] for p in pts]}
-    ev = sp.geometry.evaluator; ok, p0, p1 = ev.getParameterExtents()
-    sample = [(round(q.x * 10, 3), round(q.y * 10, 3)) for q in [ev.getPointAtParameter(p0 + (p1 - p0) * k / 3000)[1] for k in range(3000)]]
+    sp = sk2.sketchCurves.sketchFixedSplines.addByNurbsCurve(crv)
+    ev = sp.geometry.evaluator; ok, t0, t1 = ev.getParameterExtents()
+    _, S = ev.getPointsAtParameters([t0 + (t1 - t0) * k / 20000 for k in range(20000)])
+    named = {}
+    for name in NAMED:
+        x, y = nb["named_mm"][name]
+        q = sk2.sketchPoints.add(P3(x / 10, y / 10, 0)); q.isFixed = True
+        q.attributes.add("fusion-luthier", "name", name)
+        named[name] = round(min(q.geometry.distanceTo(p) for p in S) * 10, 4)      # mm off the curve
+    nbends, rmin = bends(sp)
+    out["outline"] = {"kind": "fixed spline (exact)", "control_points": len(nb["points_mm"]), "profiles": sk2.profiles.count,
+                      "area_cm2": round(sk2.profiles.item(0).areaProperties().area, 3) if sk2.profiles.count else None,
+                      "bends": nbends, "tightest_r_mm": rmin, "named_off_curve_mm": named,
+                      "fully_constrained": sp.isFullyConstrained and all(p.isFullyConstrained for p in sk2.sketchPoints if p.attributes.itemByName("fusion-luthier", "name"))}
+    if sk2.profiles.count != 1: raise RuntimeError(f"LAYOUT_outline has {sk2.profiles.count} profiles, expected one")
+    sample = [(round(S[k].x * 10, 3), round(S[k].y * 10, 3)) for k in range(0, 20000, 20)]
     with open(os.path.join(PROJECT, "fusion", "state", "s04_outline_sample.json"), "w") as f: json.dump(sample, f)
 
     end = tl.count - 1                          # before grouping: a collapsed group counts as one item [A3]
-    if end >= start:
+    if end > start:                             # a group needs at least 2 features [tested 2026-12-13, A3]
         g = tl.timelineGroups.add(start, end); g.name = STAGE
     out.update(features=end - start + 1, group_index=start, unhealthy=unhealthy(tl))
-    out["outline"].pop("names")
     txt = json.dumps(out)
     with open(os.path.join(PROJECT, "fusion", "state", STAGE.split()[0] + ".json"), "w") as f: f.write(txt)
     print(txt)

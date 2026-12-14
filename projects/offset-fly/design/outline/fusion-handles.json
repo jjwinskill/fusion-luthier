@@ -1,5 +1,5 @@
 {
- "about": "Fusion tangent-handle length (mm) for each named outline point. Read by fusion/scripts/s04_layout.py and s04_outline_sync.py; directions come from design.json. Tuned against body-profile.dxf on 13 Dec 2026 at S4 (D-044), then retuned at S5 by tools/outline_fit/ring_tune.py against the whole ring's bends and radii (A3); fit_22 turned to -64.4 deg. handle_mm_s4 keeps the S4 lengths of the ten points the S5 retune changed.",
+ "about": "HISTORY (superseded by D-104 on 14 Dec 2026): tangent-handle lengths for the old fitted Fusion spline (D-044). Fusion now holds the drawing's own curve from outline-nurbs.json; nothing reads this file. Fusion tangent-handle length (mm) for each named outline point. Read by fusion/scripts/s04_layout.py and s04_outline_sync.py; directions come from design.json. Tuned against body-profile.dxf on 13 Dec 2026 at S4 (D-044), then retuned at S5 by tools/outline_fit/ring_tune.py against the whole ring's bends and radii (A3); fit_22 turned to -64.4 deg. handle_mm_s4 keeps the S4 lengths of the ten points the S5 retune changed.",
  "fit": {
   "worst_mm": 0.761,
   "mean_mm": 0.143,

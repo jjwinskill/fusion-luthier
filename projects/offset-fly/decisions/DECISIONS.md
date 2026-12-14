@@ -48,7 +48,7 @@ IDs are grouped by topic, with gaps left for additions.
 
 | ID | Date | Decision | Josh's words or source | Supersedes |
 |---|---|---|---|---|
-| D-030 | 2026-12-12 | The outline is `og_revisited_2_final` (11 Dec, bass-horn tip echoing the treble horn's) with bass-horn option C: armpit point 10 mm out and 8 mm down, horn top 10 mm out. File: `<project>/design/outline/design.json`. | "I'll go with C if the carve means we can contour the beefier arm back in." | Horn D ("now it's too chunky"); the 11 Dec acceptance of the weaker horn |
+| D-107 | 2026-12-14 | **The outline is `og_revisited_2_final` with bass-horn option C (armpit point 10 mm out and 8 mm down, horn top 10 mm out) and the bass-horn tip "Quarter, eased wrist":** the tip pulled back a quarter as far as the "Slim" study (inner side 3.75 mm toward the bass side), the wrist (`detail_1`) moved 4 mm toward the neck, the outer corner's direction and the upper-left edge kept as drawn, outer corners opened to `outline_min_r_out` (D-106) and the S at `horn_bass_inner` removed (D-104). The point changes are in `tools/outline/horn_options.py` ("Quarter, eased wrist"); file: `<project>/design/outline/design.json`. | "Quarter, eased wrist" (14 Dec), from the whole-body sheet `fusion/shots/2026-12-13_bass-horn-options-3_body.png` | D-030 (its line is in the log); OPEN-25 |
 | D-031 | 2026-12-11 | Trace and check the outline against the gold Fly photo, never the EGIL 3D model. | The model's outline is "quite a bit different" (memory) | — |
 | D-032 | 2026-12-11 | The neck is square to the body, with 1° of pitch. | TODO "Done" | — |
 | D-033 | 2026-12-12 | The 1° pitch is cut on the neck's heel; the pocket floor is flat. | TODO "Decisions" | `hardware.py`'s tilted pocket floor (`angle_deg`) |

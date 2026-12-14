@@ -108,7 +108,31 @@ def audit(design, straight_r=3000.0, tight_r=30.0):
                           "at": (round(S[i][0], 2), round(S[i][1], 2)), "piece_from": names[S[i][3]]})
     return {"pieces": len(segs), "bends": bends, "tight": sorted(tight, key=lambda d: d["r_mm"])}
 
+def nurbs(design):
+    """The drawing as one cubic NURBS curve, exactly (each Bezier piece is a span; knots tripled at the joins), in the
+    Fusion frame (X = x, Y = -y), mm, plus the named points: the editor's points, the floor apex and `on_outline`."""
+    segs, names = ring(design)
+    cps = [s[i] for s in segs for i in range(3)] + [segs[-1][3]]
+    n = len(segs)
+    knots = [0.0] * 4 + [float(k) for k in range(1, n) for _ in range(3)] + [float(n)] * 4
+    fus = lambda p: [round(p[0], 6), round(-p[1], 6)]
+    named = {k[0]: fus((k[1], k[2])) for k in knots_of(design)}
+    named["floor_apex"] = fus(segs[-1][0])
+    for e in design.get("on_outline", []): named[e["name"]] = fus((e["x"], e["y"]))
+    return {"about": "LAYOUT_outline as an exact cubic NURBS (D-104), Fusion frame, mm. Written by tools/outline/hobby.py "
+                     "from design.json; read by fusion/scripts/s04_layout.py and s04_outline_sync.py.",
+            "degree": 3, "knots": knots, "points_mm": [fus(p) for p in cps], "named_mm": named}
+
+def knots_of(design): return knots(design)
+
 if __name__ == "__main__":
-    a = audit(load())
-    print(len(a["bends"]), "bends:", a["bends"])
-    for t in a["tight"]: print(t)
+    import sys
+    if len(sys.argv) > 1 and sys.argv[1] == "nurbs":
+        src = sys.argv[2] if len(sys.argv) > 2 else None
+        dst = sys.argv[3] if len(sys.argv) > 3 else os.path.join(OUTLINE, "outline-nurbs.json")
+        nb = nurbs(load(src)); json.dump(nb, open(dst, "w"), indent=1)
+        print(dst, len(nb["points_mm"]), "control points,", len(nb["knots"]), "knots")
+    else:
+        a = audit(load())
+        print(len(a["bends"]), "bends:", a["bends"])
+        for t in a["tight"]: print(t)

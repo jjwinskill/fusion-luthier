@@ -15,27 +15,26 @@ Before any change, restate it: what moves, which way, by how much, and measured 
 ## P7. Move outline points or lines
 
 **When:** "move this line or point"; "change the outline"; "thin the arm" in plan; a P8 result that widens or narrows a horn.
-**Reads:** `<project>/design/outline/design.json` (the one source for the outline's points); the fit-point name map in the outline stage script (`method-timeline.md`); `<project>/design/references/fly/README.md`; D-030; OPEN-13; check C-7 in `<project>/decisions/OPEN.md`.
+**Reads:** `<project>/design/outline/design.json` (the one source for the outline's points); `<project>/design/references/fly/README.md`; the outline decision (D-107 on offset-fly) and D-104 to D-106.
 
 **Before the rebuild** (no Fusion spline yet): do steps 1–2, then the paper checks only: P8's strength tool on the editor outline, the floors and the controls placement from the editor's `check.json`. Skip steps 3–5.
 
 1. **Pin down the change:** which named point (`design.json`'s names), which way and how far. Show a plan view with the point labelled over the gold Fly photo trace, never the EGIL 3D model [D-031, E1-T10]. A calibrated Canvas of the photo in Fusion helps Josh judge [B1-St2].
    Done when: Josh confirms point, direction and distance.
-1a. **An outline move is a decision.** Record it through P33, superseding D-030, with Josh's words.
-   Done when: the new D-number is in `<project>/decisions/DECISIONS.md`, and D-030's old line is in the log.
-2. **Change the source of truth first.** Until OPEN-13 says otherwise, that's `design.json` [E3·3 pp.17–19].
-   - The outline editor in the sandbox run (`archive/README.md`; its `editor/README.md`) is where points are dragged, with the checks running on release [E1-T14].
-   - Load the design there as an edit, make the move, save, and run its `rebuild.py`. That writes `check.json`, `outline.dxf` and `body-profile.dxf`.
-   - Re-save the editor's `outline_lock` with the move, so it matches `landmarks` again (it's stale today: check C-7).
-   - Copy the result back to `<project>/design/outline/`. Don't copy the points into `<project>/design/parameters.md`: `design.json` is their one source.
+1a. **An outline move is a decision.** Record it through P33, superseding the current outline decision (D-107 on offset-fly), with Josh's words.
+   Done when: the new D-number is in `<project>/decisions/DECISIONS.md`, and the old decision's line is in the log.
+2. **Change the source of truth first:** `design.json`, the master (D-104). Its `landmarks` and `extra` are the outline editor's points (17 on offset-fly); `on_outline` holds named spots on the edge (the crease starts at `fit_14`), which aren't used to draw the curve.
+   - Make the change in `design.json`: in the outline editor in the sandbox run (`archive/README.md`; its `editor/README.md`), or by script for a change Josh picked from drawn options (`tools/outline/horn_options.py`, 14 Dec).
+   - Check it exactly with `tools/outline/hobby.py` (the editor's curve maths in plain Python): no bend the design doesn't mean, outside corners at least `outline_min_r_out`, inside curves at least `outline_min_r_in` (D-106). Snap the `on_outline` spots onto the new curve.
+   - Run the editor's `rebuild.py --flat` on a copy of the design (the editor's carve block is stale, check C-3, so judge its outline checks flat). That writes `check.json`, `outline.dxf` and `body-profile.dxf` into the editor's `edits/`. Re-save `outline_lock` with the move.
+   - Copy the results back to `<project>/design/outline/`, then write the curve for Fusion: `python3 tools/outline/hobby.py nurbs` (`outline-nurbs.json`). Don't copy the points into `<project>/design/parameters.md`: `design.json` is their one source.
 
-   Done when: `design.json` and both DXF (drawing exchange format) files are updated, `outline_lock` matches `landmarks`, and `check.json` passes.
-3. **Move the Fusion spline's points in place.** Move the matching fit points, and their tangents, to the new Fusion coordinates (Y = −y). Never delete and redraw the spline, and never re-run the outline's create script. Its side faces carry the spline's ID, and a new spline loses every downstream feature, the round-overs first [E3·3 pp.17–19].
-   - The API (application programming interface) call that moves a fitted spline's points is unconfirmed: look it up first, and run first-session test T8 (`playbooks/fusion/recovery.md`) [judgement, from E3·3].
-   - If the number of points changes, stop and ask Josh. Adding points to an existing spline is untested [judgement, from E3·3].
-   - If Josh drags a point in Fusion himself, read the moved points back into `design.json`, so the two stay in step.
+   Done when: `design.json`, both DXF (drawing exchange format) files and `outline-nurbs.json` are updated, `outline_lock` matches the editor points, `check.json` passes flat, and `hobby.py` matches `body-profile.dxf` within 0.3 mm [tested 2026-12-14].
+3. **Swap the curve in Fusion, in place:** run `fusion/scripts/s04_outline_sync.py`. Fusion holds the drawing's own curve as a fixed spline, and `replaceGeometry` swaps it while keeping its identity, so the profile, the blank and features built on its edges (a round-over in the test) follow, healthy [tested 2026-12-14, T16]. It also moves the outline's named points.
+   - Never delete and redraw the spline: side faces carry its identity, and a new spline loses every downstream feature, the round-overs first [E3·3 pp.17–19]. The one exception so far was the switch from the fitted copy to the exact one on 14 Dec, made while nothing but script-built stages depended on it (`fusion/scripts/reset_from.py`, then S4–S5 rebuilt).
+   - If Josh changes the outline in Fusion himself, stop: the master is `design.json` (D-104). Ask him to show the change, and make it there.
 
-   Done when: every fit point matches `design.json` within 0.01 mm.
+   Done when: `s04_outline_sync.py` reports one profile, nothing unhealthy, and `fusion/checks/edge_radii.py` shows the drawing's bends and radii.
 4. **Health:** `computeAll`, then zero errors and zero warnings [E3·3 pp.22–23]. The profile must still be one closed region with the floor. The crease line must still follow the projected arm edge. The Form plane must still overhang the outline by ≥ 25 mm; widen it if not [B1-D1]. If anything breaks, P29.
    Done when: zero errors and zero warnings, and the overhang is printed.
 5. **Flex the round-overs:** run P3's flex test on `edge_r_top` and `edge_r_back`. A tighter curve can make a fillet fail [B1-R4].

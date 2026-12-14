@@ -100,37 +100,18 @@ Each stage from S1 on is one script, `fusion/scripts/sNN_<stage>.py`, run throug
 
 **Log:** after each stage, one line in `<project>/decisions/log/YYYY-MM.md`: stage, script, timeline count, health, flex result. Update `<project>/STATUS.md` with the next stage. Ask Josh whether to save a version (P31).
 
-## The outline, from named points (stage S4)
+## The outline, as an exact copy of the drawing (stage S4)
 
-**Changing (D-104, 13 Dec 2026):** offset-fly now copies the drawing's own curve into Fusion exactly (its Bezier pieces, from `tools/outline/hobby.py`) instead of fitting a spline through named points, because the fitted copy rippled (A3). Steps 2–4 below describe the fitted method; they are rewritten once the exact copy has been built and tested. The bends check (step 5) stands.
-
-Draw the outline once, from the named points in `<project>/design/outline/design.json` [D-030], and edit it in place after that [E1-M1, E3·3 pp.17–19].
-- Don't use a dense fitted spline. The first Fusion outline (`archive/fusion-scripts-v1/s01_outline.py`) had 290 fit points, 5 mm apart, and nobody can move that by hand [E1-T01, E1-T14].
-- Until Josh settles OPEN-13, `design.json` is the source of truth and Fusion follows it (P7).
-- Use `design.json` for the outline, hardware positions and neck joint only. Its `carve` block belongs to the old editor (OPEN.md check C-3).
-
-1. **Read the points:** the 13 named `landmarks`, plus the named `extra` points (4 today), each with `x`, `y`, `dir` (tangent direction, degrees) and `tension`.
-   - Ring order is the outline editor's: `mouth_bass`, round the bass horn, down the bass side, the tail, up the treble side, round the treble horn, `mouth_treble`.
-   - Each extra point goes in after the point its `after` field names. Where two follow the same point, keep their order in the `extra` list, which matches `outline_lock` [E1-M1].
-   - Use `landmarks` and `extra`, not `outline_lock`: that's an older locked copy, and `check.json`'s `lock_moved` lists the points moved since.
-
-   Done when: 17 points in ring order, each converted to the Fusion frame (Y = −y, direction −θ).
-2. **Add the floor's apex:** one more point at (`tongue_apex_x`, `tongue_tip_y`), heading straight across. The floor under the neck is the NiteFly arc [D-034]. It carries both cutaway lines on under the neck, tangent to the outline at both mouths (`<project>/design/references/nitefly/README.md`), so the blank's profile is one closed, smooth curve.
-   Done when: the apex replaces the editor's straight line across the neck mouth, giving 18 points.
-3. **Sketch one closed fit-point spline through those points only.** Set each point's tangent from its `dir`. A point with a `dir_in` as well is a corner, and gets two tangents [E1-M1]. Then fix the points, so the sketch reads as fully constrained [E3·3 p.63].
-   Done when: one closed spline with 18 fit points.
-4. **Compare it with `<project>/design/outline/body-profile.dxf`** (outline plus floor, as the editor drew it).
-   - Accept the spline if its largest deviation is within `outline_tol` (the owner's call; E1 proposed 0.5 mm; offset-fly accepted 0.85, D-044) [E1-M1]. Tune each tangent handle's length too: Fusion's defaults are long, and length matters as much as direction (`tools/outline_fit/`, A3 13 Dec).
-   - Tune against the whole ring, never a box round the point: `tools/outline_fit/ring_tune.py` scores every try on the whole outline's gap, bends and tightest spots, on the model's own spline, in place. Tuning box by box fixed corners inside the boxes and kinked the curve just outside them [tested 2026-12-13, A3].
-   - Keep each extra point's direction on the drawing's tangent. Two neighbouring tangents on the same side of the chord between their points force an S-bend, whatever the handle lengths (`fit_22`, A3 13 Dec).
-   - If it misses, add one fit point at the worst spot, add it to `design.json`'s `extra` with a name, and repeat.
-   - Small differences are expected. The editor draws each span as a cubic Bézier with Hobby's handles (`template/guitarshape/core.py` in the sandbox run). Fusion's fit-point spline is degree 5 [E3·17].
-
-   Done when: the largest deviation is printed and is within `outline_tol`.
-5. **Show curvature combs.** No comb may flip sign, except at the horn tips and other intended corners [E1-M1, E1-M14]. Combs need solid edges, so take the comb picture on the blank's top edge at S5 (`fusion/checks/comb_shot.py`: density 100, scale 2; it rolls itself back). Judge bends from Fusion's exact curvature, not a coarse resample: `fusion/checks/edge_radii.py` lists every bend and every spot tighter than 30 mm, and each is compared with the drawing at the same place (`tools/outline_fit/drawing_ref.py`). `tools/outline_fit/bends.py`'s ±6 mm count hid ripples a few mm long [tested 2026-12-13, A3].
-   Done when: every Fusion bend has a drawing bend within 10 mm, no spot is tighter than 0.8 of the drawing's radius there, and a comb picture of the blank's top edge is saved, labelled with the version (S5). Anything left over is listed as a check in OPEN.md with what was tried.
-6. **Map the points to their names:** write fit-point index → name in the stage script's header, so "move `shoulder_bass` 3 mm out" means one point (P7) [E1-M1].
-   Done when: the map is in the script, and its names match `design.json`.
+Fusion holds the drawing's own curve, exactly, never a spline fitted through points [D-104 on offset-fly, tested 2026-12-14]. The fitted copy (43 named points, 13 Dec) sat within 0.8 mm of the drawing but rippled: 18 bends against the drawing's 10, corners down to 1.5 mm (A3). The drawing is already smooth; copy it.
+1. **The master is `<project>/design/outline/design.json`:** the editor's named points (`landmarks`, `extra`), each with `x`, `y`, `dir` and `tension`, plus the floor apex (`hardware.neck`'s `tongue_apex_x`, `tongue_tip_y`) [D-030, D-034, D-107]. `tools/outline/hobby.py` turns them into the drawing: cubic pieces by Hobby's rule, the same as the outline editor, matching `body-profile.dxf` within 0.3 mm.
+   Done when: `hobby.py` audits the curve: only the bends the design means (offset-fly: 8), outside corners at least `outline_min_r_out`, inside curves at least `outline_min_r_in` (D-106).
+2. **Write it for Fusion:** `python3 tools/outline/hobby.py nurbs` writes `outline-nurbs.json`: one cubic NURBS curve, exact (each piece a span, knots tripled at the joins), in the Fusion frame (Y = −y), with the named spots.
+   Done when: the file is newer than `design.json` (the stage scripts refuse a stale one).
+3. **Build it:** `fusion/scripts/s04_layout.py` adds it to `LAYOUT_outline` as a fixed spline (`sketchFixedSplines.addByNurbsCurve`), plus fixed, named sketch points (attribute `fusion-luthier/name`) where other sketches start from the outline (the crease at `fit_14`).
+   Done when: one closed profile, the spline fully constrained, its bends and tightest radius as the audit's, and the named points on the curve within 0.05 mm.
+4. **Edit it in place** (P7): change `design.json`, regenerate, then `fusion/scripts/s04_outline_sync.py` (`replaceGeometry` keeps the spline's identity).
+5. **Show curvature combs.** No comb may flip sign, except at the horn tips and other intended corners [E1-M1, E1-M14]. Combs need solid edges, so take the comb picture on the blank's top edge at S5 (`fusion/checks/comb_shot.py`: density 100, scale 2; it rolls itself back). Judge bends from Fusion's exact curvature (`fusion/checks/edge_radii.py`), compared with the drawing spot by spot (`tools/outline_fit/drawing_ref.py`), never on a coarse resample: `tools/outline_fit/bends.py`'s ±6 mm count hid ripples a few mm long [tested 2026-12-13, A3]. Small steps in the comb at the drawing's points are where one piece meets the next (the editor's curve keeps direction, not bend, across a point); they aren't bends.
+   Done when: every Fusion bend has a drawing bend within 10 mm, no spot is tighter than the drawing's, and a comb picture of the blank's top edge is saved, labelled with the version (S5).
 
 ## What each stage flexes
 

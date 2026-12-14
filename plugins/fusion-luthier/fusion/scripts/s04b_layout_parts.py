@@ -8,7 +8,7 @@
   (`cav_*`), the side-jack point and its facing (`jack_*`). Strap buttons wait for OPEN-07.
 - LAYOUT_trem: the stud-insert points (`stud_y`, `stud_sp`). The route outlines come at S11, after check C-10.
 - LAYOUT_crease: line, arc, line (D-040): the first line continues the bass arm's underside into the body at plan direction
-  `crease_a1` (dimensioned from the centreline as 90 deg - crease_a1), `crease_l1` long, from outline point fit_14 (linked); arc `crease_r`; second line at
+  `crease_a1` (dimensioned from the centreline as 90 deg - crease_a1), `crease_l1` long, from the outline's named point fit_14 (linked); arc `crease_r`; second line at
   `crease_a2` (crease_a2 - 90 deg from the centreline) to `crease_y_end`.
 Fusion frame: X = x, Y = -y (design y). Standalone (MCP or Scripts and Add-ins). Report: <project>/fusion/state/s04b.json"""
 import adsk.core, adsk.fusion, json, math, os
@@ -17,7 +17,7 @@ DRY_RUN = False                                 # True: build, report, then roll
 PROJECT = os.path.expanduser("~/Documents/dev/fusion-luthier/projects/offset-fly")
 DOC_NAME = "offset-fly"
 STAGE = "s04b layout parts"
-START_INDEX, START_NAME = 12, "fit_14"           # the crease's start on the outline (s04_layout.py's index -> name map)
+START_NAME = "fit_14"                           # the crease's start: LAYOUT_outline's sketch point with this name (s04_layout.py)
 H = adsk.fusion.FeatureHealthStates
 DIM = adsk.fusion.DimensionOrientations
 def P(x_mm, y_mm): return adsk.core.Point3D.create(x_mm / 10, y_mm / 10, 0)   # Fusion-frame mm -> cm
@@ -61,7 +61,11 @@ def run(_context: str):
         if comp.sketches.itemByName(n): raise RuntimeError(f"{n!r} already exists; S4b runs once")
     outline_sk = comp.sketches.itemByName("LAYOUT_outline")
     if outline_sk is None: raise RuntimeError("LAYOUT_outline missing: run s04_layout.py first")
-    outline = outline_sk.sketchCurves.sketchFittedSplines.item(0)
+    sc = outline_sk.sketchCurves                  # the exact copy is a fixed spline (D-104); older builds had a fitted one
+    outline = sc.sketchFixedSplines.item(0) if sc.sketchFixedSplines.count else sc.sketchFittedSplines.item(0)
+    start_pt = next((q for q in outline_sk.sketchPoints
+                     if (a := q.attributes.itemByName("fusion-luthier", "name")) is not None and a.value == START_NAME), None)
+    if start_pt is None: raise RuntimeError(f"LAYOUT_outline has no point named {START_NAME!r}: rebuild it with s04_layout.py")
     ups = design.userParameters
     def v(n): return ups.itemByName(n).value * 10              # mm (lengths)
     start, out = tl.count, {"stage": STAGE, "dry_run": DRY_RUN}
@@ -210,9 +214,9 @@ def run(_context: str):
     proj = sk.project2([outline], True)[0]
     a1 = ups.itemByName("crease_a1").value; a2 = ups.itemByName("crease_a2").value     # radians, design-frame plan directions
     d1 = (math.cos(-a1), math.sin(-a1)); d2 = (math.cos(-a2), math.sin(-a2))            # Fusion frame
-    # start: outline point fit_14 (index 12 in s04_layout's map), where the bass arm's underside enters the body; the
-    # underside runs at about crease_a1 overall (parameters.md). Fusion won't make a line tangent to a projected spline.
-    fp = outline.fitPoints.item(START_INDEX)
+    # start: the outline's named point fit_14, where the bass arm's underside enters the body; the underside runs at
+    # about crease_a1 overall (parameters.md). Fusion won't make a line tangent to a projected spline.
+    fp = start_pt
     sp_ref = sk.project2([fp], True)[0]
     S = (fp.geometry.x * 10, fp.geometry.y * 10)
     L1, R = v("crease_l1"), v("crease_r")

@@ -3,15 +3,12 @@
  "gate_fails": [],
  "brief_fails": [],
  "warnings": [],
- "lock_moved": [
-  "pt_1",
-  "waist_bass"
- ],
- "lock_by": "outline editor, 2026-12-11 17:55",
+ "lock_moved": [],
+ "lock_by": "Claude, from Josh's pick, 2026-12-14 (D-107)",
  "width": 310.5,
- "height": 438.4,
- "area_cm2": 865.6,
- "weight_lb": 6.74,
+ "height": 438.8,
+ "area_cm2": 866.9,
+ "weight_lb": 6.75,
  "min_thickness_mm": 44.0,
  "max_thickness_mm": 44.0,
  "horn_tips_mm": [
@@ -20,14 +17,14 @@
  ],
  "horn": {
   "bass": {
-   "width_mm": 36.7,
-   "length_mm": 89.2,
-   "index": 3.89
+   "width_mm": 40.2,
+   "length_mm": 89.6,
+   "index": 4.25
   },
   "treble": {
    "width_mm": 24.0,
-   "length_mm": 39.4,
-   "index": 3.82
+   "length_mm": 39.8,
+   "index": 3.8
   }
  },
  "neck": {
