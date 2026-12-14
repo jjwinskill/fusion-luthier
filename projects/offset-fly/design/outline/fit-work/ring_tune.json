@@ -1,0 +1,435 @@
+{
+ "fac": {
+  "horn_bass_inner": 0.595,
+  "fit_2": 1.0,
+  "detail_1": 1.0,
+  "horn_bass_tip": 1.0,
+  "fit_3": 1.0,
+  "pt_1": 1.0,
+  "fit_4": 0.425,
+  "shoulder_bass": 1.0,
+  "fit_13": 1.2,
+  "fit_5": 0.7,
+  "fit_14": 0.85,
+  "fit_15": 0.595,
+  "waist_bass": 1.0,
+  "pt_2": 1.2,
+  "fit_10": 1.45,
+  "fit_22": 1.45,
+  "shoulder_treble": 1.0,
+  "fit_23": 1.2
+ },
+ "dir": {
+  "fit_22": -64.4
+ },
+ "done": [
+  "0:horn_bass_inner",
+  "0:fit_2",
+  "0:detail_1",
+  "0:horn_bass_tip",
+  "0:fit_3",
+  "0:pt_1",
+  "0:fit_4",
+  "0:shoulder_bass",
+  "0:fit_13",
+  "0:fit_5",
+  "0:fit_14",
+  "0:fit_15",
+  "0:waist_bass",
+  "0:pt_2",
+  "0:fit_10",
+  "0:fit_22",
+  "0:shoulder_treble",
+  "0:fit_23",
+  "1:horn_bass_inner",
+  "1:fit_2",
+  "1:detail_1",
+  "1:horn_bass_tip",
+  "1:fit_3",
+  "1:pt_1",
+  "1:fit_4",
+  "1:shoulder_bass",
+  "1:fit_13",
+  "1:fit_5",
+  "1:fit_14",
+  "1:fit_15",
+  "1:waist_bass",
+  "1:pt_2",
+  "1:fit_10",
+  "1:fit_22",
+  "1:shoulder_treble",
+  "1:fit_23"
+ ],
+ "log": [
+  {
+   "start": {
+    "gap": 0.819,
+    "extra": 8,
+    "missing": 0,
+    "tight": 4.157,
+    "bends": 18,
+    "min_r": 1.47
+   }
+  },
+  {
+   "0:horn_bass_inner": {
+    "gap": 0.819,
+    "extra": 8,
+    "missing": 0,
+    "tight": 4.114,
+    "bends": 18,
+    "min_r": 1.47
+   }
+  },
+  {
+   "0:fit_2": {
+    "gap": 0.819,
+    "extra": 8,
+    "missing": 0,
+    "tight": 4.114,
+    "bends": 18,
+    "min_r": 1.47
+   }
+  },
+  {
+   "0:detail_1": {
+    "gap": 0.819,
+    "extra": 8,
+    "missing": 0,
+    "tight": 4.114,
+    "bends": 18,
+    "min_r": 1.47
+   }
+  },
+  {
+   "0:horn_bass_tip": {
+    "gap": 0.819,
+    "extra": 8,
+    "missing": 0,
+    "tight": 4.114,
+    "bends": 18,
+    "min_r": 1.47
+   }
+  },
+  {
+   "0:fit_3": {
+    "gap": 0.819,
+    "extra": 8,
+    "missing": 0,
+    "tight": 4.114,
+    "bends": 18,
+    "min_r": 1.47
+   }
+  },
+  {
+   "0:pt_1": {
+    "gap": 0.819,
+    "extra": 8,
+    "missing": 0,
+    "tight": 4.114,
+    "bends": 18,
+    "min_r": 1.47
+   }
+  },
+  {
+   "0:fit_4": {
+    "gap": 0.82,
+    "extra": 8,
+    "missing": 0,
+    "tight": 3.917,
+    "bends": 18,
+    "min_r": 1.47
+   }
+  },
+  {
+   "0:shoulder_bass": {
+    "gap": 0.82,
+    "extra": 8,
+    "missing": 0,
+    "tight": 3.917,
+    "bends": 18,
+    "min_r": 1.47
+   }
+  },
+  {
+   "0:fit_13": {
+    "gap": 0.819,
+    "extra": 8,
+    "missing": 0,
+    "tight": 3.874,
+    "bends": 18,
+    "min_r": 1.47
+   }
+  },
+  {
+   "0:fit_5": {
+    "gap": 0.806,
+    "extra": 8,
+    "missing": 0,
+    "tight": 3.672,
+    "bends": 18,
+    "min_r": 1.47
+   }
+  },
+  {
+   "0:fit_14": {
+    "gap": 0.806,
+    "extra": 8,
+    "missing": 0,
+    "tight": 3.507,
+    "bends": 18,
+    "min_r": 1.47
+   }
+  },
+  {
+   "0:fit_15": {
+    "gap": 0.805,
+    "extra": 7,
+    "missing": 1,
+    "tight": 3.458,
+    "bends": 16,
+    "min_r": 1.47
+   }
+  },
+  {
+   "0:waist_bass": {
+    "gap": 0.805,
+    "extra": 7,
+    "missing": 1,
+    "tight": 3.458,
+    "bends": 16,
+    "min_r": 1.47
+   }
+  },
+  {
+   "0:pt_2": {
+    "gap": 0.805,
+    "extra": 5,
+    "missing": 1,
+    "tight": 2.952,
+    "bends": 14,
+    "min_r": 1.47
+   }
+  },
+  {
+   "0:fit_10": {
+    "gap": 0.805,
+    "extra": 5,
+    "missing": 1,
+    "tight": 2.925,
+    "bends": 14,
+    "min_r": 1.56
+   }
+  },
+  {
+   "0:fit_22": {
+    "gap": 0.805,
+    "extra": 5,
+    "missing": 1,
+    "tight": 2.042,
+    "bends": 14,
+    "min_r": 1.89
+   }
+  },
+  {
+   "0:shoulder_treble": {
+    "gap": 0.805,
+    "extra": 5,
+    "missing": 1,
+    "tight": 2.042,
+    "bends": 14,
+    "min_r": 1.89
+   }
+  },
+  {
+   "0:fit_23": {
+    "gap": 0.805,
+    "extra": 5,
+    "missing": 1,
+    "tight": 1.908,
+    "bends": 14,
+    "min_r": 2.32
+   }
+  },
+  {
+   "1:horn_bass_inner": {
+    "gap": 0.805,
+    "extra": 5,
+    "missing": 1,
+    "tight": 1.902,
+    "bends": 14,
+    "min_r": 2.32
+   }
+  },
+  {
+   "1:fit_2": {
+    "gap": 0.805,
+    "extra": 5,
+    "missing": 1,
+    "tight": 1.902,
+    "bends": 14,
+    "min_r": 2.32
+   }
+  },
+  {
+   "1:detail_1": {
+    "gap": 0.805,
+    "extra": 5,
+    "missing": 1,
+    "tight": 1.902,
+    "bends": 14,
+    "min_r": 2.32
+   }
+  },
+  {
+   "1:horn_bass_tip": {
+    "gap": 0.805,
+    "extra": 5,
+    "missing": 1,
+    "tight": 1.902,
+    "bends": 14,
+    "min_r": 2.32
+   }
+  },
+  {
+   "1:fit_3": {
+    "gap": 0.805,
+    "extra": 5,
+    "missing": 1,
+    "tight": 1.902,
+    "bends": 14,
+    "min_r": 2.32
+   }
+  },
+  {
+   "1:pt_1": {
+    "gap": 0.805,
+    "extra": 5,
+    "missing": 1,
+    "tight": 1.902,
+    "bends": 14,
+    "min_r": 2.32
+   }
+  },
+  {
+   "1:fit_4": {
+    "gap": 0.805,
+    "extra": 5,
+    "missing": 1,
+    "tight": 1.869,
+    "bends": 14,
+    "min_r": 2.32
+   }
+  },
+  {
+   "1:shoulder_bass": {
+    "gap": 0.805,
+    "extra": 5,
+    "missing": 1,
+    "tight": 1.869,
+    "bends": 14,
+    "min_r": 2.32
+   }
+  },
+  {
+   "1:fit_13": {
+    "gap": 0.805,
+    "extra": 5,
+    "missing": 1,
+    "tight": 1.869,
+    "bends": 14,
+    "min_r": 2.32
+   }
+  },
+  {
+   "1:fit_5": {
+    "gap": 0.805,
+    "extra": 5,
+    "missing": 1,
+    "tight": 1.869,
+    "bends": 14,
+    "min_r": 2.32
+   }
+  },
+  {
+   "1:fit_14": {
+    "gap": 0.805,
+    "extra": 5,
+    "missing": 1,
+    "tight": 1.869,
+    "bends": 14,
+    "min_r": 2.32
+   }
+  },
+  {
+   "1:fit_15": {
+    "gap": 0.805,
+    "extra": 5,
+    "missing": 1,
+    "tight": 1.85,
+    "bends": 14,
+    "min_r": 2.32
+   }
+  },
+  {
+   "1:waist_bass": {
+    "gap": 0.805,
+    "extra": 5,
+    "missing": 1,
+    "tight": 1.85,
+    "bends": 14,
+    "min_r": 2.32
+   }
+  },
+  {
+   "1:pt_2": {
+    "gap": 0.805,
+    "extra": 5,
+    "missing": 1,
+    "tight": 1.85,
+    "bends": 14,
+    "min_r": 2.32
+   }
+  },
+  {
+   "1:fit_10": {
+    "gap": 0.805,
+    "extra": 5,
+    "missing": 1,
+    "tight": 1.85,
+    "bends": 14,
+    "min_r": 2.32
+   }
+  },
+  {
+   "1:fit_22": {
+    "gap": 0.805,
+    "extra": 5,
+    "missing": 1,
+    "tight": 1.85,
+    "bends": 14,
+    "min_r": 2.32
+   }
+  },
+  {
+   "1:shoulder_treble": {
+    "gap": 0.805,
+    "extra": 5,
+    "missing": 1,
+    "tight": 1.85,
+    "bends": 14,
+    "min_r": 2.32
+   }
+  },
+  {
+   "1:fit_23": {
+    "gap": 0.805,
+    "extra": 5,
+    "missing": 1,
+    "tight": 1.85,
+    "bends": 14,
+    "min_r": 2.32
+   }
+  }
+ ]
+}

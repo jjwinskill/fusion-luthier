@@ -1,0 +1,103 @@
+{
+ "factors": {
+  "fit_4": 0.28,
+  "shoulder_bass": 0.7,
+  "fit_13": 0.85,
+  "fit_5": 1.0,
+  "horn_bass_tip": 1.45,
+  "fit_3": 1.0,
+  "pt_1": 0.85,
+  "horn_bass_inner": 0.4,
+  "fit_2": 0.7,
+  "detail_1": 1.0,
+  "fit_22": 1.0,
+  "shoulder_treble": 1.0,
+  "fit_26": 1.45,
+  "fit_23": 1.0
+ },
+ "regions": {
+  "shoulder_bass": {
+   "before": {
+    "flips": 2,
+    "min_r": 3.0,
+    "gap": 0.499
+   },
+   "after": {
+    "flips": 0,
+    "min_r": 9.06,
+    "gap": 0.701
+   },
+   "target_r": 9.0,
+   "factors": {
+    "fit_4": 0.28,
+    "shoulder_bass": 0.7,
+    "fit_13": 0.85,
+    "fit_5": 1.0
+   }
+  },
+  "horn_bass_tip": {
+   "before": {
+    "flips": 0,
+    "min_r": 3.95,
+    "gap": 0.388
+   },
+   "after": {
+    "flips": 0,
+    "min_r": 4.72,
+    "gap": 0.474
+   },
+   "target_r": 5.0,
+   "factors": {
+    "horn_bass_tip": 1.2,
+    "fit_3": 1.0,
+    "pt_1": 0.85,
+    "fit_4": 0.28
+   }
+  },
+  "horn_bass_inner": {
+   "before": {
+    "flips": 0,
+    "min_r": 5.73,
+    "gap": 0.368
+   },
+   "after": {
+    "flips": 0,
+    "min_r": 10.47,
+    "gap": 0.789
+   },
+   "target_r": 13.5,
+   "factors": {
+    "horn_bass_inner": 0.4,
+    "fit_2": 0.7,
+    "detail_1": 1.0,
+    "horn_bass_tip": 1.45
+   }
+  },
+  "shoulder_treble": {
+   "before": {
+    "flips": 4,
+    "min_r": 1.0,
+    "gap": 0.468
+   },
+   "after": {
+    "flips": 4,
+    "min_r": 1.38,
+    "gap": 0.276
+   },
+   "target_r": 2.9,
+   "factors": {
+    "fit_22": 1.0,
+    "shoulder_treble": 1.0,
+    "fit_26": 1.45,
+    "fit_23": 1.0
+   }
+  }
+ },
+ "inserted": {
+  "fit_26": {
+   "index": 34,
+   "base_handle_mm": 127.612
+  }
+ },
+ "about": "corner_tune.py's last run, 13 Dec 2026 (S5). Superseded by ring_tune.py: these per-box factors kinked the curve outside the boxes (A3). Kept as the record of what was tried."
+}

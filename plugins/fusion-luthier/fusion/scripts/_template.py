@@ -41,9 +41,9 @@ def run(_context: str):
     # ... build this stage in comp: inputs from parameters, every item named ...
 
     end = tl.count - 1                          # before grouping: a collapsed group counts as one item [A3]
-    if end >= start:
+    if end > start:                             # a group needs at least 2 features [tested 2026-12-13, A3]
         g = tl.timelineGroups.add(start, end); g.name = STAGE
-    out.update(features=end - start + 1, group_index=start, unhealthy=unhealthy(tl))   # add the stage's own numbers
+    out.update(features=end - start + 1, group_index=start if end > start else None, unhealthy=unhealthy(tl))   # add the stage's own numbers
     txt = json.dumps(out)
     with open(os.path.join(PROJECT, "fusion", "state", STAGE.split()[0] + ".json"), "w") as f: f.write(txt)
     print(txt)

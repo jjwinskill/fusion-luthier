@@ -57,7 +57,7 @@ Export is P18 (`playbooks/shop/export-package.md`). Stock, pins and flip geometr
 **When:** "build the body", "rebuild it in Fusion", "start the rebuild"; a new guitar's build (P1 step 13).
 **Reads:** `<project>/STATUS.md` (the next stage); `<project>/design/parameters.md`; `playbooks/fusion/working-loop.md` and `script-conventions.md`; for step 0, `playbooks/fusion/recovery.md` (first-session tests) and `save-export.md` (T5); OPEN-20.
 
-Each stage from S1 on is one script, `fusion/scripts/sNN_<stage>.py`, run through P3 and wrapped in a timeline group named for the stage. P3 runs the flex test after each stage; the table further down says what each stage flexes.
+Each stage from S1 on is one script, `fusion/scripts/sNN_<stage>.py`, run through P3 and wrapped in a timeline group named for the stage. A one-feature stage (S5) stays ungrouped, with the stage's name on the feature: Fusion needs two features for a group [tested 2026-12-13, A3]. P3 runs the flex test after each stage; the table further down says what each stage flexes.
 
 0. **S0, the documents, before any writing script.** Saving, closing and exporting need Josh's say-so [D-008]. With it, Claude can do them through the MCP: create a project, create a design, save it under a name and folder, close a scratch design without saving [tested 2026-12-13, A3]. First check `app.isOffLine`: an offline Fusion can't create projects or save to the cloud, and a restart clears a stuck offline state (A3).
    1. **Keep the old design as a reference.** Ask Josh to save the open "Untitled" design under a name of his choosing that isn't `fusion_doc` (for example "offset-fly ref 2026-12-12"). It stays a reference until the new design matches it [D-018].
@@ -91,7 +91,8 @@ Each stage from S1 on is one script, `fusion/scripts/sNN_<stage>.py`, run throug
    Constrain each sketch fully, with lines and true arcs, not polylines [E3·1, B2-D4b]. Dimension angles from the centreline: "0°" means parallel to the strings [E1-T12, D-053].
    Done when: every layout sketch is fully constrained (black), or each free entity is named in the log with the reason.
 5. **S5, the blank.** In `Body`, extrude the one closed profile of `LAYOUT_outline` from `Back` by `t_blank`. Name it "Body blank".
-   Done when: `Body` holds one solid, and ray probes at Fusion X 0, Y 230 and Y 240 hit it (the floor ends near Y = −`tongue_tip_y`, so don't probe past Y 245). The first Fusion model had no body there [E1-M5, tested 2026-12-12].
+   `fusion/scripts/s05_blank.py` does this and the probes. Then step 5 of the outline section below: the comb picture (`fusion/checks/comb_shot.py`) and the exact radii (`fusion/checks/edge_radii.py`) [tested 2026-12-13, A3].
+   Done when: `Body` holds one solid, and ray probes at Fusion X 0, Y 230 and Y 240 hit it (the floor ends near Y = −`tongue_tip_y`, so don't probe past Y 245). The first Fusion model had no body there [E1-M5, tested 2026-12-12]. And the comb picture is saved, labelled with the version.
 6. **S6–S10:** follow `dome-crease-edges.md`.
    Done when: P5's checks pass after the round-over, and Josh says the top is right.
 7. **S11–S15:** follow `routes-holes.md`.
@@ -118,12 +119,14 @@ Draw the outline once, from the named points in `<project>/design/outline/design
    Done when: one closed spline with 18 fit points.
 4. **Compare it with `<project>/design/outline/body-profile.dxf`** (outline plus floor, as the editor drew it).
    - Accept the spline if its largest deviation is within `outline_tol` (the owner's call; E1 proposed 0.5 mm; offset-fly accepted 0.85, D-044) [E1-M1]. Tune each tangent handle's length too: Fusion's defaults are long, and length matters as much as direction (`tools/outline_fit/`, A3 13 Dec).
+   - Tune against the whole ring, never a box round the point: `tools/outline_fit/ring_tune.py` scores every try on the whole outline's gap, bends and tightest spots, on the model's own spline, in place. Tuning box by box fixed corners inside the boxes and kinked the curve just outside them [tested 2026-12-13, A3].
+   - Keep each extra point's direction on the drawing's tangent. Two neighbouring tangents on the same side of the chord between their points force an S-bend, whatever the handle lengths (`fit_22`, A3 13 Dec).
    - If it misses, add one fit point at the worst spot, add it to `design.json`'s `extra` with a name, and repeat.
    - Small differences are expected. The editor draws each span as a cubic Bézier with Hobby's handles (`template/guitarshape/core.py` in the sandbox run). Fusion's fit-point spline is degree 5 [E3·17].
 
    Done when: the largest deviation is printed and is within `outline_tol`.
-5. **Show curvature combs.** No comb may flip sign, except at the horn tips and other intended corners [E1-M1, E1-M14]. Combs need solid edges, so at S4 count the bends numerically with `tools/outline_fit/bends.py` against the drawing's count, and take the comb screenshot on the blank's edge at S5 [tested 2026-12-13, A3].
-   Done when: the bend count matches the drawing's (S4), and a comb screenshot of the blank's top edge is saved, labelled with the version (S5).
+5. **Show curvature combs.** No comb may flip sign, except at the horn tips and other intended corners [E1-M1, E1-M14]. Combs need solid edges, so take the comb picture on the blank's top edge at S5 (`fusion/checks/comb_shot.py`: density 100, scale 2; it rolls itself back). Judge bends from Fusion's exact curvature, not a coarse resample: `fusion/checks/edge_radii.py` lists every bend and every spot tighter than 30 mm, and each is compared with the drawing at the same place (`tools/outline_fit/drawing_ref.py`). `tools/outline_fit/bends.py`'s ±6 mm count hid ripples a few mm long [tested 2026-12-13, A3].
+   Done when: every Fusion bend has a drawing bend within 10 mm, no spot is tighter than 0.8 of the drawing's radius there, and a comb picture of the blank's top edge is saved, labelled with the version (S5). Anything left over is listed as a check in OPEN.md with what was tried.
 6. **Map the points to their names:** write fit-point index → name in the stage script's header, so "move `shoulder_bass` 3 mm out" means one point (P7) [E1-M1].
    Done when: the map is in the script, and its names match `design.json`.
 

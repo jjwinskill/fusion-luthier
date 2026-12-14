@@ -1,17 +1,15 @@
 # Status
 
-**Updated:** 13 Dec 2026, S4 done (layout sketches); S5 next. Rewrite this file at the end of every session (P0).
+**Updated:** 13 Dec 2026, S5 done (the blank), saved as M02; S6 next. Rewrite this file at the end of every session (P0).
 
 ## Stage
 
-**Sourcing settled; the rebuild is under way: S1–S4 done (parameters, components, datums, layout sketches); S5, the blank, is next.** Research rounds A–F are done; the playbooks are in the fusion-luthier plugin (`plugins/fusion-luthier/`). Wave 1 parts are chosen; none are bought yet.
+**Sourcing settled; the rebuild is under way: S1–S5 done (parameters, components, datums, layout sketches, the blank), checkpoint M02; S6, the dome, is next.** Research rounds A–F are done; the playbooks are in the fusion-luthier plugin (`plugins/fusion-luthier/`). Wave 1 parts are chosen; none are bought yet.
 
 ## Last thing done
 
-- 13 Dec, **S4 part 2**: the other five layout sketches (neck joint, pickups, controls, trem studs, crease), all fully constrained; unsaved since version 3. Picture in `fusion/shots/`.
-- 13 Dec, **S4 part 1**: `LAYOUT_centre_scale` and `LAYOUT_outline` (43 named points, 0.82 mm worst / 0.13 mm average from the drawing, D-044; same 8 bends as the drawing), fully constrained. Saved as Fusion version 3 (interim).
-- 13 Dec, **S2–S3**: nine components and the root datums (`Back`, `Top of blank` at `t_blank`, `Centreline`), two healthy groups; flex test on `t_blank` passed; not saved since M01. Claude now sets test settings (D-103).
-- 13 Dec, **S1 parameters**: 86 loaded from `parameters.md` (`s01_parameters.py`), verified, saved as M01 (version 2, local `.f3d`). Check C-10: five bridge rows are still the Gotoh 510's.
+- 13 Dec, **S5 and M02**: the 44 mm body blank from the outline, probes and flex test pass. The comb picture showed the outline sharper than drawn (18 bends against the drawing's 10, a 1.5 mm corner); retuned to 14 bends, tightest 2.3 mm, 0.76 mm from the drawing. Four corners are still sharper than drawn: check C-11, before S9. Saved as **M02** (Fusion version 4), tagged in git; picture `fusion/shots/2026-12-13_S5_comb_M02.png`.
+- 13 Dec, **S1–S4**: 91 parameters from `parameters.md` (M01 = version 2); nine components; datums `Back`, `Top of blank`, `Centreline`; the seven layout sketches (outline 43 named points, D-044; neck joint, pickups, controls, trem studs, crease), all fully constrained. Claude sets test settings (D-103). Check C-10: five bridge rows are still the Gotoh 510's.
 - 13 Dec, **P34 step 0 done** (log, 13 Dec): names (D-019); reference saved read-only by Josh; project "fusion-luthier" and design "offset-fly" created and saved through the MCP; tests T1–T6 and T8–T11 run and written into the playbooks (T7 skipped by choice; T12–T15 at P36); health checks look inside timeline groups; guard dry run passed; `_template.py` saved with its report path fixed.
 - 13 Dec: **wave 1 stock re-checked** (all in stock at StewMac except the chrome mini toggle, which Allparts has). **Selector settled (D-100):** keep the mini, with the relief and cavity routed so a Switchcraft short fits if the mini fails at the mock-up.
 - 13 Dec, sourcing (D-080 to D-094): the policy (P35) and site catalogue; bridge Wilkinson/Gotoh VS-100N (D-093), pickups StewMac Modern P-90 pair (D-094), chrome hardware by default (D-091); finishes playbook (P36).
@@ -21,8 +19,8 @@
 ## Next three actions
 
 1. **Josh orders wave 1** (P35, "Order waves"; stock re-checked 13 Dec): at StewMac, the VS-100N bridge #3533 (D-093), the Modern P-90 pair (D-094; cover colour waits on OPEN-14) and two pots #0117; at Allparts, the chrome mini toggle EP-0080-010 (D-100, D-091). Measuring them clears the parts gate for the body.
-2. **Rebuild, S5 the blank** (P34 step 5): extrude `LAYOUT_outline`'s closed profile from `Back` by `t_blank` in `Body`; ray probes at Fusion X 0, Y 230 and 240; the curvature-comb picture of its top edge (P34 step 4.5); flex `t_blank`; save as checkpoint `M02`.
-3. **Rebuild, S6 the dome** (P34 step 6, `dome-crease-edges.md`): Claude sets up the Form; Josh sculpts. Before S11: check C-10.
+2. **Rebuild, S6 the dome** (P34 step 6, `dome-crease-edges.md`): Claude sets up the Form; Josh sculpts.
+3. **Before S9 (round-overs): check C-11**, the four outline corners sharper than drawn, with OPEN-13 and OPEN-15. Before S11: check C-10.
 
 ## Coming up
 
@@ -38,9 +36,9 @@
 
 ## Fusion state
 
-- **Project** "fusion-luthier" (`fusion_project`). **Rebuild design** "offset-fly" (`fusion_doc`), version 3 (interim, after S4 part 1; M01 = version 2); parametric, Hybrid, mm. Fusion shows it as "offset-fly v1"; scripts match on the data file's name.
+- **Project** "fusion-luthier" (`fusion_project`). **Rebuild design** "offset-fly" (`fusion_doc`), version 4 = **M02** (after S5; M01 = version 2), nothing unsaved; parametric, Hybrid, mm. Scripts match on the data file's name ("offset-fly"), not the tab's.
 - **Reference:** "ref - prev project import - read-only" in Admin Project, the 12 Dec model (outline, blank, layout sketches, Form carve to draft 11; no parameters, no floor under the neck, Fender-sized trem routes). Never build on it.
-- **Last snapshot:** 13 Dec, after S3 (`<project>/fusion/state/last.json`); M01's is in `versions/M01/`.
+- **Last snapshot:** 13 Dec, M02 (`<project>/fusion/state/last.json`): timeline 5 items (4 groups and the blank), 91 parameters, healthy. Each checkpoint's is in `versions/M<nn>/`.
 
 ## Code tasks (do each when first needed, not now)
 
