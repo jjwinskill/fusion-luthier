@@ -55,7 +55,9 @@ The one place this guitar's numbers live, apart from the outline's points, which
 | `wood_hard_maple` | SG 0.63, MOE 12.6, MOR 109 | —, GPa, MPa | no | estimate | same source; for OPEN-10 |
 | **Outline** | | | | | |
 | outline points | `<project>/design/outline/design.json` (`landmarks` and `extra`) | mm | no | decision D-030 | the one source for the named points (x, y, tangent direction, tension) until OPEN-13 settles it; P7 changes them. Not copied here |
-| `outline_tol` | 0.85 | mm | no | decision D-044 | largest deviation allowed when the Fusion spline is fitted to the outline; the 13 Dec fit is 0.82 worst, 0.13 average |
+| `outline_tol` | 0.85 | mm | no | decision D-044, superseded by D-104 | was the largest deviation allowed for a fitted Fusion spline; Fusion now gets an exact copy, so this only bounds the check that the copy matches the drawing |
+| `outline_min_r_out` | 6.5 | mm | no | decision D-106 | smallest radius for an outside corner of the outline: a 1/4" (6.35 mm) round-over bit can follow it |
+| `outline_min_r_in` | 7 | mm | no | decision D-106 | smallest radius for an inside curve of the outline: a 1/2" (6.35 mm radius) bit cuts it, with margin [B2] |
 | **Horn strength** | | | | | |
 | `horn_bass_pinch` | 36.7 wide, 89.2 long, index 3.89 | mm | no | decision D-030 | `check.json`; the index is a quick screen only [E1 M4] |
 | `horn_treble_pinch` | 24.0 wide, 39.4 long, index 3.82 | mm | no | decision D-030 | `check.json`; the stub tip only, not a weakness (log 12 Dec) |

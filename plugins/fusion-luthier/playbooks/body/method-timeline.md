@@ -102,6 +102,8 @@ Each stage from S1 on is one script, `fusion/scripts/sNN_<stage>.py`, run throug
 
 ## The outline, from named points (stage S4)
 
+**Changing (D-104, 13 Dec 2026):** offset-fly now copies the drawing's own curve into Fusion exactly (its Bezier pieces, from `tools/outline/hobby.py`) instead of fitting a spline through named points, because the fitted copy rippled (A3). Steps 2–4 below describe the fitted method; they are rewritten once the exact copy has been built and tested. The bends check (step 5) stands.
+
 Draw the outline once, from the named points in `<project>/design/outline/design.json` [D-030], and edit it in place after that [E1-M1, E3·3 pp.17–19].
 - Don't use a dense fitted spline. The first Fusion outline (`archive/fusion-scripts-v1/s01_outline.py`) had 290 fit points, 5 mm apart, and nobody can move that by hand [E1-T01, E1-T14].
 - Until Josh settles OPEN-13, `design.json` is the source of truth and Fusion follows it (P7).

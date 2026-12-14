@@ -22,7 +22,6 @@ Values are named, not quoted: see `<project>/design/parameters.md`. Finding IDs 
 | OPEN-10 | Body wood: alder confirmed, or maple? | With OPEN-09 |
 | OPEN-11 | Weight: is about 7.1–7.3 lb fine? | At the dome stage (P15) |
 | OPEN-12 | Float or deck the vibrato | Set-up; routes allow both |
-| OPEN-13 | Outline source of truth after the rebuild | First outline edit after the rebuild (P7) |
 | OPEN-14 | (Brand settled 13 Dec as D-094: the StewMac Modern pair.) Still open: cover colour, black or cream, with OPEN-03 | With the finish decisions |
 | OPEN-15 | Rolled edge versus a fillet's edge angle | Round-over stage (P5) |
 | OPEN-16 | Neck-pocket side walls beside the shelves | Dome stage (P5) |
@@ -31,7 +30,7 @@ Values are named, not quoted: see `<project>/design/parameters.md`. Finding IDs 
 | OPEN-19 | Build-stage questions | At each stage |
 | OPEN-23 | Neck ferrule model | Before the shop package if the counterbores are machined; else at the neck fit |
 | OPEN-24 | Stud inserts before or after finishing | **Parked** (D-077); settle before the mock-up (P25) |
-| OPEN-25 | Bass horn: less knobby, closer to the treble horn | **Now:** Josh picks A or B on the corner sheet; then the outline edit (P7), which also raises OPEN-13 |
+| OPEN-25 | Bass horn tip: Slim or Mirror (D-105) | **Now:** Josh picks from `fusion/shots/2026-12-13_bass-horn-options.png`; then the outline edit (P7), before S6 |
 
 ---
 
@@ -167,12 +166,6 @@ The 6.5 lb target (`target_guitar_kg`) [D-043] is the whole guitar. The body alo
 - **Floating:** a rear gap (`float_gap`), travel both ways, 3 springs; the least stable.
 - **Decked:** the plate rests on the body, dive only, more springs, steadier tuning [E6 Q1, C3 Q3].
 
-### OPEN-13. Outline source of truth after the rebuild
-
-**Raise:** at the first outline edit after the rebuild (P7).
-
-Is the master `<project>/design/outline/design.json` (named points, with the archived editor's checks), or the Fusion outline sketch? E3 and P7 assume the design file first, then an in-place edit of the Fusion spline [E2 §4 Q2, E3 §P3]. The outline editor lives in the sandbox run, outside the repo (`archive/README.md`). P29 step 4a also reaches this trigger, when Josh edits the outline in Fusion.
-
 ### OPEN-14. Pickup purchase details
 
 **Raise:** when buying pickups (P11, P17).
@@ -232,11 +225,15 @@ Recessed ferrules are settled [D-067]; the part isn't. Koch describes round ferr
 
 ---
 
-### OPEN-25. Bass horn: less knobby, closer to the treble horn
+### OPEN-25. Bass horn tip: Slim or Mirror
 
-**Raise:** now (13 Dec), then at the outline edit (P7).
+**Raise:** now (13 Dec); then the outline edit (P7), before S6.
 
-Josh, on the M02 comb picture (13 Dec): "I would probably change the [bass] horn outline to look a little less knobby … it looks like it's got a bit of a protrusion which I'm not sure I ever actually fixed from the original drawing but it should look a little closer to the treble horn instead of having sort of a knob like thing where it cuts back." Which part he means is being confirmed on `<project>/fusion/shots/2026-12-13_M02_outline-corners.png`: **A**, the tip bulging toward the neck past a narrower "wrist"; or **B**, the outer corner that pokes out (C-11's spot 1) with the edge cutting back in below it. Either way it reshapes D-030's horn option C, so it goes through P7 and P33 (a new decision replacing that part of D-030). It is OPEN-13's trigger (the first outline edit after the rebuild), it reruns the horn strength check against `horn_t_min` (D-071, P8), and the refit covers check C-11's spots 1, 3 and 4.
+Josh confirmed the knob is "A", the tip, and gave the intent (D-105): "match the sharper point on the left side and the rounder point on the right, a mirror to the angles we have on the treble horn". Two options, drawn at true scale in `<project>/fusion/shots/2026-12-13_bass-horn-options.png` (`tools/outline/horn_options.py`), both with no wobbles (8 bends, the design's own), outer corner 6.5 mm (D-106):
+- **1. Slim** (Claude's recommendation): keeps today's wrist and cutaway; the tip pulls back over the wrist, inner tip about 14 mm. Wrist 45.4 mm across (today 43.6), so D-071's strength figures, set at this wrist, still hold; sleeker, as D-071 wants.
+- **2. Mirror:** the treble tip mirrored and turned onto the horn; inner tip about 13 mm; the wrist fills to 56 mm, stronger but chunkier, and the gap beside the neck narrows.
+
+After the pick: write it into `design.json` (P7), regenerate the drawing (`tools/outline/hobby.py`), rerun the horn strength check if the horn's plan changes at the wrist (P8, D-071), then rebuild the outline in Fusion as an exact copy (D-104) and redo S5.
 
 ## Checks against settled decisions
 
@@ -257,7 +254,7 @@ Conflicts found between sources and a settled decision. Work to the decision; co
 
   Ask it as: "Keep the strength of the horn before option C, uncarved (what the 39 / 30 / 27 mm minimums use), or something stronger?"
 - **C-10. Bridge rows still carry the Gotoh 510's figures (D-093).** Found at S1 (13 Dec): in `design/parameters.md` the bridge section is still headed "Gotoh 510TS-FE1", and `plate_w` 73.5, `plate_l` 40, `pivot_from_front` 3.8, `saddle_pitch` 10.8 and `arm_d` 5.5 are the 510's drawing values [H1 §1]. The VS-100N's plate is 88.8 × 38 [F2]. They're loaded in Fusion but no stage before S11 uses them. Before S11 and S15, re-read them from the VS-100N drawing (`research/downloads/F2/`, P13), keeping the routes on the shared envelope [D-093], and rename the section. Not Josh's call unless the drawing changes a route.
-- **C-11. The Fusion outline is sharper than the drawing at four corners (D-044).** Found at S5 (13 Dec) from the blank's exact curvature (`fusion/checks/edge_radii.py`). D-044 accepted the outline on position (now 0.76 mm worst), but at the bass shoulder Fusion's copy turns at a 3.2 mm radius with a small S where the drawing has 11.7 mm; the treble shoulder is 2.3 mm with two small ripples just before it (drawing 3.3); the bass horn tip 3.8 mm (6.7); inside the bass horn 6.7 mm (14.9). It bends 14 times against the drawing's 10. Tried: handle lengths, box by box and over the whole ring (`tools/outline_fit/ring_tune.py`); `fit_22`'s direction; an extra point in the treble corner. Not tried: curvature handles; an exact fixed-spline copy of the drawing (that choice is OPEN-13's). Why it matters: the round-overs (`edge_r_top` 2.5–5 mm, `edge_r_back` 4–6) can't follow a plan corner tighter than their own radius, so they'd peak or fail there at S9–S10. The drawing's own treble shoulder (3.3 mm) is already under that range, so that corner needs Josh's call at the round-over stage anyway (with OPEN-15). Raise at OPEN-13's trigger or before S9, whichever comes first. Not Josh's call unless a fix changes the drawn shape. Picture with each spot circled and zoomed, and what it means: `<project>/fusion/shots/2026-12-13_M02_outline-corners.png` (`tools/outline_fit/corner_sheet.py`; its corner-circle method reads the drawing's corners slightly tighter: about 10, 3.2, 5.8 and 14.9 mm).
+- **C-11 (being fixed: D-104, D-105, D-106). The Fusion outline is sharper than the drawing at four corners.** The exact copy (D-104) removes the copy errors (spots 1, 3, 4 and the ripples); the reshape and the 6.5 mm corners (D-105, D-106) settle the treble corner. Close it when the rebuilt outline's `edge_radii.py` shows no corner under `outline_min_r_out` and no unplanned bend. The finding: Found at S5 (13 Dec) from the blank's exact curvature (`fusion/checks/edge_radii.py`). D-044 accepted the outline on position (now 0.76 mm worst), but at the bass shoulder Fusion's copy turns at a 3.2 mm radius with a small S where the drawing has 11.7 mm; the treble shoulder is 2.3 mm with two small ripples just before it (drawing 3.3); the bass horn tip 3.8 mm (6.7); inside the bass horn 6.7 mm (14.9). It bends 14 times against the drawing's 10. Tried: handle lengths, box by box and over the whole ring (`tools/outline_fit/ring_tune.py`); `fit_22`'s direction; an extra point in the treble corner. Not tried: curvature handles; an exact fixed-spline copy of the drawing (now chosen, D-104). Why it matters: the round-overs (`edge_r_top` 2.5–5 mm, `edge_r_back` 4–6) can't follow a plan corner tighter than their own radius, so they'd peak or fail there at S9–S10. The drawing's own treble shoulder (3.3 mm) is already under that range, so that corner needs Josh's call at the round-over stage anyway (with OPEN-15). Josh handed the corner calls to Claude on 13 Dec (D-105), within the shop's bits (D-106). Picture with each spot circled and zoomed, and what it means: `<project>/fusion/shots/2026-12-13_M02_outline-corners.png` (`tools/outline_fit/corner_sheet.py`; its corner-circle method reads the drawing's corners slightly tighter: about 10, 3.2, 5.8 and 14.9 mm).
 
 ## Not Josh's calls
 

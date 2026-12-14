@@ -1,0 +1,168 @@
+"""horn_options.py: the bass-horn tip options for OPEN-25 / D-105, drawn at true scale against today's drawing, with the
+treble horn's outer corner opened to outline_min_r_out (D-106). Each option is a set of changes to design.json's
+editor points; nothing is written to design.json here. Prints each option's checks and writes the sheet to
+<project>/fusion/shots/. Added 13 Dec 2026."""
+import copy, html, json, math, os, subprocess, sys
+sys.path.insert(0, os.path.dirname(__file__))
+import hobby
+
+PROJECT = os.path.expanduser("~/Documents/dev/fusion-luthier/projects/offset-fly")
+NAME = "2026-12-13_bass-horn-options"
+MIN_OUT, MIN_IN = 6.5, 7.0          # outline_min_r_out, outline_min_r_in (D-106)
+COMMON = {"horn_bass_inner": {"dir": -150.0, "tension": 1.0},     # removes the drawing's 1 mm S at the cutaway bottom
+          "shoulder_treble": {"tension": 0.95}}                     # opens the treble horn's outer corner to 6.5 mm
+OPTIONS = {
+    "1. Slim": {**COMMON, "detail_1": {"dir": -90.0, "tension": 1.0},
+                "horn_bass_tip": {"x": -80.0, "y": -312.0, "dir": -95.0, "tension": 1.4},
+                "pt_1": {"dir": 130.0, "tension": 1.0}},
+    "2. Mirror": {**COMMON, "detail_1": None,
+                  "horn_bass_tip": {"x": -76.2, "y": -307.5, "dir": -90.0, "tension": 1.669},
+                  "pt_1": {"tension": 0.95}},
+}
+
+def apply(d, ov):
+    d = copy.deepcopy(d)
+    for name, ch in ov.items():
+        if ch is None:
+            d["extra"] = [e for e in d["extra"] if e["name"] != name]; continue
+        tgt = d["landmarks"][name] if name in d["landmarks"] else next(e for e in d["extra"] if e["name"] == name)
+        tgt.update(ch)
+    return d
+
+def pts(d, per=300):
+    segs, _ = hobby.ring(d)
+    return [hobby.point(s, j / per) for s in segs for j in range(per)]
+
+def crossings(P, y, x0=-170, x1=-40):
+    xs = []
+    for i in range(len(P)):
+        a, b = P[i], P[(i + 1) % len(P)]
+        if (a[1] - y) * (b[1] - y) < 0 and x0 < a[0] < x1:
+            xs.append(a[0] + (y - a[1]) * (b[0] - a[0]) / (b[1] - a[1]))
+    return sorted(xs)
+
+def check(d):
+    a = hobby.audit(d)
+    outs = [t for t in a["tight"] if t["kind"] == "outside corner"]
+    ins = [t for t in a["tight"] if t["kind"] == "inside curve"]
+    P = pts(d)
+    wrist, tip = crossings(P, -262), crossings(P, -300)
+    return {"bends": len(a["bends"]), "min_out": min(t["r_mm"] for t in outs), "min_in": min(t["r_mm"] for t in ins),
+            "horn": [(t["r_mm"], t["kind"].split()[0], t["at"]) for t in a["tight"] if t["at"][0] < -50 and t["at"][1] < -280],
+            "wrist_mm": round(wrist[-1] - wrist[0], 1), "tip_mm": round(tip[-1] - tip[0], 1)}
+
+def max_move(P, Q):
+    return max(min(math.dist(p, q) for q in Q) for p in P[::3])
+
+def treble_ghost(d):
+    """The treble horn's tip, mirrored and turned onto the bass horn's outer corner (pt_1): what 'mirror' copies."""
+    lm = d["landmarks"]; sh = (lm["shoulder_treble"]["x"], lm["shoulder_treble"]["y"])
+    pt1 = next(e for e in d["extra"] if e["name"] == "pt_1"); c = (pt1["x"], pt1["y"])
+    a = math.radians(124.2 - 65.2)            # bass corner's outgoing direction minus the mirrored treble one
+    out = []
+    for p in pts(d):
+        if math.dist(p, (136, -234)) > 34 or p[1] > -205: continue
+        mx, my = -(p[0] - sh[0]), p[1] - sh[1]
+        out.append((c[0] + mx * math.cos(a) - my * math.sin(a), c[1] + mx * math.sin(a) + my * math.cos(a)))
+    return out
+
+def main():
+    base = hobby.load()
+    now = check(base)
+    print("today:", now)
+    results = {}
+    for k, ov in OPTIONS.items():
+        d = apply(base, ov); results[k] = (d, check(d)); print(k, results[k][1])
+    W = H = 1800; T = [f'<rect width="{W}" height="{H}" fill="#fff"/>']
+    def text(x, y, size, s, extra=""):
+        T.append(f'<text x="{x:.1f}" y="{y:.1f}" font-family="Helvetica" font-size="{size}" {extra}>{html.escape(s)}</text>')
+    def path(P, f, closed=True):
+        return "M" + " L".join(f"{f(p)[0]:.1f},{f(p)[1]:.1f}" for p in P) + ("Z" if closed else "")
+    text(40, 50, 30, "Bass horn tip: two ways to lose the knob", 'font-weight="bold"')
+    text(40, 82, 19, "offset-fly · drawing options for OPEN-25 (D-105, D-106), not in Fusion yet (M02 still has today's outline) · 13 Dec 2026")
+    Pnow = pts(base)
+    X0, Y0, S, PW, PH = -165.0, -345.0, 3.5, 560, 650
+    panels = [("Today", base, None)] + [(k, d, c) for k, (d, c) in results.items()]
+    for i, (title, d, c) in enumerate(panels):
+        ox, oy = 40 + i * (PW + 20), 130
+        f = lambda p, ox=ox, oy=oy: (ox + (p[0] - X0) * S, oy + (p[1] - Y0) * S)
+        cid = f"c{i}"
+        T.append(f'<clipPath id="{cid}"><rect x="{ox}" y="{oy}" width="{PW}" height="{PH}"/></clipPath>')
+        T.append(f'<rect x="{ox}" y="{oy}" width="{PW}" height="{PH}" fill="#fbf8f1" stroke="#bbb"/>')
+        g = [f'<g clip-path="url(#{cid})">', f'<path d="{path(pts(d), f)}" fill="#ead9b0" stroke="#1f4fbf" stroke-width="2.2"/>']
+        if c is not None: g.append(f'<path d="{path(Pnow, f)}" fill="none" stroke="#777" stroke-width="1.6" stroke-dasharray="6,5"/>')
+        if title.endswith("Mirror"):
+            G = treble_ghost(base); g.append(f'<path d="{path(G, f, False)}" fill="none" stroke="#7a3db8" stroke-width="2.5" stroke-dasharray="3,4"/>')
+        g.append("</g>"); T += g
+        text(ox + 12, oy + 32, 26, title, 'font-weight="bold"')
+        T.append(f'<line x1="{ox + 15}" y1="{oy + PH - 20}" x2="{ox + 15 + 20 * S}" y2="{oy + PH - 20}" stroke="#000" stroke-width="3"/>')
+        text(ox + 22 + 20 * S, oy + PH - 14, 15, "20 mm")
+        text(ox + PW - 120, oy + PH - 14, 15, "neck →")
+    # captions
+    cap = {
+        "Today": ["The knob: the tip bulges toward the neck", "past a narrower wrist, then cuts back.",
+                  f"Outer corner {next(r for r, k, a in now['horn'] if k == 'outside')} mm (too tight for a round-over).",
+                  f"Width across the wrist {now['wrist_mm']} mm."],
+    }
+    for k, (d, c) in results.items():
+        corner = min(r for r, kind, a in c["horn"] if kind == "outside")
+        rnd = sorted(r for r, kind, a in c["horn"] if kind == "outside")
+        inner = rnd[1] if len(rnd) > 1 else None
+        move = max_move(pts(d), Pnow)
+        lines = [f"Outer corner {corner:.1f} mm, inner tip about {inner:.0f} mm." if inner else f"Outer corner {corner:.1f} mm.",
+                 f"Width across the wrist {c['wrist_mm']} mm (today {now['wrist_mm']}).",
+                 f"Edge moves up to {move:.0f} mm, all in the horn's top half."]
+        if k.endswith("Slim"):
+            lines = ["Keeps today's wrist and cutaway; the tip pulls", "back over the wrist, sharp outside, round inside."] + lines + \
+                    ["The strength figures (D-071) were set at this", "wrist, so they still hold. Sleeker. Recommended."]
+        else:
+            lines = ["The treble tip, mirrored and turned onto this", "horn (purple dotted). The wrist fills in."] + lines + \
+                    ["Stronger but chunkier, against D-071's 'sleek'", "goal; the gap beside the neck narrows."]
+        cap[k] = lines
+    for i, (title, d, c) in enumerate(panels):
+        ox = 40 + i * (PW + 20)
+        for j, line in enumerate(cap[title]): text(ox, 130 + PH + 34 + j * 25, 18, line)
+    # treble corner panel
+    oy2 = 1110; ox2 = 40; PW2, PH2, S2 = 420, 420, 10.0; c2 = (146.0, -232.0)
+    f2 = lambda p: (ox2 + PW2 / 2 + (p[0] - c2[0]) * S2, oy2 + PH2 / 2 + (p[1] - c2[1]) * S2)
+    T.append(f'<clipPath id="ct"><rect x="{ox2}" y="{oy2}" width="{PW2}" height="{PH2}"/></clipPath>')
+    T.append(f'<rect x="{ox2}" y="{oy2}" width="{PW2}" height="{PH2}" fill="#fbf8f1" stroke="#bbb"/>')
+    d1 = results["1. Slim"][0]
+    T.append(f'<g clip-path="url(#ct)"><path d="{path(pts(d1), f2)}" fill="#ead9b0" stroke="#1f4fbf" stroke-width="2.2"/>'
+             f'<path d="{path(Pnow, f2)}" fill="none" stroke="#777" stroke-width="1.6" stroke-dasharray="6,5"/></g>')
+    T.append(f'<line x1="{ox2 + 15}" y1="{oy2 + PH2 - 20}" x2="{ox2 + 15 + 5 * S2}" y2="{oy2 + PH2 - 20}" stroke="#000" stroke-width="3"/>')
+    text(ox2 + 22 + 5 * S2, oy2 + PH2 - 14, 15, "5 mm")
+    text(ox2 + 12, oy2 + 30, 22, "Treble horn, outer corner", 'font-weight="bold"')
+    mv = max(min(math.dist(p, q) for q in Pnow) for p in pts(d1) if math.dist(p, (151.6, -228.1)) < 15)
+    tx = 500
+    rows = [("Both options also:", True),
+            (f"Open the treble horn's outer corner from 3.1 to 6.5 mm (left, 10× zoom): the edge moves at most {mv:.1f} mm.", False),
+            ("Remove the drawing's one wobble, a 1 mm S at the bottom of the gap between neck and bass horn.", False),
+            ("Leave every other part of the outline exactly as drawn.", False),
+            ("", False),
+            ("Why 6.5 mm: a commercial cabinet shop's round-over bits go up to 1/4\" (6.35 mm). A round-over can't", False),
+            ("follow a corner tighter than itself, so every outside corner is at least 6.5 mm, every inside curve at", False),
+            ("least 7 mm (a 1/2\" bit fits). Confirm the shop's bits on Wednesday (D-106).", False),
+            ("", False),
+            ("Checked exactly: each option bends only where the design means to (8 places), no wobbles.", False),
+            ("Fusion then gets an exact copy of the chosen curve, not a fitted one, so no new wobbles (D-104).", False),
+            ("", False),
+            ("Your call: Slim or Mirror?", True)]
+    for j, (line, bold) in enumerate(rows):
+        text(tx, oy2 + 30 + j * 27, 19 if bold else 17, line, 'font-weight="bold" fill="#7a3db8"' if bold and "call" in line else ('font-weight="bold"' if bold else ""))
+    T.append(f'<line x1="{tx}" y1="{oy2 + 420}" x2="{tx + 40}" y2="{oy2 + 420}" stroke="#1f4fbf" stroke-width="2.5"/>')
+    text(tx + 48, oy2 + 426, 16, "the option")
+    T.append(f'<line x1="{tx + 150}" y1="{oy2 + 420}" x2="{tx + 190}" y2="{oy2 + 420}" stroke="#777" stroke-width="1.6" stroke-dasharray="6,5"/>')
+    text(tx + 198, oy2 + 426, 16, "today's drawing")
+    T.append(f'<line x1="{tx + 340}" y1="{oy2 + 420}" x2="{tx + 380}" y2="{oy2 + 420}" stroke="#7a3db8" stroke-width="2.5" stroke-dasharray="3,4"/>')
+    text(tx + 388, oy2 + 426, 16, "treble tip, mirrored")
+    text(40, H - 40, 16, "Top views, neck up, bass side on the left, true scale (3.5 px per mm; the treble corner 10×). Tools: tools/outline/horn_options.py, hobby.py.")
+    svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">' + "\n".join(T) + "</svg>"
+    out = os.path.join(PROJECT, "fusion", "shots", NAME + ".svg")
+    open(out, "w").write(svg)
+    subprocess.run(["qlmanage", "-t", "-s", str(W), "-o", os.path.dirname(out), out], capture_output=True)
+    if os.path.exists(out + ".png"): os.replace(out + ".png", os.path.join(os.path.dirname(out), NAME + ".png"))
+    print(out)
+
+if __name__ == "__main__":
+    main()
