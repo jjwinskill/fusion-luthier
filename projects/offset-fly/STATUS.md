@@ -1,13 +1,14 @@
 # Status
 
-**Updated:** 13 Dec 2026, after stages S2–S3 (unsaved since M01). Rewrite this file at the end of every session (P0).
+**Updated:** 13 Dec 2026, S4 outline fit in progress (S2–S3 unsaved since M01). Rewrite this file at the end of every session (P0).
 
 ## Stage
 
-**Sourcing settled; the rebuild is under way: S1–S3 done (parameters, components, datums); S4 next.** Research rounds A–F are done; the playbooks are in the fusion-luthier plugin (`plugins/fusion-luthier/`). Wave 1 parts are chosen; none are bought yet.
+**Sourcing settled; the rebuild is under way: S1–S3 done; S4 (layout sketches) started with the outline fit.** Research rounds A–F are done; the playbooks are in the fusion-luthier plugin (`plugins/fusion-luthier/`). Wave 1 parts are chosen; none are bought yet.
 
 ## Last thing done
 
+- 13 Dec, **S4 outline fit (trials only)**: 43 named points match the drawn outline to 0.82 mm worst, 0.13 mm average; target 0.5 mm (`outline_tol`, Josh's call). Saved in `design/outline/fit-work/`; picture in `fusion/shots/`.
 - 13 Dec, **S2–S3**: nine components and the root datums (`Back`, `Top of blank` at `t_blank`, `Centreline`), two healthy groups; flex test on `t_blank` passed; not saved since M01. Claude now sets test settings (D-103).
 - 13 Dec, **S1 parameters**: 86 loaded from `parameters.md` (`s01_parameters.py`), verified, saved as M01 (version 2, local `.f3d`). Check C-10: five bridge rows are still the Gotoh 510's.
 - 13 Dec, **P34 step 0 done** (log, 13 Dec): names (D-019); reference saved read-only by Josh; project "fusion-luthier" and design "offset-fly" created and saved through the MCP; tests T1–T6 and T8–T11 run and written into the playbooks (T7 skipped by choice; T12–T15 at P36); health checks look inside timeline groups; guard dry run passed; `_template.py` saved with its report path fixed.
@@ -19,7 +20,7 @@
 ## Next three actions
 
 1. **Josh orders wave 1** (P35, "Order waves"; stock re-checked 13 Dec): at StewMac, the VS-100N bridge #3533 (D-093), the Modern P-90 pair (D-094; cover colour waits on OPEN-14) and two pots #0117; at Allparts, the chrome mini toggle EP-0080-010 (D-100, D-091). Measuring them clears the parts gate for the body.
-2. **Rebuild, S4 layout sketches** (P34 step 4): `LAYOUT_centre_scale`, `LAYOUT_outline` (from `design/outline/design.json`), `LAYOUT_neck_joint`, `LAYOUT_pickups`, `LAYOUT_controls`, `LAYOUT_trem`, `LAYOUT_crease`, each fully constrained.
+2. **Finish S4** (P34 step 4): Josh accepts the outline fit (0.82 mm) or holds for 0.5 mm (faster tuner, `tools/outline_fit/`). Then build `LAYOUT_outline` from `fit-work/`, copy the new `fit_N` points into `design.json`, and draw the other layout sketches.
 3. **Rebuild, S5 the blank** (P34 step 5), flex `t_blank` again, then save `M02`. Before S11: check C-10.
 
 ## Coming up

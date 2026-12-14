@@ -112,3 +112,16 @@ In an unsaved scratch design created by script (`app.documents.add`), each scrip
 - `state_report.py` now lists construction axes, and can save the snapshot itself (`SNAPSHOT_PATH`), printing only a summary.
 - **The flex probe works as a reusable check:** `fusion/checks/flex_probe.py` (set `PARAM`, `VALUE`) sets one value, recomputes, prints health, body volumes and datum heights, then raises; the report arrives in the error text. First use, after S3: `t_blank` 42 and 46 mm, both healthy, and the parameters matched the baseline afterwards.
 
+- **Second internet drop, 19:41–19:44:** Fusion went offline and switched autosave off again, then reconnected by itself when the connection came back (no "error rate" refusal this time). Open work stayed in memory, unsaved. Unsaved stages are cheap to rebuild from their scripts, but save at each checkpoint rather than leaving several stages unsaved.
+
+## 13 Dec 2026: stage S4, fitting the outline (work in progress)
+
+All in rolled-back trial runs; nothing is in the model yet. Tools: `tools/outline_fit/` (fit_probe.py runs in Fusion; deviation.py and add_points.py run outside). Working state: `<project>/design/outline/fit-work/`.
+- **Tangent handles:** `spline.activateTangentHandle(fitPoint)` returns a sketch line pinned by a midpoint constraint to the fit point, so it's symmetric: moving one end moves the other, and the direction's sign doesn't matter. Setting angle and length by moving one end lands exactly.
+- **Handle length matters a lot, and Fusion's defaults are long** (130–200 mm on this body). With the 18 named points (13 landmarks, 4 extras, the floor apex) and the editor's directions, the defaults gave the best global fit: 8.9 mm worst, 1.5 mm average against `body-profile.dxf`. Scaling every handle shorter or longer only made it worse; with no handles it was 17 mm.
+- **Per-handle tuning** (coordinate descent inside Fusion) reached 5.6 mm worst, 1.1 mm average, and then stalled. The editor's curves (Hobby's, with different handle lengths on each side of a point) can't be matched span by span with 18 Fusion fit points.
+- **Adding named points** at the worst spot of each span over 0.5 mm (P34 step 4's method): 30 points → 3.3 mm worst, 0.41 average; **43 points → 0.82 mm worst, 0.13 mm average**, with four short stretches over 0.5 mm (bass waist under the horn 0.82, tail 0.72, treble horn tip 0.53, bass horn tip 0.50). A further three points made it worse (new points start with poor handle lengths) and the tuner ran out of time.
+- **Speed limit:** with 43+ points one Fusion run spends most of its 60 s just rebuilding the spline and its handles, so the tuner can't finish a pass. A faster method is needed before pushing below 0.5 mm: tune only the spans near new points, sample fewer points, or compute handle lengths from the editor's curves directly.
+- **Not tried yet:** an exact copy of the drawing as a fixed NURBS spline (`sketchFixedSplines.addByNurbsCurve`): no deviation at all, but it can't be edited by moving named points in Fusion, only by regenerating it from the outline file. That choice belongs to OPEN-13.
+- Picture: `<project>/fusion/shots/2026-12-13_S4_outline-fit_43pt.svg` (and .png).
+

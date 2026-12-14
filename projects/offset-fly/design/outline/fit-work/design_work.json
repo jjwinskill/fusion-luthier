@@ -1,0 +1,626 @@
+{
+ "name": "og_revisited_2 + horn C (armpit filled, horn top fuller) + controls in line, side jack",
+ "scale_mm": 647.7,
+ "landmarks": {
+  "mouth_bass": {
+   "x": -28.0,
+   "y": -240.0,
+   "tension": 0.9,
+   "dir": 144.0
+  },
+  "horn_bass_inner": {
+   "x": -67.13,
+   "y": -238.86,
+   "dir": -158.1,
+   "tension": 3.0
+  },
+  "horn_bass_tip": {
+   "x": -65.01,
+   "y": -306.64,
+   "dir": -90.0,
+   "tension": 1.4
+  },
+  "shoulder_bass": {
+   "x": -142.96,
+   "y": -241.72,
+   "dir": 105.9,
+   "tension": 1.54
+  },
+  "waist_bass": {
+   "x": -102.61,
+   "y": -181.23,
+   "dir": 99.3,
+   "tension": 1.272
+  },
+  "bout_bass": {
+   "x": -156.06,
+   "y": -11.23,
+   "dir": 78.8,
+   "tension": 1.038
+  },
+  "tail": {
+   "x": 61.2,
+   "y": 108.01,
+   "dir": -2.0,
+   "tension": 0.962
+  },
+  "bout_treble": {
+   "x": 152.27,
+   "y": 43.61,
+   "dir": -83.5,
+   "tension": 0.832
+  },
+  "waist_treble": {
+   "x": 102.12,
+   "y": -77.96,
+   "dir": -110.5,
+   "tension": 1.022
+  },
+  "shoulder_treble": {
+   "x": 151.41,
+   "y": -227.67,
+   "dir": -65.2,
+   "tension": 1.662
+  },
+  "horn_treble_tip": {
+   "x": 121.4,
+   "y": -239.76,
+   "dir": 149.0,
+   "tension": 1.669
+  },
+  "cutaway_treble": {
+   "x": 65.53,
+   "y": -185.36,
+   "dir": 161.3,
+   "tension": 0.913
+  },
+  "mouth_treble": {
+   "x": 28.0,
+   "y": -201.77,
+   "tension": 0.9,
+   "dir": -102.0
+  }
+ },
+ "extra": [
+  {
+   "x": -89.88,
+   "y": -254.64,
+   "dir": -118.3,
+   "tension": 1.0,
+   "after": "horn_bass_inner",
+   "name": "fit_2"
+  },
+  {
+   "x": -91.31,
+   "y": -265.78,
+   "dir": -76.9,
+   "tension": 0.75,
+   "after": "horn_bass_inner",
+   "name": "detail_1"
+  },
+  {
+   "x": -93.25,
+   "y": -330.15,
+   "dir": -177.8,
+   "tension": 1.0,
+   "after": "horn_bass_tip",
+   "name": "fit_3"
+  },
+  {
+   "x": -101.99,
+   "y": -327.02,
+   "dir": 124.2,
+   "tension": 1.662,
+   "after": "horn_bass_tip",
+   "name": "pt_1"
+  },
+  {
+   "x": -120.99,
+   "y": -292.76,
+   "dir": 116.6,
+   "tension": 1.0,
+   "after": "horn_bass_tip",
+   "name": "fit_4"
+  },
+  {
+   "x": 97.4,
+   "y": -101.59,
+   "dir": -92.3,
+   "tension": 1.0,
+   "after": "waist_treble",
+   "name": "fit_21"
+  },
+  {
+   "x": 98.34,
+   "y": -116.98,
+   "dir": -80.6,
+   "tension": 1.0,
+   "after": "waist_treble",
+   "name": "pt_3"
+  },
+  {
+   "x": 112.93,
+   "y": -156.74,
+   "dir": -63.5,
+   "tension": 1.0,
+   "after": "waist_treble",
+   "name": "pt_2"
+  },
+  {
+   "x": 139.68,
+   "y": -205.59,
+   "dir": -60.7,
+   "tension": 1.0,
+   "after": "waist_treble",
+   "name": "fit_10"
+  },
+  {
+   "x": 147.97,
+   "y": -220.75,
+   "dir": -62.4,
+   "tension": 1.0,
+   "after": "waist_treble",
+   "name": "fit_22"
+  },
+  {
+   "x": -45.4,
+   "y": -235.19,
+   "dir": 179.4,
+   "tension": 1.0,
+   "after": "mouth_bass",
+   "name": "fit_1"
+  },
+  {
+   "x": -142.39,
+   "y": -234.06,
+   "dir": 68.7,
+   "tension": 1.0,
+   "after": "shoulder_bass",
+   "name": "fit_13"
+  },
+  {
+   "x": -137.3,
+   "y": -226.05,
+   "dir": 50.0,
+   "tension": 1.0,
+   "after": "shoulder_bass",
+   "name": "fit_5"
+  },
+  {
+   "x": -110.05,
+   "y": -199.35,
+   "dir": 49.3,
+   "tension": 1.0,
+   "after": "shoulder_bass",
+   "name": "fit_14"
+  },
+  {
+   "x": -118.8,
+   "y": -136.86,
+   "dir": 115.7,
+   "tension": 1.0,
+   "after": "waist_bass",
+   "name": "fit_15"
+  },
+  {
+   "x": -144.46,
+   "y": -83.04,
+   "dir": 112.5,
+   "tension": 1.0,
+   "after": "waist_bass",
+   "name": "fit_6"
+  },
+  {
+   "x": -156.42,
+   "y": -42.85,
+   "dir": 98.6,
+   "tension": 1.0,
+   "after": "waist_bass",
+   "name": "fit_16"
+  },
+  {
+   "x": -105.87,
+   "y": 65.72,
+   "dir": 36.5,
+   "tension": 1.0,
+   "after": "bout_bass",
+   "name": "fit_7"
+  },
+  {
+   "x": -39.0,
+   "y": 97.06,
+   "dir": 15.6,
+   "tension": 1.0,
+   "after": "bout_bass",
+   "name": "fit_17"
+  },
+  {
+   "x": 97.39,
+   "y": 103.34,
+   "dir": -14.2,
+   "tension": 1.0,
+   "after": "tail",
+   "name": "fit_18"
+  },
+  {
+   "x": 122.76,
+   "y": 92.97,
+   "dir": -31.8,
+   "tension": 1.0,
+   "after": "tail",
+   "name": "fit_8"
+  },
+  {
+   "x": 143.63,
+   "y": 71.58,
+   "dir": -60.4,
+   "tension": 1.0,
+   "after": "tail",
+   "name": "fit_19"
+  },
+  {
+   "x": 145.91,
+   "y": -1.95,
+   "dir": -112.4,
+   "tension": 1.0,
+   "after": "bout_treble",
+   "name": "fit_9"
+  },
+  {
+   "x": 118.24,
+   "y": -47.9,
+   "dir": -123.4,
+   "tension": 1.0,
+   "after": "bout_treble",
+   "name": "fit_20"
+  },
+  {
+   "x": 35.45,
+   "y": -188.53,
+   "dir": -139.3,
+   "tension": 1.0,
+   "after": "cutaway_treble",
+   "name": "fit_11"
+  },
+  {
+   "x": 21.09,
+   "y": -223.51,
+   "dir": -114.4,
+   "tension": 1.0,
+   "after": "mouth_treble",
+   "name": "fit_12"
+  },
+  {
+   "x": 5.35,
+   "y": -243.72,
+   "dir": -146.7,
+   "tension": 1.0,
+   "after": "mouth_treble",
+   "name": "fit_25"
+  },
+  {
+   "x": 143.72,
+   "y": -237.59,
+   "dir": -151.3,
+   "tension": 1.0,
+   "after": "shoulder_treble",
+   "name": "fit_23"
+  },
+  {
+   "x": 101.84,
+   "y": -216.97,
+   "dir": 126.6,
+   "tension": 1.0,
+   "after": "horn_treble_tip",
+   "name": "fit_24"
+  }
+ ],
+ "pocket_width_mm": 56,
+ "carve": {
+  "thickness_mm": 44,
+  "density_g_cm3": 0.38,
+  "wedge": {
+   "x_per_100mm": 2,
+   "y_per_100mm": 0
+  },
+  "top_edge": {
+   "profile": "smooth",
+   "stations": {
+    "default": {
+     "width": 30,
+     "drop": 8
+    },
+    "mouth_bass": {
+     "width": 3,
+     "drop": 0
+    },
+    "horn_bass_inner": {
+     "width": 30,
+     "drop": 7
+    },
+    "horn_bass_tip": {
+     "width": 45,
+     "drop": 22,
+     "profile": "bevel"
+    },
+    "shoulder_bass": {
+     "width": 70,
+     "drop": 15
+    },
+    "waist_bass": {
+     "width": 40,
+     "drop": 10
+    },
+    "bout_bass": {
+     "width": 100,
+     "drop": 15
+    },
+    "tail": {
+     "width": 90,
+     "drop": 16
+    },
+    "bout_treble": {
+     "width": 70,
+     "drop": 14
+    },
+    "waist_treble": {
+     "width": 60,
+     "drop": 12
+    },
+    "shoulder_treble": {
+     "width": 60,
+     "drop": 13
+    },
+    "horn_treble_tip": {
+     "width": 35,
+     "drop": 18,
+     "profile": "bevel"
+    },
+    "cutaway_treble": {
+     "width": 50,
+     "drop": 9
+    },
+    "mouth_treble": {
+     "width": 3,
+     "drop": 0
+    }
+   }
+  },
+  "back_edge": {
+   "profile": "bevel",
+   "stations": {
+    "default": {
+     "width": 14,
+     "drop": 6
+    },
+    "mouth_bass": {
+     "width": 3,
+     "drop": 0
+    },
+    "mouth_treble": {
+     "width": 3,
+     "drop": 0
+    },
+    "horn_bass_tip": {
+     "width": 18,
+     "drop": 8
+    },
+    "horn_treble_tip": {
+     "width": 16,
+     "drop": 7
+    },
+    "tail": {
+     "width": 30,
+     "drop": 8
+    },
+    "bout_treble": {
+     "width": 30,
+     "drop": 8
+    }
+   }
+  },
+  "forearm": {
+   "at": "bout_bass",
+   "offset_mm": -60,
+   "span_mm": 200,
+   "reach_mm": 75,
+   "drop_mm": 12,
+   "profile": "bevel"
+  },
+  "belly": {
+   "at": "waist_bass",
+   "offset_mm": -40,
+   "span_mm": 220,
+   "reach_mm": 75,
+   "drop_mm": 12
+  },
+  "horn_thinning": {
+   "bass": {
+    "start": 0.3,
+    "tip_mm": 16
+   },
+   "treble": {
+    "start": 0.3,
+    "tip_mm": 18
+   }
+  },
+  "heel": {
+   "length_mm": 40,
+   "width_mm": 70,
+   "drop_mm": 4
+  }
+ },
+ "hardware": {
+  "control": {
+   "depth_mm": 40,
+   "w": 62.0,
+   "h": 76.8,
+   "x": 96.1,
+   "y": 38.5,
+   "r": 16.0,
+   "holes": {
+    "volume": [
+     80.0,
+     15.0
+    ],
+    "tone": [
+     80.0,
+     62.0
+    ],
+    "switch": [
+     114.6,
+     38.5
+    ]
+   },
+   "side_jack": {
+    "x": 134.4,
+    "y": 83.8,
+    "facing_deg": 45.0,
+    "part": "Switchcraft #11 jack on an edge plate",
+    "note": "on the edge, not the top; bore to the cavity drilled by hand (12 Dec)"
+   }
+  },
+  "neck": {
+   "angle_deg": 1,
+   "screws": {
+    "type": "arc",
+    "across": 38.1,
+    "rear_from_end": 9.5,
+    "front_bass_x": -14.5,
+    "front_treble_x": 8.8,
+    "inset": 14.0,
+    "edge_margin": 10.0
+   },
+   "tongue_tip_y": -248.3,
+   "tongue_shape": "arc",
+   "tongue_apex_x": -10.0
+  },
+  "pickups": {
+   "neck_y": -140
+  }
+ },
+ "outline_lock": {
+  "by": "outline editor, 2026-12-11 17:55",
+  "knots": [
+   [
+    "mouth_bass",
+    -28.0,
+    -240.0,
+    144.0,
+    0.9
+   ],
+   [
+    "horn_bass_inner",
+    -67.1,
+    -238.9,
+    -158.1,
+    3.0
+   ],
+   [
+    "detail_1",
+    -91.3,
+    -265.8,
+    -76.9,
+    0.75
+   ],
+   [
+    "horn_bass_tip",
+    -65.0,
+    -306.6,
+    -90.0,
+    1.4
+   ],
+   [
+    "pt_1",
+    -92.0,
+    -327.0,
+    124.2,
+    1.662
+   ],
+   [
+    "shoulder_bass",
+    -143.0,
+    -241.7,
+    105.9,
+    1.54
+   ],
+   [
+    "waist_bass",
+    -92.6,
+    -189.2,
+    99.3,
+    1.272
+   ],
+   [
+    "bout_bass",
+    -156.1,
+    -11.2,
+    78.8,
+    1.038
+   ],
+   [
+    "tail",
+    61.2,
+    108.0,
+    -2.0,
+    0.962
+   ],
+   [
+    "bout_treble",
+    152.3,
+    43.6,
+    -83.5,
+    0.832
+   ],
+   [
+    "waist_treble",
+    102.1,
+    -78.0,
+    -110.5,
+    1.022
+   ],
+   [
+    "pt_3",
+    98.3,
+    -117.0,
+    -80.6,
+    1.0
+   ],
+   [
+    "pt_2",
+    112.9,
+    -156.7,
+    -63.5,
+    1.0
+   ],
+   [
+    "shoulder_treble",
+    151.4,
+    -227.7,
+    -65.2,
+    1.662
+   ],
+   [
+    "horn_treble_tip",
+    121.4,
+    -239.8,
+    149.0,
+    1.669
+   ],
+   [
+    "cutaway_treble",
+    65.5,
+    -185.4,
+    161.3,
+    0.913
+   ],
+   [
+    "mouth_treble",
+    28.0,
+    -201.8,
+    -102.0,
+    0.9
+   ]
+  ]
+ }
+}
