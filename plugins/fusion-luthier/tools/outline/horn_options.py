@@ -210,5 +210,46 @@ def main(sheet="round2"):
     if os.path.exists(out + ".png"): os.replace(out + ".png", os.path.join(os.path.dirname(out), NAME + ".png"))
     print(out)
 
+BODY_SHEETS = {  # key: (file name, title, options)
+    "body3": ("2026-12-13_bass-horn-options-3_body", "The whole body with each Quarter tip", ["Quarter", "Quarter, eased wrist"]),
+}
+
+def body_sheet(key):
+    """Whole bodies, side by side at true scale, each option over today's outline, with an approximate neck strip."""
+    NAME, TITLE, SHOW = BODY_SHEETS[key]
+    base = hobby.load(); Pnow = pts(base)
+    W = H = 1800; T = [f'<rect width="{W}" height="{H}" fill="#fff"/>']
+    def text(x, y, size, s_, extra=""):
+        T.append(f'<text x="{x:.1f}" y="{y:.1f}" font-family="Helvetica" font-size="{size}" {extra}>{html.escape(s_)}</text>')
+    def path(P, f, closed=True):
+        return "M" + " L".join(f"{f(p)[0]:.1f},{f(p)[1]:.1f}" for p in P) + ("Z" if closed else "")
+    text(40, 50, 30, TITLE, 'font-weight="bold"')
+    text(40, 82, 19, "offset-fly · drawing options for OPEN-25 (D-105, D-106), not in Fusion yet (M02 still has today's outline) · 13 Dec 2026")
+    X0, X1, Y0, Y1 = -175.0, 170.0, -380.0, 120.0
+    n = len(SHOW); PW = (W - 80 - 40 * (n - 1)) / n; S = min(PW / (X1 - X0), (H - 330) / (Y1 - Y0))
+    neck = [(-28.0, -200.0), (28.0, -200.0), (26.3, -380.0), (-26.3, -380.0)]
+    for i, k in enumerate(SHOW):
+        d = apply(base, OPTIONS[k]); c = check(d); P = pts(d)
+        ox, oy = 40 + i * (PW + 40), 120
+        f = lambda p, ox=ox, oy=oy: (ox + (p[0] - X0) * S, oy + (p[1] - Y0) * S)
+        T.append(f'<path d="{path(P, f)}" fill="#ead9b0" stroke="#1f4fbf" stroke-width="2"/>')
+        T.append(f'<path d="{path(Pnow, f)}" fill="none" stroke="#777" stroke-width="1.3" stroke-dasharray="6,5"/>')
+        T.append(f'<path d="{path(neck, f)}" fill="#8a6d3b" fill-opacity="0.18" stroke="#8a6d3b" stroke-opacity="0.5" stroke-width="1"/>')
+        nx, ny = f((0, -360)); text(nx - 22, ny, 14, "neck", 'fill="#6b5428"')
+        text(ox, oy + (Y1 - Y0) * S + 40, 24, k, 'font-weight="bold"')
+        lines = STORY[k] + [f"Tip {c['tip_mm']:.0f} mm across (today {check(base)['tip_mm']:.0f}); reaches {knob_mm(P):.0f} mm past the wrist (today {knob_mm(Pnow):.0f}).",
+                            f"Wrist {c['wrist_mm']} mm across (today 43.6). Outer corner {c['min_out']:.1f} mm; 8 bends, no wobbles."] + STORY_END[k]
+        for j, line in enumerate(lines): text(ox, oy + (Y1 - Y0) * S + 70 + j * 24, 17, line)
+    T.append(f'<line x1="40" y1="{H - 70}" x2="{40 + 100 * S:.1f}" y2="{H - 70}" stroke="#000" stroke-width="3"/>')
+    text(48 + 100 * S, H - 64, 16, "100 mm")
+    text(40, H - 35, 16, f"Top views, neck up, bass side on the left, true scale ({S:.2f} px per mm). Blue: the option; grey dashed: today's drawing; brown: the neck, roughly. Both also open the treble horn's outer corner to 6.5 mm.")
+    svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">' + "\n".join(T) + "</svg>"
+    out = os.path.join(PROJECT, "fusion", "shots", NAME + ".svg")
+    open(out, "w").write(svg)
+    subprocess.run(["qlmanage", "-t", "-s", str(W), "-o", os.path.dirname(out), out], capture_output=True)
+    if os.path.exists(out + ".png"): os.replace(out + ".png", os.path.join(os.path.dirname(out), NAME + ".png"))
+    print(out)
+
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "round2")
+    arg = sys.argv[1] if len(sys.argv) > 1 else "round2"
+    body_sheet(arg) if arg in BODY_SHEETS else main(arg)
