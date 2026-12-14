@@ -90,7 +90,7 @@ Add a row to the quick list at the top of `OPEN.md` too. The "Raise" line is wha
 
 Josh can reopen anything. When he does:
 1. Pull the old decision's reasons from the log (search its D-number), and the research behind it.
-2. Give him the trade-off in a few lines: what changes, which parts and cuts it touches, what was tried before and why it was set aside (`docs/working-with-josh.md`, rule 11).
+2. Give him the trade-off in a few lines: what changes, which parts and cuts it touches, what was tried before and why it was set aside (`docs/working-with-josh.md`, rules 11 and 12).
 3. Then follow P33 from step 1. Don't rework anything until the new line is written.
 
 If Claude finds a conflict with a settled decision (a check fails, research disagrees), it doesn't reopen it. It adds a check to "Checks against settled decisions" in `OPEN.md`, keeps working to the decision, and tells Josh [`playbooks/README.md`, Precedence].

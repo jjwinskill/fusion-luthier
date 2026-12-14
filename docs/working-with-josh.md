@@ -35,22 +35,24 @@ These are rules learned on this project, each with the reason it exists. They co
     4. Relay what it finds before showing Josh.
 
     *Why:* the "mound" horns survived several drafts that were judged on one cross-section [E1 T21, T22].
+11. **Ask in plain words what Josh can judge.** Before asking for a choice, say what each thing is on the guitar, what would change either way, and what Claude recommends. Parameter names and ranges go after the plain words, if at all. If a question is technical and changes nothing about the guitar, say so, and recommend Claude decides it.
+    *Why:* "you've presented me with a number of numbers and some labels. I don't know what any of these things mean and I don't know how to meaningfully make a decision on them" (13 Dec, on the flex ranges).
 
 ## Options and sources
 
-11. **Give honest options.** Say which ones were already tried and how they failed. Recommend the tool the trade uses, not the one easiest for Claude to drive.
+12. **Give honest options.** Say which ones were already tried and how they failed. Recommend the tool the trade uses, not the one easiest for Claude to drive.
     *Why:* "were we not just trying 4?", and the code-first detour [E1 T34, T36].
-12. **Weigh sources by who's speaking.** Professional practice leads; one hobby build is one data point.
+13. **Weigh sources by who's speaking.** Professional practice leads; one hobby build is one data point.
     *Why:* the Strater over-weighting (13 Dec) [E1 X1].
-13. **Read what Josh provides, and don't comment on where the copies came from.** He owns the standard books, and their text is in `library/`.
-14. **Free tools, no hiring.** No paid software or extensions, and no hired modellers.
+14. **Read what Josh provides, and don't comment on where the copies came from.** He owns the standard books, and their text is in `library/`.
+15. **Free tools, no hiring.** No paid software or extensions, and no hired modellers.
     *Why:* "I'm not going to hire anyone" (12 Dec) [E1 T35].
-15. **Don't check the licences of references used privately for comparison.** Compare them; don't reproduce them.
+16. **Don't check the licences of references used privately for comparison.** Compare them; don't reproduce them.
     *Why:* "Please do not waste resources checking licenses" [E1 T23].
-16. **No test cuts.** The first cut is the alder body: about one shop day, and a blank that costs about $100.
+17. **No test cuts.** The first cut is the alder body: about one shop day, and a blank that costs about $100.
     *Why:* "stop suggesting MDF" [E1 T15].
 
 ## Agents
 
-17. **Sub-agents stay inside their brief.** They propose additions; they don't build them.
+18. **Sub-agents stay inside their brief.** They propose additions; they don't build them.
     *Why:* an unrequested 6° pickup slant left no wood between the pickup and the bridge plate [E1 T07].
