@@ -8,7 +8,7 @@ Acronyms here: CE (collaborative editing), API (application programming interfac
 
 - **A save may no longer be a version.** Since June 2026, on Fusion's CE hubs, a save records the work in the design history with a timestamp but "does not create a version" [E3·6].
 - **File > Create version** (formerly "milestone") makes a numbered version and requires a description [E3·6][E3·7]. Milestones "aren't available for single-user (personal) storage accounts" [E3·7], and Autodesk's plan comparison ticks "Version control" only for the paid plan [E3·8].
-- So on Josh's Personal hub we don't know yet whether Create version exists, or whether a plain save still counts as a version. The old playbook said "each later save is a version"; treat that as unconfirmed until test T5 runs [E3·6]. The API reference still describes `Document.save` as saving a version [A2·49], but it predates the change, and we never save from scripts anyway.
+- **On Josh's Personal hub (test T5, 13 Dec):** there is no Create version. The menu command is hidden and disabled, and the API's `DataFile.createDataVersion` ("not applicable for this file") and `createMilestone` both fail. The first save made version 1, carrying the save's description. Whether each later save makes a new numbered version is checked at the first save after S1 [tested 2026-12-13, A3].
 - Autodesk's advice: save often, and create a version before a review, at a release checkpoint, at a major decision and at a hand-off, named for its purpose [E3·6].
 - Fusion's Compare Versions is unreliable by users' reports [E3·23]. Compare from our own snapshots instead (step 5 below).
 - Branching is not available today, and Configurations can't be authored on Personal [E3·5][E3·25].
@@ -37,9 +37,9 @@ Run it with Josh at the first save of the rebuild design (P34 step 0, `playbooks
    Done when: Josh has said yes in this session.
 2. Run `design.computeAll()` [A3], then the health check: zero errors and zero warnings. Don't make a version of a broken model [E3·3 p. 23].
    Done when: the state check shows a clean timeline.
-3. Save. The first save of a new design is Josh's, in Fusion (File > Save), into the project folder `fusion_project` with the name `fusion_doc`, because the server's save takes no name or folder [A0]. Later saves go through `fusion_mcp_execute` `document` `save` [A0]. Never call `doc.save()` in a script: saving isn't allowed inside the transaction a command or script runs in [A2·48][A2·49].
+3. Save. The first save of a new design names and places it: a script calls `Document.saveAs(fusion_doc, <the fusion_project root folder>, <description>, "")`, which works from an MCP script [tested 2026-12-13, A3]. Later saves go through `fusion_mcp_execute` `document` `save` [A0]. Either way, only on Josh's say-so.
    Done when: the state check shows `isSaved` true and `isModified` false.
-4. Make the version. Ask Josh to click **File > Create version** and type the description you give him, in the form `M<nn> <stage>: <one line>`, for example `M04 Dome shaped: Zebra clean, bridge 40.2 mm` [E3·6]. The format is E3's proposal; Josh to confirm. If T5 found no Create version on Personal, the save is the checkpoint, and the description goes in the log [E3·6][E3·7].
+4. Name the checkpoint. Personal has no Create version [tested 2026-12-13], so the save is the checkpoint. Its description, `M<nn> <stage>: <one line>` (D-019), goes in the log and the snapshot folder, for example `M04 Dome shaped: Zebra clean, bridge 40.2 mm` [E3·6].
    Done when: Josh confirms the version exists, or T5 says saves are the checkpoint.
 5. Write the snapshot to `<project>/fusion/state/versions/M<nn>/` [E3·23]:
    - the state report as JSON (JavaScript Object Notation);
@@ -58,7 +58,7 @@ Run it with Josh at the first save of the rebuild design (P34 step 0, `playbooks
 
 1. Find the version in `<project>/decisions/log/` and `<project>/fusion/state/versions/`. Show Josh its label, date and fixed views, so he can confirm it's the one he means.
    Done when: Josh names the version to restore.
-2. Josh opens it from the Data Panel's version history and makes it current. Until T5 records the exact clicks on Personal, ask him to describe what he did, and write it into this step [judgement].
+2. Make it current. The API has `DataFile.promote()`, which makes an older version the latest [A3]; it's untested here, so the first time, ask Josh to watch the Data Panel's history, and write the result into this step [judgement].
    Done when: Josh says the version is open and current.
 3. Run the state check and compare it with that version's snapshot: same timeline count, parameters and body volumes.
    Done when: they match, or the differences are explained.

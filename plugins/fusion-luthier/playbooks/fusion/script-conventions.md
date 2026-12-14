@@ -41,7 +41,7 @@ def run(_context: str):
     design = adsk.fusion.Design.cast(app.activeProduct)
     if design is None: raise RuntimeError("no active design")
     doc = app.activeDocument                    # the document guard: saved, and named fusion_doc
-    if DOC_NAME in ("", "Untitled") or not doc.isSaved or doc.name != DOC_NAME:
+    if DOC_NAME in ("", "Untitled") or not doc.isSaved or doc.dataFile.name != DOC_NAME:
         raise RuntimeError(f"wrong document {doc.name!r} (saved: {doc.isSaved}): see P34 step 0")
     if design.designType != adsk.fusion.DesignTypes.ParametricDesignType: raise RuntimeError("not parametric")
     tl = design.timeline
@@ -64,7 +64,7 @@ def run(_context: str):
 
 - The guards come from [A2·12][A2·13] and the testers' document guard [A1·17][A1·18]. Warnings fail the check because a warning is a lost reference [E3·3 pp. 22–23]. The health enum names are confirmed [A3].
 - **Never run a writing script in an unsaved design.** `DOC_NAME` is always `fusion_doc`, never "Untitled": the old reference design was "Untitled" too. Until `fusion_doc` is set and saved (P34 step 0), no stage script runs. `isSaved` is read by `state_report.py` [A3].
-- Whether `doc.name` carries a version suffix once saved (for example "offset-fly v2") is untested. Check it at P34 step 0's first save; if it does, compare `doc.dataFile.name` instead, and record the answer here [judgement].
+- `doc.name` carries a version suffix: "offset-fly v0" just after the first save, "offset-fly v1" once it uploads. `doc.dataFile.name` is plain "offset-fly", so the guard compares that [tested 2026-12-13, A3].
 - **First-session test scripts** (`recovery.md`) are the one exception, and they use the opposite guard: `if app.activeDocument.isSaved: raise RuntimeError("tests run only in an unsaved scratch design")`. So a test can never write into the reference or `fusion_doc`.
 - A timeline group can't contain another group [A2·11]. Name each group for its stage, one component's features together [E3·3 p. 6].
 - Report the numbers the stage was meant to produce, in mm, in `out`.

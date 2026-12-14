@@ -97,6 +97,7 @@ One row per finding that a later round, a decision or our own testing replaced. 
 
 ### Other superseded items
 
+- **P31 steps 3–4 and "Go back" step 2 → tested 13 Dec (A3):** they said the first save had to be Josh's, by hand, because scripts can't save, and that he would click File > Create version. `Document.saveAs` from an MCP script saved the new design, and Personal has no Create version, so the save is the checkpoint. The guard's untested `doc.name` comparison became `doc.dataFile.name`.
 - **E6 §3.6 (the mock-up's fail cases) → F5:** E6 had the causes swapped. Strings too high means the pocket is too deep, so shim it; the playbook follows F5 [Erlewine-PG]. The full lists of steps superseded by the book passes are in F5 §5 and F6 §5.
 
 | Old | It said | What holds now | Source of the change |

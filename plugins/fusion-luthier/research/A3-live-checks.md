@@ -43,3 +43,14 @@ Bodies: "Carved body" (solid) and "Carve surface (Form)" (hidden surface). No us
 3. Which calls does `readOnly` allow (camera changes, `saveAsImageFile`, `TemporaryBRepManager`, `computeAll`)?
 4. The script timeout.
 5. How `createDXFSketchExportOptions` writes splines (SPLINE entities or polylines).
+
+## 13 Dec 2026: P34 step 0, the first save and test T5
+
+Run through the Fusion MCP with Josh's go-ahead ("use MCP where you can").
+- **Offline mode.** Fusion had switched itself offline at 10:02 after a short internet drop ("Autosave is temporarily disabled for all documents"), and refused to go back online: "onlineSwitchFailed: High error rate for client calls" (app log). Setting `app.isOffLine = False` from a script triggered the same refusal. `DataProjects.add` raised "System in offline state". A Fusion restart cleared it. Check `app.isOffLine` before any data operation.
+- **Project.** `hub.dataProjects.add("fusion-luthier", ...)` created the project once online.
+- **New design.** `app.documents.add(FusionDesignDocumentType)` from an MCP script: parametric, `designIntent` 2 (Hybrid), length units mm, empty timeline.
+- **First save by script.** `doc.saveAs("offset-fly", project.rootFolder, description, "")` returned True from an MCP script. `doc.name` read "offset-fly v0" at once and "offset-fly v1" after upload; `doc.dataFile.name` is "offset-fly"; `versionNumber` 1, its description the one passed to `saveAs`.
+- **T5, Create version.** `CreateVersionCommand` exists but is disabled and hidden. `dataFile.createDataVersion("M00 Empty design: saved")` raised "Create version is not applicable for this file"; `createMilestone` raised "failed to create milestone". Caveat: the design had no change since version 1; retry `createDataVersion` once at the first save after S1, and note whether that save makes version 2.
+- **Restore.** `DataFile.promote()` exists; untested (needs two versions).
+- **The reference.** Josh saved the 12 Dec model himself, read-only, as "ref - prev project import - read-only" in Admin Project.

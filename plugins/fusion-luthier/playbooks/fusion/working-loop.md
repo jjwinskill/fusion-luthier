@@ -49,7 +49,7 @@ Run the state check at the start of any Fusion work (P0), before every writing s
 4. After every accepted change, and before the session ends, write the report as the new snapshot: `<project>/fusion/state/last.json`.
    Done when: the snapshot's timeline count and parameter values match Fusion's.
 
-Today's `state_report.py` prints text and leaves out volumes, parameter values, comments and placeholders. The first time this runs, extend it, still read-only, to print one JSON (JavaScript Object Notation) line with the fields above. Claude then saves that line to `<project>/fusion/state/last.json` with its own file tools [judgement].
+`state_report.py` prints one JSON (JavaScript Object Notation) line with the fields above, plus the data file's name, its version number and Fusion's offline flag. Claude saves that line to `<project>/fusion/state/last.json` with its own file tools [judgement; extended 2026-12-13].
 
 ## P3. Any change Claude makes in Fusion
 

@@ -1,6 +1,6 @@
 # Status
 
-**Updated:** 13 Dec 2026, after the wave 1 stock re-check. Rewrite this file at the end of every session (P0).
+**Updated:** 13 Dec 2026, during P34 step 0 (the documents saved, T5 done). Rewrite this file at the end of every session (P0).
 
 ## Stage
 
@@ -8,8 +8,9 @@
 
 ## Last thing done
 
+- 13 Dec, **P34 step 0, parts 1–3** (log, 13 Dec): Fusion names settled (D-019); the reference saved read-only by Josh; the project "fusion-luthier" and the design "offset-fly" created and saved through the MCP; T5 done (no Create version on Personal: saves are the checkpoints); the document guard compares `doc.dataFile.name`; `state_report.py` prints JSON; first snapshot taken.
 - 13 Dec: **wave 1 stock re-checked** (all in stock at StewMac except the chrome mini toggle, which Allparts has). **Selector settled (D-100):** keep the mini, with the relief and cavity routed so a Switchcraft short fits if the mini fails at the mock-up.
-- 13 Dec: **acceptance test 1 passed** [D-074]. A fresh session asked "what's next?" followed P0 from the repo alone and proposed wave 1, then P34 step 0. Its three record slips are fixed (log, 13 Dec).
+- 13 Dec: **acceptance test 1 passed** [D-074]; its record slips are fixed.
 - 13 Dec, sourcing (D-080 to D-094):
   - the sourcing policy (P35, `playbooks/sourcing.md`) and the site catalogue (`playbooks/sourcing-sites.md`);
   - the bridge is now the Wilkinson/Gotoh VS-100N (D-093), replacing the Gotoh 510 block, which failed US sourcing; the pickups are the StewMac Modern Soapbar P-90 pair (D-094); hardware is chrome by default (D-091); the finishes playbook (P36) is written.
@@ -19,7 +20,7 @@
 ## Next three actions
 
 1. **Josh orders wave 1** (P35, "Order waves"; stock re-checked 13 Dec): at StewMac, the VS-100N bridge #3533 (D-093), the Modern P-90 pair (D-094; cover colour waits on OPEN-14) and two pots #0117; at Allparts, the chrome mini toggle EP-0080-010 (D-100, D-091). Measuring them clears the parts gate for the body.
-2. **Rebuild, step 0** (P34 step 0, `playbooks/body/method-timeline.md`): the reference design, the names (OPEN-20), the new saved design, the first-session tests.
+2. **Rebuild, step 0, parts 4–5** (P34 step 0): the first-session tests in an unsaved scratch design (`playbooks/fusion/recovery.md`), through the MCP; Josh's hands only for T7 (restart Fusion) and T11 (Scripts and Add-ins dialog); T12–T15 (finish previews) can wait for P36. Then the document guard's dry run.
 3. **Rebuild, stages S1–S5** (P34).
 
 ## Coming up
@@ -36,12 +37,12 @@
 
 ## Fusion state
 
-- **Open design:** "Untitled", never saved. It holds the 12 Dec starting model: the outline, a blank, layout sketches, and a Form carve fitted to draft 11. No parameters, no floor under the neck, Fender-sized trem routes. Reference only; don't build on it. P34 step 0 saves it under its own name.
-- **Project document and snapshot:** none yet (`fusion_doc` not set; P34 step 0 creates it, and `<project>/fusion/state/last.json` is written at the end of each Fusion session).
+- **Project** "fusion-luthier" (`fusion_project`). **Rebuild design** "offset-fly" (`fusion_doc`), version 1: empty, parametric, Hybrid, mm. Fusion shows it as "offset-fly v1"; scripts match on the data file's name.
+- **Reference:** "ref - prev project import - read-only" in Admin Project, the 12 Dec model (outline, blank, layout sketches, Form carve to draft 11; no parameters, no floor under the neck, Fender-sized trem routes). Never build on it.
+- **Last snapshot:** 13 Dec, the empty design (`<project>/fusion/state/last.json`).
 
 ## Code tasks (do each when first needed, not now)
 
-- `fusion/checks/state_report.py`: print one JSON line (volumes, parameters, placeholders flagged), read-only, before the first snapshot (`playbooks/fusion/working-loop.md`).
 - **Sandbox dependencies** [D-016]: repoint `tools/strength/horn_test.py` to `<project>/design/` and `tools/strength/fea.py` (before P8 runs here); vendor the outline editor (P7 step 2) into `tools/`; point the Fly trace scripts at `<project>/design/references/fly/fly-gold-front.webp`. P16's old pack builder and 3D viewer stay in the run; the Fly height maps stay private [D-013].
 - `tools/dxf_check.py`: doesn't exist yet; P18 and P23 use it.
 
