@@ -111,33 +111,37 @@ Every change procedure ends by re-running the P14 rows it names. Run the full ta
 - `tools/strength/fea.py` is a free solver: orthotropic wood, grain along the body, Wood Handbook values. Checked against beam theory by `check_beam.py`: deflection within about 1.4%, root stress within about 5%.
 - `horn_test.py` meshes the upper bass body (design x < 20, y < −150), held where it's cut off, with the neck pocket beside the horn. It flattens the horn to a thickness t beyond its root, blended over 30 mm, and applies 150 N at the strap button along the horn, sideways and on the face.
 - Knocks govern; strap pull is negligible (about 0.5 MPa). The weak spot is the narrow part on the cutaway side, near design (−92, −262), at the surface.
-- **The reference** is the pre-option-C horn (`og_revisited_2_final`), uncarved, in alder: it reaches the wood's bending strength at `horn_ref_force` (`horn_results_og_revisited_2_final_44.json`). That's D-038's "today's strength", as D-071 settled it (check C-9, resolved).
+- **The reference** is the pre-option-C horn (`og_revisited_2_final`, kept as `<project>/design/strength/ref_outline.json`), uncarved, in alder. Its breaking forces are made per mesh setting (`horn_ref_<mesh>.json`; `horn_ref_force` gives the two standard ones). That's D-038's "today's strength", as D-071 settled it and D-111 kept it (check C-9, resolved).
 - **Horn C, alder, face / sideways (kN):** 44 mm 3.2 / 3.3; 36 mm 2.2 / 2.7; 30 mm 1.6 / 2.1; 26 mm 1.3 / 1.8; 22 mm 1.0 / 1.5. The 36–22 mm runs are in `horn_results.json`; the 44 mm figure is from the 13 Dec journal.
-- **To keep the reference strength,** horn C's narrow part needs at least `horn_t_min` for its wood, confirmed by direct runs on 13 Dec at four thicknesses in all three woods (`horn_results_og_revisited_2_hornC_38_40_32_28.json`). The face knock governs, interpolated between the two runs that bracket the reference; sideways knocks need less. Re-run for any design change that touches the horn.
+- **Retired 14 Dec (D-111):** the thickness minimum `horn_t_min`. On 13 Dec, horn C's narrow part needed at least `horn_t_min` for its wood, confirmed by direct runs on 13 Dec at four thicknesses in all three woods (`horn_results_og_revisited_2_hornC_38_40_32_28.json`). The face knock governs, interpolated between the two runs that bracket the reference; sideways knocks need less. Re-run for any design change that touches the horn.
 - **Mesh check, 14 Dec** [tested]: the 13 Dec figures came from one coarse mesh (`--lc 5`, 5 layers) and were never checked for convergence. Refining the mesh at the narrow part moved the reference horn's breaking force from 2.15 to 2.17 to 1.87 kN (face knock; 5, 3 and 2 mm pieces), and small changes in how the outline is sampled moved it by 4–10%. The ratio between two horns on the same mesh moves less (today's horn over the reference, face knock: 1.65, 1.57, 1.57 at 5, 3 and 2 mm; sideways 1.64, 1.43, 1.58). So read only ratios at one mesh setting, run the deciding cases at two settings, and pass with margin for that spread. A 1.5 mm, 10-layer mesh overflows memory on a 32 GB laptop (the direct solver's fill-in): don't. `horn_test.py` now reads the project's outline (no sandbox), takes carved tops (`--edges`, `--surface`) and mesh settings (`--lc`, `--fine`, `--layers`); `horn_sheet.py` draws results at true scale.
 - **Limits:** comparative only. Wood varies 20–30% board to board, knocks aren't static loads, and the strap-button hole and grain runout aren't modelled. The horn is a flat approximation, not the carved solid. The model covers the bass horn only.
 - **Retired:** the "pinch mm-equivalent" index. It skipped short horns, measured only the treble horn's tip, and overstated carved strength by about a fifth [E1-T05].
 
-**How to run it** (outside Fusion; about 1 minute per thickness):
+**How to run it** (outside Fusion, in the venv that holds gmsh, scikit-fem, meshio and shapely):
 ```bash
-cd ~/Documents/dev/fusion-luthier
-DESIGN=og_revisited_2_hornC ~/Documents/ci-sandbox/shape-tooling/.venv/bin/python tools/strength/horn_test.py 44 38 36
+cd ~/Documents/dev/fusion-luthier/plugins/fusion-luthier/tools/strength
+PY=~/Documents/ci-sandbox/shape-tooling/.venv/bin/python
+$PY horn_test.py --surface <project>/fusion/state/top_grid.json --label <name> --check     # the carved horn, both meshes
+$PY horn_test.py --edges mouth=40,inner=38,tip=30,outer=28,armpit=22 --label <name> --check  # a proposed carve
+$PY horn_test.py flat 44 40 --label <name>                                                    # a flat horn, coarse mesh only
+python3 horn_sheet.py <sheet name> "<label line>" <result label> ...                          # true-scale sheet
 ```
-- Each argument is a horn thickness t, in mm. The venv holds gmsh, scikit-fem, meshio and shapely.
-- The tool still reads the sandbox run (its `RUN` path): the outline from `editor/edits/<DESIGN>.json`, plus the editor's `guitarshape` and `extra` modules. It writes its JSON there, under `drawings/strength/`. Copy results you keep into `tools/strength/`. Repointing it is a code task in `<project>/STATUS.md`.
-- It hard-codes `t_blank` and today's pocket depth, which is open (OPEN-01). If `t_blank` changes or OPEN-01 is settled, update the tool first.
-- To test an outline that's only in `<project>/design/outline/design.json`, save it in the editor as a named edit first (P7).
+- It reads the project's outline (`<project>/design/outline/design.json`, through `tools/outline/hobby.py`) and writes `<project>/design/strength/horn_<label>.json`. `--design PATH` tests another outline in the editor's format.
+- `--check` runs the top on the **coarse** mesh (5 mm pieces, 5 layers: about 30 s) and the **fine** mesh (2 mm at the narrow part, 8 layers: about 5–10 min), each against the reference made on the same mesh (`horn_ref_<mesh>.json`), and prints PASS only if every ratio is ≥ `horn_ratio_min` [D-111]. For a new mesh setting, make its reference first: `--make-ref --design <project>/design/strength/ref_outline.json` plus the mesh flags.
+- `--edges` builds the smoothest top (a soap film) between the given edge heights and 44 mm round the pocket's closed end. Any crowned top with the same edges has at least this much wood, so a pass holds for it. `--surface` reads the Form's real heights from `fusion/checks/top_grid.py`'s output.
+- It hard-codes `t_blank` (44) and today's pocket depth (15.9, OPEN-01). If either changes, update the tool, then remake the references.
 
 **Steps:**
-0. **If Josh quotes a result** ("the test says the horn can be 34 mm"), find it first: the results files in `tools/strength/`, `horn_t_min`, and the log. If his figure differs from the record, show both, say where each came from, and ask which he means (`docs/working-with-josh.md`, rule 7). Don't act on either until he answers.
+0. **If Josh quotes a result** ("the test says the horn can be 34 mm"), find it first: the results files in `<project>/design/strength/`, `horn_ratio_min`, and the log. If his figure differs from the record, show both, say where each came from, and ask which he means (`docs/working-with-josh.md`, rule 7). Don't act on either until he answers.
    Done when: the figure is found in the record, or Josh has said which one holds.
 1. **Pin down the request:** which horn ("the arm" is usually the bass horn: `<project>/design/parameters.md`, "Words"), thinner how (in plan, the outline's width; or in thickness, the carve), by how much, and why (look, weight, feel).
    Done when: Josh confirms horn, kind and amount.
-2. **Measure what's there:** probe the horn's thickness across its narrow part and its root in Fusion. Take the minimum as t [judgement]. **Before the rebuild** there's no Fusion body: skip the probe, and take t from Josh's request; the tool reads the outline from the editor.
+2. **Measure what's there:** probe the horn's thickness across its narrow part and its root in Fusion. Take the minimum as t [judgement]. **Before the dome is carved** there's no carved top to probe: test the proposed edge heights (`--edges`) instead.
    Done when: t is recorded, with a plan picture showing where it was measured (or, before the rebuild, the editor outline named).
-3. **Run the test** at t, for the outline in question, in the wood in question.
-   Done when: face and sideways breaking forces are recorded.
-4. **Judge it:** ratio = horn force ÷ `horn_ref_force`, for the face knock and the sideways knock. **Pass when both are ≥ 1.0:** the bass horn keeps the reference strength [D-038].
+3. **Run the test** with `--check`: the real carved top (`--surface`) once there is one, or the proposed edge heights (`--edges`) before, in the wood in question.
+   Done when: face and sideways breaking forces are recorded on both meshes.
+4. **Judge it:** ratio = horn force ÷ the reference's force on the same mesh, for the face knock and the sideways knock. **Pass when all four ratios are ≥ `horn_ratio_min` (1.15)** [D-111, D-038]. Never compare forces from different mesh settings.
    Done when: both ratios are reported to Josh, with the picture from step 2. Show where it measured before calling a horn weak [E1-M4].
 5. **If it passes:** make the change: the outline through P7, or the carve by coaching the horn rows (P5) or the crease parameters (P6). Then re-probe and repeat steps 2–4 on the new minimum.
    Done when: the re-run ratio is ≥ 1.0.

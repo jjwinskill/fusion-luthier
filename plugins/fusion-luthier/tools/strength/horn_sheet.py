@@ -15,6 +15,7 @@ PROJECT = os.path.expanduser("~/Documents/dev/fusion-luthier/projects/offset-fly
 K = 2.0                                     # px per mm, true scale on every panel and slice
 LO, HI = 20.0, 44.0                         # colour range, mm above the back
 ORANGE, RED = "#f47230", "#ec4647"
+MESH_NAME = {"lc5_L5": "coarse test mesh", "lc5_L8_f2": "fine test mesh"}
 
 def colour(z):
     t = min(max((z - LO) / (HI - LO), 0.0), 1.0)
@@ -26,19 +27,20 @@ def main():
     xs0 = min(p[0] for r in R for p in r["region"]); xs1 = max(p[0] for r in R for p in r["region"])
     ys0 = min(p[1] for r in R for p in r["region"]); ys1 = max(p[1] for r in R for p in r["region"])
     PW, PH = (xs1 - xs0) * K, (ys1 - ys0) * K
-    gap, top, slice_h = 60, 150, 44 * K + 90
-    W = int(len(R) * (PW + gap) + gap); Hh = int(top + PH + 40 + slice_h + 150)
+    gap, top, slice_h = 60, 200, 44 * K + 100
+    W = max(int(len(R) * (PW + gap) + gap), 1100); Hh = int(top + PH + 40 + slice_h + 150)
     S = max(W, Hh)                                           # square canvas for qlmanage
     T = [f'<rect width="{S}" height="{S}" fill="white"/>']
     def text(x, y, size, s, fill=INK, anchor="start", weight="normal"):
         T.append(f'<text x="{x:.1f}" y="{y:.1f}" font-family="Helvetica, Arial" font-size="{size}" fill="{fill}" '
                  f'text-anchor="{anchor}" font-weight="{weight}">{html.escape(s)}</text>')
     text(gap, 44, 26, "Bass horn: how far can it fall and keep its strength?", weight="bold")
-    text(gap, 74, 16, label, fill=MUTED)
-    text(gap, 98, 16, "True scale, seen from the front, neck up, bass side left. Colour and lines: height of the top above the back, "
-         "a line every 1 mm, labelled every 5 mm.", fill=MUTED)
-    text(gap, 120, 16, "Orange line: the horn's narrow part, sliced below. Red dot: where the wood is most stressed by a knock "
-         "on the horn's face. Grey dashes: the neck pocket; the body carries on past the straight cut edges.", fill=MUTED)
+    text(gap, 74, 16, label, fill=INK)
+    for i, line in enumerate(["True scale, seen from the front, neck up, bass side left.",
+                              "Colour and lines: height of the top above the back, a line every 1 mm, labelled every 5 mm.",
+                              "Orange line: the horn's narrow part, sliced below. Red dot: where a knock on the face stresses the wood most.",
+                              "Grey dashes: the neck pocket. The body carries on past the straight cut edges."]):
+        text(gap, 98 + 20 * i, 15, line, fill=MUTED)
     for n, r in enumerate(R):
         ox = gap + n * (PW + gap); oy = top + 30
         X = lambda x: ox + (x - xs0) * K
@@ -85,14 +87,14 @@ def main():
             head = f"Cutaway side {e['horn_bass_inner']:g}, tip {e['horn_bass_tip']:g}, outer side {e['shoulder_bass']:g}"
         text(ox, oy - 12, 17, head, weight="bold")
         ry = oy + PH + 34
-        rat = r.get("ratio", {}); ok = r.get("pass")
+        rat = r.get("ratio", {}); ok = r.get("pass_margin")
         text(ox, ry, 16, f"Face knock {rat.get('face knock', 0):.2f} x the reference, sideways {rat.get('sideways knock', 0):.2f} x",
              weight="bold" if ok else "normal")
-        text(ox, ry + 22, 16, "As strong as the reference horn" if ok else "Weaker than the reference horn",
+        text(ox, ry + 22, 16, f"Meets the 1.15 margin ({MESH_NAME.get(r['mesh']['key'], r['mesh']['key'])})" if ok else f"Short of the 1.15 margin ({MESH_NAME.get(r['mesh']['key'], r['mesh']['key'])})",
              fill="#008a17" if ok else RED, weight="bold")
         # the slice across the narrow part, true scale
         prof = r["across_narrow"]; L = math.dist(p, q)
-        sy = ry + 50; base = sy + 44 * K
+        sy = ry + 72; base = sy + 44 * K
         pts = [(ox + L * K * i / (len(prof) - 1), base - prof[i][2] * K) for i in range(len(prof))]
         T.append(f'<polygon points="{ox:.1f},{base:.1f} ' + " ".join(f"{a:.1f},{b:.1f}" for a, b in pts) +
                  f' {ox + L * K:.1f},{base:.1f}" fill="#e8d3b0" stroke="{INK}" stroke-width="1.4"/>')
@@ -100,7 +102,7 @@ def main():
         text(ox, base + 18, 13, f"left end, cutaway side: {prof[0][2]:.1f} mm", fill=MUTED)
         text(ox, base + 36, 13, f"right end, outer side: {prof[-1][2]:.1f} mm", fill=MUTED)
         text(ox + L * K + 8, base - 44 * K + 5, 13, "44 mm (the top)", fill=MUTED)
-        text(ox, sy - 6, 14, f"Slice across the narrow part ({L:.0f} mm), mm thick", fill=MUTED)
+        text(ox, sy - 22, 14, f"Slice across the narrow part ({L:.0f} mm long), true scale", fill=MUTED)
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{S}" height="{S}" viewBox="0 0 {S} {S}">' + "\n".join(T) + "</svg>"
     out = os.path.join(PROJECT, "fusion", "shots", name + ".svg")
     open(out, "w").write(svg)

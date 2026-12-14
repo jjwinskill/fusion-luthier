@@ -6,7 +6,8 @@
   "lc": 5.0,
   "fine": 3.0,
   "layers": 6,
-  "tongue": true
+  "tongue": true,
+  "key": "lc5_L6_f3"
  },
  "top": {
   "kind": "flat",
@@ -4691,8 +4692,8 @@
   ]
  },
  "ratio": {
-  "sideways knock": 1.255,
-  "face knock": 1.363
+  "sideways knock": 1.421,
+  "face knock": 1.566
  },
- "pass": true
+ "pass_margin": true
 }

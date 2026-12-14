@@ -1,0 +1,37 @@
+{
+ "note": "Reference for horn strength (D-111): the pre-option-C outline (og_revisited_2_final, ref_outline.json), uncarved, this mesh setting. From the 14 Dec mesh check.",
+ "outline": "og_revisited_2 final: echoed bass horn, NiteFly heel arc",
+ "mesh": "lc5_L8_f2",
+ "nodes": 12546,
+ "results": {
+  "red alder": {
+   "strap pull (along the horn)": {
+    "sL": 0.5546946841396955,
+    "F_fail": 18388.49423231756,
+    "at": [
+     -90,
+     -314,
+     21
+    ]
+   },
+   "sideways knock (in the plane)": {
+    "sL": 5.212450165223534,
+    "F_fail": 1956.853241121122,
+    "at": [
+     -92,
+     -261,
+     25
+    ]
+   },
+   "face knock (toward the back)": {
+    "sL": 5.450074487199994,
+    "F_fail": 1871.5340540676366,
+    "at": [
+     -92,
+     -261,
+     3
+    ]
+   }
+  }
+ }
+}

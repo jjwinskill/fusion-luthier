@@ -6,7 +6,8 @@
   "lc": 5.0,
   "fine": null,
   "layers": 5,
-  "tongue": true
+  "tongue": true,
+  "key": "lc5_L5"
  },
  "top": {
   "kind": "soap film",
@@ -4700,8 +4701,8 @@
   ]
  },
  "ratio": {
-  "sideways knock": 1.022,
-  "face knock": 0.877
+  "sideways knock": 1.226,
+  "face knock": 1.019
  },
- "pass": false
+ "pass_margin": false
 }

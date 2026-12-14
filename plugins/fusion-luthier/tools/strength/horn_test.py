@@ -49,7 +49,7 @@ CUT_X, CUT_Y = 20.0, -150.0
 ap = argparse.ArgumentParser()
 ap.add_argument("top", nargs="*")
 ap.add_argument("--edges"); ap.add_argument("--surface"); ap.add_argument("--design")
-ap.add_argument("--woods", default="alder"); ap.add_argument("--no-tongue", action="store_true")
+ap.add_argument("--woods", default="alder"); ap.add_argument("--check", action="store_true"); ap.add_argument("--make-ref", action="store_true"); ap.add_argument("--no-tongue", action="store_true")
 ap.add_argument("--lc", type=float, default=5.0); ap.add_argument("--fine", type=float); ap.add_argument("--layers", type=int, default=5); ap.add_argument("--label"); ap.add_argument("--project", default="offset-fly")
 A = ap.parse_args()
 PROJ = os.path.join(ROOT, "projects", A.project)
@@ -209,7 +209,11 @@ def across_narrow(h_fn, n=9):
     p, q = NARROW; t = np.linspace(0, 1, n); pts = p[None] + (q - p)[None] * t[:, None]
     return [[round(float(x), 1), round(float(y), 1), round(float(z), 1)] for (x, y), z in zip(pts, h_fn(pts[:, 0], pts[:, 1]))]
 
-REF = json.load(open(os.path.join(OUT, "horn_ref.json")))["red alder"] if os.path.exists(os.path.join(OUT, "horn_ref.json")) else None
+RATIO_MIN = 1.15                        # D-111, `horn_ratio_min`: both knocks, on both standard meshes
+MESHES = {"coarse": ["--lc", "5", "--layers", "5"], "fine": ["--lc", "5", "--fine", "2", "--layers", "8"]}
+MESHKEY = f"lc{A.lc:g}_L{A.layers}" + (f"_f{A.fine:g}" if A.fine else "") + ("" if not A.no_tongue else "_notongue")
+REF_FILE = os.path.join(OUT, f"horn_ref_{MESHKEY}.json")
+REF = json.load(open(REF_FILE))["results"]["red alder"] if os.path.exists(REF_FILE) and not A.make_ref else None
 
 def top_map(h_fn, step=3.0):
     x0, y0, _, _ = region.bounds
@@ -220,22 +224,47 @@ def top_map(h_fn, step=3.0):
 
 def report(label, h_fn, extra):
     r, n = run(h_fn)
-    rec = dict(label=label, outline=d.get("name"), nodes=n, mesh=dict(lc=A.lc, fine=A.fine, layers=A.layers, tongue=not A.no_tongue), top=extra, across_narrow=across_narrow(h_fn), results=r,
+    rec = dict(label=label, outline=d.get("name"), nodes=n, mesh=dict(key=MESHKEY, lc=A.lc, fine=A.fine, layers=A.layers, tongue=not A.no_tongue), top=extra, across_narrow=across_narrow(h_fn), results=r,
                region=[[round(float(x), 1), round(float(y), 1)] for x, y in O], pocket=[[round(float(x), 1), round(float(y), 1)] for x, y in np.asarray(pocket.exterior.coords)],
                narrow=[[round(float(v), 1) for v in pt] for pt in NARROW], button=[round(float(v), 1) for v in button], map=top_map(h_fn))
     if REF:
         al = r["red alder"]
         rec["ratio"] = {nm.split(" (")[0]: round(al[nm]["F_fail"] / REF[nm]["F_fail"], 3) for nm in LOADS if "knock" in nm}
-        rec["pass"] = all(v >= 1.0 for v in rec["ratio"].values())
+        rec["pass_margin"] = all(v >= RATIO_MIN for v in rec["ratio"].values())
     json.dump(rec, open(os.path.join(OUT, f"horn_{label}.json"), "w"), indent=1)
     al = r["red alder"]
     print(f"--- {label} ({n} nodes); across the narrow part (cutaway -> outer) "
           + " ".join(f"{z:.1f}" for _, _, z in rec["across_narrow"]))
     print("    " + " | ".join(f"{nm.split(' (')[0]}: breaks ~{c['F_fail'] / 1000:.2f} kN at {c['at']}" for nm, c in al.items()))
-    if REF: print(f"    ratio face {rec['ratio']['face knock']:.2f}, sideways {rec['ratio']['sideways knock']:.2f} -> {'PASS' if rec['pass'] else 'below the reference'}")
+    if REF: print(f"    ratio to the reference on this mesh: face {rec['ratio']['face knock']:.2f}, sideways {rec['ratio']['sideways knock']:.2f}")
+    else: print(f"    no reference for mesh {MESHKEY}: make one with --make-ref --design <project>/design/strength/ref_outline.json")
     return rec
 
+def check_both():
+    """Run this top on both standard meshes (each against its own reference) and judge with the margin."""
+    import subprocess
+    base = [a for a in sys.argv[1:] if a != "--check"]
+    if "--label" in base: i = base.index("--label"); label = base[i + 1]; del base[i:i + 2]
+    else: label = "check"
+    recs = {}
+    for name, flags in MESHES.items():
+        subprocess.run([sys.executable, os.path.abspath(__file__)] + base + flags + ["--label", f"{label}_{name}"], check=True)
+        hits = sorted(f for f in os.listdir(OUT) if f.startswith(f"horn_{label}_{name}") and f.endswith(".json"))
+        recs[name] = json.load(open(os.path.join(OUT, hits[-1])))
+    worst = min(v for r in recs.values() for v in r["ratio"].values())
+    print(f"=== {label}: " + "; ".join(f"{n} mesh face {r['ratio']['face knock']:.2f}, sideways {r['ratio']['sideways knock']:.2f}" for n, r in recs.items())
+          + f" -> lowest {worst:.2f}: " + ("PASS (at least %.2f on both meshes)" % RATIO_MIN if worst >= RATIO_MIN else "FAIL (needs %.2f on both meshes)" % RATIO_MIN))
+
 if __name__ == "__main__":
+    if A.check:
+        check_both(); sys.exit()
+    if A.make_ref:                  # the reference: the pre-option-C horn, uncarved (D-071, D-111)
+        r, n = run(with_pocket(flat(T_BLANK)))
+        json.dump(dict(note="Reference for horn strength (D-111): the pre-option-C outline (og_revisited_2_final), uncarved, "
+                       "this mesh setting. Made by horn_test.py --make-ref.", outline=d.get("name"), mesh=MESHKEY, nodes=n, results=r),
+                  open(REF_FILE, "w"), indent=1)
+        print(f"reference {MESHKEY}: " + ", ".join(f"{nm.split(' (')[0]} {c['F_fail'] / 1000:.2f} kN" for nm, c in r["red alder"].items()))
+        sys.exit()
     if A.edges:
         h, named = soap_film(A.edges)
         report(A.label or "edges", with_pocket(h), dict(kind="soap film", edges=A.edges,
