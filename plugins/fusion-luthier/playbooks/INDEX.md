@@ -12,6 +12,7 @@ Match what Josh says, or means, to a procedure. Then read that procedure's file 
 | Any change Claude makes in Fusion | **P3** | `playbooks/fusion/working-loop.md` |
 | "Walk me through this dialog", "what should I pull?" | **P4** | `playbooks/fusion/working-loop.md` |
 | "Tweak the dome", or after any Form edit | **P5** | `playbooks/body/dome-crease-edges.md` |
+| "Rough in the dome", "you shape it from my description", "draw the dome" | **P5** (rough in by script, D-108) | `playbooks/body/dome-crease-edges.md`, "Rough in the dome by script" |
 | "Change the crease or the scoop" | **P6** | `playbooks/body/dome-crease-edges.md` |
 | "Move this line or point", "change the outline" | **P7** | `playbooks/body/changes.md` |
 | "Is it strong enough?", "make the arm or horn thinner" | **P8** | `playbooks/body/checks.md` |

@@ -44,14 +44,15 @@ sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, "..", "outline")
 import fea, hobby
 
 T_BLANK, POCKET_D, POCKET_END_Y, POCKET_R = 44.0, 15.9, -176.0, 6.35
-CUT_X, CUT_Y = 20.0, -150.0
+CUT_X = 20.0
 
 ap = argparse.ArgumentParser()
 ap.add_argument("top", nargs="*")
 ap.add_argument("--edges"); ap.add_argument("--surface"); ap.add_argument("--design")
-ap.add_argument("--woods", default="alder"); ap.add_argument("--check", action="store_true"); ap.add_argument("--make-ref", action="store_true"); ap.add_argument("--no-tongue", action="store_true")
+ap.add_argument("--woods", default="alder"); ap.add_argument("--check", action="store_true"); ap.add_argument("--cut-y", type=float, default=-150.0); ap.add_argument("--make-ref", action="store_true"); ap.add_argument("--no-tongue", action="store_true")
 ap.add_argument("--lc", type=float, default=5.0); ap.add_argument("--fine", type=float); ap.add_argument("--layers", type=int, default=5); ap.add_argument("--label"); ap.add_argument("--project", default="offset-fly")
 A = ap.parse_args()
+CUT_Y = A.cut_y
 PROJ = os.path.join(ROOT, "projects", A.project)
 OUT = os.path.join(PROJ, "design", "strength"); os.makedirs(OUT, exist_ok=True)
 WOODS = ("red alder",) if A.woods == "alder" else ("red alder", "soft (red) maple", "hard (sugar) maple")
@@ -183,6 +184,7 @@ def mesh(h_fn, lc=10.0):
 
 perp = np.array([axis[1], -axis[0], 0.0]); perp = perp if perp[0] < 0 else -perp     # in-plane, toward the bass side
 LOADS = {"strap pull (along the horn)": np.array([axis[0], axis[1], 0.0]) * 150,
+         "strap pull toward the player (along the horn, 45 degrees to the back)": np.array([axis[0], axis[1], -1.0]) / np.sqrt(2) * 150,
          "sideways knock (in the plane)": perp * 150,
          "face knock (toward the back)": np.array([0, 0, -150.0])}
 
@@ -194,6 +196,8 @@ def run(h_fn):
     cen = P[T].mean(axis=1)
     s_el = nv[0] * (cen[:, 0] - a[0]) + nv[1] * (cen[:, 1] - a[1])
     horn = (s_el > -25) & (np.hypot(cen[:, 0] - button[0], cen[:, 1] - button[1]) > 15)
+    # the elbow: where the bass arm's underside meets the body (the armpit, waist_bass), within 30 mm; away from the hold
+    elbow = (np.hypot(cen[:, 0] - k["waist_bass"][0], cen[:, 1] - k["waist_bass"][1]) < 30) & (cen[:, 1] < CUT_Y - 15)
     out = {}
     for wd in WOODS:
         C = fea.stiffness(fea.WOODS[wd]); out[wd] = {}
@@ -203,6 +207,11 @@ def run(h_fn):
             iL = np.argmax(np.abs(sig[horn, 1])); where = cen[horn][iL]
             out[wd][nm] = dict(sL=float(sL), F_fail=float(150 * fea.WOODS[wd]["MOR"] / sL),
                                at=[round(float(v)) for v in where])
+            if elbow.any():           # along the grain against MOR, across it (tension) against Tperp: the lower governs
+                eL = float(np.abs(sig[elbow, 1]).max()); eP = float(max(sig[elbow, 0].max(), sig[elbow, 2].max(), 1e-9))
+                wdv = fea.WOODS[wd]
+                out[wd][nm]["elbow"] = dict(sL=eL, sperp=eP, F_fail=float(150 * min(wdv["MOR"] / eL, wdv["Tperp"] / eP)),
+                                            governs="across the grain" if wdv["Tperp"] / eP < wdv["MOR"] / eL else "along the grain")
     return out, len(P)
 
 def across_narrow(h_fn, n=9):
@@ -211,7 +220,7 @@ def across_narrow(h_fn, n=9):
 
 RATIO_MIN = 1.15                        # D-111, `horn_ratio_min`: both knocks, on both standard meshes
 MESHES = {"coarse": ["--lc", "5", "--layers", "5"], "fine": ["--lc", "5", "--fine", "2", "--layers", "8"]}
-MESHKEY = f"lc{A.lc:g}_L{A.layers}" + (f"_f{A.fine:g}" if A.fine else "") + ("" if not A.no_tongue else "_notongue")
+MESHKEY = f"lc{A.lc:g}_L{A.layers}" + (f"_f{A.fine:g}" if A.fine else "") + ("" if not A.no_tongue else "_notongue") + ("" if A.cut_y == -150.0 else f"_cut{A.cut_y:g}")
 REF_FILE = os.path.join(OUT, f"horn_ref_{MESHKEY}.json")
 REF = json.load(open(REF_FILE))["results"]["red alder"] if os.path.exists(REF_FILE) and not A.make_ref else None
 
@@ -236,6 +245,8 @@ def report(label, h_fn, extra):
     print(f"--- {label} ({n} nodes); across the narrow part (cutaway -> outer) "
           + " ".join(f"{z:.1f}" for _, _, z in rec["across_narrow"]))
     print("    " + " | ".join(f"{nm.split(' (')[0]}: breaks ~{c['F_fail'] / 1000:.2f} kN at {c['at']}" for nm, c in al.items()))
+    el = {nm: c["elbow"] for nm, c in al.items() if "elbow" in c and "strap" in nm}
+    if el: print("    elbow (armpit): " + " | ".join(f"{nm.split(' (')[0]}{' 45° back' if '45' in nm else ''}: breaks ~{c['F_fail'] / 1000:.2f} kN ({c['governs']})" for nm, c in el.items()))
     if REF: print(f"    ratio to the reference on this mesh: face {rec['ratio']['face knock']:.2f}, sideways {rec['ratio']['sideways knock']:.2f}")
     else: print(f"    no reference for mesh {MESHKEY}: make one with --make-ref --design <project>/design/strength/ref_outline.json")
     return rec

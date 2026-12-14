@@ -45,6 +45,22 @@ Claude scripts the set-up: `fusion/scripts/s06_dome.py` does steps 1–3 in one 
 - Better Display mode shows star points at G1; Better Performance shows them at G0 [B1-Ma2].
 - Do the topology work (Repair Body, Make Uniform, whole-loop inserts) before the round-over exists. After that, vertex moves only: inserting edges or creases can rename the top's edges and break the fillet [judgement, from E3·3].
 
+## Rough in the dome by script (D-108)
+
+**When:** Josh describes the shape and wants Claude to rough it in, before he fine-tunes by eye. The shape stays his call [D-108].
+1. **Propose it offline first.** `tools/dome/propose.py <name> --loops` builds a target from a few numbers (the flats under the hardware, edge heights round the outline, a crown between them), fits the Form's handle heights to it and writes the surface those handles give, in `top_grid.py`'s format (`<project>/design/dome/<name>_grid.json`), with its checks: seats flat (spread about a best-fit plane), crest ≤ `t_blank` − 0.1, knob tilt, the side-jack edge, the share of the top within 1 and 2 mm of the peak [tested 2026-12-14]. Make two or three options that differ in one idea each (rule 12).
+   - **With flat seats for a bridge plate and two P-90s, the hardware strip is about 18% of the top** (offset-fly: about 90 mm wide from the bridge to the neck pocket), and no pads between seats (D-039) keeps the strip between them flat too. The middle can't dome across that strip, so the dome lives outside it: how far the bass and treble sides fall, the shape of those falls, and a gentle fall along the strings toward the neck (each pickup seat a flat plane tilted with it, about 0.5°) [tested 2026-12-14].
+   - **S6's 8 × 8 handles can't hold the seats flat with the falls starting at the seat edges:** the seats come out 0.6–0.8 mm out of flat. Whole loops of handles beside the seats (columns at x ±65, a row 40 mm behind the saddles: 10 × 9 faces, `--loops`) bring them to about 0.2 mm. Steadier falls (`--crown 1.0`) cost seat flatness (0.4–0.5 mm) and a second pair of columns barely helps [tested 2026-12-14].
+   Done when: each option's checks are printed and its files saved.
+2. **Draw them** at one true scale and one colour range: `plans_sheet.py` (side by side from above, today's included), `sections_sheet.py` (true-scale slices, today's dashed), `contour_sheet.py <name> "<label>" <grid> <lo>,<hi>` (one option with its edge plot).
+   Done when: the sheets are saved with the outline version and date.
+3. **Check the bass horn** on each option: `tools/strength/horn_test.py --surface <grid> --check` (≥ `horn_ratio_min` on both meshes, D-111). It also prints the strap pulls at the elbow (the armpit), along the grain and across it.
+   Done when: a PASS or FAIL per option, with the elbow forces.
+4. **Fresh-eyes review** of the sheets (P16) [D-012]; then Josh picks one, or asks for changes.
+   Done when: the reviewer's findings are relayed, and Josh has picked.
+5. **Rough it in:** with Josh's OK and the Form closed (Finish Form, P4), insert the loops the option needs and set the handle heights from `<name>.json` (`handle_z`). Then P5 steps 3–9 on the real surface: the measured top replaces the estimate.
+   Done when: the Form matches the option within the checks, and Josh has the measured sheet.
+
 ## Split and remove (stage S7)
 
 1. **Split Body** with the blank as the target and the Form body as the tool. The Form body works directly; don't Convert it [tested 2026-12-12, E3·24]. Remove the upper piece, found by position (the higher centre of mass), not by order.

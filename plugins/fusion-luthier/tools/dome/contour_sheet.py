@@ -4,7 +4,9 @@ Reads <project>/fusion/state/top_grid.json (fusion/checks/top_grid.py), the outl
 Left: the plan from above, neck up, bass on the left, 2 px = 1 mm, shaded light (low) to dark (high), a line every
 1 mm and a labelled line every 5 mm, the hardware seats dashed, the cage's points with their heights.
 Right: the height 2 mm inside the edge, all the way round, with draft 11's starting heights at the named spots.
-Usage: python3 contour_sheet.py <name> "<label line>"   ->  <project>/fusion/shots/<name>.svg and .png (qlmanage)."""
+Usage: python3 contour_sheet.py <name> "<label line>" [<grid json> [<lo>,<hi>]]   ->  <project>/fusion/shots/<name>.svg and .png
+(qlmanage). The grid defaults to `fusion/state/top_grid.json`; a proposal from `propose.py` (`design/dome/<name>_grid.json`)
+works too. Give the same lo,hi (mm) to sheets you mean to compare, so their colours match."""
 import html, json, math, os, re, subprocess, sys
 
 PROJECT = os.path.expanduser("~/Documents/dev/fusion-luthier/projects/offset-fly")
@@ -58,13 +60,15 @@ def contours(xs, ys, z, level):
 def main():
     name = sys.argv[1] if len(sys.argv) > 1 else "top_contours"
     label = sys.argv[2] if len(sys.argv) > 2 else ""
-    g = json.load(open(os.path.join(PROJECT, "fusion", "state", "top_grid.json")))
+    g = json.load(open(sys.argv[3] if len(sys.argv) > 3 else os.path.join(PROJECT, "fusion", "state", "top_grid.json")))
     named = json.load(open(os.path.join(PROJECT, "design", "outline", "outline-nurbs.json")))["named_mm"]
     md = open(os.path.join(PROJECT, "design", "parameters.md")).read()
     xs, ys, z, ring = g["xs"], g["ys"], g["z"], g["ring"]
     inside = g["inside"]
     zin = [v for row, m in zip(z, inside) for v, k in zip(row, m) if k == "1" and v is not None]
     lo, hi = math.floor(min(zin)), math.ceil(max(zin))
+    if len(sys.argv) > 4: lo, hi = (int(v) for v in sys.argv[4].split(","))
+    cmp = g.get("compare")                       # a proposal's own edge heights, in place of draft 11's
 
     W = Hh = 1500
     ox, oy = 60, 120                             # plan origin on the sheet
@@ -74,7 +78,7 @@ def main():
     def text(x, y, size, s, extra="", fill=INK):
         T.append(f'<text x="{x:.1f}" y="{y:.1f}" font-family="Helvetica" font-size="{size}" fill="{fill}" {extra}>{html.escape(s)}</text>')
     T.append(f'<rect width="{W}" height="{Hh}" fill="#ffffff"/>')
-    text(40, 48, 28, "offset-fly: the top's heights, from above", 'font-weight="bold"')
+    text(40, 48, 28, "offset-fly: the proposed top's heights, from above" if cmp else "offset-fly: the top's heights, from above", 'font-weight="bold"')
     text(40, 82, 18, label, fill=MUTED)
 
     ring_d = "M" + " L".join(f"{P(*p)[0]:.1f},{P(*p)[1]:.1f}" for p in ring) + " Z"
@@ -153,7 +157,7 @@ def main():
     for n, (spot, par, lab) in enumerate(SPOTS, 1):
         sx, sy = named[spot]
         e = min(g["edge"], key=lambda e: (e[1] - sx) ** 2 + (e[2] - sy) ** 2)
-        start = param_numbers(md, par)[0]
+        start = cmp["values"][spot] if cmp else param_numbers(md, par)[0]
         a = Q(e[0], start)
         T.append(f'<rect x="{a[0] - 5:.1f}" y="{a[1] - 5:.1f}" width="10" height="10" fill="#ffffff" stroke="{INK}" stroke-width="2"/>')
         b = Q(e[0], zlo)
@@ -162,13 +166,13 @@ def main():
         rows.append((n, lab, start, e[3]))
     ly = py1 + 60
     T.append(f'<line x1="{px0:.1f}" y1="{ly:.1f}" x2="{px0 + 30:.1f}" y2="{ly:.1f}" stroke="#2370cd" stroke-width="2"/>')
-    text(px0 + 38, ly + 5, 14, "the surface now")
+    text(px0 + 38, ly + 5, 14, "the proposed surface" if cmp else "the surface now")
     T.append(f'<rect x="{px0 + 175:.1f}" y="{ly - 5:.1f}" width="10" height="10" fill="#ffffff" stroke="{INK}" stroke-width="2"/>')
-    text(px0 + 193, ly + 5, 14, "draft 11's starting height (not a target)")
+    text(px0 + 193, ly + 5, 14, cmp["label"] if cmp else "draft 11's starting height (not a target)")
 
     ty = ly + 50
-    text(px0 - 40, ty, 16, "Spot", 'font-weight="bold"'); text(px0 + 220, ty, 16, "draft 11", 'font-weight="bold"')
-    text(px0 + 330, ty, 16, "now", 'font-weight="bold"'); text(px0 + 420, ty, 16, "difference", 'font-weight="bold"')
+    text(px0 - 40, ty, 16, "Spot", 'font-weight="bold"'); text(px0 + 220, ty, 16, "proposed" if cmp else "draft 11", 'font-weight="bold"')
+    text(px0 + 330, ty, 16, "surface" if cmp else "now", 'font-weight="bold"'); text(px0 + 420, ty, 16, "difference", 'font-weight="bold"')
     for k, (n, lab, start, now) in enumerate(rows):
         y = ty + 26 + k * 24
         text(px0 - 40, y, 15, f"{n:>2}  {lab}")

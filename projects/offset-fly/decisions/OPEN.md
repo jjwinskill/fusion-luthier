@@ -209,6 +209,15 @@ Raise each at its stage:
 - **Tools on hand:** iron, meter, drill press, calipers, sanders, work light [E6 Q7, E5 Q7].
 - **Sanding time in the plan:** about 1 hour of careful sanding after the CNC (PRS's figure), more after a flat-cutter finish [D1 Q1, C1 Q4].
 
+### OPEN-28. The middle of the dome: a flat strip under the hardware, or pickups that sit on a curve?
+
+**Raise:** now, at the dome (14 Dec); it decides how the rough-in goes (D-108), and the pickups aren't bought yet (D-094, wave 1).
+
+Josh's brief (D-109) asks for "a gradual dome across the middle instead of a straight flat". With a flat bridge seat at full height (D-089) and flat seats for two P-90 soapbars, with no pads between them (D-039), a strip about 90 mm wide from the bridge to the neck pocket has to stay flat: about 18% of the top. Proposals A and B (`design/dome/`, sheets `fusion/shots/2026-12-14_dome_today_A_B.png` and `_AB_slices.png`) differ from today's starting sheet by 2 mm at most, and a fresh-eyes review found no gradual dome across the middle in any of them. The dome can only live outside the strip.
+- **Keep the flat strip** (Claude's proposal A, refined: no dent between the pickups, no wave near the armpit, the armpit kept fuller for the scoop). The parts stay as bought; the middle reads as a flat top with carved sides, close to today's sheet.
+- **Let the pickups sit on a curve:** find out how P-90s are mounted on carved tops (curved-bottom covers or mounting rings) and whether any are in stock in the US (P35). If one is, the seats can follow a gentle crown across the strings and the middle can dome. It may change the pickup choice (D-094), and the bridge plate still stays flat (D-089).
+- Claude's recommendation: look into the curved mounting first, a short sourcing check, because it is the only route to the dome Josh described and the pickups aren't bought yet; if nothing qualifies, refine A.
+
 ### OPEN-23. Neck ferrule model
 
 **Raise:** before the shop package, if the ferrule counterbores on the back are to be machined; otherwise at the neck fit (P26).
