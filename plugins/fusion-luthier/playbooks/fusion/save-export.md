@@ -51,7 +51,7 @@ Run it with Josh at the first save of the rebuild design (P34 step 0, `playbooks
    Done when: the folder holds every item on the list.
 6. Update `<project>/fusion/state/last.json`, add the log line, and update `<project>/STATUS.md`.
    Done when: all three name `M<nn>`.
-7. If Josh has said to commit, commit the scripts, data, snapshot and log, and tag the commit `M<nn>`. Leave large binary files (`.f3d`, STEP, STL, stereolithography mesh) out unless he wants them. Otherwise list what's ready to commit [judgement, after E3·18].
+7. Commit the scripts, data, snapshot and log (the repo's standing OK, D-069), then tag that commit `M<nn>` with an annotated tag carrying the checkpoint's description (`git tag -a M<nn> -m "M<nn> <stage>: <one line>"`) and push the tag (D-102). Leave large binary files (`.f3d`, STEP, STL, stereolithography mesh) out unless Josh wants them. In a repo without a standing OK, list what's ready and wait for the owner [judgement, after E3·18].
    Done when: the commit exists, or Josh has the list.
 
 ### Go back to an earlier version

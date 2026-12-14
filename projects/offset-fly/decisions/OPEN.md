@@ -29,7 +29,6 @@ Values are named, not quoted: see `<project>/design/parameters.md`. Finding IDs 
 | OPEN-17 | Handover extras: contour map, station sheet | Before P18 |
 | OPEN-18 | Hollows tighter than the shop's ball | After the shop names its ball (P20) |
 | OPEN-19 | Build-stage questions | At each stage |
-| OPEN-21 | Git tags for each Fusion version | At the first version (P31) |
 | OPEN-22 | Flex ranges to test | Before the first flex test (after rebuild stage 1) |
 | OPEN-23 | Neck ferrule model | Before the shop package if the counterbores are machined; else at the neck fit |
 | OPEN-24 | Stud inserts before or after finishing | **Parked** (D-077); settle before the mock-up (P25) |
@@ -217,12 +216,6 @@ Raise each at its stage:
 - **String ground protection:** Koch's option puts a 220 kΩ resistor and a 1 nF capacitor (rated at least 500 V), in parallel, in the bridge ground, so a mains fault in an amp can't reach the player through the strings [Koch pp.64–65]. Standard wiring grounds the strings directly (E6). Josh's call at wiring (P25).
 - **Tools on hand:** iron, meter, drill press, calipers, sanders, work light [E6 Q7, E5 Q7].
 - **Sanding time in the plan:** about 1 hour of careful sanding after the CNC (PRS's figure), more after a flat-cutter finish [D1 Q1, C1 Q4].
-
-### OPEN-21. Git tags for each Fusion version
-
-**Raise:** at the first version (P31).
-
-Should each Fusion version get a git commit tagged with the same `M<nn>` name, holding the scripts, the snapshot and the log at that point? Onshape's practice of pinning to an unchanging version suggests it [E3 §2.6]. Commits happen only when Josh says so, and large binaries (`.f3d`, STEP, STL) stay out unless he wants them (`save-export.md`, P31 step 7).
 
 ### OPEN-22. Flex ranges to test
 

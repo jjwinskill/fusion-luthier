@@ -51,7 +51,7 @@
 Full list with trade-offs: `<project>/decisions/OPEN.md`.
 - **Deferred or pinned:** OPEN-01 pocket depth versus pitch (until the rebuild); OPEN-04 flip and back cut (pinned: only when Josh raises it).
 - **Before the shop package:** neck CNC or all by hand (OPEN-02), masking list (OPEN-03), heel fit (OPEN-05 #9), cover material (OPEN-06), upper strap button (OPEN-07), jack type (OPEN-08), handover extras (OPEN-17).
-- **At the rebuild's first version and stage:** git tags, flex ranges (OPEN-21, OPEN-22).
+- **Before the first flex test:** flex ranges (OPEN-22).
 - **Later stages:** finish type, neck details, horn thickness and wood after strength tests (OPEN-09, OPEN-10), weight, float or deck.
 - **Later:** stud inserts before or after finishing (OPEN-24).
 
