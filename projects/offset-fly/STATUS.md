@@ -20,7 +20,7 @@
 
 ## Next three actions
 
-1. **Tour, when Josh is back at his computer** (P0, "A tour of where we are", `playbooks/session.md`). Stops in build order: the outline (D-107: `LAYOUT_outline`, the whole-body sheet `2026-12-13_bass-horn-options-3_body.png`); the layout sketches (pocket and floor, pickups, controls, trem studs, crease); the blank and checkpoints M01–M03; the dome's Form and its starting shape (`2026-12-14_S6_dome_start.png`, the Zebra view); then what's next and what's waiting on him (wave 1, Wednesday's shop, check C-12).
+1. **Tour given** (14 Dec; P0, "A tour"): outline, layout sketches, blank and checkpoints, the dome's start, what's next. Picture `fusion/shots/2026-12-14_tour_layout.png`.
 2. **Josh sculpts the dome** (P5, coached by P4): double-click "Dome (Form)" in the timeline. When he clicks Finish Form, run P5 steps 3–9 (health, the Split, seats, heights against the baseline), with P8 extended to the treble horn (C-12). Then S7, the Split. Before S11: check C-10.
 3. **Josh's errands:** order wave 1 (P35, stock re-checked 13 Dec: at StewMac the VS-100N bridge #3533, the Modern P-90 pair, two pots #0117; at Allparts the chrome mini toggle EP-0080-010); and at the shop on Wed 16 Dec, ask which bits they stock (question 8 in `playbooks/shop/questions.md`), against D-106.
 
@@ -38,7 +38,7 @@
 
 ## Fusion state
 
-- **Project** "fusion-luthier" (`fusion_project`). **Rebuild design** "offset-fly" (`fusion_doc`), version 5 = **M03** (S5 on the D-107 outline; M02 = version 4, the old outline; M01 = version 2); **unsaved since**: S6's Form; parametric, Hybrid, mm. Scripts match on the data file's name ("offset-fly"), not the tab's.
+- **Project** "fusion-luthier" (`fusion_project`). **Rebuild design** "offset-fly" (`fusion_doc`), version 6 (Fusion's own "Updated From Offline Mode", 14 Dec 08:15, holding S6) after version 5 = **M03** (S5 on the D-107 outline; M02 = version 4, the old outline; M01 = version 2); parametric, Hybrid, mm. Scripts match on the data file's name ("offset-fly"), not the tab's.
 - **Reference:** "ref - prev project import - read-only" in Admin Project, the 12 Dec model (outline, blank, layout sketches, Form carve to draft 11; no parameters, no floor under the neck, Fender-sized trem routes). Never build on it.
 - **Last snapshot:** 14 Dec, after S6 (`<project>/fusion/state/last.json`): version 5, timeline 6 items (4 groups, the blank, the Form), 91 parameters, healthy, unsaved. P5's baseline is `fusion/state/top_grid.json` and the S6 pictures. Each checkpoint's is in `versions/M<nn>/`.
 
