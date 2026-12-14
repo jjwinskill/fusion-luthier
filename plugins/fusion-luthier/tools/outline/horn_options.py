@@ -7,7 +7,6 @@ sys.path.insert(0, os.path.dirname(__file__))
 import hobby
 
 PROJECT = os.path.expanduser("~/Documents/dev/fusion-luthier/projects/offset-fly")
-NAME = "2026-12-13_bass-horn-options"
 MIN_OUT, MIN_IN = 6.5, 7.0          # outline_min_r_out, outline_min_r_in (D-106)
 COMMON = {"horn_bass_inner": {"dir": -150.0, "tension": 1.0},     # removes the drawing's 1 mm S at the cutaway bottom
           "shoulder_treble": {"tension": 0.95}}                     # opens the treble horn's outer corner to 6.5 mm
@@ -15,10 +14,38 @@ OPTIONS = {
     "1. Slim": {**COMMON, "detail_1": {"dir": -90.0, "tension": 1.0},
                 "horn_bass_tip": {"x": -80.0, "y": -312.0, "dir": -95.0, "tension": 1.4},
                 "pt_1": {"dir": 130.0, "tension": 1.0}},
+    "Halfway": {**COMMON, "detail_1": {"dir": -83.5, "tension": 1.2},       # halfway between today and Slim (Josh, 13 Dec),
+                "horn_bass_tip": {"x": -72.5, "y": -309.0, "dir": -90.0, "tension": 1.2},   # pt_1 keeps today's direction,
+                "pt_1": {"tension": 1.359}},                                                # so the upper-left edge stays
     "2. Mirror": {**COMMON, "detail_1": None,
                   "horn_bass_tip": {"x": -76.2, "y": -307.5, "dir": -90.0, "tension": 1.669},
                   "pt_1": {"tension": 0.95}},
 }
+
+STORY = {
+    "1. Slim": ["Keeps today's wrist and cutaway; the tip pulls", "back over the wrist, sharp outside, round inside."],
+    "Halfway": ["Half of Slim's pull-back: the knob goes, more of", "the tip's bulk stays; today's upper-left edge kept."],
+    "2. Mirror": ["The treble tip, mirrored and turned onto this", "horn (purple dotted). The wrist fills in."],
+}
+STORY_END = {
+    "1. Slim": ["The strength figures (D-071) were set at this", "wrist, so they still hold. Sleekest."],
+    "Halfway": ["The strength figures (D-071) still hold: the", "wrist is today's."],
+    "2. Mirror": ["Stronger but chunkier, against D-071's 'sleek'", "goal; the gap beside the neck narrows."],
+}
+SHEETS = {  # key: (file name, title, options shown after Today, the question)
+    "round1": ("2026-12-13_bass-horn-options", "Bass horn tip: two ways to lose the knob", ["1. Slim", "2. Mirror"], "Your call: Slim or Mirror?"),
+    "round2": ("2026-12-13_bass-horn-options-2", "Bass horn tip: halfway between today and Slim", ["Halfway", "1. Slim"], "Your call: Halfway or Slim?"),
+}
+
+def outer_edge(P):
+    """The horn's outer (left) edge: the left-most crossing at each height."""
+    return [(crossings(P, y)[0], y) for y in range(-322, -250, 3)]
+
+def top_left_angle(P):
+    """Direction of the outer edge from 5 to 20 mm below the horn's top, degrees (design frame)."""
+    top = min(p[1] for p in P if p[0] < -60)
+    a, b = (crossings(P, top + 5)[0], top + 5), (crossings(P, top + 20)[0], top + 20)
+    return math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
 
 def apply(d, ov):
     d = copy.deepcopy(d)
@@ -66,7 +93,8 @@ def treble_ghost(d):
         out.append((c[0] + mx * math.cos(a) - my * math.sin(a), c[1] + mx * math.sin(a) + my * math.cos(a)))
     return out
 
-def main():
+def main(sheet="round2"):
+    NAME, TITLE, SHOW, QUESTION = SHEETS[sheet]
     base = hobby.load()
     now = check(base)
     print("today:", now)
@@ -78,11 +106,11 @@ def main():
         T.append(f'<text x="{x:.1f}" y="{y:.1f}" font-family="Helvetica" font-size="{size}" {extra}>{html.escape(s)}</text>')
     def path(P, f, closed=True):
         return "M" + " L".join(f"{f(p)[0]:.1f},{f(p)[1]:.1f}" for p in P) + ("Z" if closed else "")
-    text(40, 50, 30, "Bass horn tip: two ways to lose the knob", 'font-weight="bold"')
+    text(40, 50, 30, TITLE, 'font-weight="bold"')
     text(40, 82, 19, "offset-fly · drawing options for OPEN-25 (D-105, D-106), not in Fusion yet (M02 still has today's outline) · 13 Dec 2026")
     Pnow = pts(base)
     X0, Y0, S, PW, PH = -165.0, -345.0, 3.5, 560, 650
-    panels = [("Today", base, None)] + [(k, d, c) for k, (d, c) in results.items()]
+    panels = [("Today", base, None)] + [(k, *results[k]) for k in SHOW]
     for i, (title, d, c) in enumerate(panels):
         ox, oy = 40 + i * (PW + 20), 130
         f = lambda p, ox=ox, oy=oy: (ox + (p[0] - X0) * S, oy + (p[1] - Y0) * S)
@@ -102,7 +130,8 @@ def main():
     cap = {
         "Today": ["The knob: the tip bulges toward the neck", "past a narrower wrist, then cuts back.",
                   f"Outer corner {next(r for r, k, a in now['horn'] if k == 'outside')} mm (too tight for a round-over).",
-                  f"Width across the wrist {now['wrist_mm']} mm."],
+                  f"Width across the wrist {now['wrist_mm']} mm.",
+                  f"Upper-left edge at {top_left_angle(Pnow):.0f}°."],
     }
     for k, (d, c) in results.items():
         corner = min(r for r, kind, a in c["horn"] if kind == "outside")
@@ -111,14 +140,10 @@ def main():
         move = max_move(pts(d), Pnow)
         lines = [f"Outer corner {corner:.1f} mm, inner tip about {inner:.0f} mm." if inner else f"Outer corner {corner:.1f} mm.",
                  f"Width across the wrist {c['wrist_mm']} mm (today {now['wrist_mm']}).",
-                 f"Edge moves up to {move:.0f} mm, all in the horn's top half."]
-        if k.endswith("Slim"):
-            lines = ["Keeps today's wrist and cutaway; the tip pulls", "back over the wrist, sharp outside, round inside."] + lines + \
-                    ["The strength figures (D-071) were set at this", "wrist, so they still hold. Sleeker. Recommended."]
-        else:
-            lines = ["The treble tip, mirrored and turned onto this", "horn (purple dotted). The wrist fills in."] + lines + \
-                    ["Stronger but chunkier, against D-071's 'sleek'", "goal; the gap beside the neck narrows."]
-        cap[k] = lines
+                 f"Edge moves up to {move:.0f} mm, all in the horn's top half.",
+                 f"Upper-left edge at {top_left_angle(pts(d)):.0f}° (moves up to "
+                 f"{max(abs(a[0] - b[0]) for a, b in zip(outer_edge(Pnow), outer_edge(pts(d)))):.1f} mm)."]
+        cap[k] = STORY[k] + lines + STORY_END[k]
     for i, (title, d, c) in enumerate(panels):
         ox = 40 + i * (PW + 20)
         for j, line in enumerate(cap[title]): text(ox, 130 + PH + 34 + j * 25, 18, line)
@@ -147,7 +172,7 @@ def main():
             ("Checked exactly: each option bends only where the design means to (8 places), no wobbles.", False),
             ("Fusion then gets an exact copy of the chosen curve, not a fitted one, so no new wobbles (D-104).", False),
             ("", False),
-            ("Your call: Slim or Mirror?", True)]
+            (QUESTION, True)]
     for j, (line, bold) in enumerate(rows):
         text(tx, oy2 + 30 + j * 27, 19 if bold else 17, line, 'font-weight="bold" fill="#7a3db8"' if bold and "call" in line else ('font-weight="bold"' if bold else ""))
     T.append(f'<line x1="{tx}" y1="{oy2 + 420}" x2="{tx + 40}" y2="{oy2 + 420}" stroke="#1f4fbf" stroke-width="2.5"/>')
@@ -165,4 +190,4 @@ def main():
     print(out)
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1] if len(sys.argv) > 1 else "round2")

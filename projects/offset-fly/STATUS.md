@@ -19,7 +19,7 @@
 ## Next three actions
 
 1. **Josh orders wave 1** (P35, "Order waves"; stock re-checked 13 Dec): at StewMac, the VS-100N bridge #3533 (D-093), the Modern P-90 pair (D-094; cover colour waits on OPEN-14) and two pots #0117; at Allparts, the chrome mini toggle EP-0080-010 (D-100, D-091). Measuring them clears the parts gate for the body.
-2. **OPEN-25, the bass horn tip:** Josh picks Slim or Mirror (`fusion/shots/2026-12-13_bass-horn-options.png`). Then Claude writes it into `design.json` (P7), regenerates the drawing, rechecks horn strength if the wrist changes (P8), and rebuilds the outline in Fusion as an exact copy of the drawing (D-104, a new outline script, then S5 again). That clears check C-11. Before S6, since the dome is sculpted on this outline.
+2. **OPEN-25, the bass horn tip:** Josh picks Halfway or Slim (`fusion/shots/2026-12-13_bass-horn-options-2.png`). Then Claude writes it into `design.json` (P7), regenerates the drawing, rechecks horn strength if the wrist changes (P8), and rebuilds the outline in Fusion as an exact copy of the drawing (D-104, a new outline script, then S5 again). That clears check C-11. Before S6, since the dome is sculpted on this outline.
 3. **Rebuild, S6 the dome** (P34 step 6): Claude sets up the Form; Josh sculpts. Before S11: check C-10.
 
 ## Coming up
