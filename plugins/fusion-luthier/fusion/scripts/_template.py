@@ -40,9 +40,10 @@ def run(_context: str):
 
     # ... build this stage in comp: inputs from parameters, every item named ...
 
-    if tl.count - 1 > start:
-        g = tl.timelineGroups.add(start, tl.count - 1); g.name = STAGE
-    out.update(items=[start, tl.count - 1], unhealthy=unhealthy(tl))   # add the stage's own numbers
+    end = tl.count - 1                          # before grouping: a collapsed group counts as one item [A3]
+    if end >= start:
+        g = tl.timelineGroups.add(start, end); g.name = STAGE
+    out.update(features=end - start + 1, group_index=start, unhealthy=unhealthy(tl))   # add the stage's own numbers
     txt = json.dumps(out)
     with open(os.path.join(PROJECT, "fusion", "state", STAGE.split()[0] + ".json"), "w") as f: f.write(txt)
     print(txt)

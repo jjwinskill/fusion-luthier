@@ -103,3 +103,11 @@ In an unsaved scratch design created by script (`app.documents.add`), each scrip
 - **The MCP save can't take a description.** The API has `Document.save(description)` ("saves a version"), and `saveAs` worked from a script, so the next checkpoint tries `doc.save("M02 …")` in a script to put the `M<nn>` name into Fusion's history. Untested.
 - **A Fusion archive export works from a read-only script:** `exportManager.createFusionArchiveExportOptions(path)` + `execute` wrote `offset-fly_M01_2026-12-13.f3d` (34 778 bytes, parameters only) into `<project>/fusion/state/versions/M01/`. `.f3d` files are git-ignored.
 
+
+## 13 Dec 2026: stages S2 and S3
+
+- **Each new component is a timeline feature** in a parametric design: S2's nine `occurrences.addNewComponent` calls made nine items, grouped as "s02 components". `allComponents` lists the root component too, under the document's name ("offset-fly v2").
+- **Read timeline indices before grouping.** Once grouped and collapsed, the nine items count as one, so a report taken after `timelineGroups.add` showed `[0, 0]`. The template now records `end = tl.count - 1` before grouping, and groups a single-item stage too (`end >= start`).
+- **S3:** `Back` (XY offset 0), `Top of blank` (XY offset `t_blank`, 44 mm) and `Centreline` (YZ × XY, along Fusion Y) made from origin geometry and grouped as "s03 datums". `ConstructionPlaneOffsetDefinition.cast(plane.definition)` gives `planarEntity` and `offset.expression`, which is how P34 step 3's "done when" is checked. Component creation items are named after the occurrence, with a leading space (" Body:1").
+- `state_report.py` now lists construction axes, and can save the snapshot itself (`SNAPSHOT_PATH`), printing only a summary.
+

@@ -6,6 +6,7 @@ import json
 import adsk.core, adsk.fusion
 
 LENGTH_UNITS = {"mm", "cm", "m", "in", "ft"}  # Parameter.value is in internal units (cm) for every length unit
+SNAPSHOT_PATH = ""  # to save the snapshot, set to the full path of <project>/fusion/state/last.json (working-loop.md, step 4)
 
 
 def run(_context: str):
@@ -54,17 +55,23 @@ def run(_context: str):
                            "volume_cm3": round(vol, 3) if vol is not None else None})
         comps.append({"name": c.name, "bodies": bodies,
                       "sketches": [s.name for s in c.sketches],
-                      "planes": [p.name for p in c.constructionPlanes]})
+                      "planes": [p.name for p in c.constructionPlanes],
+                      "axes": [a.name for a in c.constructionAxes]})
     out["components"] = comps
 
     params, placeholders = [], []
     for p in d.userParameters:
         mm = round(p.value * 10.0, 4) if p.unit in LENGTH_UNITS else None
-        row = {"name": p.name, "expression": p.expression, "unit": p.unit,
-               "value_mm": mm, "value": p.value, "comment": p.comment}
-        params.append(row)
+        params.append({"name": p.name, "expression": p.expression, "unit": p.unit,
+                       "value_mm": mm, "value": p.value, "comment": p.comment})
         if "status: placeholder" in (p.comment or ""):
             placeholders.append(p.name)
     out["user_parameters"] = params
     out["placeholders"] = placeholders
-    print(json.dumps(out, separators=(",", ":")))
+    txt = json.dumps(out, separators=(",", ":"))
+    if SNAPSHOT_PATH:                       # save it, and print a short summary instead of the whole report
+        with open(SNAPSHOT_PATH, "w") as f: f.write(txt + "\n")
+        print(json.dumps({"snapshot": SNAPSHOT_PATH.split("/fusion/")[-1], "version": out["version"], "modified": out["modified"],
+                          "timeline": tl.count, "parameters": len(params), "unhealthy": out["unhealthy"]}))
+    else:
+        print(txt)

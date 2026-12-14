@@ -1,0 +1,1 @@
+{"stage": "s02 components", "components": ["Body", "Neck", "Cover", "Checks", "HW_trem", "HW_pu_neck", "HW_pu_bridge", "HW_controls", "HW_jack"], "root_bodies": 0, "features": 9, "group_index": 0, "unhealthy": [], "note": "rewritten by hand: the run reported items [0, 0] because it read the timeline after grouping (A3, 13 Dec)"}

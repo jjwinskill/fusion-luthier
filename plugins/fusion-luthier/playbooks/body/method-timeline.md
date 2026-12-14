@@ -142,7 +142,7 @@ P3 runs the flex test (`working-loop.md`) after each stage, on the parameters th
 
 A flexed `pocket_d` range is a robustness test, not a choice of depth. The depth waits on OPEN-01, deferred until the rebuild models the pocket.
 
-Don't rely on a deliberately failing script to restore flexed values. One failed script was seen to roll back, but full rollback, including a Form left in edit mode, is **untested** [A3, "Still untested" item 2]. Use undo until first-session test T9 passes (`playbooks/fusion/recovery.md`).
+Flex by rollback: one script sets a value, recomputes, measures, then raises on purpose, and Fusion restores everything exactly, a Form in edit mode included [tested 2026-12-13, T2 and T9]. The flex test's steps are in `working-loop.md`.
 
 ## Never do (body)
 

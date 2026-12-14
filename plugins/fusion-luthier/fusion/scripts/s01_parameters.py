@@ -128,7 +128,7 @@ def run(_context: str):
     out.update(rows=len(rows), added=len(added), updated=updated, unchanged=len(same), extra=extra,
                derived={n: round(ups.itemByName(n).value * 10.0, 3) for n in ("f1", "f12", "f22", "heel_end_y", "pu_l_neck")
                         if ups.itemByName(n)},
-               items=[start, tl.count - 1], unhealthy=unhealthy(tl))
+               features=tl.count - start, unhealthy=unhealthy(tl))
     txt = json.dumps(out)
     with open(os.path.join(PROJECT, "fusion", "state", STAGE.split()[0] + ".json"), "w") as f: f.write(txt)
     print(txt)
