@@ -1,0 +1,99 @@
+{
+ "red alder": {
+  "strap pull (along the horn)": {
+   "sL": 0.48472171830411015,
+   "sperp": 0.07648448213962732,
+   "F_fail": 21043.00181903673,
+   "at": [
+    -87,
+    -311,
+    20
+   ]
+  },
+  "sideways knock (in the plane)": {
+   "sL": 3.8244850472920766,
+   "sperp": 0.7094620175770447,
+   "F_fail": 2667.0257234296423,
+   "at": [
+    -92,
+    -263,
+    24
+   ]
+  },
+  "face knock (toward the back)": {
+   "sL": 4.093542875034893,
+   "sperp": 0.1874671927310503,
+   "F_fail": 2491.7291234950253,
+   "at": [
+    -92,
+    -263,
+    42
+   ]
+  }
+ },
+ "soft (red) maple": {
+  "strap pull (along the horn)": {
+   "sL": 0.4532932746849484,
+   "sperp": 0.07242599485403346,
+   "F_fail": 30443.866632681435,
+   "at": [
+    -87,
+    -311,
+    20
+   ]
+  },
+  "sideways knock (in the plane)": {
+   "sL": 3.573718290394374,
+   "sperp": 0.7539049654599759,
+   "F_fail": 3861.524294484084,
+   "at": [
+    -92,
+    -263,
+    24
+   ]
+  },
+  "face knock (toward the back)": {
+   "sL": 3.5016196175545837,
+   "sperp": 0.1858275147853053,
+   "F_fail": 3941.0334380173103,
+   "at": [
+    -92,
+    -263,
+    42
+   ]
+  }
+ },
+ "hard (sugar) maple": {
+  "strap pull (along the horn)": {
+   "sL": 0.4532932746849045,
+   "sperp": 0.07242599485409228,
+   "F_fail": 36069.363727854325,
+   "at": [
+    -87,
+    -311,
+    20
+   ]
+  },
+  "sideways knock (in the plane)": {
+   "sL": 3.57371829039915,
+   "sperp": 0.7539049654611167,
+   "F_fail": 4575.066827154376,
+   "at": [
+    -92,
+    -263,
+    24
+   ]
+  },
+  "face knock (toward the back)": {
+   "sL": 3.5016196175546273,
+   "sperp": 0.1858275147852786,
+   "F_fail": 4669.267877650886,
+   "at": [
+    -92,
+    -263,
+    42
+   ]
+  }
+ },
+ "_note": "The reference (horn_ref_force): the pre-option-C horn (og_revisited_2_final), uncarved (44 mm), computed 13 Dec by the sandbox horn_test.py; copied here 14 Dec. P8, D-038, D-071."
+}
