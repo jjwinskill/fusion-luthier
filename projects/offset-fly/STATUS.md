@@ -1,6 +1,6 @@
 # Status
 
-**Updated:** 14 Dec 2026 (orchestrator session): no shop pack for Wednesday (D-118); the round-overs are next, following industry practice with the Strat as the reference (D-119). Body at **M06** (Fusion version 10). Rewrite this file at the end of every session (P0).
+**Updated:** 15 Dec 2026 (orchestrator session): Josh reviewed the option A round-over trial; the crease (S8) and round-overs (S9–S10) are being rebuilt in the open design, unsaved (D-120–D-122). Saved state still **M06** (Fusion version 10). Rewrite this file at the end of every session (P0).
 
 ## Stage
 
@@ -8,6 +8,7 @@
 
 ## Last thing done
 
+- 15 Dec, **Josh's review of the round-over trial, and the fixes** (log, 15 Dec): the bass horn's top liked; the treble horn's size change too abrupt (a jutting point), the back should ease from the armpit (D-120); a lip on the back at the bass elbow; the crease ugly where it meets the edge, and wavy down the body. Fly study: its crease grows out of the edge rounding (from a fan-made scan), but Josh read the real photo as crisp, so the **Crisp fold** (D-121 revised); round-overs stay Strat-like because our body is thicker (D-122); belly cut idea OPEN-30; heel flow OPEN-29; D-114 reworded (never abrupt, not "even"). Diagnosis: **the waviness is in M06 itself**: the crease tool was lofted through 23 dense sections with nothing keeping the crease aligned, so its sharpness pulses at each section. A helper is rebuilding the crease tool (fewer sections, a corner point and a rail), then S8, S9 and S10, unsaved, for Josh to look at in Fusion.
 - 14 Dec, **orchestrator session**: no Wednesday shop pack; keep modelling toward near-final, M06 kept (D-118). Round-overs by industry practice, the Strat as the reference; the sharp tips follow sharp-horn makers (D-119). Research F7 (Strat about 7/16"–1/2", 1/8" at the heel; little published for sharp tips). True-scale sheets of M06's edges (`fusion/shots/2026-12-14_roundover_{plan,sections,tips}.png`). Josh chose to try **option A, "Strat, eased"**: 1/2" top and back, 3/16" into the horn tips, 5/16" at the bass horn's outer corner (3/8" won't build), 3/8" along the low bass side, 1/4" where the crease meets the edge, 1/8" on the back by the neck screws. **Built in Fusion as an unsaved trial** (S9 and S10, healthy); waiting for Josh's look. The S8 cut left a 5.4 mm notch in the top edge, which S10 heals.
 - 14 Dec, **the dome drawn, redrawn and roughed in** (D-108 to D-114): proposals A to G compared in a 3D viewer (artifact "Dome in 3D"); Josh's calls: only the bridge plate flat (D-112), no dip-and-rise (D-113), an even fall (D-114); G roughed into Fusion by `s06b_rough_in.py`, matching the preview within 0.004 mm; saved as M04.
 - 14 Dec, **horn strength** (D-115, after D-111): the strength test reads the project outline and takes carved tops; a mesh check showed the 13 Dec "39 mm" depended on the mesh; Josh's rule is now that every load case breaks at 100 kg or more on the fine mesh. G's weakest case is about 200 kg (face knock); strap pulls at the elbow about 250 kg.
@@ -20,7 +21,7 @@
 
 ## Next three actions
 
-1. **S9–S10, the round-overs:** option A is built in the open design, **unsaved**. Josh looks in Fusion, then: keep it (save as checkpoint **M07** on his say-so, P31; then set `edge_r_back`/`edge_r_top` in `parameters.md` to option A and log a D-number), adjust it, or roll it back (delete the "s10 top round-over" group, then "s09 back round-over"; 8 timeline items and 3451.845 cm³ after). Josh to answer, once, whether to strength-test the treble horn after the round-overs (C-12; no routine runs, D-116). Flagged: the top is 1/2" beside the neck pocket (B1-P5 says keep it small there): settle when the pocket is cut.
+1. **S8 rebuilt smooth, then S9–S10** (running 15 Dec): when the helper reports, check its gate numbers (crease bend smooth, wobble under 0.1 mm, within about 0.2 mm of L10) and pictures, then Josh looks in Fusion. Keep it, then checkpoint **M07** on his say-so (P31); then set `edge_r_back`/`edge_r_top` in `parameters.md` and a D-number for the final sizes. Still to ask once: strength-test the treble horn after the round-overs (C-12; D-116).
 2. **Pockets and holes (S11+):** gated by OPEN-01 (pocket depth: the bridge bought and its saddles measured) and C-10 (bridge rows still carry the Gotoh 510's figures).
 3. **Josh's errands:** order wave 1 (P35; the bridge first). If he still sees the shop on Wednesday, ask which round-over bits and ball-nose sizes they have (question 8 in `playbooks/shop/questions.md`). The shop pack waits until the body is close to final (D-118); export it from the latest checkpoint then, or from M06 if Josh asks.
 
@@ -40,7 +41,7 @@
 
 ## Fusion state
 
-- **Project** "fusion-luthier" (`fusion_project`). **Rebuild design** "offset-fly" (`fusion_doc`): saved version 10 = **M06** (14 Dec: S8, the crease and scoop L10, healthy). **Open now with an unsaved trial on top:** S9 and S10, option A round-overs (log, 14 Dec). Version 9 = **M05** (the crisp-cut fallback), 8 = **M04** (the dome), 5 = **M03**.
+- **Project** "fusion-luthier" (`fusion_project`). **Rebuild design** "offset-fly" (`fusion_doc`): saved version 10 = **M06** (14 Dec: S8, the crease and scoop L10, healthy, but wavy: see log 15 Dec). **Open now, unsaved:** being rebuilt (S8 smooth, S9–S10 round-overs). Version 9 = **M05** (the crisp-cut fallback), 8 = **M04** (the dome), 5 = **M03**.
 - **Reference:** "ref - prev project import - read-only" in Admin Project, the 12 Dec model (outline, blank, layout sketches, Form carve to draft 11; no parameters, no floor under the neck, Fender-sized trem routes). Never build on it.
 - **Last snapshot:** 14 Dec, M06 (`fusion/state/versions/M06/`: state report, measured top `offset-fly_M06_2026-12-14_top_grid.json`, and the `.f3d`, git-ignored): version 10, saved, healthy; tag `M06`. M05 and M04 snapshots sit beside it.
 
