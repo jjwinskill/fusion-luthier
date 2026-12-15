@@ -36,7 +36,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "outline"))
 import hobby
 
 ap = argparse.ArgumentParser()
-ap.add_argument("name"); ap.add_argument("--loops", action="store_true"); ap.add_argument("--crown", type=float, default=1.5); ap.add_argument("--loop-x", default="65"); ap.add_argument("--loop-y", default="40"); ap.add_argument("--flats", default="bridge", choices=["bridge", "all"]); ap.add_argument("--radial", action="store_true"); ap.add_argument("--plate-w", type=float, default=20.0); ap.add_argument("--level-ridge", action="store_true"); ap.add_argument("--project", default="offset-fly")
+ap.add_argument("name"); ap.add_argument("--loops", action="store_true"); ap.add_argument("--crown", type=float, default=1.5); ap.add_argument("--loop-x", default="65"); ap.add_argument("--loop-y", default="40"); ap.add_argument("--flats", default="bridge", choices=["bridge", "all"]); ap.add_argument("--radial", action="store_true"); ap.add_argument("--plate-w", type=float, default=20.0); ap.add_argument("--dump-target", action="store_true"); ap.add_argument("--blur", type=float, default=0.0); ap.add_argument("--no-floors", action="store_true"); ap.add_argument("--level-ridge", action="store_true"); ap.add_argument("--project", default="offset-fly")
 A = ap.parse_args()
 PROJ = os.path.join(ROOT, "projects", A.project)
 OUT = os.path.join(PROJ, "design", "dome"); os.makedirs(OUT, exist_ok=True)
@@ -144,7 +144,7 @@ def target(X, Y):
     h = e + (hf - e) * (1 - (1 - t) ** A.crown)
     if A.radial: h = radial(P)
     h = np.where(flat, hf, np.where(inside, h, e))
-    if A.flats == "bridge":                 # keep each cover rim hidden: the surface round each route at least rim + 2
+    if A.flats == "bridge" and not A.no_floors:   # keep each cover rim hidden: the surface round each route at least rim + 2
         for nm, r in ROUTES.items():
             band = shapely.contains_xy(r.buffer(4.0), P[:, 0], P[:, 1])
             h = np.where(band, np.maximum(h, RIM[nm] + RIM_MIN + 0.3), h)
@@ -184,10 +184,13 @@ G = 5.0
 gx = np.arange(CX[0], CX[-1] + 0.1, G); gy = np.arange(RY[0], RY[-1] + 0.1, G)
 GX, GY = np.meshgrid(gx, gy)
 T, IN, FL = target(GX, GY)
+if A.blur > 0:                               # soften the target (14 Dec, Josh: "I just want it to look more gradual"):
+    from scipy.ndimage import gaussian_filter  # a gaussian blur, then the plate put back flat
+    T = gaussian_filter(T, A.blur / G, mode="nearest"); T = np.where(FL, SEAT, np.minimum(T, SEAT))
 _, near = tree.query(np.c_[GX.ravel(), GY.ravel()])
 dist_out = shapely.distance(body, shapely.points(np.c_[GX.ravel(), GY.ravel()])).reshape(GX.shape)
 W = np.where(FL, A.plate_w, np.where(IN, 1.0, np.where(dist_out < 8, 0.1, 0.01)))
-if A.flats == "bridge":                     # the cover-rim bands round the pickup routes count like seats
+if A.flats == "bridge" and not A.no_floors:   # the cover-rim bands round the pickup routes count like seats
     for r in ROUTES.values():
         W = np.where(shapely.contains_xy(r.buffer(4.0), GX, GY) & ~shapely.contains_xy(r.buffer(-4.0), GX, GY), 10.0, W)
 Amat = design_matrix(GX.ravel(), GY.ravel())
@@ -284,8 +287,12 @@ checks = dict(
     side_jack_2mm_in=round(float(surface(134.4 - 2 * 0.7071, 83.8 - 2 * 0.7071)), 2),
     edges=named_in, fit_rms_inside=round(float(np.sqrt(np.mean((S[inside] - target(PX, PY)[0][inside]) ** 2))), 2),
     handles=dict(cols=[float(v) for v in CX], rows=[float(v) for v in RY], faces=[len(CX) - 1, len(RY) - 1]))
-rec = dict(name=A.name, radial=A.radial, flats=A.flats, loops=A.loops, loop_x=A.loop_x, loop_y=A.loop_y, crown=A.crown, level_ridge=A.level_ridge, ridge=dict(y=RIDGE_Y, h=RIDGE_H), seat=SEAT, edge=EDGE, handle_z=[[round(float(v), 2) for v in r] for r in Z],
+rec = dict(name=A.name, radial=A.radial, blur=A.blur, no_floors=A.no_floors, flats=A.flats, loops=A.loops, loop_x=A.loop_x, loop_y=A.loop_y, crown=A.crown, level_ridge=A.level_ridge, ridge=dict(y=RIDGE_Y, h=RIDGE_H), seat=SEAT, edge=EDGE, handle_z=[[round(float(v), 2) for v in r] for r in Z],
            checks=checks, note="Proposal for the rough-in (D-108). Design frame (x bass -, y neck -) except the grid file, which is in Fusion's frame.")
 json.dump(rec, open(os.path.join(OUT, f"{A.name}.json"), "w"), indent=1)
 json.dump(grid, open(os.path.join(OUT, f"{A.name}_grid.json"), "w"))
+if A.dump_target:                            # the target itself, same format, to tell the target's shape from the fit's
+    from scipy.interpolate import RegularGridInterpolator as _RGI
+    Tt = _RGI((gy, gx), T, bounds_error=False, fill_value=None)(np.c_[PY.ravel(), PX.ravel()]).reshape(PX.shape)[::-1]
+    json.dump(dict(grid, target=f"target {A.name}", z=[[round(float(v), 3) for v in row] for row in Tt]), open(os.path.join(OUT, f"{A.name}_target_grid.json"), "w"))
 print(json.dumps(checks, indent=1)[:2500])
