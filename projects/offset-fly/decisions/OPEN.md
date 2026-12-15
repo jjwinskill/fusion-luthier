@@ -31,6 +31,7 @@ Values are named, not quoted: see `<project>/design/parameters.md`. Finding IDs 
 | OPEN-23 | Neck ferrule model | Before the shop package if the counterbores are machined; else at the neck fit |
 | OPEN-24 | Stud inserts before or after finishing | **Parked** (D-077); settle before the mock-up (P25) |
 | OPEN-29 | The heel: the body's back flowing into the neck | Neck pocket stage (S11+, P21) |
+| OPEN-30 | A Strat-style belly cut on the back | After the crease and round-overs (P9) |
 
 ---
 
@@ -229,6 +230,12 @@ Recessed ferrules are settled [D-067]; the part isn't. Koch describes round ferr
 **Raise:** at the neck-pocket stage (S11+), with the neck design (P21).
 
 Josh (15 Dec): "the shape of the body is going to flow nicely into the shape of the neck on the bottom where the neck sits into the pocket. We might end up using a screw plate there probably not though because of our screw pattern". Today the neck is bolted with arc screws and ferrules, no plate (D-034), and the back round-over shrinks to 1/8" by the screws so the back stays flat round each ferrule (option A trial). To settle: how the back and its edge sculpt into the heel, and how much flat the ferrules need. The pocket itself is cut straight down with the other routes.
+
+### OPEN-30. A Strat-style belly cut on the back
+
+**Raise:** once the crease and round-overs are settled (P9, "Add or remove a belly cut").
+
+Josh (15 Dec): "I could see having a strat-like cutaway on the bottom as a way to get rid of some of the extra wood". The body is 44 mm alder with Strat-size round-overs (D-122), so the edges and back carry more wood than the Fly's. A belly (tummy) cut on the back takes weight off and makes it sit closer against the player. To show him: where a Strat's sits, how deep, what it does to the weight (the 6.5 lb limit, D-043) and to the back's flat areas (ferrules, control cover).
 
 ---
 
