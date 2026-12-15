@@ -36,7 +36,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "outline"))
 import hobby
 
 ap = argparse.ArgumentParser()
-ap.add_argument("name"); ap.add_argument("--loops", action="store_true"); ap.add_argument("--crown", type=float, default=1.5); ap.add_argument("--loop-x", default="65"); ap.add_argument("--loop-y", default="40"); ap.add_argument("--flats", default="bridge", choices=["bridge", "all"]); ap.add_argument("--level-ridge", action="store_true"); ap.add_argument("--project", default="offset-fly")
+ap.add_argument("name"); ap.add_argument("--loops", action="store_true"); ap.add_argument("--crown", type=float, default=1.5); ap.add_argument("--loop-x", default="65"); ap.add_argument("--loop-y", default="40"); ap.add_argument("--flats", default="bridge", choices=["bridge", "all"]); ap.add_argument("--radial", action="store_true"); ap.add_argument("--plate-w", type=float, default=20.0); ap.add_argument("--level-ridge", action="store_true"); ap.add_argument("--project", default="offset-fly")
 A = ap.parse_args()
 PROJ = os.path.join(ROOT, "projects", A.project)
 OUT = os.path.join(PROJ, "design", "dome"); os.makedirs(OUT, exist_ok=True)
@@ -95,6 +95,41 @@ RIDGE_Y = [-182.0, -158.2, -121.8, -62.2, -25.8, -22.85, 200.0]
 RIDGE_H = [42.0, 42.4, 42.8, 43.45, 43.85, SEAT, SEAT]
 def ridge(y): return np.full_like(y, SEAT) if A.level_ridge else np.interp(y, RIDGE_Y, RIDGE_H)
 
+# --radial (14 Dec, after Josh: "the dome dips down to the sides but then goes back up on the upper edge of the bass
+# horn"): heights are set along rays from the middle of the bridge plate, so every line running outward from the
+# bridge only falls, to the edge height where it leaves the body. Each point averages a small fan of rays (+-12
+# degrees) so a concave stretch of outline (a cutaway, the armpit) doesn't leave a fold behind it.
+O = np.array([3.2, -2.85])                                    # middle of the bridge plate seat
+ANG = np.radians(np.arange(0, 360, 0.25))
+def _rays():
+    cross, rplate = [], []
+    for a in ANG:
+        d = np.array([np.cos(a), np.sin(a)])
+        ray = shapely.LineString([O, O + 900 * d])
+        hit = shapely.get_coordinates(ray.intersection(body.exterior))
+        dist = np.sort(np.hypot(*(hit - O).T)) if len(hit) else np.array([900.0])
+        pts_ = O + dist[:, None] * d
+        _, nn = tree.query(pts_)
+        cross.append((dist, EH[nn]))
+        hp = shapely.get_coordinates(ray.intersection(FLATS.exterior if hasattr(FLATS, "exterior") else FLATS.boundary))
+        rplate.append(float(np.hypot(*(hp - O).T).min()) if len(hp) else 0.0)
+    return cross, np.array(rplate)
+if A.radial: CROSS, RPLATE = _rays()
+FAN = np.radians(np.linspace(-12, 12, 9)); FAN_W = np.exp(-0.5 * (np.degrees(FAN) / 7.0) ** 2); FAN_W /= FAN_W.sum()
+
+def radial(P):
+    v = P - O; r = np.hypot(*v.T); th = np.arctan2(v[:, 1], v[:, 0])
+    h = np.zeros(len(P)); n = len(ANG)
+    for dlt, w in zip(FAN, FAN_W):
+        k = (np.round(((th + dlt) % (2 * np.pi)) / np.radians(0.25)).astype(int)) % n
+        for idx in np.unique(k):
+            m = k == idx; dist, eh = CROSS[idx]; rp = RPLATE[idx]
+            j = np.searchsorted(dist, r[m] + 1e-6); j = np.minimum(j, len(dist) - 1)
+            R = dist[j]; e = eh[j]
+            u = np.clip((r[m] - rp) / np.maximum(R - rp, 1e-6), 0, 1)
+            h[m] += w * (SEAT - (SEAT - e) * u ** A.crown)
+    return h
+
 def target(X, Y):
     P = np.c_[X.ravel(), Y.ravel()]
     _, near = tree.query(P); e = EH[near]
@@ -107,6 +142,7 @@ def target(X, Y):
     nearest = shapely.shortest_line(FLATS, pts); fy = shapely.get_coordinates(nearest)[0::2, 1]
     hf = ridge(np.where(flat, P[:, 1], fy))
     h = e + (hf - e) * (1 - (1 - t) ** A.crown)
+    if A.radial: h = radial(P)
     h = np.where(flat, hf, np.where(inside, h, e))
     if A.flats == "bridge":                 # keep each cover rim hidden: the surface round each route at least rim + 2
         for nm, r in ROUTES.items():
@@ -150,7 +186,7 @@ GX, GY = np.meshgrid(gx, gy)
 T, IN, FL = target(GX, GY)
 _, near = tree.query(np.c_[GX.ravel(), GY.ravel()])
 dist_out = shapely.distance(body, shapely.points(np.c_[GX.ravel(), GY.ravel()])).reshape(GX.shape)
-W = np.where(FL, 20.0, np.where(IN, 1.0, np.where(dist_out < 8, 0.1, 0.01)))
+W = np.where(FL, A.plate_w, np.where(IN, 1.0, np.where(dist_out < 8, 0.1, 0.01)))
 if A.flats == "bridge":                     # the cover-rim bands round the pickup routes count like seats
     for r in ROUTES.values():
         W = np.where(shapely.contains_xy(r.buffer(4.0), GX, GY) & ~shapely.contains_xy(r.buffer(-4.0), GX, GY), 10.0, W)
@@ -210,6 +246,20 @@ def rim_check(nm, r):
     low = float(surface(np.array([q.x for q in pts]), np.array([q.y for q in pts])).min())
     return dict(rim=round(RIM[nm], 1), lowest_round_route=round(low, 2), margin=round(low - RIM[nm], 2), ok=low - RIM[nm] >= RIM_MIN)
 
+def climb_check():
+    """The top only falls going outward from the bridge (D-113): on rays from the middle of the bridge plate every
+    2.5 degrees, sampled each 1 mm until the ray leaves the body, the biggest climb after a dip."""
+    O_ = np.array([3.2, -2.85]); worst = (0.0, None)
+    for a in np.arange(0, 360, 2.5):
+        d_ = np.array([np.cos(np.radians(a)), np.sin(np.radians(a))]); rr = np.arange(1, 420.0)
+        P_ = O_ + rr[:, None] * d_; m = shapely.contains_xy(body, P_[:, 0], P_[:, 1])
+        if not m.any(): continue
+        stop = np.argmin(m) if not m.all() else len(m)
+        z_ = surface(P_[:stop, 0], P_[:stop, 1])
+        rise = float(np.max(z_ - np.minimum.accumulate(z_))) if len(z_) else 0.0
+        if rise > worst[0]: worst = (rise, float(a))
+    return dict(worst_mm=round(worst[0], 2), at_deg=worst[1], ok=worst[0] <= 0.3)
+
 def tilt(fn, x, y, r=12.5):
     a = np.linspace(0, 2 * np.pi, 72, endpoint=False); z = fn(x + r * np.cos(a), y + r * np.sin(a))
     return round(float(z.max() - z.min()), 2)
@@ -229,11 +279,12 @@ checks = dict(
     lowest_inside=round(float(zf.min()), 2),
     seats={k: stats(surface, p) for k, p in SEATS.items()},
     cover_rims={nm: rim_check(nm, r) for nm, r in ROUTES.items()},
+    climb_after_dip=climb_check(),
     knob_tilt_25mm={k: tilt(surface, x, y) for k, (x, y) in {"volume": (80.0, 15.0), "tone": (80.0, 62.0), "toggle": (114.6, 38.5)}.items()},
     side_jack_2mm_in=round(float(surface(134.4 - 2 * 0.7071, 83.8 - 2 * 0.7071)), 2),
     edges=named_in, fit_rms_inside=round(float(np.sqrt(np.mean((S[inside] - target(PX, PY)[0][inside]) ** 2))), 2),
     handles=dict(cols=[float(v) for v in CX], rows=[float(v) for v in RY], faces=[len(CX) - 1, len(RY) - 1]))
-rec = dict(name=A.name, flats=A.flats, loops=A.loops, loop_x=A.loop_x, loop_y=A.loop_y, crown=A.crown, level_ridge=A.level_ridge, ridge=dict(y=RIDGE_Y, h=RIDGE_H), seat=SEAT, edge=EDGE, handle_z=[[round(float(v), 2) for v in r] for r in Z],
+rec = dict(name=A.name, radial=A.radial, flats=A.flats, loops=A.loops, loop_x=A.loop_x, loop_y=A.loop_y, crown=A.crown, level_ridge=A.level_ridge, ridge=dict(y=RIDGE_Y, h=RIDGE_H), seat=SEAT, edge=EDGE, handle_z=[[round(float(v), 2) for v in r] for r in Z],
            checks=checks, note="Proposal for the rough-in (D-108). Design frame (x bass -, y neck -) except the grid file, which is in Fusion's frame.")
 json.dump(rec, open(os.path.join(OUT, f"{A.name}.json"), "w"), indent=1)
 json.dump(grid, open(os.path.join(OUT, f"{A.name}_grid.json"), "w"))
