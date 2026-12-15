@@ -36,7 +36,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "outline"))
 import hobby
 
 ap = argparse.ArgumentParser()
-ap.add_argument("name"); ap.add_argument("--loops", action="store_true"); ap.add_argument("--crown", type=float, default=1.5); ap.add_argument("--loop-x", default="65"); ap.add_argument("--level-ridge", action="store_true"); ap.add_argument("--project", default="offset-fly")
+ap.add_argument("name"); ap.add_argument("--loops", action="store_true"); ap.add_argument("--crown", type=float, default=1.5); ap.add_argument("--loop-x", default="65"); ap.add_argument("--loop-y", default="40"); ap.add_argument("--flats", default="bridge", choices=["bridge", "all"]); ap.add_argument("--level-ridge", action="store_true"); ap.add_argument("--project", default="offset-fly")
 A = ap.parse_args()
 PROJ = os.path.join(ROOT, "projects", A.project)
 OUT = os.path.join(PROJ, "design", "dome"); os.makedirs(OUT, exist_ok=True)
@@ -45,9 +45,10 @@ T_BLANK = 44.0
 SEAT = T_BLANK - 0.1
 # The proposal: edge heights above the back, before the round-over, at the outline's named points (Claude's, from
 # Josh's brief D-109: Fly-like but gentler, much more off the bass side than the treble, the bass horn tilting down
-# to its outer side and tip with its cutaway side kept fuller (D-110, D-111), the armpit left full for the scoop).
+# to its outer side and tip with its cutaway side kept fuller (D-110, D-111), the armpit left full for the scoop:
+# 33, raised from 31 after the 14 Dec review of option C found a 9 mm valley at the bass waist).
 EDGE = {"mouth_bass": 40.0, "horn_bass_inner": 42.0, "detail_1": 42.0, "horn_bass_tip": 35.0, "pt_1": 34.0,
-        "shoulder_bass": 31.0, "waist_bass": 31.0, "bout_bass": 25.0, "tail": 38.5, "bout_treble": 37.0,
+        "shoulder_bass": 31.0, "waist_bass": 33.0, "bout_bass": 25.0, "tail": 38.5, "bout_treble": 37.0,
         "waist_treble": 37.0, "pt_3": 36.5, "pt_2": 35.0, "shoulder_treble": 31.0, "horn_treble_tip": 28.0,
         "cutaway_treble": 38.0, "mouth_treble": 40.0, "floor_apex": 40.0}
 LOOP_X, LOOP_Y = 65.0, 40.0
@@ -76,7 +77,14 @@ PU_B = box(-43.6 - M, -62.2 - M, 43.6 + M, -25.8 + M)
 PU_N = box(-43.6 - M, -158.2 - M, 43.6 + M, -121.8 + M)
 STRIP = box(-43.6, -158.2, 43.6, -22.85)
 POCKET_END = box(-30.0, -182.0, 30.0, -158.2)
-FLATS = unary_union([PLATE, PU_B, PU_N, STRIP, POCKET_END])
+# D-112: only the bridge plate is a seat; soapbar P-90s drop into their routes. --flats all is the 14 Dec mistake
+# (pickups, the strip between them and the pocket end held flat), kept to redraw A and B.
+FLATS = PLATE if A.flats == "bridge" else unary_union([PLATE, PU_B, PU_N, STRIP, POCKET_END])
+# Each pickup cover's rim must stay pu_rim_below_top (2 mm) under the surface round its route (C2-P4). Rim heights
+# above the back with today's stack (pocket 15.9, OPEN-01), from C2's table: bridge 42.9 - 3.6, neck 42.5 - 6.3.
+RIM = {"bridge pickup": 42.9 - 3.6, "neck pickup": 42.5 - 6.3}
+RIM_MIN = 2.0
+ROUTES = {"bridge pickup": box(-43.6, -62.2, 43.6, -25.8), "neck pickup": box(-43.6, -158.2, 43.6, -121.8)}
 SEATS = {"bridge plate": box(-41.2, -22.85, 47.6, 17.15), "bridge pickup": box(-43.6, -62.2, 43.6, -25.8),
          "neck pickup": box(-43.6, -158.2, 43.6, -121.8), "pocket end": box(-28.0, -182.0, 28.0, -170.0)}
 
@@ -100,6 +108,10 @@ def target(X, Y):
     hf = ridge(np.where(flat, P[:, 1], fy))
     h = e + (hf - e) * (1 - (1 - t) ** A.crown)
     h = np.where(flat, hf, np.where(inside, h, e))
+    if A.flats == "bridge":                 # keep each cover rim hidden: the surface round each route at least rim + 2
+        for nm, r in ROUTES.items():
+            band = shapely.contains_xy(r.buffer(4.0), P[:, 0], P[:, 1])
+            h = np.where(band, np.maximum(h, RIM[nm] + RIM_MIN + 0.3), h)
     return h.reshape(X.shape), inside.reshape(X.shape), flat.reshape(X.shape)
 
 # ---- handle grid and surface model ------------------------------------------------------------------------------
@@ -108,7 +120,7 @@ cols = sorted(float(v) for v in (s06["cols_mm"] if isinstance(s06["cols_mm"], li
 rows = sorted(-float(v) for v in (s06["rows_mm"] if isinstance(s06["rows_mm"], list) else json.loads(s06["rows_mm"])))
 if A.loops:
     lx = [float(v) for v in A.loop_x.split(",")]
-    cols = sorted(cols + [-v for v in lx] + lx); rows = sorted(rows + [LOOP_Y])
+    cols = sorted(cols + [-v for v in lx] + lx); rows = sorted(rows + [float(v) for v in A.loop_y.split(",")])
 CX, RY = np.array(cols), np.array(rows)
 
 def basis(u, n):
@@ -138,7 +150,10 @@ GX, GY = np.meshgrid(gx, gy)
 T, IN, FL = target(GX, GY)
 _, near = tree.query(np.c_[GX.ravel(), GY.ravel()])
 dist_out = shapely.distance(body, shapely.points(np.c_[GX.ravel(), GY.ravel()])).reshape(GX.shape)
-W = np.where(FL, 20.0, np.where(IN, 1.0, np.where(dist_out < 25, 0.15, 0.03)))
+W = np.where(FL, 20.0, np.where(IN, 1.0, np.where(dist_out < 8, 0.1, 0.01)))
+if A.flats == "bridge":                     # the cover-rim bands round the pickup routes count like seats
+    for r in ROUTES.values():
+        W = np.where(shapely.contains_xy(r.buffer(4.0), GX, GY) & ~shapely.contains_xy(r.buffer(-4.0), GX, GY), 10.0, W)
 Amat = design_matrix(GX.ravel(), GY.ravel())
 nr, nc = len(RY), len(CX)
 reg = []                                             # smoothness: each inner handle near the mean of its neighbours
@@ -146,7 +161,8 @@ for j in range(1, nr - 1):
     for i in range(1, nc - 1):
         r = np.zeros(nr * nc); r[j * nc + i] = 1
         for jj, ii in ((j - 1, i), (j + 1, i), (j, i - 1), (j, i + 1)): r[jj * nc + ii] -= 0.25
-        reg.append(r)
+        over_air = not shapely.contains_xy(body.buffer(-5.0), CX[i], RY[j])
+        reg.append(r * (3.0 if over_air else 1.0))
 LAM = 0.6
 Afull = np.vstack([Amat * np.sqrt(W.ravel())[:, None], LAM * np.array(reg)])
 bfull = np.r_[T.ravel() * np.sqrt(W.ravel()), np.zeros(len(reg))]
@@ -188,6 +204,12 @@ def stats(fn, poly, step=2.0):
                 off_plane=round(float(r.max() - r.min()), 2), tilt_across_deg=round(math.degrees(math.atan(c[0])), 2),
                 tilt_along_deg=round(math.degrees(math.atan(c[1])), 2))
 
+def rim_check(nm, r):
+    """Lowest surface point round a pickup route against its cover rim (needs RIM_MIN of wood above the rim)."""
+    pts = [r.exterior.interpolate(f, normalized=True) for f in np.linspace(0, 1, 240, endpoint=False)]
+    low = float(surface(np.array([q.x for q in pts]), np.array([q.y for q in pts])).min())
+    return dict(rim=round(RIM[nm], 1), lowest_round_route=round(low, 2), margin=round(low - RIM[nm], 2), ok=low - RIM[nm] >= RIM_MIN)
+
 def tilt(fn, x, y, r=12.5):
     a = np.linspace(0, 2 * np.pi, 72, endpoint=False); z = fn(x + r * np.cos(a), y + r * np.sin(a))
     return round(float(z.max() - z.min()), 2)
@@ -206,11 +228,12 @@ checks = dict(
     within_2mm_of_crest_pct=round(100 * float((zf > crest - 2).mean()), 1),
     lowest_inside=round(float(zf.min()), 2),
     seats={k: stats(surface, p) for k, p in SEATS.items()},
+    cover_rims={nm: rim_check(nm, r) for nm, r in ROUTES.items()},
     knob_tilt_25mm={k: tilt(surface, x, y) for k, (x, y) in {"volume": (80.0, 15.0), "tone": (80.0, 62.0), "toggle": (114.6, 38.5)}.items()},
     side_jack_2mm_in=round(float(surface(134.4 - 2 * 0.7071, 83.8 - 2 * 0.7071)), 2),
     edges=named_in, fit_rms_inside=round(float(np.sqrt(np.mean((S[inside] - target(PX, PY)[0][inside]) ** 2))), 2),
     handles=dict(cols=[float(v) for v in CX], rows=[float(v) for v in RY], faces=[len(CX) - 1, len(RY) - 1]))
-rec = dict(name=A.name, loops=A.loops, loop_x=A.loop_x, crown=A.crown, level_ridge=A.level_ridge, ridge=dict(y=RIDGE_Y, h=RIDGE_H), seat=SEAT, edge=EDGE, handle_z=[[round(float(v), 2) for v in r] for r in Z],
+rec = dict(name=A.name, flats=A.flats, loops=A.loops, loop_x=A.loop_x, loop_y=A.loop_y, crown=A.crown, level_ridge=A.level_ridge, ridge=dict(y=RIDGE_Y, h=RIDGE_H), seat=SEAT, edge=EDGE, handle_z=[[round(float(v), 2) for v in r] for r in Z],
            checks=checks, note="Proposal for the rough-in (D-108). Design frame (x bass -, y neck -) except the grid file, which is in Fusion's frame.")
 json.dump(rec, open(os.path.join(OUT, f"{A.name}.json"), "w"), indent=1)
 json.dump(grid, open(os.path.join(OUT, f"{A.name}_grid.json"), "w"))

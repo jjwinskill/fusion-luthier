@@ -19,7 +19,7 @@
 
 ## Next three actions
 
-1. **Redo the dome proposals with the dome running across the pickups (D-112):** only the bridge plate flat; each pickup cover's rim at least 2 mm under the surface (with today's stack about 1.6 mm of fall allowed at the bridge pickup's ends, about 4 mm at the neck pickup; more with the deeper pocket, OPEN-01); fix A's armpit wave and keep the armpit full for the scoop. Josh asked to see options in 3D: a browser viewer or Fusion (his pick). Then rough in his pick (D-108).
+1. **Josh looks at the dome options in 3D** (artifact "Dome in 3D": today's sheet, A, and C, the dome across the pickups) and picks or asks for changes. C: only the bridge plate flat (0.18 mm), cover rims 2.5 mm under the wood, 14% of the top within 1 mm of the peak (today 23%), armpit kept full (32.5). Open levers: how much the top may fall across each pickup, and the neck-pocket depth (OPEN-01), which sets the bridge pickup's limit. Then rough in his pick (D-108): the setting script is still to write.
 2. **Josh sculpts the dome** (P5, coached by P4): double-click "Dome (Form)" in the timeline. When he clicks Finish Form, run P5 steps 3–9 (health, the Split, seats, heights against the baseline), with P8 extended to the treble horn (C-12). Then S7, the Split. Before S11: check C-10.
 3. **Josh's errands:** order wave 1 (P35, stock re-checked 13 Dec: at StewMac the VS-100N bridge #3533, the Modern P-90 pair, two pots #0117; at Allparts the chrome mini toggle EP-0080-010); and at the shop on Wed 16 Dec, ask which bits they stock (question 8 in `playbooks/shop/questions.md`), against D-106.
 

@@ -24,8 +24,8 @@ These are rules learned on this project, each with the reason it exists. They co
 
 ## Showing work
 
-8. **Pictures are true scale and labelled** with the design version and base outline. When Josh is on his phone, send fixed-view images. He judges shape by eye, so pair every number with a picture.
-   *Why:* exaggerated renders, and an out-of-date 3D page [E1 T20, T29].
+8. **Pictures are true scale and labelled** with the design version and base outline. When Josh is on his phone, send fixed-view images. He judges shape by eye, so pair every number with a picture. **For a 3D shape, show it in 3D he can turn** (the dome viewer, `tools/dome/viewer/`), rebuilt from the current files every time; height maps and slices are for the record and the reviewers.
+   *Why:* exaggerated renders, and an out-of-date 3D page [E1 T20, T29]. On 14 Dec: "I am seeing the topography map but that doesn't do a whole lot for me in terms of actually visualizing this. What I would like is to see these as 3D models."
 9. **Show before you warn, and point at the spot.** Before raising a risk Josh can judge by eye, show where the check measured and what it assumes. For a problem in a shape, circle and number each spot on a true-scale plan, zoom in on it, and say what it means for the guitar there: what the cutter or the round-over does, and what he'd see or feel.
    *Why:* the treble-horn false alarm [E1 T05]; and "I don't know which specific places are the problem areas … give me a drawing with circles on it … tell me the implications of those particular areas" (13 Dec, the outline's corners).
 10. **Get a fresh-eyes review before calling a shape fixed** (P16):
