@@ -7,7 +7,7 @@ Josh's first guitar built from scratch: an offset body in the spirit of the Park
 - **Right first time.** The first cut is the alder body itself (about one shop day, and a blank of about $100). Plan and check until it's right. No test cuts, MDF (medium-density fibreboard) or practice pieces.
 - **Our own lines.** Our design lines come from our own geometry. The Parker Fly gives ideas and numbers. Check the outline against the gold Fly photo, which is kept locally and never committed (`design/references/fly/`), not against the EGIL 3D model.
 - **The headstock is Josh's own design,** never based on Parker or Fender shapes.
-- **The horns go as sleek as strength allows.** The carved horn must stay at least `horn_ratio_min` (1.15) times as strong as the uncarved horn before option C, on both test meshes (P8) [D-111].
+- **The horns go as sleek as strength allows.** Every load case on the carved horn must break at `horn_force_min` (100 kg, about 1 kN) or more on the fine test mesh (P8) [D-115].
 - **Parts:** choose readily available parts with a history of staying in stock, and buy early any that tend to sell out [D-075].
 - **Parked decisions** wait for their stage [D-077]. See `decisions/OPEN.md`.
 

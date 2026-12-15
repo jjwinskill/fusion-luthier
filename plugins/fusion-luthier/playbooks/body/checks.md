@@ -129,7 +129,7 @@ $PY horn_test.py flat 44 40 --label <name>                                      
 python3 horn_sheet.py <sheet name> "<label line>" <result label> ...                          # true-scale sheet
 ```
 - It reads the project's outline (`<project>/design/outline/design.json`, through `tools/outline/hobby.py`) and writes `<project>/design/strength/horn_<label>.json`. `--design PATH` tests another outline in the editor's format.
-- `--check` runs the top on the **coarse** mesh (5 mm pieces, 5 layers: about 30 s) and the **fine** mesh (2 mm at the narrow part, 8 layers: about 5–10 min), each against the reference made on the same mesh (`horn_ref_<mesh>.json`), and prints PASS only if every ratio is ≥ `horn_ratio_min` [D-111]. For a new mesh setting, make its reference first: `--make-ref --design <project>/design/strength/ref_outline.json` plus the mesh flags.
+- `--check` runs the top on the **coarse** mesh (5 mm pieces, 5 layers: about 30 s) and the **fine** mesh (2 mm at the narrow part, 8 layers: about 5–10 min), each against the reference made on the same mesh (`horn_ref_<mesh>.json`), and prints the weakest breaking force against `horn_force_min` (D-115), with the ratios to the reference for information. For a new mesh setting, make its reference first: `--make-ref --design <project>/design/strength/ref_outline.json` plus the mesh flags.
 - `--edges` builds the smoothest top (a soap film) between the given edge heights and 44 mm round the pocket's closed end. Any crowned top with the same edges has at least this much wood, so a pass holds for it. `--surface` reads the Form's real heights from `fusion/checks/top_grid.py`'s output.
 - It hard-codes `t_blank` (44) and today's pocket depth (15.9, OPEN-01). If either changes, update the tool, then remake the references.
 
@@ -142,7 +142,7 @@ python3 horn_sheet.py <sheet name> "<label line>" <result label> ...            
    Done when: t is recorded, with a plan picture showing where it was measured (or, before the rebuild, the editor outline named).
 3. **Run the test** with `--check`: the real carved top (`--surface`) once there is one, or the proposed edge heights (`--edges`) before, in the wood in question.
    Done when: face and sideways breaking forces are recorded on both meshes.
-4. **Judge it:** ratio = horn force ÷ the reference's force on the same mesh, for the face knock and the sideways knock. **Pass when all four ratios are ≥ `horn_ratio_min` (1.15)** [D-111, D-038]. Never compare forces from different mesh settings.
+4. **Judge it** by the project's rule. On offset-fly: **pass when every load case breaks at `horn_force_min` (100 kg, about 1 kN) or more on the fine mesh** [D-115]: the knocks, the strap pulls, and the elbow. Report the ratio to the reference beside it, for information; never compare forces from different mesh settings. (D-111's ratio rule, at least 1.15 times the reference on both meshes, was replaced the same day.)
    Done when: both ratios are reported to Josh, with the picture from step 2. Show where it measured before calling a horn weak [E1-M4].
 5. **If it passes:** make the change: the outline through P7, or the carve by coaching the horn rows (P5) or the crease parameters (P6). Then re-probe and repeat steps 2–4 on the new minimum.
    Done when: the re-run ratio is ≥ 1.0.

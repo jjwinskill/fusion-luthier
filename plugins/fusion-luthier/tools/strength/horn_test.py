@@ -218,7 +218,8 @@ def across_narrow(h_fn, n=9):
     p, q = NARROW; t = np.linspace(0, 1, n); pts = p[None] + (q - p)[None] * t[:, None]
     return [[round(float(x), 1), round(float(y), 1), round(float(z), 1)] for (x, y), z in zip(pts, h_fn(pts[:, 0], pts[:, 1]))]
 
-RATIO_MIN = 1.15                        # D-111, `horn_ratio_min`: both knocks, on both standard meshes
+RATIO_MIN = 1.15                        # D-111 (retired 14 Dec): reported for information only
+FORCE_MIN = 981.0                       # D-115, `horn_force_min`: 100 kg; every load case, fine mesh
 MESHES = {"coarse": ["--lc", "5", "--layers", "5"], "fine": ["--lc", "5", "--fine", "2", "--layers", "8"]}
 MESHKEY = f"lc{A.lc:g}_L{A.layers}" + (f"_f{A.fine:g}" if A.fine else "") + ("" if not A.no_tongue else "_notongue") + ("" if A.cut_y == -150.0 else f"_cut{A.cut_y:g}")
 REF_FILE = os.path.join(OUT, f"horn_ref_{MESHKEY}.json")
@@ -263,8 +264,12 @@ def check_both():
         hits = sorted(f for f in os.listdir(OUT) if f.startswith(f"horn_{label}_{name}") and f.endswith(".json"))
         recs[name] = json.load(open(os.path.join(OUT, hits[-1])))
     worst = min(v for r in recs.values() for v in r["ratio"].values())
-    print(f"=== {label}: " + "; ".join(f"{n} mesh face {r['ratio']['face knock']:.2f}, sideways {r['ratio']['sideways knock']:.2f}" for n, r in recs.items())
-          + f" -> lowest {worst:.2f}: " + ("PASS (at least %.2f on both meshes)" % RATIO_MIN if worst >= RATIO_MIN else "FAIL (needs %.2f on both meshes)" % RATIO_MIN))
+    al = recs["fine"]["results"]["red alder"]
+    forces = {nm.split(" (")[0]: c["F_fail"] for nm, c in al.items()}
+    forces.update({"elbow, " + nm.split(" (")[0]: c["elbow"]["F_fail"] for nm, c in al.items() if "elbow" in c and "strap" in nm})
+    weak = min(forces, key=forces.get)
+    print(f"=== {label}: fine mesh, weakest case {weak}: breaks at {forces[weak] / 1000:.2f} kN (about {forces[weak] / 9.81:.0f} kg) -> "
+          + ("PASS" if forces[weak] >= FORCE_MIN else "FAIL") + f" (needs {FORCE_MIN / 9.81:.0f} kg, D-115). Ratio to the reference, for information: lowest {worst:.2f}.")
 
 if __name__ == "__main__":
     if A.check:

@@ -63,7 +63,8 @@ The one place this guitar's numbers live, apart from the outline's points, which
 | `horn_treble_pinch` | 24.0 wide, 39.4 long, index 3.82 | mm | no | decision D-030 | `check.json`; the stub tip only, not a weakness (log 12 Dec) |
 | `horn_index_min` | 3.8 | — | no | decision D-001 | run brief's screen line; comparative FEA (finite element analysis) governs |
 | `horn_t_min` | **retired 14 Dec** (was alder 39, soft maple 30, hard maple 27) | mm | no | decision D-111 | replaced by `horn_ratio_min`: the 13 Dec figures came from one unchecked mesh (P8, "Mesh check") |
-| `horn_ratio_min` | 1.15 | — | no | decision D-111 | the carved horn's breaking force over the reference's, face and sideways knocks, on both the coarse and the fine mesh (`horn_test.py --check`); covers the spread between meshes (1.43–1.65 for today's uncarved horn) |
+| `horn_force_min` | 0.98 (100 kg) | kN | no | decision D-115 | every load case's breaking force on the fine test mesh (`horn_test.py --check`): face and side knocks, strap pulls along the horn and toward the player, at the narrow part and the elbow |
+| `horn_ratio_min` | **retired 14 Dec** (was 1.15) | — | no | decision D-115 | the ratio to the reference is reported for information only |
 | `horn_ref_force` | coarse mesh: face 2.15, sideways 2.22; fine: face 1.87, sideways 1.96 | kN | no | estimate (FEA, 14 Dec) | the pre-C horn (`design/strength/ref_outline.json`), uncarved alder, at its bending strength, with the floor under the neck: `design/strength/horn_ref_lc5_L5.json` and `horn_ref_lc5_L8_f2.json`. Only ratios on the same mesh mean anything (D-111). The 13 Dec 2.5 / 2.7 came from a slightly different outline sampling |
 | **Floors and clearances (checks)** | | | | | |
 | `floor_pocket_min` | ≥ 24; ≥ 23.5 if `pocket_d` is 20.5; fail < 18 | mm | no | C2-H4 | wood under the pocket floor; a house rule (run brief: warn 24, fail 18; builders report 10–18, a Fender about 28.6) [E1-M7] |
