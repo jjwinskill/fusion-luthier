@@ -101,6 +101,7 @@ Josh judges a shape in 3D he can turn, not from height maps (rule 8, 14 Dec). `t
 2. Look at it yourself first, locally: a temporary `.claude/launch.json` serving a scratch folder (`python3 -m http.server`), `preview_start`, and in the scratch copy only, a hook (`window.__v = {camera, controls}`) to aim the camera at the spot in question. Remove the launch file afterwards; it isn't committed.
 3. Publish the page and the data as one artifact (`publish_files`, `index.html` and `data.json`); later, republish `data.json` alone and the link stays the same.
 - **The design frame is a mirror image of the physical one** (x bass −, y neck −, z up is left-handed; Fusion's X, Y = −y, Z is right-handed). Map it into a right-handed 3D library as (x, height, y). The first build used (x, height, −y) and drew the guitar mirrored; check the view from above: neck up, bass horn left, knobs right [tested 2026-12-14].
+- **Give a small feature its own view button** (a camera, a target and a light angle in `VIEWS`): at the standard views the crease barely showed; "Bass waist, close" and "Along the bass edge, low" frame it with the light set low across it [tested 2026-12-14].
 - **A raking light finds shoulders a contour map hides.** E's sharp turn just past the bridge showed as a dark band across the bass side; Josh saw it first. Measure the fall rate along lines out from the peak to confirm (`propose.py`'s `even_fall`) [tested 2026-12-14].
 
 ## P16. Show me, compare with the Fly, get fresh eyes

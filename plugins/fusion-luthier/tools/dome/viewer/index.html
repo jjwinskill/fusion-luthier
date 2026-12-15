@@ -140,11 +140,14 @@ function show(k) {
 }
 
 const C = [0, 22, -110];                                 // look at the middle of the body
-const VIEWS = [
+const VIEWS = [   // [name, camera, target (default the middle), light angle (default unchanged)]
   ['Bass side, low light', [-560, 150, -80]], ['Treble side', [560, 150, -60]], ['From above', [0, 980, -109]],
-  ['Along the strings, from the tail', [0, 150, 330]], ['From the neck end', [-60, 170, -560]]];
+  ['Along the strings, from the tail', [0, 150, 330]], ['From the neck end', [-60, 170, -560]],
+  ['Bass waist, close (the crease)', [-260, 110, -330], [-95, 28, -130], 100],
+  ['Along the bass edge, low', [-250, 95, -330], [-115, 24, -80], 160]];
 function view(k) {
-  const v = VIEWS[k][1]; camera.position.set(v[0], v[1], v[2]); controls.target.set(...C); controls.update();
+  const v = VIEWS[k][1]; camera.position.set(v[0], v[1], v[2]); controls.target.set(...(VIEWS[k][2] || C)); controls.update();
+  if (VIEWS[k][3] !== undefined) { $('light').value = VIEWS[k][3]; light(); }
   document.querySelectorAll('#views button').forEach((b, i) => b.setAttribute('aria-pressed', i === k));
 }
 function light() {
