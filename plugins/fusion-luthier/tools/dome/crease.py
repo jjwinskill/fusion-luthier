@@ -152,6 +152,7 @@ if A.edge_follow:
 else:
     DF = soap(np.where(inboard, Dd[K].reshape(shape), 0.0), inboard | BEYOND_FAR.reshape(shape))
 CUT = np.where(om, DF * (1 - (1 - np.clip(PHI, 0, 1)) ** 2), 0.0)
+RAW = CUT.copy()                                                                      # the crisp cut, before the blend (S8's tool)
 from scipy.ndimage import distance_transform_edt                                     # carry the cut past the edge (outboard
 _, (iy_, ix_) = distance_transform_edt(~om, return_indices=True)                     # cells off the body take their nearest
 fill = (~om) & ~inboard                                                              # hollow value), so the softening below
@@ -207,6 +208,10 @@ grid = dict(target=f"crease option {A.name}", version="proposal", grid_mm=G, xs=
             z=[[round(float(v), 3) for v in row] for row in Zg[::-1]], inside=["".join("1" if v else "0" for v in row) for row in inside[::-1]],
             edge_in_mm=5.0, edge=[], cage=[], ring=ringF)
 json.dump(grid, open(os.path.join(OUT, f"{A.name}_grid.json"), "w"))
+RAWc = np.where((~om) & ~inboard, RAW[iy_, ix_], RAW) if 'iy_' in dir() else RAW
+json.dump(dict(xs=[float(v) for v in px], ys=[float(v) for v in py], cut=[[round(float(v), 3) for v in row] for row in RAWc],
+               crease=[[round(float(x), 3), round(float(y), 3)] for x, y in C], tangent=T.round(5).tolist(), normal=N.round(5).tolist(),
+               depth=Dd.round(3).tolist()), open(os.path.join(OUT, f"{A.name}_rawcut.json"), "w"))
 json.dump(dict(name=A.name, depth=A.depth, edge_follow=A.edge_follow, runout=A.runout, bout_drop=A.bout_drop, end_run=A.end_run, fade_from=A.fade_from, fillet=[A.r_start, A.r_mid, A.r_end], base=os.path.relpath(BASE, ROOT),
                crease=[[round(float(x), 2), round(float(y), 2)] for x, y in C[::5]], checks=checks), open(os.path.join(OUT, f"{A.name}.json"), "w"), indent=1)
 print(json.dumps(checks))

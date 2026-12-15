@@ -1,0 +1,46 @@
+"""crease_sections.py: the cross-sections of S8's cutting tool, from a crease option's crisp cut (`crease.py`'s
+`<name>_rawcut.json`, before the blend; the blend is Fusion's variable fillet on the crease edge afterwards).
+
+Each section lies in the plane normal to the crease at a station (a fraction of its length, as Fusion's
+`setByDistanceOnPath`): outboard, the scoop's floor (the dome minus the crisp cut) out past the edge; inboard, a line
+rising above the dome at RISE, so the tool meets the dome exactly along the crease at a clear angle (a tangent meeting
+is where Combine fails [B1-R4]); closed over the top at TOP. The last station stops where the cut still has depth:
+the rest of the fade is the fillet's.
+Usage: $PY crease_sections.py <name>  ->  <project>/design/dome/<name>_sections.json (Fusion frame, mm)
+"""
+import sys, os, json
+import numpy as np, shapely
+from shapely.geometry import Polygon
+from scipy.interpolate import RegularGridInterpolator
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", ".."))
+PROJ = os.path.join(ROOT, "projects", "offset-fly"); OUT = os.path.join(PROJ, "design", "dome")
+STATIONS = [0.0, 0.12, 0.25, 0.38, 0.5, 0.62, 0.75]
+RISE, INSIDE, PAST, TOP, STEP = 0.6, 25.0, 30.0, 70.0, 2.0
+name = sys.argv[1]
+r = json.load(open(os.path.join(OUT, f"{name}_rawcut.json")))
+cut = RegularGridInterpolator((np.array(r["ys"]), np.array(r["xs"])), np.array(r["cut"]), bounds_error=False, fill_value=None)
+g = json.load(open(os.path.join(PROJ, "fusion", "state", "versions", "M04", "offset-fly_M04_2026-12-14_top_grid.json")))
+gy = -np.array(g["ys"]); o = np.argsort(gy)
+dome = RegularGridInterpolator((gy[o], np.array(g["xs"])), np.array([[np.nan if v is None else v for v in row] for row in g["z"]], float)[o],
+                               bounds_error=False, fill_value=None)
+C = np.array(r["crease"]); T = np.array(r["tangent"]); N = np.array(r["normal"]); W_ = []
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "outline")); import hobby
+_segs, _ = hobby.ring(hobby.load(os.path.join(PROJ, "design", "outline", "design.json")))
+body = Polygon([hobby.point(s_, j / 100) for s_ in _segs for j in range(100)]).buffer(0)
+out = []
+for f in STATIONS:
+    i = int(round(f * (len(C) - 1))); c, n = C[i], N[i]
+    # how far out the scoop runs here: until the outward line leaves the dome grid's body, plus PAST
+    d_out = np.arange(0, 200.0, STEP); pts = c + d_out[:, None] * n
+    ins = shapely.contains_xy(body, pts[:, 0], pts[:, 1])
+    last = d_out[np.argmin(ins)] if (ins[0] and not ins.all()) else (d_out[ins][-1] if ins.any() else 20.0)   # where it first leaves the body
+    d = np.arange(0, last + PAST + 0.01, STEP); P = c + d[:, None] * n
+    zfloor = dome(np.c_[P[:, 1], P[:, 0]]) - cut(np.c_[P[:, 1], P[:, 0]])
+    zfloor = np.where(np.isnan(zfloor), np.nanmin(zfloor), zfloor)
+    z0 = float(dome(np.array([[c[1], c[0]]]))[0])
+    din = np.arange(-INSIDE, 0, STEP); Pin = c + din[:, None] * n; zin = z0 + RISE * (-din)
+    floor = [[float(x), float(-y), float(z)] for (x, y), z in zip(np.vstack([Pin, P]), np.r_[zin, zfloor])]
+    out.append(dict(fraction=f, crease_point=[float(c[0]), float(-c[1]), z0], depth=float(r["depth"][i]), floor=floor, top=TOP))
+json.dump(dict(name=name, rise=RISE, stations=out), open(os.path.join(OUT, f"{name}_sections.json"), "w"), indent=0)
+print({s["fraction"]: (round(s["depth"], 1), len(s["floor"])) for s in out})
