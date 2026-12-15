@@ -7,7 +7,7 @@ Writes <project>/fusion/state/top_grid.json (tools/dome/contour_sheet.py draws i
 import adsk.core, adsk.fusion, json, os, math
 
 PROJECT = os.path.expanduser("~/Documents/dev/fusion-luthier/projects/offset-fly")
-TARGET = "Dome surface"
+TARGET = "Body blank"
 GRID, EDGE_IN, EDGE_STEP = 5.0, 2.0, 5.0       # mm
 N_SAMPLE = 2000
 
