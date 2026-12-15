@@ -126,7 +126,7 @@ Claude scripts the set-up: `fusion/scripts/s06_dome.py` does steps 1–3 in one 
    Done when: the Combine in step 5 succeeds.
 5. **Cut:** Combine (cut) with the body as the only participant [A2·39].
    Done when: the body's volume drops and health is clean.
-6. **Fade it** [offset-fly 14 Dec: the variable fillet failed at every end radius, 40 down to 6 mm, "ASM_BL_CAP_COMPLEX": the crease edge ran into the side wall at the arm and died out nearly tangent at the fade; plan the blend into the tool there instead] with a variable-radius fillet on the crease edge: small in the middle (crisp), larger toward both ends (`fade_r_start`, `fade_r_mid`, `fade_r_end`). Use G1; raise to G2 only if G1 shows a line in Zebra [B1-C4, B1-R5].
+6. **Fade it** [offset-fly 14 Dec: what worked instead was the blend built into the tool: the crisp floor near the arm, the option's finished top further down, held 0.15 mm above the dome where it runs out (`crease_sections.py`, `_blendsections.json`): healthy, within 0.02 mm of the design on average. The variable fillet had failed at every end radius, 40 down to 6 mm, "ASM_BL_CAP_COMPLEX": the crease edge ran into the side wall at the arm and died out nearly tangent at the fade; plan the blend into the tool there instead] with a variable-radius fillet on the crease edge: small in the middle (crisp), larger toward both ends (`fade_r_start`, `fade_r_mid`, `fade_r_end`). Use G1; raise to G2 only if G1 shows a line in Zebra [B1-C4, B1-R5].
    Done when: the fillet is healthy, and Zebra runs without a break across the fade.
 7. **Judge it:** crisp near the horn, softer through the turn, by eye against the gold Fly photo [D-031].
    - Armpit edge ≥ `floor_armpit_min`, a house rule [E1-M7].

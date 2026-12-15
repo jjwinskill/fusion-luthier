@@ -78,3 +78,24 @@ for yv in np.arange(-215.0, 160.0, 12.0):
 if par: par[-1]["floor"] = [[x, y, z + 0.3] for x, y, z in par[-1]["floor"]]   # lift the last just above
 json.dump(dict(name=name, rise=RISE, mode="parallel", sections=par), open(os.path.join(OUT, f"{name}_parsections.json"), "w"), indent=0)
 print("parallel:", [(round(p["y"]), p["max_cut"]) for p in par])
+
+# ---- blended parallel sections (14 Dec, after Fusion's fillet failed at the crease edge's ends): near the arm the
+# crisp floor as above; from BLEND_AT of the crease on, the option's finished (blended) top, held LIFT above the dome
+# wherever the blend has run out, so the tool never lies along the top (where Combine fails).
+BLEND_AT, LIFT = 0.55, 0.15
+gb = json.load(open(os.path.join(OUT, f"{name}_grid.json")))
+gby = -np.array(gb["ys"]); ob = np.argsort(gby)
+blended = RegularGridInterpolator((gby[ob], np.array(gb["xs"])), np.array([[np.nan if v is None else v for v in row] for row in gb["z"]], float)[ob],
+                                  bounds_error=False, fill_value=None)
+y_blend = float(C[int(BLEND_AT * (len(C) - 1)), 1])
+bl = []
+for sct in par:
+    if sct["y"] <= y_blend: bl.append(sct); continue
+    pts2 = []
+    for x, fy, z in sct["floor"]:
+        y = -fy; d_ = float(dome(np.array([[y, x]]))[0]); b_ = float(blended(np.array([[y, x]]))[0])
+        if np.isnan(b_): b_ = z
+        pts2.append([x, fy, min(d_ + LIFT, b_) if x <= sct["crease_x"] + 0.5 else max(z, d_ + LIFT)])
+    bl.append(dict(sct, floor=pts2, blended=True))
+json.dump(dict(name=name, mode="parallel, blended below the crease's middle", sections=bl), open(os.path.join(OUT, f"{name}_blendsections.json"), "w"), indent=0)
+print("blended from y", round(y_blend), ":", sum(1 for s_ in bl if s_.get("blended")), "of", len(bl), "sections")

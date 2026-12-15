@@ -19,7 +19,7 @@
 
 ## Next three actions
 
-1. **Finish S8's blend another way:** Fusion's variable fillet on the crease edge fails at every size (ASM_BL_CAP_COMPLEX at the edge's ends; log 14 Dec). Next try: bake the gradual lower join into the cutting tool (L10's blended floor from about 55% of the crease on, the crisp floor near the arm; lift a hair where it runs out so Combine never meets the top tangentially), rebuild the cut (`s08_crease_cut.py` after deleting its features), measure against `design/dome/crease_L10_grid.json`, update the viewer; Josh judges; save when he says (M05). The crisp cut is in now (healthy, 31.8 cm³). Saved as M05 before the rebuild. No strength runs (D-116).
+1. **Josh judges S8 as cut** (crisp at the arm, gradual lower join, matching L10 within 0.02 mm on average; the 3D viewer's L10 shows it); save as M06 when he says (M05 is the crisp-cut fallback). Then the round-overs (S9–S10), Josh judging the radius; ask once before S10 about the treble horn's strength (C-12, D-116).
 2. **Then the round-overs (S9–S10)**, Josh judging the radius; strength runs on hold (D-116): ask Josh once before S10 whether he wants the treble horn checked (C-12). Before S11: check C-10 and settle OPEN-01 (pocket depth).
 3. **Josh's errands:** order wave 1 (P35, stock re-checked 13 Dec: at StewMac the VS-100N bridge #3533, the Modern P-90 pair, two pots #0117; at Allparts the chrome mini toggle EP-0080-010); and at the shop on Wed 16 Dec, ask which bits they stock (question 8 in `playbooks/shop/questions.md`), against D-106.
 

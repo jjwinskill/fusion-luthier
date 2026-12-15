@@ -10,6 +10,7 @@ import adsk.core, adsk.fusion, json, os, math
 PROJECT = os.path.expanduser("~/Documents/dev/fusion-luthier/projects/offset-fly")
 DOC_NAME, STAGE, COMP, BODY, NAME = "offset-fly", "s08 crease", "Body", "Body blank", "crease_L10"
 TRIAL = False
+SECTIONS = "_blendsections.json"                # "_parsections.json": the crisp cut (M05)
 def mm(v): return v * 0.1
 H = adsk.fusion.FeatureHealthStates
 
@@ -43,7 +44,7 @@ def run(_context: str):
         if not l.isConstruction: curves.add(l)
     for a in sk.sketchCurves.sketchArcs:
         if not a.isConstruction: curves.add(a)
-    data = json.load(open(os.path.join(PROJECT, "design", "dome", NAME + "_parsections.json")))   # parallel sections
+    data = json.load(open(os.path.join(PROJECT, "design", "dome", NAME + SECTIONS)))   # parallel sections
     P = adsk.core.Point3D.create
     start = tl.count; profiles = []; out = {"stage": STAGE, "trial": TRIAL, "option": NAME, "sections": len(data["sections"])}
     for st in data["sections"]:
