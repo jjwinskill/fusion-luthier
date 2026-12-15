@@ -1,14 +1,18 @@
 """s09_back_roundover.py: stage S9, the back round-over (`playbooks/body/dome-crease-edges.md`, "The round-over", step 2).
-TRIAL: option A, "Strat, eased" (14 Dec). Josh hasn't picked it, so the sizes are constants here, not in parameters.md.
+TRIAL: option A, "Strat, eased" (14 Dec), revised 15 Dec after Josh's review (D-120, D-122). Josh hasn't picked it, so
+the sizes are constants here, not in parameters.md.
 One variable-radius fillet on the back's perimeter edge of "Body blank", its own feature, built before the top's (S10):
-1/2" along the body, easing to 3/16" into each horn tip, 3/8" along the low bass side (5/16" at the bass horn's outer
-corner: Fusion won't build 3/8" on its 10.4 mm corner), and 1/8" round the neck-screw area, so the back stays flat round every ferrule (Koch p.115; Fender tightens to
-1/8" at the heel). Each size change is a cosine ease over 30-50 mm, never a step.
+1/2" along the body, easing to 3/16" into each horn tip, 1/4" round the bass horn's outer corner (the elbow, 10.4 mm:
+the 5/16" trial narrowed into a lip just past it), 3/8" along the low bass side, and 1/8" round the neck-screw area,
+so the back stays flat round every ferrule (Koch p.115; Fender tightens to 1/8" at the heel). The treble horn eases in
+one steady run each side: 1/2" to 3/16" over the last 100 mm of its outer side, and from 1/8" at the armpit to 3/16"
+at the tip on its inner side, never growing in between (D-120). Each size change is a cosine ease, never a step.
 Where: s = mm round LAYOUT_outline from the neck pocket's bass corner, the way `tools/edges/edge_probe.py` measures
 (spots: 8 neck pocket 6, 1 bass horn tip 170.4, 9 bass horn outer corner 266.6, 4 bass waist 339, 5 lower bass bout 507,
-6 tail 777, 7 lower treble bout 927, 2 treble horn tip 1216.8, 3 treble cutaway 1365). Radius points go every STEP mm
-and through each ease, mapped onto the edge by length (POS_MODE). After building, the script measures the radius it
-got all round (where the flat back now ends) and the flat ring left round each ferrule.
+6 tail 777, 7 lower treble bout 927, 2 treble horn tip 1216.8, 3 treble cutaway 1365). Radius points go every STEP mm,
+evenly (sparse points let the fillet sag between them, 15 Dec), mapped onto the edge by length (POS_MODE). After
+building, the script measures the radius it got every 1 mm all round (reported every 2 mm) (where the flat back now ends) against the plan,
+and the flat ring left round each ferrule.
 Standalone (MCP or Scripts and Add-ins). Report: <project>/fusion/state/s09.json"""
 import adsk.core, adsk.fusion, json, os, math
 
@@ -26,15 +30,17 @@ SIZE = {'1/2"': IN / 2, '3/8"': IN * 3 / 8, '5/16"': IN * 5 / 16, '1/4"': IN / 4
 KNOTS = [(0, '1/8"'), (3, '1/8"'),            # neck-screw area (heel end, bass side): back flat round the front ferrules
          (50, '1/2"'), (115, '1/2"'),
          (160, '3/16"'), (181, '3/16"'),      # bass horn tip (spot 1, 6.5 mm corner)
-         (230, '5/16"'), (305, '5/16"'),      # bass horn's outer corner (spot 9, 10.4 mm): 3/8" won't build there, 11/32" will (tested 14 Dec);
-                                              # held to 305: an ease starting just past the corner's bend dipped the fillet 2 mm (14 Dec)
-         (345, '3/8"'), (555, '3/8"'),        # on down the low bass side (spots 4-5), where the edge is about 25 mm tall
-         (605, '1/2"'), (1160, '1/2"'),       # tail and treble side
-         (1205, '3/16"'), (1228, '3/16"'),    # treble horn tip (spot 2, 6.5 mm corner)
-         (1278, '1/2"'), (1316, '1/2"'),
-         (1366, '1/8"'), (99999, '1/8"')]     # treble cutaway (rear treble ferrule 14.6 mm from the edge) round the heel
+         (250, '1/4"'), (280, '1/4"'),        # bass horn's outer corner (spot 9, 10.4 mm; its bend runs s 264-282): 1/4", eased in and
+                                              # out (the 5/16" trial narrowed to 5.7 mm just past it: the lip, D-120)
+         (330, '3/8"'), (555, '3/8"'),        # on down the low bass side (spots 4-5), where the edge is about 25 mm tall
+         (605, '1/2"'), (1108, '1/2"'),       # tail and treble side
+         (1208, '3/16"'), (1226, '3/16"'),    # treble horn: one ease over the last 100 mm of its outer side; 3/16" round the tip (spot 2,
+                                              # 6.5 mm corner, its bend s 1213-1224)
+         (1366, '1/8"'), (99999, '1/8"')]     # inner side: one ease from the tip to 1/8" at the armpit (D-120), then round the heel
+                                              # (rear treble ferrule 14.6 mm from the edge)
 # --- end trial constants ---
-STEP = 25.0               # mm between radius points along the edge
+STEP = 5.0                # mm between radius points along the edge, evenly (4 mm left a 1.3 mm dip at s 294 and 3 mm
+                          # failed to build, 15 Dec)
 POS_MODE = "length"       # fillet positions as fractions of the edge's length ("param": of its parameter range)
 SCREWS = {"rear bass": (-19.05, 185.5), "rear treble": (19.05, 185.5), "front bass": (-14.5, 232.36), "front treble": (8.8, 216.7)}
 FERRULE_CB_R = 8.0        # mm: a 16 mm counterbore, the top of ferrule_cb_d's range
@@ -105,17 +111,10 @@ def f_at(s, F, S):
     return None
 
 def radius_points(s_lo, s_hi, P):
-    """s values inside (s_lo, s_hi) where a radius is set: every STEP, each knot, and three points in each ease."""
-    pts = set()
+    """s values inside (s_lo, s_hi) where a radius is set: every STEP mm."""
+    pts = set()                 # evenly, every STEP mm: with sparse points Fusion sagged between them (15 Dec)
     k = math.ceil(s_lo / STEP)
     while k * STEP < s_hi: pts.add(k * STEP); k += 1
-    for shift in (-P, 0, P):
-        for (a, ra), (b, rb) in zip(KNOTS, KNOTS[1:]):
-            ease = () if ra == rb else tuple(a + (b - a) * q for q in (0.25, 0.5, 0.75)) + (a - 8, a - 3, a + 3, b - 3, b + 3, b + 8)
-            for s in (a, b) + ease:     # points close either side of each ease: Fusion interpolates the radius with
-                                         # slopes from neighbouring points, so it dipped 2 mm before an ease (14 Dec)
-                s += shift
-                if s_lo < s < s_hi: pts.add(s)
     out = []
     for s in sorted(pts):
         if s - s_lo < 2 or s_hi - s < 2: continue
@@ -144,7 +143,7 @@ def run(_context: str):
     s_of, plan_dist, P = outline(root)
     acc = adsk.fusion.CalculationAccuracy.VeryHighCalculationAccuracy
     vol0 = body.getPhysicalProperties(acc).volume
-    start, out = tl.count, {"stage": STAGE, "trial": "option A (not saved)", "pos_mode": POS_MODE}
+    start, out = tl.count, {"stage": STAGE, "trial": "option A revised 15 Dec (not saved)", "pos_mode": POS_MODE, "step_mm": STEP}
 
     backs = [f for f in body.faces if f.geometry.objectType == adsk.core.Plane.classType()
              and abs(f.boundingBox.maxPoint.z) < 1e-4 and abs(f.boundingBox.minPoint.z) < 1e-4]
@@ -175,7 +174,7 @@ def run(_context: str):
     got, err, ferr = [], 0.0, {k: 1e9 for k in SCREWS}
     for e in (e for lp in backs[0].loops if lp.isOuter for e in lp.edges):
         ev = e.evaluator; _, t0, t1 = ev.getParameterExtents(); _, L = ev.getLengthAtParameter(t0, t1)
-        n = max(2, int(L * 10 / 2.0))
+        n = max(2, int(L * 10 / 1.0))
         for i in range(n + 1):
             _, t = ev.getParameterAtLength(t0, L * i / n); _, p = ev.getPointAtParameter(min(max(t, t0), t1))
             s, r = s_of(p), plan_dist(p)
@@ -184,6 +183,12 @@ def run(_context: str):
     def got_at(s): return min(got, key=lambda q: min(abs(q[0] - s), P - abs(q[0] - s)))[1]
     out["spots_mm"] = {k: {"target": round(r_at(s, P), 2), "built": round(got_at(s), 2)} for k, s in SPOTS.items()}
     out["max_error_mm"] = round(err, 2)
+    got.sort()
+    row, last = [], -9.0
+    for s, r in got:
+        if s - last >= 2.0: row.append([round(s, 1), round(r, 3), round(r_at(s, P), 3)]); last = s
+    out["built_every_2mm"] = row                 # [s, built, plan]
+    out["off_by_0.5mm"] = [[round(s, 1), round(r, 3), round(r_at(s, P), 3)] for s, r in got if abs(r - r_at(s, P)) > 0.5]   # every 1 mm
     out["flat_ring_round_ferrules_mm"] = {k: round(v - FERRULE_CB_R, 2) for k, v in ferr.items()}   # beyond a 16 mm counterbore
     out["volume_cm3"] = [round(vol0, 3), round(body.getPhysicalProperties(acc).volume, 3)]
     out["solids_in_body"] = sum(1 for b in comp.bRepBodies if b.isSolid)

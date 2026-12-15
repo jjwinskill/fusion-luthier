@@ -10,6 +10,11 @@ casts rays, then writes one JSON file to OUT.
   MODE "face":      the FACE_ROLE face on an NUV grid of its own parameters: point, normal curvature along x and
                     along y (1/mm), principal curvatures, and whether the parameter lies on the trimmed face.
   MODE "xsec":      heights along LINES [x, y, dx, dy] (a point and a plan direction) from -XS_HALF to +XS_HALF.
+  MODE "radius":    the built round-over radius: each RADIUS_ROLES fillet face's curvature across the edge (square to
+                    the outline's direction, in the face's tangent plane) and 1/its sharper principal curvature (true
+                    across a rolling ball whose edge slopes steeply), every RAD_STEP mm along it at RAD_ACROSS points
+                    across, with s (as edge_probe.py) of each sample.
+  MODE "topz":      the top's height every GRID mm over BOX, from the dome's and scoop's own surfaces (no rays).
   MODE "grid":      rays every GRID mm over BOX [x0, x1, y0, y1]: height, which face, and (CURV) the normal
                     curvature of that face along x and along y (1/mm), from the face's own evaluator.
 Frame: Fusion's (x right, y toward the neck, z up from the back), mm."""
@@ -22,7 +27,8 @@ STEP, WINDOWS, PROFILE_S, PROF_STEP, PROF_LEN = 1.0, [[1100, 1420]], [], 0.25, 2
 BOX, GRID, CURV = [-160, -50, -45, 200], 1.0, True
 FACE_ROLE, NUV = "scoop", [160, 160]
 LINES, XS_HALF, XS_STEP = [], 30.0, 0.25
-FEATS = {"top": "s10 top round-over fillet", "back": "s09 back round-over", "scoop": "S8 crease and scoop cut"}
+RADIUS_ROLES, RAD_STEP, RAD_ACROSS = ["top", "back"], 2.0, 5
+FEATS = {"top": ("s10 top round-over fillet", "s10 top round-over"), "back": ("s09 back round-over",), "scoop": ("S8 crease and scoop cut",)}
 
 
 def run(_context: str):
@@ -42,8 +48,8 @@ def run(_context: str):
         it = tl.item(i)
         items = [adsk.fusion.TimelineGroup.cast(it).item(j) for j in range(adsk.fusion.TimelineGroup.cast(it).count)] if it.isGroup else [it]
         for f in items:
-            for k, name in FEATS.items():
-                if f.name == name and f.entity is not None:
+            for k, names in FEATS.items():
+                if f.name in names and f.entity is not None and hasattr(f.entity, "faces"):
                     fs = f.entity.faces
                     role[k] = sorted(idx[fs.item(j).entityToken] for j in range(fs.count) if fs.item(j).entityToken in idx)
     out = {"mode": MODE, "doc": app.activeDocument.name, "modified": app.activeDocument.isModified, "roles": role}
@@ -117,12 +123,14 @@ def run(_context: str):
         out["profiles"] = secs
     elif MODE == "crease":
         scoop = set(role.get("scoop", []))
-        best = None
+        hb = ray(3.2, 2.85, True); dome_face = hb[1] if hb else None    # the dome: the face at the bridge (15 Dec: with no
+        best = None                                                      # round-over the scoop's edge on the side is long too)
         for i in range(body.edges.count):
             e = body.edges.item(i)
             fa = [idx.get(e.faces.item(k).entityToken) for k in range(e.faces.count)]
             others = [f for f in fa if f not in scoop]
-            if any(f in scoop for f in fa) and others and all(f not in role.get("top", []) for f in others):
+            if any(f in scoop for f in fa) and others and all(f not in role.get("top", []) for f in others) \
+                    and (dome_face is None or dome_face in others):
                 _, a, b = e.evaluator.getParameterExtents(); _, L = e.evaluator.getLengthAtParameter(a, b)
                 if best is None or L > best[1]: best = (e, L, fa)
         e, L, fa = best
@@ -183,6 +191,55 @@ def run(_context: str):
                 u += XS_STEP
             secs.append({"x": x, "y": y, "dx": dx, "dy": dy, "profile": prof})
         out["xsecs"] = secs
+    elif MODE == "radius":
+        # the built round-over radius: the curvature of each fillet face across the edge (in the face's tangent plane,
+        # square to the outline's direction there), sampled every RAD_STEP mm along and at RAD_ACROSS points across
+        rows = []
+        for rk in RADIUS_ROLES:
+            for fi in role.get(rk, []):
+                f = body.faces.item(fi); fe = f.evaluator; r = fe.parametricRange()
+                u0, v0, u1, v1 = r.minPoint.x, r.minPoint.y, r.maxPoint.x, r.maxPoint.y
+                def span(fixed_u, c):
+                    prm = [adsk.core.Point2D.create(c, v0 + (v1 - v0) * k / 20) if fixed_u else adsk.core.Point2D.create(u0 + (u1 - u0) * k / 20, c) for k in range(21)]
+                    _, ps = fe.getPointsAtParameters(prm); return sum(ps[k].distanceTo(ps[k + 1]) for k in range(20)) * 10
+                lu, lv = span(False, (v0 + v1) / 2), span(True, (u0 + u1) / 2)
+                nu, nv = (max(3, int(lu / RAD_STEP)), RAD_ACROSS) if lu >= lv else (RAD_ACROSS, max(3, int(lv / RAD_STEP)))
+                prm = [adsk.core.Point2D.create(u0 + (u1 - u0) * (i + 0.5) / nu, v0 + (v1 - v0) * (j + 0.5) / nv) for i in range(nu) for j in range(nv)]
+                _, pts = fe.getPointsAtParameters(prm); _, dirs, kmax, kmin = fe.getCurvatures(prm); _, nrms = fe.getNormalsAtParameters(prm)
+                for k, q in enumerate(prm):
+                    if not fe.isParameterOnFace(q): continue
+                    p = pts[k]; _, t = ev.getParameterAtPoint(P(p.x, p.y, 0)); _, L = ev.getLengthAtParameter(t0, t); _, tg = ev.getTangent(t)
+                    n = nrms[k]; d = n.crossProduct(V(tg.x, tg.y, 0))
+                    if d.length < 1e-9: continue
+                    d.normalize(); d1 = dirs[k]; d2 = n.crossProduct(d1); c1, c2 = d.dotProduct(d1), d.dotProduct(d2)
+                    kn = abs(kmax[k] * c1 * c1 + kmin[k] * c2 * c2) / 10.0
+                    kp = max(abs(kmax[k]), abs(kmin[k])) / 10.0      # the sharper principal curvature: across a rolling ball
+                    rows.append([rk, fi, round(L * 10, 2), round(p.x * 10, 3), round(p.y * 10, 3), round(p.z * 10, 3), round(1 / kn, 4) if kn > 1e-6 else None,
+                                 round(1 / kp, 4) if kp > 1e-6 else None])
+        out.update(perimeter_mm=round(total, 2), rows=rows)
+    elif MODE == "topz":
+        # the top's height every GRID mm over BOX from the dome's and the scoop's own surfaces (projection, no rays:
+        # rays crawl once the variable round-overs exist, 15 Dec); None on the round-overs and off the body
+        hb = ray(3.2, 2.85, True); faces = [body.faces.item(i) for i in role.get("scoop", [])] + ([hb[2]] if hb else [])
+        x0, x1, y0, y1 = BOX; nxs, nys = int(round((x1 - x0) / GRID)) + 1, int(round((y1 - y0) / GRID)) + 1
+        z = []
+        for j in range(nys):
+            row = []
+            for i in range(nxs):
+                x, y = (x0 + i * GRID) / 10, (y0 + j * GRID) / 10; best = None
+                for f in faces:
+                    fe = f.evaluator; q = P(x, y, 3.5)
+                    for _ in range(6):
+                        ok, prm = fe.getParameterAtPoint(q)
+                        if not ok: break
+                        ok, q2 = fe.getPointAtParameter(prm)
+                        if abs(q2.x - x) < 1e-6 and abs(q2.y - y) < 1e-6: break
+                        q = P(x, y, q2.z)
+                    if ok and abs(q2.x - x) < 1e-5 and abs(q2.y - y) < 1e-5 and fe.isParameterOnFace(prm):
+                        best = q2.z * 10 if best is None else max(best, q2.z * 10)
+                row.append(round(best, 4) if best is not None else None)
+            z.append(row)
+        out.update(box=BOX, grid=GRID, z=z)
     elif MODE == "grid":
         x0, x1, y0, y1 = BOX
         nxs, nys = int(round((x1 - x0) / GRID)) + 1, int(round((y1 - y0) / GRID)) + 1

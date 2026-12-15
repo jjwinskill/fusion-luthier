@@ -1,8 +1,12 @@
 """s10_top_roundover.py: stage S10, the top round-over (`playbooks/body/dome-crease-edges.md`, "The round-over", step 1).
-TRIAL: option A, "Strat, eased" (14 Dec). Josh hasn't picked it, so the sizes are constants here, not in parameters.md.
+TRIAL: option A, "Strat, eased" (14 Dec), revised 15 Dec after Josh's review (D-120, D-121, D-122). Josh hasn't picked
+it, so the sizes are constants here, not in parameters.md.
 Variable-radius fillets round the top's perimeter edge of "Body blank", after S9 (the back): the same sizes as the back,
-except 1/4" where the crease meets the edge (spot 4) and no 1/8" taper at the neck screws (1/2" beside the neck pocket:
-B1-P5 wants it small where it meets the pocket, which isn't cut yet, so that's flagged, not built).
+except: the Crisp fold, 1/8" where the crease meets the edge (s ~318 with the 15 Dec crease), easing back to 3/8"
+over 40 mm below it and to the elbow's 1/4" over 25 mm above it (the elbow is only 51 mm away, D-121); the treble
+horn's inner side easing steadily from 3/16" at the tip to 1/2" at the armpit (D-120); and no 1/8" taper at the neck
+screws (1/2" beside the neck pocket: B1-P5 wants it small where it meets the pocket, which isn't cut yet, so that's
+flagged, not built). Radius points every STEP mm, evenly (sparse points let the fillet sag near the treble tip, 15 Dec).
 The top edge is several edges: the dome's (split where S9 split the side face, but tangent there) and the S8 scoop's,
 not tangent where the scoop meets the dome. Each tangent run is one edge set, positions by length along the run; every
 set reads the same sizes-by-place, so they agree where they meet.
@@ -27,15 +31,15 @@ IN = 25.4
 SIZE = {'1/2"': IN / 2, '3/8"': IN * 3 / 8, '5/16"': IN * 5 / 16, '1/4"': IN / 4, '3/16"': IN * 3 / 16, '1/8"': IN / 8}
 KNOTS = [(0, '1/2"'), (115, '1/2"'),            # beside the neck pocket: 1/2" (flag: B1-P5 wants it small at the pocket)
          (160, '3/16"'), (181, '3/16"'),      # bass horn tip (spot 1, 6.5 mm corner)
-         (230, '5/16"'), (270, '5/16"'),      # bass horn's outer corner (spot 9): 5/16", as the back (3/8" won't build there)
-         (302, '1/4"'), (345, '1/4"'),        # where the crease meets the edge (s 314) and the bass waist (spot 4)
-         (395, '3/8"'), (595, '3/8"'),        # the low bass side (spot 5), where the edge is about 25 mm tall; held steady
-                                              # through s 581, where the scoop's edge meets the dome's at a kink
-         (645, '1/2"'), (1160, '1/2"'),       # tail and treble side
-         (1205, '3/16"'), (1228, '3/16"'),    # treble horn tip (spot 2, 6.5 mm corner)
-         (1278, '1/2"'), (99999, '1/2"')]     # treble horn's inner side, the cutaway and round the heel
+         (250, '1/4"'), (280, '1/4"'),        # bass horn's outer corner (spot 9, 10.4 mm; its bend runs s 264-282), as the back
+         (305, '1/8"'), (358, '1/8"'),        # the Crisp fold: where the crease meets the edge (s ~318) and 40 mm on (D-121)
+         (398, '3/8"'), (620, '3/8"'),        # the low bass side (spot 5), where the edge is about 25 mm tall; held steady
+                                              # through s ~600, where the scoop's edge meets the dome's at a kink
+         (670, '1/2"'), (1108, '1/2"'),       # tail and treble side
+         (1208, '3/16"'), (1226, '3/16"'),    # treble horn: one ease over the last 100 mm of its outer side; 3/16" round the tip
+         (1365, '1/2"'), (99999, '1/2"')]     # inner side: one ease from the tip to 1/2" at the armpit (D-120); round the heel
 # --- end trial constants ---
-STEP = 25.0               # mm between radius points along an edge
+STEP = 5.0                # mm between radius points along an edge, evenly (as S9)
 POS_MODE = "length"       # fillet positions are fractions of the edge's length (checked on S9, 14 Dec)
 SPOTS = {"1 bass horn tip": 170.4, "2 treble horn tip": 1216.8, "3 treble cutaway": 1365.0, "4 bass waist": 339.0,
          "5 lower bass bout": 507.0, "6 tail": 777.0, "7 lower treble bout": 927.0, "8 neck pocket": 6.0,
@@ -104,17 +108,10 @@ def f_at(s, F, S):
     return None
 
 def radius_points(s_lo, s_hi, P):
-    """s values inside (s_lo, s_hi) where a radius is set: every STEP, each knot, and three points in each ease."""
-    pts = set()
+    """s values inside (s_lo, s_hi) where a radius is set: every STEP mm."""
+    pts = set()                 # evenly, every STEP mm: with sparse points Fusion sagged between them (15 Dec)
     k = math.ceil(s_lo / STEP)
     while k * STEP < s_hi: pts.add(k * STEP); k += 1
-    for shift in (-P, 0, P):
-        for (a, ra), (b, rb) in zip(KNOTS, KNOTS[1:]):
-            ease = () if ra == rb else tuple(a + (b - a) * q for q in (0.25, 0.5, 0.75)) + (a - 8, a - 3, a + 3, b - 3, b + 3, b + 8)
-            for s in (a, b) + ease:     # points close either side of each ease: Fusion interpolates the radius with
-                                         # slopes from neighbouring points, so it dipped 2 mm before an ease (14 Dec)
-                s += shift
-                if s_lo < s < s_hi: pts.add(s)
     out = []
     for s in sorted(pts):
         if s - s_lo < 2 or s_hi - s < 2: continue
@@ -228,7 +225,7 @@ def run(_context: str):
     s_of, plan_dist, P = outline(root)
     acc = adsk.fusion.CalculationAccuracy.VeryHighCalculationAccuracy
     vol0 = body.getPhysicalProperties(acc).volume
-    start, out = tl.count, {"stage": STAGE, "trial": "option A (not saved)", "heal": HEAL, "setback": SETBACK}
+    start, out = tl.count, {"stage": STAGE, "trial": "option A revised 15 Dec (not saved)", "heal": HEAL, "setback": SETBACK, "step_mm": STEP}
 
     sides, low_ids = side_face(body, comp)
     side_ids = {f.tempId for f in sides}
