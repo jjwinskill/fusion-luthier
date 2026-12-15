@@ -21,7 +21,7 @@
 
 ## Next three actions
 
-1. **The scoop streaks, via the armpit (D-123):** two versions are in the 3D viewer beside M07 ("Meets 10 mm down", recommended; "Meets 15 mm down"; log 15 Dec). **Waiting for Josh:** his pick, and C-14 (the horn's wall at the armpit climbs 5 mm on lines from the bridge, against D-113). Then rebuild S8 (the crease tool from the chosen grid, with the gate) and S10's junction in Fusion on top of M07, unsaved; Josh looks; checkpoint M08 on his say-so. Pending yes/no from Josh: C-13 (100 kg rule replaces D-038's strength line) and C-12 (one treble-horn strength run on the final body, before the shop).
+1. **The armpit, "Meets 10 mm down" (D-124), being built in Fusion** on top of M07, unsaved (15 Dec): first a check of the bass horn underside "blotchiness" Josh saw in the viewer, then the crease tool from `crease_S10` with the gate plus a scoop-streak check, then S9–S10 rebuilt. When it reports: check the numbers and pictures; Josh looks in Fusion; checkpoint **M08** on his say-so. Before calling the shape fixed: a fresh-eyes review (P16, rule 10). Pending yes/no from Josh: C-13 (100 kg rule replaces D-038's strength line) and C-12 (one treble-horn strength run on the final body, before the shop).
 2. **Pockets and holes (S11+):** gated by OPEN-01 (pocket depth: the bridge bought and its saddles measured) and C-10 (bridge rows still carry the Gotoh 510's figures).
 3. **Josh's errands:** order wave 1 (P35; the bridge first). If he still sees the shop on Wednesday, ask which round-over bits and ball-nose sizes they have (question 8 in `playbooks/shop/questions.md`). The shop pack waits until the body is close to final (D-118); export it from the latest checkpoint then, or from M06 if Josh asks.
 
