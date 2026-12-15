@@ -265,6 +265,23 @@ def climb_check():
         if rise > worst[0]: worst = (rise, float(a))
     return dict(worst_mm=round(worst[0], 2), at_deg=worst[1], ok=worst[0] <= 0.3)
 
+def even_check():
+    """The fall steepens evenly (D-114): on rays from the bridge every 5 degrees, the fall rate (mm per 10 mm) every
+    5 mm; the sharpest jump in it over one step (a shoulder), and the worst easing back after steepening. Ignores the
+    last 10 mm before the edge. G, which Josh approved: 0.40 and 0.43."""
+    O_ = np.array([3.2, -2.85]); jump, back = (0.0, None), (0.0, None)
+    for a in np.arange(0, 360, 5.0):
+        d_ = np.array([np.cos(np.radians(a)), np.sin(np.radians(a))]); rr = np.arange(0, 400.0, 5.0)
+        P_ = O_ + rr[:, None] * d_; m = shapely.contains_xy(body, P_[:, 0], P_[:, 1])
+        stop = np.argmin(m) if not m.all() else len(m)
+        z_ = surface(P_[:stop, 0], P_[:stop, 1])[:-2]
+        if len(z_) < 4: continue
+        sl = (z_[:-1] - z_[1:]) * 2
+        j_ = float(np.max(np.diff(sl))); b_ = float(np.max(np.maximum.accumulate(sl) - sl))
+        if j_ > jump[0]: jump = (j_, float(a))
+        if b_ > back[0]: back = (b_, float(a))
+    return dict(sharpest_jump=round(jump[0], 2), at_deg=jump[1], worst_ease_back=round(back[0], 2), ease_at_deg=back[1])
+
 def tilt(fn, x, y, r=12.5):
     a = np.linspace(0, 2 * np.pi, 72, endpoint=False); z = fn(x + r * np.cos(a), y + r * np.sin(a))
     return round(float(z.max() - z.min()), 2)
@@ -285,6 +302,7 @@ checks = dict(
     seats={k: stats(surface, p) for k, p in SEATS.items()},
     cover_rims={nm: rim_check(nm, r) for nm, r in ROUTES.items()},
     climb_after_dip=climb_check(),
+    even_fall=even_check(),
     knob_tilt_25mm={k: tilt(surface, x, y) for k, (x, y) in {"volume": (80.0, 15.0), "tone": (80.0, 62.0), "toggle": (114.6, 38.5)}.items()},
     side_jack_2mm_in=round(float(surface(134.4 - 2 * 0.7071, 83.8 - 2 * 0.7071)), 2),
     edges=named_in, fit_rms_inside=round(float(np.sqrt(np.mean((S[inside] - target(PX, PY)[0][inside]) ** 2))), 2),

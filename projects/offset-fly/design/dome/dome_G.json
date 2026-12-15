@@ -1,5 +1,6 @@
 {
  "name": "dome_G",
+ "edge_overrides": "",
  "radial": true,
  "blur": 0.0,
  "no_floors": true,
@@ -244,6 +245,12 @@
    "worst_mm": 0.0,
    "at_deg": 120.0,
    "ok": true
+  },
+  "even_fall": {
+   "sharpest_jump": 0.4,
+   "at_deg": 145.0,
+   "worst_ease_back": 0.43,
+   "ease_at_deg": 305.0
   },
   "knob_tilt_25mm": {
    "volume": 0.96,

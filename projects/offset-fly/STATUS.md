@@ -43,7 +43,7 @@
 
 ## Code tasks (do each when first needed, not now)
 
-- **Sandbox dependencies** [D-016]: `tools/strength/` is repointed (14 Dec; it still runs in the sandbox's venv, `~/Documents/ci-sandbox/shape-tooling/.venv`); the outline editor's curve is vendored (`tools/outline/hobby.py`), its drag-and-check UI and `rebuild.py` checks still run from the sandbox; point the Fly trace scripts at `<project>/design/references/fly/fly-gold-front.webp`. P16's old pack builder and 3D viewer stay in the run; the Fly height maps stay private [D-013].
+- **Sandbox dependencies** [D-016]: `tools/strength/` is repointed (14 Dec). It and `tools/dome/propose.py`, `viewer_data.py` still run in the sandbox's venv (`~/Documents/ci-sandbox/shape-tooling/.venv`: numpy, scipy, shapely, gmsh, scikit-fem); give the repo its own (a `requirements.txt` and a setup line in P2); the outline editor's curve is vendored (`tools/outline/hobby.py`), its drag-and-check UI and `rebuild.py` checks still run from the sandbox; point the Fly trace scripts at `<project>/design/references/fly/fly-gold-front.webp`. P16's old pack builder and 3D viewer stay in the run; the Fly height maps stay private [D-013].
 - `tools/dxf_check.py`: doesn't exist yet; P18 and P23 use it.
 
 ## Open, in short

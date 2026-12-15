@@ -87,7 +87,20 @@ Some pictures are drawn from our own numbers rather than taken in Fusion: plain 
 - **The sheets so far**, each a pattern to copy:
   - problem spots: `tools/outline_fit/corner_sheet.py` circles and numbers each spot on the plan, zooms in on it, and says what it means for the cut (rule 9);
   - shape options: `tools/outline/horn_options.py` draws each option over today's, then the finalists on the whole body (rule 12);
-  - heights: `tools/dome/contour_sheet.py` draws `top_grid.json` (`fusion/checks/top_grid.py`) as a contour map, light to dark in one hue, with the cage points' heights and the edge height all the way round against draft 11's.
+  - heights: `tools/dome/contour_sheet.py` draws `top_grid.json` (`fusion/checks/top_grid.py`) as a contour map, light to dark in one hue, with the cage points' heights and the edge height all the way round against draft 11's (or a proposal's own edge heights). Give sheets you mean to compare the same colour range;
+  - options side by side: `tools/dome/plans_sheet.py` (from above, one scale and colour range) and `sections_sheet.py` (true-scale slices, today's dashed);
+  - a part in place: `tools/dome/pickup_side.py` draws each P-90 in its pocket, side on, against the wood: it answered "I'm so confused" about the cover-rim limit in one picture (rule 9);
+  - strength: `tools/strength/horn_sheet.py` draws horn tops with their results and a slice across the narrow part.
+- **Trust the lines, not the colour.** A reviewer read the colour cells as terraces and a "pyramid" that weren't there; each colour band spans about 1.7 mm, so it doesn't match the 1 mm lines [tested 2026-12-14].
+
+## The 3D viewer
+
+Josh judges a shape in 3D he can turn, not from height maps (rule 8, 14 Dec). `tools/dome/viewer/index.html` is a page (three.js 0.128 from jsdelivr) that loads `data.json` beside it: the outline meshed into triangles (about 6,300 points), each version's heights on it, the hardware and the crease draped on the wood, side walls and back. Buttons switch versions and views; a slider swings a low raking light round; height lines on request.
+1. Build the data with `tools/dome/viewer_data.py <out> "<id>|<name>|<caption>|<grid>" …` from any grids in `top_grid.py`'s format: today's measured top, a proposal's preview, the S6 start kept as `design/dome/s6_start_grid.json`.
+2. Look at it yourself first, locally: a temporary `.claude/launch.json` serving a scratch folder (`python3 -m http.server`), `preview_start`, and in the scratch copy only, a hook (`window.__v = {camera, controls}`) to aim the camera at the spot in question. Remove the launch file afterwards; it isn't committed.
+3. Publish the page and the data as one artifact (`publish_files`, `index.html` and `data.json`); later, republish `data.json` alone and the link stays the same.
+- **The design frame is a mirror image of the physical one** (x bass −, y neck −, z up is left-handed; Fusion's X, Y = −y, Z is right-handed). Map it into a right-handed 3D library as (x, height, y). The first build used (x, height, −y) and drew the guitar mirrored; check the view from above: neck up, bass horn left, knobs right [tested 2026-12-14].
+- **A raking light finds shoulders a contour map hides.** E's sharp turn just past the bridge showed as a dark band across the bass side; Josh saw it first. Measure the fall rate along lines out from the peak to confirm (`propose.py`'s `even_fall`) [tested 2026-12-14].
 
 ## P16. Show me, compare with the Fly, get fresh eyes
 

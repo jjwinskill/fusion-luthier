@@ -37,6 +37,7 @@ These are rules learned on this project, each with the reason it exists. They co
     *Why:* the "mound" horns survived several drafts that were judged on one cross-section [E1 T21, T22].
 11. **Ask in plain words what Josh can judge.** Before asking for a choice, say what each thing is on the guitar, what would change either way, and what Claude recommends. Parameter names and ranges go after the plain words, if at all. If a question is technical and changes nothing about the guitar, say so, and recommend Claude decides it.
     *Why:* "you've presented me with a number of numbers and some labels. I don't know what any of these things mean and I don't know how to meaningfully make a decision on them" (13 Dec, on the flex ranges).
+    **Strength in kilograms.** Say what it takes to break a part as a pull or weight in kilograms; ratios, kilonewtons and mesh settings go in the record. Josh set the horn rule that way ("unless it's below 100 kilograms, I say go for it", D-115). And name the physical thing a limit protects: "the cover's bottom edge must stay hidden below the wood", not "rim below top" (14 Dec: "I'm so confused by this").
 
 ## Options and sources
 
