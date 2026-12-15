@@ -30,6 +30,7 @@ Values are named, not quoted: see `<project>/design/parameters.md`. Finding IDs 
 | OPEN-19 | Build-stage questions | At each stage |
 | OPEN-23 | Neck ferrule model | Before the shop package if the counterbores are machined; else at the neck fit |
 | OPEN-24 | Stud inserts before or after finishing | **Parked** (D-077); settle before the mock-up (P25) |
+| OPEN-29 | The heel: the body's back flowing into the neck | Neck pocket stage (S11+, P21) |
 
 ---
 
@@ -222,6 +223,12 @@ Recessed ferrules are settled [D-067]; the part isn't. Koch describes round ferr
 
 - **Before finishing** (the after-the-cut playbook's proposal [judgement]; E6 leaned this way): the strung bare-wood mock-up, the last point where the string-height stack-up can still be fixed, needs the inserts in [E6 §1 #1, E6 §4]. The threads are then plugged and masked for finishing, and pulling inserts out again risks the holes.
 - **After finishing** (E5, C2, Hiscock): mask the insert holes, finish, then lightly countersink each hole and press the inserts in square with a drill press or clamp, never a hammer [E5 §1 #5, C2-Ho9, Hiscock p.622]. The mock-up would then run without inserts, or on studs in bare holes.
+
+### OPEN-29. The heel: the body's back flowing into the neck
+
+**Raise:** at the neck-pocket stage (S11+), with the neck design (P21).
+
+Josh (15 Dec): "the shape of the body is going to flow nicely into the shape of the neck on the bottom where the neck sits into the pocket. We might end up using a screw plate there probably not though because of our screw pattern". Today the neck is bolted with arc screws and ferrules, no plate (D-034), and the back round-over shrinks to 1/8" by the screws so the back stays flat round each ferrule (option A trial). To settle: how the back and its edge sculpt into the heel, and how much flat the ferrules need. The pocket itself is cut straight down with the other routes.
 
 ---
 
