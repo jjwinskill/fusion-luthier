@@ -19,7 +19,7 @@
 
 ## Next three actions
 
-1. **Josh judges S8 as cut** (crisp at the arm, gradual lower join, matching L10 within 0.02 mm on average; the 3D viewer's L10 shows it); save as M06 when he says (M05 is the crisp-cut fallback). Then the round-overs (S9–S10), Josh judging the radius; ask once before S10 about the treble horn's strength (C-12, D-116).
+1. **The round-overs (S9 back, S10 top)**, Josh judging the radius (`edge_r_top` 2.5–5, `edge_r_back` 4–6; P5 "The round-over"); fillets fail at shallow edges, so expect to build some into the tool or split them. Ask once before S10 about the treble horn's strength (C-12, D-116). Then S11+ routes, which need OPEN-01 (pocket depth) and C-10.
 2. **Then the round-overs (S9–S10)**, Josh judging the radius; strength runs on hold (D-116): ask Josh once before S10 whether he wants the treble horn checked (C-12). Before S11: check C-10 and settle OPEN-01 (pocket depth).
 3. **Josh's errands:** order wave 1 (P35, stock re-checked 13 Dec: at StewMac the VS-100N bridge #3533, the Modern P-90 pair, two pots #0117; at Allparts the chrome mini toggle EP-0080-010); and at the shop on Wed 16 Dec, ask which bits they stock (question 8 in `playbooks/shop/questions.md`), against D-106.
 
@@ -37,7 +37,7 @@
 
 ## Fusion state
 
-- **Project** "fusion-luthier" (`fusion_project`). **Rebuild design** "offset-fly" (`fusion_doc`), version 9 = **M05** (14 Dec: split + the crisp crease-and-scoop cut, healthy; the way back if the blend rebuild goes wrong). Version 8 = **M04** (the dome); version 5 = **M03**.
+- **Project** "fusion-luthier" (`fusion_project`). **Rebuild design** "offset-fly" (`fusion_doc`), version 10 = **M06** (14 Dec: S8, the crease and scoop L10, healthy). Version 9 = **M05** (the crisp-cut fallback), 8 = **M04** (the dome), 5 = **M03**.
 - **Reference:** "ref - prev project import - read-only" in Admin Project, the 12 Dec model (outline, blank, layout sketches, Form carve to draft 11; no parameters, no floor under the neck, Fender-sized trem routes). Never build on it.
 - **Last snapshot:** 14 Dec, M04 (`<project>/fusion/state/last.json`, copy in `fusion/state/versions/M04/`): version 8, saved, timeline 6 items (4 groups, the blank, "Dome (Form)" 10 × 9 faces from option G), healthy. Measured top `fusion/state/top_grid.json`; the S6 starting sheet kept as `design/dome/s6_start_grid.json`.
 
