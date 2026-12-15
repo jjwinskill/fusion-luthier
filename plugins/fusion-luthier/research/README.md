@@ -33,7 +33,7 @@ The evidence behind the playbooks. Playbooks cite it; read a research file only 
 | F4 | `F4-parts-us-recheck.md` | P35 US re-check of the offset fly's chosen parts: pickups, pots, toggle, jack, ferrules, neck-stage feasibility | 13 Dec 2026 |
 | F5 | `F5-erlewine-play-great.md` | Book pass: Erlewine, *How to Make Your Electric Guitar Play Great!*, against the set-up and assembly playbook | 13 Dec 2026 |
 | F6 | `F6-erlewine-finishing.md` | Book pass: Erlewine and MacRostie, *Guitar Finishing Step-by-Step*, against the finishing playbook | 13 Dec 2026 |
-| F7 | `F7-roundover-practice.md` | Body round-over radii (Strat, Tele, Les Paul, others), carved-top and horn-tip geometry, how it is cut; for S9 and S10 (D-119) | 14 Dec 2026 |
+| F7 | `F7-roundover-practice.md` | Body round-over radii (Strat, Tele, Les Paul, others), carved-top and horn-tip geometry, how it is cut; sharp-horn makers (Soloist 3/16" only figure; tips otherwise not published); for S9 and S10 (D-119) | 14 Dec 2026 |
 
 **Briefs:** `C-round-brief-common.md`, `D-round-brief-common.md` and `E-round-brief-common.md` hold the rules each round worked to, including how sources are weighted.
 

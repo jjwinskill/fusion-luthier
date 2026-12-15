@@ -33,6 +33,33 @@ What radius does the trade use for body round-overs, so Josh can pick `edge_r_ba
 | F7-9 | Practice at the neck heel (Strat and Tele) is to taper to 1/8" where the plate and neck sit, i.e. makers already use a smaller radius at tight or functional spots. | F7-1, F7-3. |
 | F7-10 | Not found: any Fender drawing, spec or Custom Shop statement of body round-over; USACG or Allparts figures (searched, none in snippets); a Strat horn-tip plan radius; Jazzmaster/Jaguar, PRS CE, Silver Sky or Parker Fly edge radii; how Fender's factory cuts it (a forum post in D1 says by hand after CNC [D1·28], unchanged). | Searched 14 Dec 2026. |
 
+## Sharp-horn makers (added 14 Dec 2026, for D-119)
+
+Asked: what do makers of sharp-horned guitars do at the horn tips? About 13 fetches and 8 searches (the search tool ignores quotes and OR). **Result: almost nothing numeric is published for any of them.** No maker spec, routing template or body-maker page gives a tip round-over or a tip plan radius. What follows is what exists, graded.
+
+| ID | Finding | Source and grade |
+|---|---|---|
+| F7-11 | Warmoth Soloist (Jackson-style pointed body): standard edge radius 3/16" (4.8 mm), smaller than the Strat's 1/2" at Warmoth. A member adds that sharper radii were offered as a super-custom option, and that bigger radii cost extra. | [read] unofficial Warmoth forum, "a couple of soloist questions" and "body edge roundover" threads. Forum, one data point each; Warmoth itself blocks fetch. |
+| F7-12 | Charvel and Ibanez RG bodies are described as using smaller radii than a Strat ("pointy" look); one poster cites Charvel "Strat" bodies at 3/8" vs Fender 1/2" (F7 summary item 3). No measurement. | [snippet] and [forum]. Weak. |
+| F7-13 | Strandberg: maker's pages say CNC milling then sanding by people ("by hand where feel is required"), stages: wood selection, CNC milling, sanding, finishing. Boden outline is "somewhat resembling a Strat" with a compact body; the N2 and N2.6 tops are described as curved or sculpted. No edge radius, tip radius or tip treatment published. Note the Boden is not a sharp-horned shape, so it is a weak model for our tips. | [read] maker pages and Guitar World interview; [snippet] retailer text. Maker, but silent on the question. |
+| F7-14 | Gibson Explorer, Flying V, Ibanez Iceman and Xiphos, ESP/LTD, Mayones, Kiesel, Aristides, Parker Fly: no edge radius or tip treatment found in snippets, product pages or forums. | Searched; not found. |
+| F7-15 | How tight spots are made, general: Premier Guitar's CNC series uses a 1/2" round-over bit for edges, says CNC blend areas are laborious to draw and often faster by hand, and names the bladder sander for "detailing body horn areas." Forum builders (3/8" and 1/2" bits; bandsaw, spindle-sand, then router-table round-over) never mention horns. Neither book in `library/` says anything on horn-tip edges (grep: horn, point, sharp; only a Koch gluing note about a caul for a pointed horn at the neck pocket, page not recorded). | [read] Premier Guitar, "So You Want to Build a Guitar" pt 8; [read] luthiers' forum; [book] grep. Trade writing, general. |
+| F7-16 | Observation from photos: not done. This pass could not view product photos, so nothing is claimed about how the edge runs out at real tips. | Gap. |
+
+### Answers to the five questions
+
+1. **Tip round-over:** not found for any named maker. Only body-wide figure: Soloist 3/16" (F7-11).
+2. **Tip plan radius:** not found.
+3. **Body-wide radius vs Strat:** sharp-horn Jackson-type bodies are reported smaller (3/16" Soloist vs 7/16–1/2" Strat), by forum only (F7-11, F7-12). Elliptical or soft edge: not found.
+4. **Production method:** CNC then hand sanding at Strandberg (F7-13); small builders use a bearing round-over bit and finish tight spots by hand sanding (F7-15). Ball-nose versus bearing bit at tips: not found.
+5. **Carved top meeting a sharp tip:** not found; our F7-7 and F7-8 geometry remains the only guidance.
+
+### What this suggests for our 6.5 mm tips (derived, not sourced)
+
+- The one published figure for a pointed-horn body (3/16", 4.8 mm) sits under our 6.5 mm plan radius, so it can run to the tip without pinching (F7-8). Take 4.8 mm as a body-wide candidate for the horns and let it blend up to the Strat-like larger radius along the straights over a long run, about 5 times the difference.
+- Keep a constant radius at the tip (rounds it off in plan) rather than tapering to nearly sharp; this is our choice, no maker was found doing either.
+- Cut with a ball or round-over tool of 4.8 mm or less at the tips; hand-blend the transition (F7-15).
+
 ## Comparison with what we hold
 
 - Our parameters: `edge_r_top` 2.5–5 mm, `edge_r_back` 4–6 mm (estimates). The Strat figure (11–12.7 mm) is two to four times larger; the Tele (3.2–6.4 mm) and Les Paul back (3.2 mm) match our range.
@@ -65,3 +92,7 @@ What radius does the trade use for body round-overs, so Josh can pick `edge_r_ba
 6. Waring and Raymond, *Make Your Own Electric Guitar*, p. 28 [book]
 7. Hiscock, *Make Your Own Electric Guitar*, and Erlewine/MacRostie, *Guitar Finishing*: searched, nothing on the radius; Erlewine says buff lightly on a Strat's large round-overs (finishing, p. not recorded) [book]
 8. D1-production-practice.md ref 28 (forum: Fender hand-works CNC edges) [snippet, unchanged]
+9. Unofficial Warmoth forum: "a couple of soloist questions" (https://unofficialwarmoth.com/threads/a-couple-of-soloist-questions%E2%80%A6.34586/), "body edge roundover" (https://unofficialwarmoth.com/threads/body-edge-roundover.5599) [read]
+10. Premier Guitar, So You Want to Build a Guitar pt 8. https://www.premierguitar.com/articles/so-you-want-to-build-a-guitar-pt-8-1 [read]
+11. Strandberg, overseas manufacturing page (https://strandbergguitars.com/en-AT/magazine/-strandberg-overseas-manufacturing) and Guitar World, Boden design interview (https://guitarworld.com/features/ola-strandberg-boden-essential-design) [read]
+12. Luthiers' forum, roundover bits thread. https://www.luthiersforum.com/forum/viewtopic.php?p=302752 [read]
