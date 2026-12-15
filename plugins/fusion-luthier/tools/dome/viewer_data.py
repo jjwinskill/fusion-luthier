@@ -31,12 +31,13 @@ gx, gy = np.meshgrid(np.arange(x0, x1, G), np.arange(y0, y1, G))
 pts = np.c_[gx.ravel(), gy.ravel()]
 inner = body.buffer(-1.2)
 pts = pts[shapely.contains_xy(inner, pts[:, 0], pts[:, 1])]
-dense = os.environ.get("VIEWER_DENSE_NEAR")              # a json with "crease": extra points within 25 mm of it, 1.5 mm apart
+dense = os.environ.get("VIEWER_DENSE_NEAR")              # a json with "crease": 2 mm points over the whole scoop (within 70 mm, bass side)
 if dense:
     cr = shapely.LineString(json.load(open(dense))["crease"])
-    gx2, gy2 = np.meshgrid(np.arange(x0, x1, 1.5), np.arange(y0, y1, 1.5)); q = np.c_[gx2.ravel(), gy2.ravel()]
-    q = q[shapely.contains_xy(inner, q[:, 0], q[:, 1]) & (shapely.distance(cr, shapely.points(q)) < 25)]
-    pts = np.vstack([pts[shapely.distance(cr, shapely.points(pts)) >= 25], q])
+    gx2, gy2 = np.meshgrid(np.arange(x0, x1, 2.0), np.arange(y0, y1, 2.0)); q = np.c_[gx2.ravel(), gy2.ravel()]
+    zone = lambda Q: (shapely.distance(cr, shapely.points(Q)) < 70) & (Q[:, 0] < 0)      # the whole scoop, bass side
+    q = q[shapely.contains_xy(inner, q[:, 0], q[:, 1]) & zone(q)]
+    pts = np.vstack([pts[~zone(pts)], q])
 V = np.vstack([ring, pts])
 tri = Delaunay(V).simplices
 cen = V[tri].mean(axis=1)
@@ -54,12 +55,11 @@ def sampler(path):
     if np.isnan(Z).any():
         good = ~np.isnan(Z); GX, GY = np.meshgrid(xs, ys)
         _, n = cKDTree(np.c_[GX[good], GY[good]]).query(np.c_[GX[~good], GY[~good]]); Z[~good] = Z[good][n]
-    st = xs[1] - xs[0]
+    from scipy.interpolate import RegularGridInterpolator   # cubic, so the shading shows the shape, not the grid's facets
+    ip = RegularGridInterpolator((ys, xs), Z, method="cubic", bounds_error=False, fill_value=None)
     def f(P):
         P = np.atleast_2d(P)
-        i = np.clip(((P[:, 0] - xs[0]) / st).astype(int), 0, len(xs) - 2); j = np.clip(((P[:, 1] - ys[0]) / st).astype(int), 0, len(ys) - 2)
-        u = (P[:, 0] - xs[i]) / st; v = (P[:, 1] - ys[j]) / st
-        return Z[j, i] * (1 - u) * (1 - v) + Z[j, i + 1] * u * (1 - v) + Z[j + 1, i] * (1 - u) * v + Z[j + 1, i + 1] * u * v
+        return ip(np.c_[np.clip(P[:, 1], ys[0], ys[-1]), np.clip(P[:, 0], xs[0], xs[-1])])
     return f
 
 # hardware and the crease, as polylines in the design frame

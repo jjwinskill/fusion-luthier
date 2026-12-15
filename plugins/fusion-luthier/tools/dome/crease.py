@@ -34,6 +34,8 @@ ap.add_argument("name"); ap.add_argument("--depth", type=float, default=8.0)
 ap.add_argument("--fade-from", type=float, default=0.5, help="fraction of the crease's length where the fade begins")
 ap.add_argument("--r-start", type=float, default=2.0); ap.add_argument("--r-mid", type=float, default=6.0); ap.add_argument("--r-end", type=float, default=14.0)
 ap.add_argument("--runout", type=float, default=12.0, help="how far past the edge the hollow runs out near the arm (mm)")
+ap.add_argument("--bout-drop", type=float, default=0.0, help="ease the lower bout's edge down this much (mm), fading out toward the tail, so the scoop can go deeper with the edge still falling")
+ap.add_argument("--end-run", type=float, default=50.0, help="how far the hollow runs on past the crease's end (mm)")
 ap.add_argument("--edge-follow", action="store_true", help="cap the cut so the bass edge only falls toward the lower bout (no dip and rise)")
 ap.add_argument("--min-width", type=float, default=45.0, help="the scoop never narrower than this: near the arm it runs out past the edge")
 ap.add_argument("--base", default=None, help="the top to cut (default: the M04 measurement of the dome sheet, which runs past the edge; the carved body's own grid has no values past the edge and leaves a jagged rim)")
@@ -107,7 +109,9 @@ Dsg = np.einsum("ij,ij->i", V_, N[K]); ALG = np.einsum("ij,ij->i", V_, T[K])
 IN = shapely.contains_xy(body, P[:, 0], P[:, 1])
 BEYOND = (K == len(C) - 1) & (ALG > 0.5)
 runout = (~IN) & (Dsg > 0) & (shapely.distance(LineString(C[:41]), shapely.points(P)) < A.runout)
-OMEGA = (IN | runout) & (Dsg > 0) & ~BEYOND
+END_RUN = A.end_run                                                                  # the hollow runs on past the crease's end, fading
+BEYOND_FAR = BEYOND & (np.hypot(*(P - C[-1]).T) > END_RUN)
+OMEGA = (IN | runout) & (Dsg > 0) & ~BEYOND_FAR
 shape = PX.shape; om = OMEGA.reshape(shape)
 def soap(fixed_val, fixed_mask):
     ny, nx = shape; ids = -np.ones(shape, int); ids[om] = np.arange(om.sum())
@@ -129,22 +133,34 @@ if A.edge_follow:
     # height still to come, so the edge only falls (D-113 along the edge): cap = base - min(base further on)
     i0 = int(np.argmin(np.hypot(*(OL - C[0]).T))); kb = [k_ for k_ in hobby.knots(d_) if k_[0] == "bout_bass"][0]
     i1 = int(np.argmin(np.hypot(*(OL - np.array([kb[1], kb[2]])).T)))
-    idx = np.arange(i0, i1 + 1) if i1 > i0 else np.r_[np.arange(i0, len(OL)), np.arange(0, i1 + 1)]
-    be = base(OL[idx, 0], OL[idx, 1]); fut = np.minimum.accumulate(be[::-1])[::-1]
+    seg_ = np.hypot(*np.diff(np.vstack([OL, OL[:1]]), axis=0).T)
+    i2 = i1; run_ = 0.0
+    while run_ < (90.0 if A.bout_drop > 0 else 0.0): run_ += seg_[i2 % len(OL)]; i2 += 1     # on past the bout, toward the tail
+    idx = np.arange(i0, i2 + 1) % len(OL) if i2 > i0 else np.r_[np.arange(i0, len(OL)), np.arange(0, i2 + 1)]
+    arc_ = np.r_[0, np.cumsum(np.hypot(*np.diff(OL[idx], axis=0).T))]
+    a_b = arc_[int(np.argmin(np.abs(idx - i1)))]
+    Tcut = A.bout_drop * (1 - smooth((arc_ - a_b) / 90.0)) if A.bout_drop > 0 else np.zeros(len(idx))
+    be = base(OL[idx, 0], OL[idx, 1]); fut = np.minimum.accumulate((be - Tcut)[::-1])[::-1]
     cap = np.clip(be - fut, 0, None)
+    cap = np.where(arc_ > a_b, np.minimum(cap, Tcut), np.minimum(cap, A.depth + A.bout_drop))
     etree = cKDTree(OL[idx]); dist_e, ie = etree.query(P)
     capP = np.where(dist_e < 30, cap[ie], np.inf).reshape(shape)
-    fixD = inboard | BEYOND.reshape(shape) | (outside & np.isfinite(capP))
-    valD = np.where(inboard, Dd[K].reshape(shape), np.where(np.isfinite(capP), np.minimum(capP, A.depth), 0.0))
+    fixD = inboard | BEYOND_FAR.reshape(shape) | (outside & np.isfinite(capP))
+    valD = np.where(inboard, Dd[K].reshape(shape), np.where(np.isfinite(capP), capP, 0.0))
     DF = soap(valD, fixD)
 else:
-    DF = soap(np.where(inboard, Dd[K].reshape(shape), 0.0), inboard | BEYOND.reshape(shape))
+    DF = soap(np.where(inboard, Dd[K].reshape(shape), 0.0), inboard | BEYOND_FAR.reshape(shape))
 CUT = np.where(om, DF * (1 - (1 - np.clip(PHI, 0, 1)) ** 2), 0.0)
 from scipy.ndimage import distance_transform_edt                                     # carry the cut past the edge (outboard
 _, (iy_, ix_) = distance_transform_edt(~om, return_indices=True)                     # cells off the body take their nearest
 fill = (~om) & ~inboard                                                              # hollow value), so the softening below
 CUT = np.where(fill, CUT[iy_, ix_], CUT)                                             # doesn't lift the top at the edge
-CUT = gaussian_filter(CUT, (A.r_start + A.r_mid) / 4 / G)                            # the crease's fillet, softened
+FR = (K / (len(C) - 1)).reshape(shape)                                               # where along the crease each cell sits
+SIG = np.interp(FR, [0, 0.35, 0.65, 1.0], [A.r_start, A.r_mid, (A.r_mid + A.r_end) / 2, A.r_end]) / 2   # fillet ~ 2 sigma
+levels = sorted(set(np.round(np.r_[A.r_start, A.r_mid, A.r_end] / 2, 2)))
+smoothed = [gaussian_filter(CUT, sg / G) for sg in levels]                           # blend the nearest two smoothings
+CUT = np.interp(0, [0], [0]) + sum(np.clip(1 - np.abs(SIG - sg) / max(np.diff(levels).min() if len(levels) > 1 else 1, 1e-6), 0, 1) * sm for sg, sm in zip(levels, smoothed)) \
+      / np.maximum(sum(np.clip(1 - np.abs(SIG - sg) / max(np.diff(levels).min() if len(levels) > 1 else 1, 1e-6), 0, 1) for sg in levels), 1e-6)
 _cut = RegularGridInterpolator((py, px), CUT, bounds_error=False, fill_value=0.0)
 def cut_at(P_): return _cut(np.c_[P_[:, 1], P_[:, 0]])
 
@@ -188,7 +204,7 @@ grid = dict(target=f"crease option {A.name}", version="proposal", grid_mm=G, xs=
             z=[[round(float(v), 3) for v in row] for row in Zg[::-1]], inside=["".join("1" if v else "0" for v in row) for row in inside[::-1]],
             edge_in_mm=5.0, edge=[], cage=[], ring=ringF)
 json.dump(grid, open(os.path.join(OUT, f"{A.name}_grid.json"), "w"))
-json.dump(dict(name=A.name, depth=A.depth, edge_follow=A.edge_follow, runout=A.runout, fade_from=A.fade_from, fillet=[A.r_start, A.r_mid, A.r_end], base=os.path.relpath(BASE, ROOT),
+json.dump(dict(name=A.name, depth=A.depth, edge_follow=A.edge_follow, runout=A.runout, bout_drop=A.bout_drop, end_run=A.end_run, fade_from=A.fade_from, fillet=[A.r_start, A.r_mid, A.r_end], base=os.path.relpath(BASE, ROOT),
                crease=[[round(float(x), 2), round(float(y), 2)] for x, y in C[::5]], checks=checks), open(os.path.join(OUT, f"{A.name}.json"), "w"), indent=1)
 print(json.dumps(checks))
 if '--debug' in sys.argv[0:0] or os.environ.get('CREASE_DEBUG'): print(worst_prof)
