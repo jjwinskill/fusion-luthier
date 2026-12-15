@@ -17,7 +17,7 @@ import adsk.core, adsk.fusion, json, os
 PROJECT = os.path.expanduser("~/Documents/dev/fusion-luthier/projects/offset-fly")
 PROPOSAL = "dome_G"                             # <project>/design/dome/<name>.json
 DOC_NAME, COMP, NAME, SURFACE = "offset-fly", "Body", "Dome (Form)", "Dome surface"
-TRIAL = True
+TRIAL = False
 H = adsk.fusion.FeatureHealthStates
 def mm(v): return v * 0.1
 

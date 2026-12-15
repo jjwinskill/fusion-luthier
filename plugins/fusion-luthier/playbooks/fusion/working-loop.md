@@ -24,6 +24,7 @@ Acronyms here: MCP (Model Context Protocol, the link Claude uses to drive Fusion
 - **Fusion is Josh's.** Save, close or export only when he says so [A0-07]. When unsure, ask.
 - **Look before writing.** Never write from memory of what the design "should" contain. Josh may have edited it by hand [A1·17].
 - **No writing while a dialog is open.** The server refuses a normal script then [A0]. Look with read-only scripts, and ask Josh to close the dialog when a write is due.
+- **An edit mode left open (Edit Form, a sketch) isn't a dialog.** Read it with `design.activeEditObject` (the timeline can't be read inside Edit Form). If Josh says he isn't editing, close it through the API, `FormFeature.cast(design.activeEditObject).finishEdit()`, and carry on; it marks the document modified [tested 2026-12-14, A3; rule 19].
 - **Undo, don't patch forward.** A broken rebuild doesn't heal [A1·17].
 - **One stage per script,** each a standalone file in `fusion/scripts/` (`fusion/README.md`).
 - **Zero warnings.** A yellow warning means Fusion lost a reference and is using cached geometry. Fix it before the next step; never report it as "healthy enough" [E3·3 pp. 22–23].

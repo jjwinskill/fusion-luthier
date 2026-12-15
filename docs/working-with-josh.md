@@ -59,7 +59,8 @@ These are rules learned on this project, each with the reason it exists. They co
 
 ## Fusion
 
-19. **Do it through the MCP where it can be done; ask Josh only for what it can't.** Saving, closing and exporting still wait for his say-so (D-008), and the dome is his to sculpt (D-007).
+19. **Do it through the MCP where it can be done; ask Josh only for what it can't.** Saving, closing and exporting still wait for his say-so (D-008). The dome's shape is his call, and Claude roughs it in by script (D-108). **Josh edits through Claude; Fusion is his view.** If an edit mode (Edit Form, a sketch) is open and he says he isn't editing, close it through the API (`FormFeature.finishEdit()`) instead of asking him to click.
+   *Why (14 Dec):* "I have not touched anything there … feel free to knock me out of whatever editing mode I'm in. I'm editing through you, not myself. It's just a view."
     *Why:* "use MCP where you can, ping me only on the things you can't" (13 Dec, P34 step 0).
 20. **Josh is new to Fusion: talk about the guitar and his screen, not our names for things.** Name each thing by what it is on the guitar and where it is on his screen (the list on the left, the strip along the bottom), never by our internal names (`LAYOUT_outline`, "the s04 layout group", "timeline item 5"). For anything he must do in Fusion, say which button, where it is, and what he'll see when it works. Before asking him to shape something, show what it will become after the steps that follow.
     *Why:* "you are working with somebody who does not know how to use fusion … I can't even figure out how to get a 360 degree view … I don't really know what the timeline is" (14 Dec, the first tour).

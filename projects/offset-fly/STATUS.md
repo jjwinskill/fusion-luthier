@@ -19,7 +19,7 @@
 
 ## Next three actions
 
-1. **Josh looks at option G in 3D** (artifact "Dome in 3D": today's sheet, E with the shoulder he spotted, and G): only falls outward from the bridge (D-113), steepening evenly (D-114); only the bridge plate flat (0.11 mm); cover rims 4 mm under the wood; armpit full (35.5). Open lever: the neck-pocket depth (OPEN-01). Then rough in his pick (D-108): the setting script is still to write.
+1. **Josh judges the roughed-in dome** (in Fusion, and the artifact "Dome in 3D": before and now) and asks for any changes; Claude makes them by script (D-108), then P5's checks. Save it as checkpoint **M04** when Josh says so (P31; version 7 plus the rough-in is unsaved). Then S7, the Split.
 2. **Josh sculpts the dome** (P5, coached by P4): double-click "Dome (Form)" in the timeline. When he clicks Finish Form, run P5 steps 3–9 (health, the Split, seats, heights against the baseline), with P8 extended to the treble horn (C-12). Then S7, the Split. Before S11: check C-10.
 3. **Josh's errands:** order wave 1 (P35, stock re-checked 13 Dec: at StewMac the VS-100N bridge #3533, the Modern P-90 pair, two pots #0117; at Allparts the chrome mini toggle EP-0080-010); and at the shop on Wed 16 Dec, ask which bits they stock (question 8 in `playbooks/shop/questions.md`), against D-106.
 
@@ -37,9 +37,9 @@
 
 ## Fusion state
 
-- **Project** "fusion-luthier" (`fusion_project`). **Rebuild design** "offset-fly" (`fusion_doc`), version 6 (Fusion's own "Updated From Offline Mode", 14 Dec 08:15, holding S6) after version 5 = **M03** (S5 on the D-107 outline; M02 = version 4, the old outline; M01 = version 2); parametric, Hybrid, mm. Scripts match on the data file's name ("offset-fly"), not the tab's.
+- **Project** "fusion-luthier" (`fusion_project`). **Rebuild design** "offset-fly" (`fusion_doc`), version 7 (Josh saved it 14 Dec, 2:36 pm, "current offset fly 12-14-26 2:36pm pst") plus the dome rough-in, **unsaved** (modified). Version 5 = **M03** (S5 on the D-107 outline).
 - **Reference:** "ref - prev project import - read-only" in Admin Project, the 12 Dec model (outline, blank, layout sketches, Form carve to draft 11; no parameters, no floor under the neck, Fender-sized trem routes). Never build on it.
-- **Last snapshot:** 14 Dec, after S6 (`<project>/fusion/state/last.json`): version 5, timeline 6 items (4 groups, the blank, the Form), 91 parameters, healthy, unsaved. P5's baseline is `fusion/state/top_grid.json` and the S6 pictures. Each checkpoint's is in `versions/M<nn>/`.
+- **Last snapshot:** 14 Dec, after the rough-in (`<project>/fusion/state/last.json`): version 7 + changes, timeline 6 items (4 groups, the blank, "Dome (Form)" 10 × 9 faces from option G), healthy. The measured top is `fusion/state/top_grid.json`; the S6 starting sheet is kept as `design/dome/s6_start_grid.json`.
 
 ## Code tasks (do each when first needed, not now)
 
