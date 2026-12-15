@@ -19,7 +19,7 @@
 
 ## Next three actions
 
-1. **Josh picks the crease and scoop** in the viewer (artifact "Dome in 3D"): D2 (deeper, smoother, the lower bout eased down 2 mm) or D3 (3 mm), against F8 and the uncreased body. Then S8 in Fusion: build the scoop tool from lofted sections or the graded surface (a single sweep folds inside the bend), cut, fade fillet; then P5/P6 checks and P8 (elbow). S7 (the Split) is done, unsaved.
+1. **Josh picks the crease and scoop** in the viewer (artifact "Dome in 3D"): L8 (F8's crisp crease, a gradual lower join) or L10 (the same, a little deeper). Then run P8 on the pick (`horn_test.py --surface … --check`), and S8 in Fusion: build the scoop tool from lofted sections or the graded surface (a single sweep folds inside the bend), cut, the variable fade fillet; then P5/P6 checks. S7 (the Split) is done, unsaved.
 2. **Then the round-overs (S9–S10)**, Josh judging the radius; re-run P8 on the real body after S8 and S10 (bass horn, elbow, treble horn: C-12), with the round-overs modelled in `horn_test.py` first. Before S11: check C-10 and settle OPEN-01 (pocket depth).
 3. **Josh's errands:** order wave 1 (P35, stock re-checked 13 Dec: at StewMac the VS-100N bridge #3533, the Modern P-90 pair, two pots #0117; at Allparts the chrome mini toggle EP-0080-010); and at the shop on Wed 16 Dec, ask which bits they stock (question 8 in `playbooks/shop/questions.md`), against D-106.
 

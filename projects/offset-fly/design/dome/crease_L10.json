@@ -1,15 +1,15 @@
 {
- "name": "crease_D3",
- "depth": 11.0,
+ "name": "crease_L10",
+ "depth": 10.0,
  "edge_follow": true,
  "runout": 12.0,
- "bout_drop": 3.0,
+ "bout_drop": 2.0,
  "end_run": 90.0,
- "fade_from": 0.3,
+ "fade_from": 0.45,
  "fillet": [
-  7.0,
-  16.0,
-  32.0
+  2.0,
+  6.0,
+  40.0
  ],
  "base": "projects/offset-fly/fusion/state/versions/M04/offset-fly_M04_2026-12-14_top_grid.json",
  "crease": [
@@ -168,9 +168,9 @@
    45.0,
    88.7
   ],
-  "depth_at_edge_mm": 11.0,
+  "depth_at_edge_mm": 10.0,
   "armpit_5mm_in": {
-   "lowest": 24.57,
+   "lowest": 25.24,
    "at": [
     -114.2,
     -134.8
@@ -180,11 +180,11 @@
    "ok": true
   },
   "climb_after_dip": {
-   "worst_mm": 1.2,
+   "worst_mm": 1.35,
    "at_deg": 242.5,
    "ok": false
   },
-  "tightest_hollow_mm": 12.8,
-  "removed_cm3": 37.3
+  "tightest_hollow_mm": 8.1,
+  "removed_cm3": 33.0
  }
 }

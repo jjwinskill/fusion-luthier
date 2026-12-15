@@ -34,6 +34,7 @@ ap.add_argument("name"); ap.add_argument("--depth", type=float, default=8.0)
 ap.add_argument("--fade-from", type=float, default=0.5, help="fraction of the crease's length where the fade begins")
 ap.add_argument("--r-start", type=float, default=2.0); ap.add_argument("--r-mid", type=float, default=6.0); ap.add_argument("--r-end", type=float, default=14.0)
 ap.add_argument("--runout", type=float, default=12.0, help="how far past the edge the hollow runs out near the arm (mm)")
+ap.add_argument("--widen-from", type=float, default=0.65, help="fraction of the crease after which the blend widens toward r_end (the lower join)")
 ap.add_argument("--bout-drop", type=float, default=0.0, help="ease the lower bout's edge down this much (mm), fading out toward the tail, so the scoop can go deeper with the edge still falling")
 ap.add_argument("--end-run", type=float, default=50.0, help="how far the hollow runs on past the crease's end (mm)")
 ap.add_argument("--edge-follow", action="store_true", help="cap the cut so the bass edge only falls toward the lower bout (no dip and rise)")
@@ -156,11 +157,13 @@ _, (iy_, ix_) = distance_transform_edt(~om, return_indices=True)                
 fill = (~om) & ~inboard                                                              # hollow value), so the softening below
 CUT = np.where(fill, CUT[iy_, ix_], CUT)                                             # doesn't lift the top at the edge
 FR = (K / (len(C) - 1)).reshape(shape)                                               # where along the crease each cell sits
-SIG = np.interp(FR, [0, 0.35, 0.65, 1.0], [A.r_start, A.r_mid, (A.r_mid + A.r_end) / 2, A.r_end]) / 2   # fillet ~ 2 sigma
-levels = sorted(set(np.round(np.r_[A.r_start, A.r_mid, A.r_end] / 2, 2)))
-smoothed = [gaussian_filter(CUT, sg / G) for sg in levels]                           # blend the nearest two smoothings
-CUT = np.interp(0, [0], [0]) + sum(np.clip(1 - np.abs(SIG - sg) / max(np.diff(levels).min() if len(levels) > 1 else 1, 1e-6), 0, 1) * sm for sg, sm in zip(levels, smoothed)) \
-      / np.maximum(sum(np.clip(1 - np.abs(SIG - sg) / max(np.diff(levels).min() if len(levels) > 1 else 1, 1e-6), 0, 1) for sg in levels), 1e-6)
+ap_ = A.widen_from                                                                    # keep the crease's own blend until here
+SIG = np.interp(FR, [0, 0.35, ap_, 1.0], [A.r_start, A.r_mid, A.r_mid, A.r_end]) / 2   # fillet ~ 2 sigma; widens only past widen_from
+levels = np.unique(np.round(np.geomspace(max(SIG.min(), 0.5), max(SIG.max(), 0.6), 8), 3))   # smoothings to blend between
+smoothed = np.stack([gaussian_filter(CUT, sg / G) for sg in levels])
+ii = np.clip(np.searchsorted(levels, SIG), 1, len(levels) - 1)                       # linear between the two bracketing widths
+w_ = np.clip((SIG - levels[ii - 1]) / (levels[ii] - levels[ii - 1]), 0, 1)
+CUT = np.take_along_axis(smoothed, (ii - 1)[None], 0)[0] * (1 - w_) + np.take_along_axis(smoothed, ii[None], 0)[0] * w_
 _cut = RegularGridInterpolator((py, px), CUT, bounds_error=False, fill_value=0.0)
 def cut_at(P_): return _cut(np.c_[P_[:, 1], P_[:, 0]])
 
