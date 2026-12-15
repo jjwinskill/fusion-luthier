@@ -38,6 +38,13 @@ if dense:
     zone = lambda Q: (shapely.distance(cr, shapely.points(Q)) < 70) & (Q[:, 0] < 0)      # the whole scoop, bass side
     q = q[shapely.contains_xy(inner, q[:, 0], q[:, 1]) & zone(q)]
     pts = np.vstack([pts[~zone(pts)], q])
+    band = float(os.environ.get("VIEWER_FINE_BAND", "0"))  # mm each side of the crease meshed at 1 mm, the crease itself a row of points
+    if band > 0:                                           # (a steep face on 2 mm triangles shades as streaks that aren't there)
+        gx3, gy3 = np.meshgrid(np.arange(x0, x1, 1.0), np.arange(y0, y1, 1.0)); q3 = np.c_[gx3.ravel(), gy3.ravel()]
+        near = lambda Q: shapely.distance(cr, shapely.points(Q)) < band
+        q3 = q3[shapely.contains_xy(inner, q3[:, 0], q3[:, 1]) & near(q3) & (shapely.distance(cr, shapely.points(q3)) > 0.45)]
+        on = np.array([cr.interpolate(t).coords[0] for t in np.arange(0, cr.length, 1.0)]); on = on[shapely.contains_xy(inner, on[:, 0], on[:, 1])]
+        pts = np.vstack([pts[~near(pts)], q3, on])
 V = np.vstack([ring, pts])
 tri = Delaunay(V).simplices
 cen = V[tri].mean(axis=1)
@@ -105,7 +112,7 @@ for oid, name, cap, path in specs:
                      stats=dict(crest=round(crest, 1), lowest=round(float(z.min()), 1),
                                 within1=round(100 * float((inside_z > crest - 1).mean()), 1))))
 json.dump(dict(note="offset-fly dome viewer data: design frame (x bass -, y neck -), mm; heights above the back.",
-               outline="D-107", made="2026-12-14", ring_n=len(ring), xy=[round(float(v), 2) for v in V.ravel()],
+               outline="D-107", made=os.environ.get("VIEWER_MADE", "2026-12-14"), ring_n=len(ring), xy=[round(float(v), 2) for v in V.ravel()],
                tri=[int(v) for v in tri.ravel()], lines=[dict(name=n, xy=[round(float(v), 2) for v in P.ravel()]) for n, P in lines],
                options=opts), open(out, "w"), separators=(",", ":"))
 print(out, len(V), "vertices", len(tri), "triangles", os.path.getsize(out) // 1024, "KB")

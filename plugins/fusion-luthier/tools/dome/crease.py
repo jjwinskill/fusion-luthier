@@ -12,6 +12,9 @@ length on (the crease "gradually integrates with the rest of the carve as it goe
 so the crease is crisp; a fillet softens it, small near the horn and larger toward the fade (`fade_r_*`), modelled as
 a short binomial smoothing of the cut across the crease. g curves up toward the edge, so the scoop is a hollow, with a
 radius far above any finishing ball (checked).
+D-123 (`--step-w`): near the arm the depth is taken in a short steep face beside the crease, 1 - (1 - d/w)^2 over
+w mm, so the body beyond sits lower and needn't fan out to the edge; it hands back to the graded scoop along the
+crease (`--step-until`). Options S10 and S15, 15 Dec.
 Checks: the wood at the bass edge 5 mm in (inside the round-over) against `floor_armpit_min` (20 mm); the climb check
 (D-113) and the hollow's tightest radius against 6.35 / 12.7 / 19.05 mm balls.
 
@@ -39,6 +42,8 @@ ap.add_argument("--bout-drop", type=float, default=0.0, help="ease the lower bou
 ap.add_argument("--end-run", type=float, default=50.0, help="how far the hollow runs on past the crease's end (mm)")
 ap.add_argument("--edge-follow", action="store_true", help="cap the cut so the bass edge only falls toward the lower bout (no dip and rise)")
 ap.add_argument("--min-width", type=float, default=45.0, help="the scoop never narrower than this: near the arm it runs out past the edge")
+ap.add_argument("--step-w", type=float, default=0.0, help="D-123: near the arm, take the cut in a short steep face this wide (mm) beside the crease, so the body beyond sits lower (the horn's side), instead of grading it across the scoop; 0 = off")
+ap.add_argument("--step-until", default="0.27,0.6", help="fractions of the crease: the face holds fully to the first, and hands back to the graded scoop by the second")
 ap.add_argument("--base", default=None, help="the top to cut (default: the M04 measurement of the dome sheet, which runs past the edge; the carved body's own grid has no values past the edge and leaves a jagged rim)")
 ap.add_argument("--project", default="offset-fly")
 A = ap.parse_args()
@@ -151,7 +156,17 @@ if A.edge_follow:
     DF = soap(valD, fixD)
 else:
     DF = soap(np.where(inboard, Dd[K].reshape(shape), 0.0), inboard | BEYOND_FAR.reshape(shape))
-CUT = np.where(om, DF * (1 - (1 - np.clip(PHI, 0, 1)) ** 2), 0.0)
+PROF = 1 - (1 - np.clip(PHI, 0, 1)) ** 2                                             # graded across the scoop (L10)
+if A.step_w > 0:
+    # D-123: near the arm the depth is taken in a short steep face beside the crease (crisp at its top, a concave foot
+    # of radius about step_w^2 / (2 depth)); beyond it the body is the dome lowered by DF. The share of the face is
+    # a soap film too: by nearest crease point it would jump inside the bend, where two stretches are equally near.
+    a0, a1 = [float(v) for v in A.step_until.split(",")]
+    aw_c = (1 - smooth((K / (len(C) - 1) - a0) / (a1 - a0))).reshape(shape)
+    AW = np.clip(soap(np.where(inboard, aw_c, 0.0), inboard), 0, 1)
+    HSTEP = 1 - (1 - np.clip(Dsg.reshape(shape) / A.step_w, 0, 1)) ** 2
+    PROF = AW * HSTEP + (1 - AW) * PROF
+CUT = np.where(om, DF * PROF, 0.0)
 RAW = CUT.copy()                                                                      # the crisp cut, before the blend (S8's tool)
 from scipy.ndimage import distance_transform_edt                                     # carry the cut past the edge (outboard
 _, (iy_, ix_) = distance_transform_edt(~om, return_indices=True)                     # cells off the body take their nearest
@@ -181,7 +196,7 @@ for p, q in zip(ring[:-1], ring[1:]):
     c_in = m_ + 5 * n_ if shapely.contains_xy(body, *(m_ + 5 * n_)) else m_ - 5 * n_
     if c_in[0] < -40 and -230 < c_in[1] < 20: edge_in.append((float(c_in[0]), float(c_in[1]), float(top(*c_in)[0]), float(base(np.array([c_in[0]]), np.array([c_in[1]]))[0])))
 low = min(edge_in, key=lambda e: e[2])
-O_ = np.array([3.2, -2.85]); worst = (0.0, None); worst_prof = None
+O_ = np.array([3.2, -2.85]); worst = (0.0, None); worst_prof = None; worst_off = (0.0, None); recross = []
 for a in np.arange(0, 360, 2.5):
     d2 = np.array([np.cos(np.radians(a)), np.sin(np.radians(a))]); rr = np.arange(1, 420.0)
     Q = O_ + rr[:, None] * d2; m = shapely.contains_xy(body, Q[:, 0], Q[:, 1])
@@ -190,6 +205,11 @@ for a in np.arange(0, 360, 2.5):
     if len(z_):
         r_ = float(np.max(z_ - np.minimum.accumulate(z_)))
         if r_ > worst[0]: worst = (r_, float(a)); worst_prof = (Q[:stop:10].round(0).tolist(), z_[::10].round(2).tolist())
+        _, kq = tree.query(Q[:stop]); dq = np.einsum("ij,ij->i", Q[:stop] - C[kq], N[kq])
+        outb = (dq > 0.5) & (cut_at(Q[:stop]) > 0.05)                             # in the scoop
+        back_ = outb.any() and (~outb[np.argmax(outb):]).any()                    # crosses back onto the horn
+        if back_: recross.append((float(a), round(r_, 2)))
+        elif r_ > worst_off[0]: worst_off = (r_, float(a))
 # tightest hollow: along the outboard normals, the smallest radius where the section curves up
 rmin = 1e9
 for i in range(0, len(C), 5):
@@ -201,7 +221,9 @@ for i in range(0, len(C), 5):
         if (k_ > 1e-6).any(): rmin = min(rmin, float(1 / k_[k_ > 1e-6].max()))
 checks = dict(crease_length_mm=round(Ltot, 1), scoop_width_mm=[round(float(W.min()), 1), round(float(W.max()), 1)],
               depth_at_edge_mm=A.depth, armpit_5mm_in=dict(lowest=round(low[2], 2), at=[round(low[0], 1), round(low[1], 1)], before=round(low[3], 2),
-              floor=20.0, ok=low[2] >= 20.0), climb_after_dip=dict(worst_mm=round(worst[0], 2), at_deg=worst[1], ok=worst[0] <= 0.3),
+              floor=20.0, ok=low[2] >= 20.0), climb_after_dip=dict(worst_mm=round(worst[0], 2), at_deg=worst[1], ok=worst[0] <= 0.3,
+              not_recrossing=dict(worst_mm=round(worst_off[0], 2), at_deg=worst_off[1], ok=worst_off[0] <= 0.3),
+              recrossing_lines=dict(deg=[recross[0][0], recross[-1][0]] if recross else None, worst_mm=max([r[1] for r in recross], default=0.0))),
               tightest_hollow_mm=round(rmin, 1), removed_cm3=round(float(np.sum(np.where(inside, (Zb - Zc).reshape(PX.shape), 0)) * G * G / 1000), 1))
 ringF = [[round(float(x), 2), round(float(-y), 2)] for x, y in OL[::6]]
 grid = dict(target=f"crease option {A.name}", version="proposal", grid_mm=G, xs=[float(v) for v in px], ys=[float(v) for v in -py[::-1]],
@@ -212,7 +234,7 @@ RAWc = np.where((~om) & ~inboard, RAW[iy_, ix_], RAW) if 'iy_' in dir() else RAW
 json.dump(dict(xs=[float(v) for v in px], ys=[float(v) for v in py], cut=[[round(float(v), 3) for v in row] for row in RAWc],
                crease=[[round(float(x), 3), round(float(y), 3)] for x, y in C], tangent=T.round(5).tolist(), normal=N.round(5).tolist(),
                depth=Dd.round(3).tolist()), open(os.path.join(OUT, f"{A.name}_rawcut.json"), "w"))
-json.dump(dict(name=A.name, depth=A.depth, edge_follow=A.edge_follow, runout=A.runout, bout_drop=A.bout_drop, end_run=A.end_run, fade_from=A.fade_from, fillet=[A.r_start, A.r_mid, A.r_end], base=os.path.relpath(BASE, ROOT),
+json.dump(dict(name=A.name, depth=A.depth, step_w=A.step_w, step_until=A.step_until, edge_follow=A.edge_follow, runout=A.runout, bout_drop=A.bout_drop, end_run=A.end_run, fade_from=A.fade_from, fillet=[A.r_start, A.r_mid, A.r_end], base=os.path.relpath(BASE, ROOT),
                crease=[[round(float(x), 2), round(float(y), 2)] for x, y in C[::5]], checks=checks), open(os.path.join(OUT, f"{A.name}.json"), "w"), indent=1)
 print(json.dumps(checks))
 if '--debug' in sys.argv[0:0] or os.environ.get('CREASE_DEBUG'): print(worst_prof)

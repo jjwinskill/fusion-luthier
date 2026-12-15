@@ -140,19 +140,24 @@ function show(k) {
 }
 
 const C = [0, 22, -110];                                 // look at the middle of the body
-const VIEWS = [   // [name, camera, target (default the middle), light angle (default unchanged)]
+const VIEWS = [   // [name, camera, target (default the middle), light angle (default unchanged), light height (default 22)]
   ['Bass side, low light', [-560, 150, -80]], ['Treble side', [560, 150, -60]], ['From above', [0, 980, -109]],
   ['Along the strings, from the tail', [0, 150, 330]], ['From the neck end', [-60, 170, -560]],
   ['Bass waist, close (the crease)', [-260, 110, -330], [-95, 28, -130], 100],
-  ['Along the bass edge, low', [-250, 95, -330], [-115, 24, -80], 160]];
+  ['Along the bass edge, low', [-250, 95, -330], [-115, 24, -80], 160],
+  ['Armpit, close, low light', [-175, 120, -95], [-100, 27, -175], 200, 12],
+  ['Bass waist from the tail, low light', [-200, 110, 30], [-105, 26, -150], 215, 9]];
+let el = 22;                                             // light height above the horizon (degrees); some views set it low
 function view(k) {
   const v = VIEWS[k][1]; camera.position.set(v[0], v[1], v[2]); controls.target.set(...(VIEWS[k][2] || C)); controls.update();
-  if (VIEWS[k][3] !== undefined) { $('light').value = VIEWS[k][3]; light(); }
+  el = VIEWS[k][4] !== undefined ? VIEWS[k][4] : 22;
+  if (VIEWS[k][3] !== undefined) $('light').value = VIEWS[k][3];
+  light();
   document.querySelectorAll('#views button').forEach((b, i) => b.setAttribute('aria-pressed', i === k));
 }
 function light() {
-  const a = $('light').value * Math.PI / 180, el = 22 * Math.PI / 180;
-  sun.position.set(C[0] + 900 * Math.cos(el) * Math.cos(a), 900 * Math.sin(el), C[2] + 900 * Math.cos(el) * Math.sin(a));
+  const a = $('light').value * Math.PI / 180, e = el * Math.PI / 180;
+  sun.position.set(C[0] + 900 * Math.cos(e) * Math.cos(a), 900 * Math.sin(e), C[2] + 900 * Math.cos(e) * Math.sin(a));
   sun.target.position.set(...C);
 }
 function size() {
