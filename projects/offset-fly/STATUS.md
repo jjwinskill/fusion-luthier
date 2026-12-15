@@ -19,9 +19,11 @@
 
 ## Next three actions
 
-1. **The round-overs (S9 back, S10 top)**, Josh judging the radius (`edge_r_top` 2.5–5, `edge_r_back` 4–6; P5 "The round-over"); fillets fail at shallow edges, so expect to build some into the tool or split them. Ask once before S10 about the treble horn's strength (C-12, D-116). Then S11+ routes, which need OPEN-01 (pocket depth) and C-10.
-2. **Then the round-overs (S9–S10)**, Josh judging the radius; strength runs on hold (D-116): ask Josh once before S10 whether he wants the treble horn checked (C-12). Before S11: check C-10 and settle OPEN-01 (pocket depth).
-3. **Josh's errands:** order wave 1 (P35, stock re-checked 13 Dec: at StewMac the VS-100N bridge #3533, the Modern P-90 pair, two pots #0117; at Allparts the chrome mini toggle EP-0080-010); and at the shop on Wed 16 Dec, ask which bits they stock (question 8 in `playbooks/shop/questions.md`), against D-106.
+1. **Wednesday shop pack (due Wed 16 Dec, morning; Josh's first meeting at the CNC shop).** In `<project>/shop/`: a STEP export of the carved body from M06 ("Body blank"; Josh asked for it, D-008), the outline DXF checked against the D-107 outline, and a one-page handout (true-scale plan with the dome and crease, two 3D views, key facts: two-piece alder, 44 mm, 3-axis carve of the top, pockets cut straight down later; what isn't modelled yet: routes, pocket depth OPEN-01; the first-conversation questions from `playbooks/shop/questions.md`: bits stocked, ball-nose size, hold-down and flip, formats). Plus the 3D viewer link for his phone (artifact "Dome in 3D"). Never name the shop or its owner in git.
+2. **S9–S10, the round-overs** (back, then top; Josh judges the radius: `edge_r_back` 4–6, `edge_r_top` 2.5–5; OPEN-15 rolled edge vs fillet). Fillets fail at shallow edges (the crease blend did), so plan to build some into a tool. Ask Josh once before S10 whether to strength-test the treble horn (C-12; no routine runs, D-116).
+3. **Josh's errands:** order wave 1 (P35; the bridge first: OPEN-01, the pocket depth, waits on its measured saddle range); at the shop Wednesday, ask about bits (question 8). Then S11+ routes, gated by OPEN-01 and C-10 (bridge rows still carry the Gotoh 510's figures).
+
+**Usage:** Josh has about 14% of his weekly allowance left until Wednesday morning (14 Dec): keep sessions lean, delegate heavy work to subagents with tight briefs, check usage before and after.
 
 ## Coming up
 
