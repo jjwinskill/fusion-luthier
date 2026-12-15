@@ -1,13 +1,14 @@
 # Status
 
-**Updated:** 14 Dec 2026: the dome redrawn and checked in 3D with Josh (D-108 to D-115), roughed into Fusion by script and saved as **M04**; lessons written into the playbooks. Rewrite this file at the end of every session (P0).
+**Updated:** 14 Dec 2026 (orchestrator session): no shop pack for Wednesday (D-118); the round-overs are next, following industry practice with the Strat as the reference (D-119). Body at **M06** (Fusion version 10). Rewrite this file at the end of every session (P0).
 
 ## Stage
 
-**Sourcing settled; the rebuild is under way: S1–S5 done (M03); S6, the dome, roughed in from option G and saved as M04 (only the bridge plate flat, falls only outward from the bridge, steepening evenly).** Research rounds A–F are done; the playbooks are in the fusion-luthier plugin (`plugins/fusion-luthier/`). Wave 1 parts are chosen; none are bought yet.
+**The rebuild is under way: S1–S8 done.** The outline, the blank, the dome (option G), the split, and the crease and scoop (L10) are in; saved as **M06** (Fusion version 10). Next: S9–S10, the round-overs. Not modelled yet: round-overs, pockets, holes. Wave 1 parts are chosen; none are bought yet.
 
 ## Last thing done
 
+- 14 Dec, **orchestrator session**: Josh turned down the Wednesday shop pack. He wants to keep modelling toward something close to final first, with M06 kept for a later pack (D-118). Round-overs are next, by industry practice, the Strat as the reference (D-119). Two helpers running: the trade's radii (research note) and true-scale edge sections of M06 with 1/4", 3/8" and 1/2" round-overs.
 - 14 Dec, **the dome drawn, redrawn and roughed in** (D-108 to D-114): proposals A to G compared in a 3D viewer (artifact "Dome in 3D"); Josh's calls: only the bridge plate flat (D-112), no dip-and-rise (D-113), an even fall (D-114); G roughed into Fusion by `s06b_rough_in.py`, matching the preview within 0.004 mm; saved as M04.
 - 14 Dec, **horn strength** (D-115, after D-111): the strength test reads the project outline and takes carved tops; a mesh check showed the 13 Dec "39 mm" depended on the mesh; Josh's rule is now that every load case breaks at 100 kg or more on the fine mesh. G's weakest case is about 200 kg (face knock); strap pulls at the elbow about 250 kg.
 - 14 Dec, **lessons pass** (Josh: crystallize the learnings before next steps): the last two days' lessons written into the playbooks: presenting shape problems and options (rules 9 and 12), P7, P1, P31, rebuilding stages from scripts, drawn sheets, a tour procedure in P0; new check C-12 (treble horn at the strength bar).
@@ -19,15 +20,15 @@
 
 ## Next three actions
 
-1. **Wednesday shop pack (due Wed 16 Dec, morning; Josh's first meeting at the CNC shop).** In `<project>/shop/`: a STEP export of the carved body from M06 ("Body blank"; Josh asked for it, D-008), the outline DXF checked against the D-107 outline, and a one-page handout (true-scale plan with the dome and crease, two 3D views, key facts: two-piece alder, 44 mm, 3-axis carve of the top, pockets cut straight down later; what isn't modelled yet: routes, pocket depth OPEN-01; the first-conversation questions from `playbooks/shop/questions.md`: bits stocked, ball-nose size, hold-down and flip, formats). Plus the 3D viewer link for his phone (artifact "Dome in 3D"). Never name the shop or its owner in git.
-2. **S9–S10, the round-overs** (back, then top; Josh judges the radius: `edge_r_back` 4–6, `edge_r_top` 2.5–5; OPEN-15 rolled edge vs fillet). Fillets fail at shallow edges (the crease blend did), so plan to build some into a tool. Ask Josh once before S10 whether to strength-test the treble horn (C-12; no routine runs, D-116).
-3. **Josh's errands:** order wave 1 (P35; the bridge first: OPEN-01, the pocket depth, waits on its measured saddle range); at the shop Wednesday, ask about bits (question 8). Then S11+ routes, gated by OPEN-01 and C-10 (bridge rows still carry the Gotoh 510's figures).
+1. **S9–S10, the round-overs** (back, then top). Show Josh the trade's numbers (the Strat is about 1/2", 12.7 mm) on our edges at true scale; he judges each radius (D-119; `edge_r_back`, `edge_r_top`; OPEN-15, rolled edge versus fillet). The tight horn tips (6.5 mm in plan) can't take a 1/2" round-over unchanged. Fillets fail at shallow edges (the crease blend did), so plan to build some into a tool. Ask Josh once before S10 whether to strength-test the treble horn (C-12; no routine runs, D-116). Checkpoint after each.
+2. **Pockets and holes (S11+):** gated by OPEN-01 (pocket depth: the bridge bought and its saddles measured) and C-10 (bridge rows still carry the Gotoh 510's figures).
+3. **Josh's errands:** order wave 1 (P35; the bridge first). If he still sees the shop on Wednesday, ask which round-over bits and ball-nose sizes they have (question 8 in `playbooks/shop/questions.md`). The shop pack waits until the body is close to final (D-118); export it from the latest checkpoint then, or from M06 if Josh asks.
 
-**Usage:** Josh has about 14% of his weekly allowance left until Wednesday morning (14 Dec): keep sessions lean, delegate heavy work to subagents with tight briefs, check usage before and after.
+**Usage:** about 14% of the weekly allowance left until Wednesday 16 Dec, about 8 AM Pacific. Keep sessions lean.
 
 ## Coming up
 
-- **Wed 16 Dec, morning:** Josh meets the shop. Mainly a consulting conversation, not the cut, and there's no finished model yet. What to bring: "First conversation" in `playbooks/shop/questions.md` (P19).
+- **Wed 16 Dec, morning:** Josh may meet the shop. No pack this time (D-118); the first-conversation questions are in `playbooks/shop/questions.md` (P19), round-over bits included.
 
 ## Blockers
 
@@ -41,7 +42,7 @@
 
 - **Project** "fusion-luthier" (`fusion_project`). **Rebuild design** "offset-fly" (`fusion_doc`), version 10 = **M06** (14 Dec: S8, the crease and scoop L10, healthy). Version 9 = **M05** (the crisp-cut fallback), 8 = **M04** (the dome), 5 = **M03**.
 - **Reference:** "ref - prev project import - read-only" in Admin Project, the 12 Dec model (outline, blank, layout sketches, Form carve to draft 11; no parameters, no floor under the neck, Fender-sized trem routes). Never build on it.
-- **Last snapshot:** 14 Dec, M04 (`<project>/fusion/state/last.json`, copy in `fusion/state/versions/M04/`): version 8, saved, timeline 6 items (4 groups, the blank, "Dome (Form)" 10 × 9 faces from option G), healthy. Measured top `fusion/state/top_grid.json`; the S6 starting sheet kept as `design/dome/s6_start_grid.json`.
+- **Last snapshot:** 14 Dec, M06 (`fusion/state/versions/M06/`: state report, measured top `offset-fly_M06_2026-12-14_top_grid.json`, and the `.f3d`, git-ignored): version 10, saved, healthy; tag `M06`. M05 and M04 snapshots sit beside it.
 
 ## Code tasks (do each when first needed, not now)
 
