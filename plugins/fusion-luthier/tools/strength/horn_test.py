@@ -276,9 +276,9 @@ def check_both():
 if __name__ == "__main__":
     if A.check:
         check_both(); sys.exit()
-    if A.make_ref:                  # the reference: the pre-option-C horn, uncarved (D-071, D-111)
+    if A.make_ref:                  # the reference: the pre-option-C horn, uncarved (D-071; for information under D-115)
         r, n = run(with_pocket(flat(T_BLANK)))
-        json.dump(dict(note="Reference for horn strength (D-111): the pre-option-C outline (og_revisited_2_final), uncarved, "
+        json.dump(dict(note="Reference for horn strength (D-071; for information under D-115): the pre-option-C outline (og_revisited_2_final), uncarved, "
                        "this mesh setting. Made by horn_test.py --make-ref.", outline=d.get("name"), mesh=MESHKEY, nodes=n, results=r),
                   open(REF_FILE, "w"), indent=1)
         print(f"reference {MESHKEY}: " + ", ".join(f"{nm.split(' (')[0]} {c['F_fail'] / 1000:.2f} kN" for nm, c in r["red alder"].items()))

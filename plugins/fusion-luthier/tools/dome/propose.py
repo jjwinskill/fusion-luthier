@@ -58,7 +58,7 @@ T_BLANK = 44.0
 SEAT = T_BLANK - 0.1
 # The proposal: edge heights above the back, before the round-over, at the outline's named points (Claude's, from
 # Josh's brief D-109: Fly-like but gentler, much more off the bass side than the treble, the bass horn tilting down
-# to its outer side and tip with its cutaway side kept fuller (D-110, D-111), the armpit left full for the scoop:
+# to its outer side and tip with its cutaway side kept fuller (D-110, D-115), the armpit left full for the scoop:
 # 33, raised from 31 after the 14 Dec review of option C found a 9 mm valley at the bass waist).
 EDGE = {"mouth_bass": 40.0, "horn_bass_inner": 42.0, "detail_1": 42.0, "horn_bass_tip": 35.0, "pt_1": 34.0,
         "shoulder_bass": 31.0, "waist_bass": 33.0, "bout_bass": 25.0, "tail": 38.5, "bout_treble": 37.0,
