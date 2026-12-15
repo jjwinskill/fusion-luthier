@@ -46,6 +46,7 @@ Values are named, not quoted: see `<project>/design/parameters.md`. Finding IDs 
 - **Higher saddles** (a Fender-thick heel): only if the measured saddle range allows it [C3 Q2].
 
 **Research:** C2 §2.2 (method, table, script), C3 §1 #4. Parameters: `pocket_d`, `heel_thk`, `fret_h`, `heel_end_y`, `sad_min`, `sad_max`, `h_sad_lo`, `h_sad_hi`.
+**Josh, 14 Dec:** "This is going to be a guitar that's going to need a short action." Action is set at the saddles and isn't raised by this stack-up; what the stack-up sets is whether the saddles can reach the fret line at all, how proud the pickups stand (about 12.5–12.7 mm above the wood with today's 15.9 mm pocket), and how much the dome can crown near the bridge pickup.
 **Needs first:** the Gotoh's measured saddle range (parts gate, P17). If it can't be measured in time, C2's advice is the deep end, since a too-deep pocket takes a shim [C2-H4]; that's input for Josh's call, not a default.
 **Affects:** the stack-up check (P14), pickup depths `pu_d_bridge` and `pu_d_neck`, the neck model (P21), the depth table (P18).
 
