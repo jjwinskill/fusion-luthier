@@ -5,7 +5,9 @@ through `tools/outline/hobby.py`), holds it where it is cut off, puts the neck p
 closed end at y = -176 with 6.35 corners, 15.9 deep: `pocket_d` is still open, OPEN-01), gives it a top surface,
 and applies 150 N at the strap button on the horn's end in three directions. Reports the force at which the peak
 along-grain stress reaches the wood's bending strength (MOR), and its ratio to the reference (`horn_ref_force`: the
-pre-option-C horn, uncarved, in alder; `horn_ref.json`). Pass: face and sideways ratios both >= 1.0 [D-038].
+pre-option-C horn, uncarved, in alder; `horn_ref_<mesh>.json`), for information. Pass (D-115, offset-fly): every load case
+breaks at 100 kg or more on the fine mesh: the knocks, the strap pulls, and the strap pulls at the elbow (the armpit).
+Edges are square: the round-overs and the crease and scoop aren't modelled yet (P8 limits, C-12).
 
 Tops (pick one):
   flat T [T ...]      the horn thinned to a flat T mm beyond its root, blended over 30 mm (the 13 Dec model)
@@ -253,7 +255,7 @@ def report(label, h_fn, extra):
     return rec
 
 def check_both():
-    """Run this top on both standard meshes (each against its own reference) and judge with the margin."""
+    """Run this top on both standard meshes (each against its own reference) and judge by the 100 kg floor on the fine mesh (D-115)."""
     import subprocess
     base = [a for a in sys.argv[1:] if a != "--check"]
     if "--label" in base: i = base.index("--label"); label = base[i + 1]; del base[i:i + 2]

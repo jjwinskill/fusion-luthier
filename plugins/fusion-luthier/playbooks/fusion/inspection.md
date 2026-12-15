@@ -128,7 +128,7 @@ Step 2 answers "show me"; steps 3–4 answer "compare with the Fly"; step 5 answ
    4. Read its report and relay the findings to Josh before giving your own view. Josh: an agent naming specifics beats him describing them [E1-T22].
    5. Stop the reviewer if the approach changes mid-review [E1-T22].
    Done when: the frozen pack and the reviewer's report are in the review folder, and Josh has the findings.
-6. If Josh wants a model he can turn, offer the true-scale 3D viewer page the sandbox run used (`drawings/carve/export_viewer.py`, `carve-viewer` in its `.claude/launch.json`). Feed it an STL (stereolithography mesh) exported from Fusion, with Josh's OK (`save-export.md`) [judgement].
-   Done when: Josh has the page at true scale, labelled with the version, or has said no.
+6. Show shapes in the 3D viewer, "The 3D viewer" above: Josh judges shape there (rule 8). It reads our own grids, so no export from Fusion is needed. (The sandbox run's STL page, `drawings/carve/export_viewer.py`, is retired.)
+   Done when: Josh has the viewer at true scale, labelled with the version.
 
 **Log:** in `<project>/decisions/log/`: what was shown, at which version, the reviewer's verdict and the path of its report. If Josh judged a stage right, record his words.

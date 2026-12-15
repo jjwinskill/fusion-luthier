@@ -37,7 +37,7 @@ Claude plus Autodesk Fusion for designing and building electric guitars. Claude 
 
 - **Settled decisions hold.** If you find a conflict, raise it in `<project>/decisions/OPEN.md` as a check, and keep working to the decision. Respect every "deferred until". Josh can change any decision himself (P33).
 - **Professional practice leads.** Makers, Autodesk, StewMac, established builders and the standard books outrank our own past lessons. One hobby report is one data point.
-- **Fusion is Josh's.** He sculpts freeform shapes in the Form workspace. Claude scripts the numeric work, runs checks and coaches. Save, close or export in Fusion, or send anything to a shop, only when Josh says so. Use the MCP for modelling only: its `purchase` feature stays unused.
+- **Fusion is Josh's.** He decides every shape; Claude builds freeform shapes from his description by script (the dome: D-108), scripts the numeric work and runs checks, and he judges the result in 3D. Fusion is his view: he edits through Claude (rule 19). Save, close or export in Fusion, or send anything to a shop, only when Josh says so. Use the MCP for modelling only: its `purchase` feature stays unused.
 - **Free tools.** Free software only, and no hired modellers. Parts, wood and any outside help are Josh's call.
 - **Sourcing first.** No part sets the design until it's been sourced through P35 (`playbooks/sourcing.md`), with live, dated stock evidence from sellers in the buyer's country, never from memory. The design may depend on Tier 1–2 parts; Tier 3–4 needs Josh's explicit OK [D-081, D-082].
 - **Public repo.** Shop and contact names, correspondence, third-party photos, books and downloads stay out of git (`docs/publishing.md`).

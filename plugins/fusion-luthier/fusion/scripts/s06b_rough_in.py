@@ -9,7 +9,9 @@ handles in X and Y as well as Z (to the loop positions) gives the proposal's sur
 (`fusion/checks/top_grid.py`): it replaces the estimate.
 
 Guards: the right document; nobody in Edit Form (P4); the timeline at its end and healthy; one Form, "Dome (Form)",
-whose handles still sit at the S6 heights (`fusion/state/s06.json`), so nothing Josh shaped is overwritten.
+whose handles still sit at the S6 heights (`fusion/state/s06.json`), so nothing Josh shaped is overwritten. It reports
+the old Form's face count: Edit Form can lose faces by accident (62 of 64 on 14 Dec, no handle moved); that alone
+doesn't stop it, since the Form is replaced whole.
 TRIAL = True rolls everything back after the report. Report: <project>/fusion/state/s06b.json
 """
 import adsk.core, adsk.fusion, json, os
@@ -49,6 +51,7 @@ def run(_context: str):
     if forms.count != 1 or forms.item(0).name != NAME: raise RuntimeError(f"expected one Form {NAME!r}, found {forms.count}")
     old = forms.item(0)
     s06 = json.load(open(os.path.join(PROJECT, "fusion", "state", "s06.json")))
+    faces_before = old.tSplineBodies.item(0).faces.count
     zs = sorted(round(v.geometry.z * 10, 2) for v in old.tSplineBodies.item(0).vertices)
     want = sorted(round(h, 2) for row in s06["heights"] for h in row)
     if len(zs) != len(want) or max(abs(a - b) for a, b in zip(zs, want)) > 0.05:
@@ -100,7 +103,7 @@ def run(_context: str):
               "bass horn narrow (wrist)": zs_(-88, -262), "armpit 5 mm in": zs_(-98, -181)}
     pv = pr["checks"]
     out = {"stage": "s06b rough-in", "trial": TRIAL, "proposal": PROPOSAL, "feature": form.name, "health": int(form.healthState),
-           "faces": [nx, ny], "cage": {"faces": tsb.faces.count, "points": tsb.vertices.count, "valence": valence,
+           "faces": [nx, ny], "old_form_faces": faces_before, "cage": {"faces": tsb.faces.count, "points": tsb.vertices.count, "valence": valence,
            "worst_readback_mm": round(worst, 4)}, "cols_mm": X, "rows_mm_fusion": Y,
            "plate": {"min": min(plate), "max": max(plate), "range": round(max(plate) - min(plate), 3)},
            "plate_estimate": pv["seats"]["bridge plate"], "probes": probes, "timeline": tl.count,

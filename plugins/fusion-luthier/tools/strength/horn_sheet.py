@@ -87,10 +87,13 @@ def main():
             head = f"Cutaway side {e['horn_bass_inner']:g}, tip {e['horn_bass_tip']:g}, outer side {e['shoulder_bass']:g}"
         text(ox, oy - 12, 17, head, weight="bold")
         ry = oy + PH + 34
-        rat = r.get("ratio", {}); ok = r.get("pass_margin")
-        text(ox, ry, 16, f"Face knock {rat.get('face knock', 0):.2f} x the reference, sideways {rat.get('sideways knock', 0):.2f} x",
+        rat = r.get("ratio", {})
+        al_ = r["results"]["red alder"]
+        weakest = min([c["F_fail"] for c in al_.values()] + [c["elbow"]["F_fail"] for nm_, c in al_.items() if "elbow" in c and "strap" in nm_])
+        ok = weakest >= 981.0                                 # D-115: 100 kg, every case
+        text(ox, ry, 16, f"For information: face knock {rat.get('face knock', 0):.2f} x the reference, sideways {rat.get('sideways knock', 0):.2f} x",
              weight="bold" if ok else "normal")
-        text(ox, ry + 22, 16, f"Meets the 1.15 margin ({MESH_NAME.get(r['mesh']['key'], r['mesh']['key'])})" if ok else f"Short of the 1.15 margin ({MESH_NAME.get(r['mesh']['key'], r['mesh']['key'])})",
+        text(ox, ry + 22, 16, (f"Weakest case breaks at about {weakest / 9.81:.0f} kg: " + ("passes" if ok else "below") + " the 100 kg floor") + f" ({MESH_NAME.get(r['mesh']['key'], r['mesh']['key'])})",
              fill="#008a17" if ok else RED, weight="bold")
         # the slice across the narrow part, true scale
         prof = r["across_narrow"]; L = math.dist(p, q)

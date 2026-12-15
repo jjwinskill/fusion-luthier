@@ -1,6 +1,6 @@
 # Dome, crease and edges
 
-Stages S6–S10 of `method-timeline.md`, and the procedures for changing them later: P5 (the dome) and P6 (the crease and scoop). Josh sculpts the dome; Claude sets it up, scripts the numeric features, runs the checks and coaches [D-007]. Coaching a dialog is P4 (`playbooks/fusion/working-loop.md`); Form scripting traps are in `playbooks/fusion/script-conventions.md`.
+Stages S6–S10 of `method-timeline.md`, and the procedures for changing them later: P5 (the dome) and P6 (the crease and scoop). Josh decides the dome's shape and judges it in 3D; Claude sets it up, roughs it in by script from his description, scripts the numeric features and runs the checks [D-108, which replaced D-007's "Josh sculpts"]. On a project where the owner sculpts by hand, coach him (P4) instead of step 5 of the rough-in. Coaching a dialog is P4 (`playbooks/fusion/working-loop.md`); Form scripting traps are in `playbooks/fusion/script-conventions.md`.
 
 ## Set up the Form (stage S6)
 
@@ -35,7 +35,7 @@ Claude scripts the set-up: `fusion/scripts/s06_dome.py` does steps 1–3 in one 
 - The treble horn falls gradually and continuously, with no step. No lip along the lower treble edge.
 - Our horns sit higher than the Fly's, to keep the bass horn's strength [D-038] (P8).
 
-**Rules while Josh sculpts:**
+**Rules for shaping the Form** (by script or by hand):
 - Move rows and loops, not single points; single-point pulls make dimples [B1·9]. Make small moves, and check the Split after a big pull. Strater broke downstream features with "a little bit too much push pulling" [B1-Ma1].
 - Keep the row under the bridge plate flat, and the pocket and heel zone level [B1-D2]. Pickups only if they sit on the top (step 3); route-dropped pickups need their cover rims kept under the surface (C2-P4).
 - Nothing above `t_blank`, and about `bridge_min` at the bridge [D-050].
@@ -55,11 +55,12 @@ Claude scripts the set-up: `fusion/scripts/s06_dome.py` does steps 1–3 in one 
    Done when: each option's checks are printed and its files saved.
    - **Softening the target doesn't fix a shoulder:** a 15–35 mm blur, with the plate put back flat, made the ease-back worse (0.43 → 1.16 mm per 10 mm) and lifted the edges; fix the profile and the handle layout instead [tested 2026-12-14].
    - **Make the fall steepen evenly** (D-114 on offset-fly): `--crown 2.0`, a parabola along each ray, bends at the same rate all the way from the flat to the edge. A crown below 2 bends hardest right at the flat's edge and reads as a shoulder, a quick drop then a straight ramp; offset-fly's E (crown 1.5) showed it as a dark band in raking light. Don't crowd extra handles beside the flat (a row 13 mm from the next one) and don't pin the pickup bands as hard floors: both put corners into the surface. Offset-fly's G: `--radial --crown 2.0 --loops --loop-y 40 --plate-w 150 --no-floors` (10 × 9 faces) [tested 2026-12-14].
+   - **The ray fan thins a horn's cutaway side:** each point averages rays over ±12°, so at the bass horn's narrow part it mixes in the low tip and outer edge; G's cutaway side came out 37.4 mm against C's 40.6, and that face knock set G's strength. To thicken it, raise the horn's downhill edges (tip, outer side), which can't make anything climb [tested 2026-12-14].
    - **Build along rays from the peak** (`--radial`, D-113) and hold the plate hard (`--plate-w 150`): offset-fly's option E, plate flat to 0.18 mm, cover rims 2.9 / 3.65 mm, no climb on any line out from the bridge, 17% of the top within 1 mm of the peak, and the handles follow the target within 0.2 mm (the nearest-edge build: 0.7–0.8) [tested 2026-12-14].
    - **With only the bridge plate flat** (offset-fly, D-112): `--loops --loop-y 40,-35` (10 × 10 faces) holds the plate to 0.19 mm, keeps both cover rims 2 mm or more under the wood (with today's stack, OPEN-01), and leaves 14% of the top within 1 mm of the peak, against 21–23% with the pickups held flat. A steadier fall (`--crown 1.0`) breaks the rim limit and the plate's flatness with today's stack [tested 2026-12-14].
 2. **Show them in 3D, then draw them.** Josh judges shape in 3D, not from height maps (14 Dec). `tools/dome/viewer_data.py` builds `<project>/design/dome/viewer/data.json` (the outline meshed, each version's heights, the hardware and the crease draped on it); `tools/dome/viewer/index.html` is the viewer (three.js, true scale, raking light he can swing round, version and view buttons, height lines on request). Publish both as one artifact (`publish_files`: `index.html`, `data.json`); a republish keeps the link. For the record and the fresh-eyes review, also draw the sheets at one true scale and one colour range: `plans_sheet.py`, `sections_sheet.py`, `contour_sheet.py <name> "<label>" <grid> <lo>,<hi>`.
    Done when: the viewer is published with every option and today's, and the sheets are saved with the outline version and date.
-3. **Check the bass horn** on each option: `tools/strength/horn_test.py --surface <grid> --check` (≥ `horn_ratio_min` on both meshes, D-111). It also prints the strap pulls at the elbow (the armpit), along the grain and across it.
+3. **Check the bass horn** on each option: `tools/strength/horn_test.py --surface <grid> --check` (on offset-fly every case at least `horn_force_min`, 100 kg, on the fine mesh, D-115). It also prints the strap pulls at the elbow (the armpit), along the grain and across it. Decide on the fine mesh: G passed the coarse and failed the fine under D-111.
    Done when: a PASS or FAIL per option, with the elbow forces.
 4. **Fresh-eyes review** of the sheets (P16) [D-012]; then Josh picks one, or asks for changes.
    Done when: the reviewer's findings are relayed, and Josh has picked.
@@ -136,7 +137,7 @@ Claude scripts the set-up: `fusion/scripts/s06_dome.py` does steps 1–3 in one 
 3. **Re-run P5 steps 3–7,** and ask Josh for Minimum Radius at `r_ball` on the scoop and fade.
    Done when: each has a result in the report.
 4. **If the crease reaches the horn root,** run P8.
-   Done when: the P8 ratio is reported, or the change is clear of the horn.
+   Done when: P8's weakest case is reported, or the change is clear of the horn.
 
 **Log:** in `<project>/decisions/log/`: the parameter, old → new, the reason and the check results. Ask about a version (P31).
 
@@ -149,6 +150,9 @@ Claude scripts the set-up: `fusion/scripts/s06_dome.py` does steps 1–3 in one 
    Done when: the fillet is healthy and Josh approves the look.
 2. **Back edge (S9):** its own feature, from `edge_r_back`, so the back's set-up can select it [B1-R6]. Stop it short of the neck-screw area: the back stays flat under the ferrules [Koch p.115].
    Done when: a separate, healthy feature, with the back flat round every ferrule.
+
+3. **Strength after the round-over:** re-run P8 on the rounded body (both horns and the elbow), with the round-overs modelled in `horn_test.py` first; it draws square edges today. Likewise after the crease and scoop (S8). Offset-fly starts about 2× above its 100 kg floor (C-12).
+   Done when: P8 passes on the rounded body, or Josh has the result.
 
 **Autodesk's fillet rules:** fillets late; one feature per radius; big before small; concave before convex. At awkward junctions, pick edges one at a time: the edge with no preview is the culprit [B1-D3, B1-R3].
 

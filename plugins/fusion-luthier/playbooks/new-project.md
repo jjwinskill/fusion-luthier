@@ -35,7 +35,7 @@ Test projects, such as the Telecaster accuracy test [D-074], go in `projects/_sc
    - The shop: machine axes, software, the files it takes, and the cutters it stocks (they set the tightest corners the outline may have; D-106 on offset-fly);
    - hardware already owned;
    - the weight target, and whether it's for the body or the whole guitar [E1-T04];
-   - which way-of-working decisions carry over (D-001 to D-019: no test cuts, free tools, Josh sculpts, save only when told, and so on);
+   - which way-of-working decisions carry over (D-001 to D-019: no test cuts, free tools, save only when told, and so on; and who shapes freeform parts: offset-fly moved from "Josh sculpts" (D-007) to "Claude roughs it in from his description" (D-108));
    - dates.
 
    Done when: Josh has answered, or said "later", for each.

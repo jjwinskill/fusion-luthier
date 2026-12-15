@@ -34,7 +34,7 @@ Outline sketch → blank (outline plus the floor under the neck) → one coarse 
 | S3 | Datums | `Back`, `Top of blank`, `Centreline` | root | Claude |
 | S4 | Layout | the `LAYOUT_` sketches | root | Claude |
 | S5 | Blank | outline plus floor, extruded `t_blank` | Body | Claude |
-| S6 | Dome | one coarse Form | Body | Claude sets up; Josh sculpts [D-007] |
+| S6 | Dome | one coarse Form | Body | Claude sets up and roughs it in from Josh's description; Josh judges it in 3D [D-108] |
 | S7 | Split | Split Body by the Form; Remove the offcut | Body | Claude |
 | S8 | Crease | crease and scoop tool, cut, fade fillet | Body | Claude |
 | S9 | Back contours | back edge round; a belly or forearm cut if one is added (none planned) | Body | Claude |

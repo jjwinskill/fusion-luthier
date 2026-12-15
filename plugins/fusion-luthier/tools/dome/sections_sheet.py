@@ -4,9 +4,9 @@ Each slice is drawn at 2 px per mm both ways (no height exaggeration): the propo
 its top, today's top as a dashed line, the blank's flat top (44 mm) dotted, and the hardware seats the slice crosses
 as dark bars. Reads two grids in `top_grid.py`'s format (Fusion frame: X = x, Y = -y).
 
-Usage: python3 sections_sheet.py <name> "<label line>" "<name A>|<grid A>" ["<name B>|<grid B>"]
+Usage: python3 sections_sheet.py <name> "<label line>" "<name A>|<grid A>" ["<name B>|<grid B>"] [today=<grid>]
   -> <project>/fusion/shots/<name>.svg and .png (qlmanage). A is filled as wood, B drawn as a solid orange line,
-  today's top (`fusion/state/top_grid.json`) as a dashed blue line.
+  today's top (`fusion/state/top_grid.json`, or `today=<grid>`) as a dashed blue line.
 """
 import html, json, os, subprocess, sys
 
@@ -47,9 +47,10 @@ def sample(g, x, y):
 
 def main():
     name, label = sys.argv[1], sys.argv[2]
-    props = [a.split("|") for a in sys.argv[3:]]
+    base = next((a[6:] for a in sys.argv[3:] if a.startswith("today=")), os.path.join(PROJECT, "fusion", "state", "top_grid.json"))
+    props = [a.split("|") for a in sys.argv[3:] if not a.startswith("today=")]
     P = load(props[0][1]); PB = load(props[1][1]) if len(props) > 1 else None
-    Tg = load(os.path.join(PROJECT, "fusion", "state", "top_grid.json"))
+    Tg = load(base)
     W = int(60 + 400 * K + 260); top = 200; gap = 92
     H = top + len(SLICES) * (44 * K + gap) + 40
     S = max(W, int(H))
@@ -63,6 +64,16 @@ def main():
                               f"Wood colour: {props[0][0]}." + (f" Solid orange line: {props[1][0]}." if PB else "") + " Dashed blue: today's starting sheet. Dotted grey: the blank's top, 44 mm.",
                               "Dark bars: the hardware seats each slice crosses. Before the round-over, the crease and the scoop."]):
         text(60, 100 + 20 * i, 15, line, fill=MUTED)
+    # key: where each slice runs, on a small plan (neck up, bass left)
+    ring = P[3]; ks = 0.3; kx0 = W - 175; ky0 = 18
+    rxmin = min(p[0] for p in ring); rymax = max(p[1] for p in ring)
+    KP = lambda X_, Y_: (kx0 + (X_ - rxmin) * ks, ky0 + (rymax - Y_) * ks)
+    T.append('<polygon points="' + " ".join(f"{KP(*p)[0]:.1f},{KP(*p)[1]:.1f}" for p in ring) + f'" fill="{WOOD}" stroke="{INK}" stroke-width="1"/>')
+    for n, (title, ax, val, a, b, ends, seats) in enumerate(SLICES):
+        (x1, y1), (x2, y2) = ((a, val), (b, val)) if ax == "y" else ((val, a), (val, b))
+        p1, p2 = KP(x1, -y1), KP(x2, -y2)
+        T.append(f'<line x1="{p1[0]:.1f}" y1="{p1[1]:.1f}" x2="{p2[0]:.1f}" y2="{p2[1]:.1f}" stroke="{BLUE}" stroke-width="1.5"/>')
+        text(p1[0] - 4, p1[1] + 4, 11, str(n + 1), fill=BLUE, anchor="end", weight="bold")
     for n, (title, ax, val, a, b, ends, seats) in enumerate(SLICES):
         oy = top + n * (44 * K + gap) + 24; base = oy + 44 * K
         X = lambda s: 60 + (s - a) * K
@@ -75,7 +86,7 @@ def main():
         while s <= b:
             fx, fy = pt(s); prof.append((s, sample(P, fx, fy))); tod.append((s, sample(Tg, fx, fy)))
             pb.append((s, sample(PB, fx, fy) if PB else None)); s += 2.0
-        text(60, oy - 30, 16, title, weight="bold")
+        text(60, oy - 30, 16, f"{n + 1}. {title}", weight="bold")
         T.append(f'<line x1="{X(a):.1f}" y1="{Z(44):.1f}" x2="{X(b):.1f}" y2="{Z(44):.1f}" stroke="{GRID}" stroke-width="1.2" stroke-dasharray="2 4"/>')
         run = []; runs = []
         def flush():

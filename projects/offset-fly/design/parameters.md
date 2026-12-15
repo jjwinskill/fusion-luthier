@@ -16,7 +16,7 @@ The one place this guitar's numbers live, apart from the outline's points, which
 - **no:** open, proposed or not set; a range or a choice; a list or a point; text; a check target or a record. A feature that needs a "no" value waits until Josh settles it (its OPEN item's Raise line says when). If Josh wants to model ahead, load it under its own name at a value he gives, with the comment `status: placeholder`, and the state report lists it until it's replaced. A row of a part's several sizes (a dummy, a route) is split into single-value names, each set to yes, by the stage that first needs it.
 - When P33 or P17 settles a row to one number, set it to yes.
 
-**Words.** "The arm" in Josh's words is usually the bass horn (D-040's "bass arm"); `arm_socket` and `arm_d` are the vibrato arm; a forearm bevel uses `bevel_*`. A horn's "thickness" is top to back (`horn_t_min`); its "width" is in plan (`horn_bass_pinch`). Ask which, if it isn't clear.
+**Words.** "The arm" in Josh's words is usually the bass horn (D-040's "bass arm"); `arm_socket` and `arm_d` are the vibrato arm; a forearm bevel uses `bevel_*`. A horn's "thickness" is top to back (judged by strength, `horn_force_min`); its "width" is in plan (`horn_bass_pinch`). Ask which, if it isn't clear.
 
 **Changing a value:** if it records a decision, run P33 (`playbooks/decisions.md`); if it comes from a measurement, run P17. Then log it in `<project>/decisions/log/`. The flex test's ranges (`flex_min`, `flex_max`) are in their own group near the end.
 
@@ -61,11 +61,11 @@ The one place this guitar's numbers live, apart from the outline's points, which
 | **Horn strength** | | | | | |
 | `horn_bass_pinch` | 36.7 wide, 89.2 long, index 3.89 | mm | no | decision D-030 | `check.json`; the index is a quick screen only [E1 M4] |
 | `horn_treble_pinch` | 24.0 wide, 39.4 long, index 3.82 | mm | no | decision D-030 | `check.json`; the stub tip only, not a weakness (log 12 Dec) |
-| `horn_index_min` | 3.8 | — | no | decision D-001 | run brief's screen line; comparative FEA (finite element analysis) governs |
-| `horn_t_min` | **retired 14 Dec** (was alder 39, soft maple 30, hard maple 27) | mm | no | decision D-111 | replaced by `horn_ratio_min`: the 13 Dec figures came from one unchecked mesh (P8, "Mesh check") |
+| `horn_index_min` | 3.8 | — | no | decision D-001 | run brief's screen line; the strength test (FEA, finite element analysis) governs, by `horn_force_min` (D-115) |
+| `horn_t_min` | **retired 14 Dec** (was alder 39, soft maple 30, hard maple 27) | mm | no | decision D-111, D-115 | replaced by `horn_force_min` (via `horn_ratio_min`, itself retired): the 13 Dec figures came from one unchecked mesh (P8, "Mesh check") |
 | `horn_force_min` | 0.98 (100 kg) | kN | no | decision D-115 | every load case's breaking force on the fine test mesh (`horn_test.py --check`): face and side knocks, strap pulls along the horn and toward the player, at the narrow part and the elbow |
 | `horn_ratio_min` | **retired 14 Dec** (was 1.15) | — | no | decision D-115 | the ratio to the reference is reported for information only |
-| `horn_ref_force` | coarse mesh: face 2.15, sideways 2.22; fine: face 1.87, sideways 1.96 | kN | no | estimate (FEA, 14 Dec) | the pre-C horn (`design/strength/ref_outline.json`), uncarved alder, at its bending strength, with the floor under the neck: `design/strength/horn_ref_lc5_L5.json` and `horn_ref_lc5_L8_f2.json`. Only ratios on the same mesh mean anything (D-111). The 13 Dec 2.5 / 2.7 came from a slightly different outline sampling |
+| `horn_ref_force` | coarse mesh: face 2.15, sideways 2.22; fine: face 1.87, sideways 1.96 | kN | no | estimate (FEA, 14 Dec) | the pre-C horn (`design/strength/ref_outline.json`), uncarved alder, at its bending strength, with the floor under the neck: `design/strength/horn_ref_lc5_L5.json` and `horn_ref_lc5_L8_f2.json`. Ratios to it are for information (D-115), and only on the same mesh. The 13 Dec 2.5 / 2.7 came from a slightly different outline sampling |
 | **Floors and clearances (checks)** | | | | | |
 | `floor_pocket_min` | ≥ 24; ≥ 23.5 if `pocket_d` is 20.5; fail < 18 | mm | no | C2-H4 | wood under the pocket floor; a house rule (run brief: warn 24, fail 18; builders report 10–18, a Fender about 28.6) [E1-M7] |
 | `floor_armpit_min` | ≥ 20 | mm | no | estimate | at the bass waist edge, inside the round-over; a house rule (TODO 12 Dec proposal) [E1-M7] |

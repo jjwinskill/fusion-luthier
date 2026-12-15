@@ -5,22 +5,24 @@ will (heights only; the handles keep their places), and writes the surface that 
 `fusion/checks/top_grid.py`'s format, so the contour sheet, the strength test (`--surface`) and the sections sheet
 read it like a measured top.
 
-Target:
-- flats: the bridge plate seat, both pickup seats, the strip joining them (no pads between seats, D-039) and the
-  pocket's closed end, all at SEAT (0.1 under `t_blank`, as S6);
-- edges: EDGE below, the proposal, interpolated round the outline by arc length;
-- between them, a crown that leaves the flats level and falls to the edge, steepest at the edge:
-  h = e + (SEAT - e) (1 - (1 - t)^2), t = d_edge / (d_edge + d_flat); outside the outline, the nearest edge height.
-Handle grid: S6's 9 x 9 (`fusion/state/s06.json`), plus with --loops whole loops of handles beside the seats
-(columns at x = +-LOOP_X, a row at y = LOOP_Y behind the saddles), so the seats stay flat and the crown can start
-at their edges. Surface model: a cubic B-spline over the handles in uniform parameter, boundary handles
-interpolated, which is how a T-spline face grid behaves inside its border. An estimate of Fusion's surface: the real
-one is measured with `top_grid.py` after the rough-in.
-Fit: bounded least squares, the flats weighted x20, a light smoothness term, no handle above SEAT (so no surface
-point is either).
+Target (defaults; D-112 to D-114):
+- flats: the bridge plate seat only, at SEAT (0.1 under `t_blank`, as S6); the pickups drop into their routes, so the
+  top runs across them (D-112), with each cover's rim checked against the surface round its route;
+- edges: EDGE below, the proposal, interpolated round the outline by arc length (`--edge` overrides);
+- between them, heights along rays from the middle of the bridge plate (each point averages a fan of rays, +-12
+  degrees), falling from the plate to the edge height where the ray leaves the body: h = SEAT - (SEAT - e) u^crown,
+  u from 0 at the plate to 1 at the edge. Crown 2.0 is a parabola: the fall steepens at an even rate (D-114); below
+  2 it bends hardest at the plate's edge and reads as a shoulder. Every line out from the bridge only falls (D-113).
+  The fan thins a horn's cutaway side where the tip and outer edge are low: raise those to thicken it.
+Handle grid: S6's 9 x 9 plus whole loops (columns at x = +-65, a row at y = 40): 10 x 9 faces. Surface model: a cubic
+B-spline over the handles in uniform parameter, end handles interpolated, which is how Fusion's T-spline plane
+behaves: the rough-in measured within 0.004 mm of this preview (M04).
+Fit: bounded least squares, the plate weighted x150, a light smoothness term (heavier over air), no handle above SEAT.
+Checks printed: plate flatness, cover rims, climb after a dip (D-113), even fall (D-114), knob tilt, the side jack, the
+share of the top near the peak, and the edge heights.
 
 Run in the venv with numpy, scipy and shapely:
-  ~/Documents/ci-sandbox/shape-tooling/.venv/bin/python propose.py <name> [--loops]
+  ~/Documents/ci-sandbox/shape-tooling/.venv/bin/python propose.py <name> [options]
 Writes <project>/design/dome/<name>.json (the proposal, handles and checks) and <name>_grid.json (the preview grid).
 """
 import sys, os, json, math, argparse
@@ -36,8 +38,19 @@ sys.path.insert(0, os.path.join(HERE, "..", "outline"))
 import hobby
 
 ap = argparse.ArgumentParser()
-ap.add_argument("name"); ap.add_argument("--loops", action="store_true"); ap.add_argument("--crown", type=float, default=1.5); ap.add_argument("--loop-x", default="65"); ap.add_argument("--loop-y", default="40"); ap.add_argument("--flats", default="bridge", choices=["bridge", "all"]); ap.add_argument("--radial", action="store_true"); ap.add_argument("--plate-w", type=float, default=20.0); ap.add_argument("--dump-target", action="store_true"); ap.add_argument("--blur", type=float, default=0.0); ap.add_argument("--no-floors", action="store_true"); ap.add_argument("--edge", default=""); ap.add_argument("--level-ridge", action="store_true"); ap.add_argument("--project", default="offset-fly")
+ap.add_argument("name"); ap.add_argument("--project", default="offset-fly")
+# Defaults are what Josh approved (option G, M04): rays from the bridge (D-113), crown 2.0 (D-114), loops at x +-65 and
+# a row at y 40, the plate held hard, no cover-rim floors. The opt-outs rebuild the 14 Dec options he turned down.
+ap.add_argument("--crown", type=float, default=2.0); ap.add_argument("--plate-w", type=float, default=150.0)
+ap.add_argument("--loop-x", default="65"); ap.add_argument("--loop-y", default="40"); ap.add_argument("--no-loops", action="store_true")
+ap.add_argument("--nearest", action="store_true", help="heights from the nearest edge, not along rays (options A-C)")
+ap.add_argument("--floors", action="store_true", help="pin the cover-rim bands as hard floors (C, E)")
+ap.add_argument("--flats", default="bridge", choices=["bridge", "all"], help="all: the pickups held flat too (A, B; wrong, D-112)")
+ap.add_argument("--edge", default="", help="name=h,...: override proposal edge heights")
+ap.add_argument("--blur", type=float, default=0.0); ap.add_argument("--dump-target", action="store_true"); ap.add_argument("--level-ridge", action="store_true")
+for f_ in ("--loops", "--radial", "--no-floors"): ap.add_argument(f_, action="store_true", help="accepted for older commands; now the default")
 A = ap.parse_args()
+A.loops, A.radial, A.no_floors = not A.no_loops, not A.nearest, not A.floors
 PROJ = os.path.join(ROOT, "projects", A.project)
 OUT = os.path.join(PROJ, "design", "dome"); os.makedirs(OUT, exist_ok=True)
 

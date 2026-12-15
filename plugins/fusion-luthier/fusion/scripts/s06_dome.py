@@ -6,7 +6,7 @@ cage [C0]), all four-sided, symmetry off. Starting heights come from a few desig
   - a level spine just under `t_blank`: the rows under the bridge plate and both pickups, and the pocket and heel zone
     (the centre point over the floor under the neck) [B1-D2]; the crest stays under `t_blank` [B1-P4];
   - every other point eased from its nearest edge height up to the spine (steepest at the edge, level into the spine).
-Then Josh sculpts it [D-007]. Inside it, `design.timeline` raises: read it before startEdit or after finishEdit [A3].
+Then the shape goes in: on offset-fly, roughed in by `s06b_rough_in.py` from a proposal (D-108, which replaced D-007's hand sculpting). Inside it, `design.timeline` raises: read it before startEdit or after finishEdit [A3].
 One feature, so no group (Fusion needs two [A3]); the feature carries the stage name in the report.
 TRIAL = True rolls everything back after the report (the script raises on purpose).
 Standalone (MCP or Scripts and Add-ins). Report: <project>/fusion/state/s06.json"""

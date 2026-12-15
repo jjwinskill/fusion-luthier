@@ -1,15 +1,15 @@
 # Status
 
-**Updated:** 14 Dec 2026, the outline changed (D-107), S4–S5 rebuilt as an exact copy (D-104) and saved as M03; S6, the dome's Form, set up for Josh to sculpt; lessons written into the playbooks. Rewrite this file at the end of every session (P0).
+**Updated:** 14 Dec 2026: the dome redrawn and checked in 3D with Josh (D-108 to D-115), roughed into Fusion by script and saved as **M04**; lessons written into the playbooks. Rewrite this file at the end of every session (P0).
 
 ## Stage
 
-**Sourcing settled; the rebuild is under way: S1–S5 done and saved as M03 (parameters, components, datums, layout sketches, the blank, on the D-107 outline); S6's Form is set up, unsaved, and Josh sculpts the dome next.** Research rounds A–F are done; the playbooks are in the fusion-luthier plugin (`plugins/fusion-luthier/`). Wave 1 parts are chosen; none are bought yet.
+**Sourcing settled; the rebuild is under way: S1–S5 done (M03); S6, the dome, roughed in from option G and saved as M04 (only the bridge plate flat, falls only outward from the bridge, steepening evenly).** Research rounds A–F are done; the playbooks are in the fusion-luthier plugin (`plugins/fusion-luthier/`). Wave 1 parts are chosen; none are bought yet.
 
 ## Last thing done
 
-- 14 Dec, **the dome drawn** (D-108, D-109): proposals A and B against today's sheet, at true scale; the pickups were wrongly held flat, which kept the middle from doming; Josh caught it (D-112: only the bridge plate is a seat). The bass horn passes D-111 on the coarse mesh in A; elbow strap pulls checked (about 230 kg to break, worst case).
-- 14 Dec, **horn strength settled by comparison (D-111)**: the strength test now reads the project outline and takes carved tops (`tools/strength/horn_test.py`, `horn_sheet.py`); a mesh check showed the 13 Dec "39 mm" depended on the mesh, so a carved horn now passes at ≥ 1.15 times the uncarved pre-C horn on a coarse and a fine mesh. Today's uncarved horn is 1.43–1.65 times it (the D-107 wrist widened it). Also D-108 (Claude roughs in the dome), D-109 (Josh's dome brief), D-110 (bass horn smooth, no bump).
+- 14 Dec, **the dome drawn, redrawn and roughed in** (D-108 to D-114): proposals A to G compared in a 3D viewer (artifact "Dome in 3D"); Josh's calls: only the bridge plate flat (D-112), no dip-and-rise (D-113), an even fall (D-114); G roughed into Fusion by `s06b_rough_in.py`, matching the preview within 0.004 mm; saved as M04.
+- 14 Dec, **horn strength** (D-115, after D-111): the strength test reads the project outline and takes carved tops; a mesh check showed the 13 Dec "39 mm" depended on the mesh; Josh's rule is now that every load case breaks at 100 kg or more on the fine mesh. G's weakest case is about 200 kg (face knock); strap pulls at the elbow about 250 kg.
 - 14 Dec, **lessons pass** (Josh: crystallize the learnings before next steps): the last two days' lessons written into the playbooks: presenting shape problems and options (rules 9 and 12), P7, P1, P31, rebuilding stages from scripts, drawn sheets, a tour procedure in P0; new check C-12 (treble horn at the strength bar).
 - 14 Dec, **S6 set up**: "Dome (Form)" in `Body`, 8 × 8 faces, starting heights from the design numbers (edge ring at draft 11's heights, a level spine just under 44 mm from the bridge to the pocket). Healthy, flex passes, and a trial Split crosses. Starting shape: crest 43.9 mm, 23% of the top within 1 mm of it (the Fly about 5%); the armpit edge 33.9 mm against draft 11's 27. Sheet `fusion/shots/2026-12-14_S6_dome_start.png`, views `2026-12-14_S6_dome-start_*.png`. **Not saved** (M03 = version 5).
 - 14 Dec, **the outline**: Josh's bass-horn tip "Quarter, eased wrist" (D-107), smooth lines with no wobbles (D-104), corners sized for cabinet-shop bits (D-106: outside at least 6.5 mm, inside 7). Fusion now holds the drawing's own curve exactly (test T16), and S4–S5 were rebuilt on it: 8 bends as drawn, tightest corner 6.5 mm, all healthy. Checks C-7 and C-11 closed. Saved as **M03** (Fusion version 5), tagged in git; state in `fusion/state/versions/M03/`. Pictures in `fusion/shots/` (2026-12-13 bass-horn sheets, 2026-12-14 comb).
@@ -20,7 +20,7 @@
 ## Next three actions
 
 1. **Josh judges the roughed-in dome** (in Fusion, and the artifact "Dome in 3D": before and now) and asks for any changes; Claude makes them by script (D-108), then P5's checks. Saved as **M04** (version 8). Then S7, the Split.
-2. **Josh sculpts the dome** (P5, coached by P4): double-click "Dome (Form)" in the timeline. When he clicks Finish Form, run P5 steps 3–9 (health, the Split, seats, heights against the baseline), with P8 extended to the treble horn (C-12). Then S7, the Split. Before S11: check C-10.
+2. **S7, the Split, then S8, the crease and scoop** (P6), from the roughed-in dome; then re-run P8 on the real body (bass horn, elbow, and the treble horn, C-12) after S8 and again after the round-overs (S10), with the round-overs modelled in `horn_test.py` first. Before S11: check C-10 and settle OPEN-01 (pocket depth).
 3. **Josh's errands:** order wave 1 (P35, stock re-checked 13 Dec: at StewMac the VS-100N bridge #3533, the Modern P-90 pair, two pots #0117; at Allparts the chrome mini toggle EP-0080-010); and at the shop on Wed 16 Dec, ask which bits they stock (question 8 in `playbooks/shop/questions.md`), against D-106.
 
 ## Coming up

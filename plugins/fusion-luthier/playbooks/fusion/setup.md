@@ -9,7 +9,7 @@ Acronyms here: MCP (Model Context Protocol), API (application programming interf
 - Autodesk ships an official MCP server inside the Fusion desktop app. While Fusion runs, it listens on this Mac only, with no sign-in, at `http://127.0.0.1:27182/mcp` (Streamable HTTP) [A1·1][A1·2] [tested 2026-12-12].
 - It lets Claude read the design (screenshots, documents, the open dialog, the API reference), run Fusion API Python scripts in the live design, and undo or redo [A0].
 - Use it rather than a community server. The community servers wrap the same API and add third-party code inside Fusion; none adds anything a guitar body needs [A1-C1].
-- It is good at numeric, prismatic work: parameters, sketches built from data, extrudes, cuts, sweeps, fillets, checks, exports. Freeform shapes made from prompts come back wrong [A1-E1][A1·16][A1·17][A1·25][A1·28]. So Josh sculpts the dome by hand and Claude coaches (P4, `working-loop.md`).
+- It is good at numeric, prismatic work: parameters, sketches built from data, extrudes, cuts, sweeps, fillets, checks, exports. Freeform shapes made from prompts come back wrong [A1-E1][A1·16][A1·17][A1·25][A1·28]. So the dome's shape isn't prompted: Josh describes it, Claude builds it from numbers it can check (`tools/dome/propose.py`) and roughs it into a Form by script, and Josh judges it in 3D (D-108; P5, "Rough in the dome by script"). Hand sculpting with coaching (P4) remains for owners who want it.
 - What a tool returns (script output, screenshots, document names) goes into the Claude conversation like any other chat content. The port has no authentication, so any program on the Mac can drive Fusion while the server is on [judgement, from A1·2].
 
 ## P2. Set up Fusion and the MCP server
