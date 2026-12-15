@@ -31,6 +31,12 @@ gx, gy = np.meshgrid(np.arange(x0, x1, G), np.arange(y0, y1, G))
 pts = np.c_[gx.ravel(), gy.ravel()]
 inner = body.buffer(-1.2)
 pts = pts[shapely.contains_xy(inner, pts[:, 0], pts[:, 1])]
+dense = os.environ.get("VIEWER_DENSE_NEAR")              # a json with "crease": extra points within 25 mm of it, 1.5 mm apart
+if dense:
+    cr = shapely.LineString(json.load(open(dense))["crease"])
+    gx2, gy2 = np.meshgrid(np.arange(x0, x1, 1.5), np.arange(y0, y1, 1.5)); q = np.c_[gx2.ravel(), gy2.ravel()]
+    q = q[shapely.contains_xy(inner, q[:, 0], q[:, 1]) & (shapely.distance(cr, shapely.points(q)) < 25)]
+    pts = np.vstack([pts[shapely.distance(cr, shapely.points(pts)) >= 25], q])
 V = np.vstack([ring, pts])
 tri = Delaunay(V).simplices
 cen = V[tri].mean(axis=1)

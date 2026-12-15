@@ -19,8 +19,8 @@
 
 ## Next three actions
 
-1. **Josh judges the roughed-in dome** (in Fusion, and the artifact "Dome in 3D": before and now) and asks for any changes; Claude makes them by script (D-108), then P5's checks. Saved as **M04** (version 8). Then S7, the Split.
-2. **S7, the Split, then S8, the crease and scoop** (P6), from the roughed-in dome; then re-run P8 on the real body (bass horn, elbow, and the treble horn, C-12) after S8 and again after the round-overs (S10), with the round-overs modelled in `horn_test.py` first. Before S11: check C-10 and settle OPEN-01 (pocket depth).
+1. **Josh picks the crease and scoop** in the viewer (artifact "Dome in 3D"): F8 (the bass edge keeps falling; recommended) or H8 (a true hollow, the edge dips about 2 mm). Then S8 in Fusion: the crease line is drawn; build the scoop tool from lofted sections or the graded surface (a single sweep folds inside the bend), cut, fade fillet; then P5/P6 checks and P8 (elbow). S7 (the Split) is done, unsaved.
+2. **Then the round-overs (S9–S10)**, Josh judging the radius; re-run P8 on the real body after S8 and S10 (bass horn, elbow, treble horn: C-12), with the round-overs modelled in `horn_test.py` first. Before S11: check C-10 and settle OPEN-01 (pocket depth).
 3. **Josh's errands:** order wave 1 (P35, stock re-checked 13 Dec: at StewMac the VS-100N bridge #3533, the Modern P-90 pair, two pots #0117; at Allparts the chrome mini toggle EP-0080-010); and at the shop on Wed 16 Dec, ask which bits they stock (question 8 in `playbooks/shop/questions.md`), against D-106.
 
 ## Coming up

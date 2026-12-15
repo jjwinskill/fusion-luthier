@@ -91,6 +91,7 @@ Some pictures are drawn from our own numbers rather than taken in Fusion: plain 
   - options side by side: `tools/dome/plans_sheet.py` (from above, one scale and colour range) and `sections_sheet.py` (true-scale slices, today's dashed);
   - a part in place: `tools/dome/pickup_side.py` draws each P-90 in its pocket, side on, against the wood: it answered "I'm so confused" about the cover-rim limit in one picture (rule 9);
   - strength: `tools/strength/horn_sheet.py` draws horn tops with their results and a slice across the narrow part.
+- **Keep `plans_sheet.py` on 5 mm grids:** at 2 mm (crease options) its SVG reached 8.7 MB; keep the PNG and delete the SVG [tested 2026-12-14].
 - **Trust the lines, not the colour.** A reviewer read the colour cells as terraces and a "pyramid" that weren't there; each colour band spans about 1.7 mm, so it doesn't match the 1 mm lines [tested 2026-12-14].
 
 ## The 3D viewer
