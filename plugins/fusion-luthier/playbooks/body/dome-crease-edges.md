@@ -18,7 +18,7 @@ Claude scripts the set-up: `fusion/scripts/s06_dome.py` does steps 1–3 in one 
 3. **Set the starting heights from a few design numbers,** not a height map [D-039]:
    - the outer rows from the `edge_h_*` parameters: draft 11's edge heights, used only as a starting point for Josh to shape from. They aren't targets, and no later check compares against them [D-006, D-039];
    - the crest near the bridge just under `t_blank`;
-   - flat rows under the bridge plate and both pickups, and the pocket and heel zone level [B1-D2].
+   - a flat row under the bridge plate (a vibrato's plate rests on the top), and the pocket and heel zone level [B1-D2]. **Pickups need a flat seat only if they sit on the top** (in rings, or by mounting ears). Pickups that drop into their routes, like soapbar P-90s, sit on flat route floors cut straight down; the carve only sets how much of each cover shows, so keep each cover's rim at least `pu_rim_below_top` under the surface (C2-P4, C2 §2.3) [D-112 on offset-fly].
 
    The script's rule: the outer ring of points (all outside the outline) takes the edge height of its nearest outline spot, read round the outline between the named spots; a level spine just under `t_blank` (0.1 mm under, so the Form never lies on the blank's top face, where a Split fails [B1-R4]) covers the rows from the bridge plate to the pocket end, in the columns within half a face of the pickups' ends, plus the centre point over the floor under the neck; every other point inside the outline eases from its nearest edge height up to the spine, steepest at the edge; points over air take their nearest edge height. On a cage this coarse the seats come out near level, not flat: the bridge plate's area varied 1.8 mm at the start [tested 2026-12-14]. Flattening them is part of Josh's shaping (P5 step 5 checks it).
 
@@ -36,7 +36,7 @@ Claude scripts the set-up: `fusion/scripts/s06_dome.py` does steps 1–3 in one 
 
 **Rules while Josh sculpts:**
 - Move rows and loops, not single points; single-point pulls make dimples [B1·9]. Make small moves, and check the Split after a big pull. Strater broke downstream features with "a little bit too much push pulling" [B1-Ma1].
-- Keep the rows under the bridge plate and pickups flat, and the pocket and heel zone level [B1-D2].
+- Keep the row under the bridge plate flat, and the pocket and heel zone level [B1-D2]. Pickups only if they sit on the top (step 3); route-dropped pickups need their cover rims kept under the surface (C2-P4).
 - Nothing above `t_blank`, and about `bridge_min` at the bridge [D-050].
 - One height at every point seen from above: no folds, nothing facing down. A 3-axis cutter only comes from above [B1-N5].
 - Check Zebra (raking stripes, then turned 90°) every few moves [B1-S1].
@@ -49,7 +49,7 @@ Claude scripts the set-up: `fusion/scripts/s06_dome.py` does steps 1–3 in one 
 
 **When:** Josh describes the shape and wants Claude to rough it in, before he fine-tunes by eye. The shape stays his call [D-108].
 1. **Propose it offline first.** `tools/dome/propose.py <name> --loops` builds a target from a few numbers (the flats under the hardware, edge heights round the outline, a crown between them), fits the Form's handle heights to it and writes the surface those handles give, in `top_grid.py`'s format (`<project>/design/dome/<name>_grid.json`), with its checks: seats flat (spread about a best-fit plane), crest ≤ `t_blank` − 0.1, knob tilt, the side-jack edge, the share of the top within 1 and 2 mm of the peak [tested 2026-12-14]. Make two or three options that differ in one idea each (rule 12).
-   - **With flat seats for a bridge plate and two P-90s, the hardware strip is about 18% of the top** (offset-fly: about 90 mm wide from the bridge to the neck pocket), and no pads between seats (D-039) keeps the strip between them flat too. The middle can't dome across that strip, so the dome lives outside it: how far the bass and treble sides fall, the shape of those falls, and a gentle fall along the strings toward the neck (each pickup seat a flat plane tilted with it, about 0.5°) [tested 2026-12-14].
+   - **Check how the pickups mount before treating them as seats.** On 14 Dec the proposals held the pickups flat as well as the bridge plate, a rule carried over from builds whose pickups sit on the top in rings. That made a flat strip about 90 mm wide from the bridge to the neck pocket, about 18% of the top, and no proposal could dome the middle; Josh caught it (D-112). Soapbar P-90s drop into their routes, so only the bridge plate is a seat; the dome runs across the pickups within the cover-rim limit (C2-P4), which depends on the stack-up (OPEN-01).
    - **S6's 8 × 8 handles can't hold the seats flat with the falls starting at the seat edges:** the seats come out 0.6–0.8 mm out of flat. Whole loops of handles beside the seats (columns at x ±65, a row 40 mm behind the saddles: 10 × 9 faces, `--loops`) bring them to about 0.2 mm. Steadier falls (`--crown 1.0`) cost seat flatness (0.4–0.5 mm) and a second pair of columns barely helps [tested 2026-12-14].
    Done when: each option's checks are printed and its files saved.
 2. **Draw them** at one true scale and one colour range: `plans_sheet.py` (side by side from above, today's included), `sections_sheet.py` (true-scale slices, today's dashed), `contour_sheet.py <name> "<label>" <grid> <lo>,<hi>` (one option with its edge plot).
@@ -79,8 +79,8 @@ Claude scripts the set-up: `fusion/scripts/s06_dome.py` does steps 1–3 in one 
    Done when: zero errors and zero warnings.
 4. **The Split still crosses everywhere:** the plane overhangs by ≥ 25 mm, the crest is ≤ `t_blank`, and Draft Analysis from +Z shows nothing facing down [B1-D1, B1-N5].
    Done when: the crest height is printed and is ≤ `t_blank`, and Josh's Draft screenshot is clean.
-5. **Seats:** Section Analysis through the bridge, both pickups and the pocket. The seats stay flat and at their heights [B1-S4].
-   Done when: each seat's height range is printed, flat within 0.2 mm [judgement].
+5. **Seats:** Section Analysis through the bridge, both pickups and the pocket. The bridge seat stays flat and at its height [B1-S4]; pickups that sit on the top likewise. For pickups in their routes, print the surface round each route and check the cover rim stays at least `pu_rim_below_top` under it (C2-P4) [D-112].
+   Done when: the bridge seat's height range is printed, flat within 0.2 mm [judgement], and each route-dropped pickup's lowest surface point round its route is printed against its cover rim.
 6. **The surface checks in P14:** thickness probes on the 20 mm grid and the named floors, compared with the baseline; the Zebra raking shot beside the baseline; the edge-height plot round the outline [E1-M6].
    Done when: each has a result in the check report.
 7. **Knock-on checks:**
