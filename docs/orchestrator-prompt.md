@@ -18,7 +18,7 @@ You are the orchestrator for fusion-luthier, Josh's repo for designing and build
 - Public repo: never put the shop's or its owner's names, correspondence or contacts in git; run `scripts/privacy-check.sh` before every commit; commit and push have a standing OK (D-069).
 - End every working turn with the log entry, STATUS rewritten, commit and push.
 
-**Where things stand (14 Dec, M06, Fusion version 10):** the outline (D-107), the 44 mm alder blank, the dome roughed in by script (option G: only the bridge plate flat, the top only falls outward from the bridge and steepens evenly; D-108–D-115), the body split, and the crease and scoop along the bass arm (option L10, D-117: crisp at the arm, a gradual lower join built into the cutting tool, healthy). Checkpoints M04 (dome), M05 (crisp crease), M06 (current). Not modelled yet: round-overs, pockets and holes.
+**Where things stand (14 Dec, M06, Fusion version 10):** the outline (D-107), the 44 mm alder blank, the dome roughed in by script (option G: only the bridge plate flat, the top only falls outward from the bridge and changes gradually, never abruptly; D-108–D-115), the body split, and the crease and scoop along the bass arm (option L10, D-117: crisp at the arm, a gradual lower join built into the cutting tool, healthy). Checkpoints M04 (dome), M05 (crisp crease), M06 (current). Not modelled yet: round-overs, pockets and holes.
 
 **Next, in order** (STATUS has the details):
 1. **The Wednesday shop pack, due Wed 16 Dec morning:** the STEP of the carved body (M06), the outline DXF checked, a one-page handout (plan, views, key facts, what's not modelled, the first-conversation questions), and the viewer link. One subagent; Josh has asked for the export.
