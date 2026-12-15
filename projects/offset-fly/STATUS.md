@@ -1,6 +1,6 @@
 # Status
 
-**Updated:** 15 Dec 2026 (orchestrator session): Josh reviewed the option A round-over trial; the crease (S8) and round-overs (S9–S10) are being rebuilt in the open design, unsaved (D-120–D-122). Saved state still **M06** (Fusion version 10). Rewrite this file at the end of every session (P0).
+**Updated:** 15 Dec 2026 (orchestrator session): the crease rebuilt smooth and the round-overs revised, saved as **M07** (Fusion version 11). Next: the scoop streaks, via Josh's armpit idea. Rewrite this file at the end of every session (P0).
 
 ## Stage
 
@@ -21,7 +21,7 @@
 
 ## Next three actions
 
-1. **Finish S8–S10** (open design, unsaved; log 15 Dec): the crease line is now smooth and the horn and elbow fixes are in, but streaks fan across the scoop just below where the crease meets the bass edge, and the 1/8" rounding there picks them up as bumps. Josh to look at the rest in Fusion. Proposed fix: the smoother 47–48-section tool, with the edge rounding at that junction built into the cutting tool instead of a fillet (the trade's way with tricky blends; playbook "dome-crease-edges"). Then Josh looks; keep → checkpoint **M07** on his say-so (P31), set `edge_r_back`/`edge_r_top` and a D-number. Pending yes/no from Josh: C-13 (100 kg rule replaces D-038's strength line) and C-12 (one treble-horn strength run on the final body, before the shop).
+1. **The scoop streaks** (known defect in M07: streaks fan across the scoop just below where the crease meets the bass edge, and the 1/8" rounding there shows them as bumps). Josh's idea (log, 15 Dec): as on the Fly, the bass horn keeps its full height at the armpit and the body beside it sits lower, meeting the horn's side about 1–1.5 cm below its top, so the crease runs higher and the scoop needn't fan out to the edge. **Waiting for Josh to confirm the restatement** (rule 5); then check the Fly scan at the armpit, draw 1–2 versions in the 3D viewer beside today's, Josh picks, rebuild S8 (and the junction of S10). Pending yes/no from Josh: C-13 (100 kg rule replaces D-038's strength line) and C-12 (one treble-horn strength run on the final body, before the shop).
 2. **Pockets and holes (S11+):** gated by OPEN-01 (pocket depth: the bridge bought and its saddles measured) and C-10 (bridge rows still carry the Gotoh 510's figures).
 3. **Josh's errands:** order wave 1 (P35; the bridge first). If he still sees the shop on Wednesday, ask which round-over bits and ball-nose sizes they have (question 8 in `playbooks/shop/questions.md`). The shop pack waits until the body is close to final (D-118); export it from the latest checkpoint then, or from M06 if Josh asks.
 
@@ -41,9 +41,9 @@
 
 ## Fusion state
 
-- **Project** "fusion-luthier" (`fusion_project`). **Rebuild design** "offset-fly" (`fusion_doc`): saved version 10 = **M06** (14 Dec: S8, the crease and scoop L10, healthy, but wavy: see log 15 Dec). **Open now, unsaved:** being rebuilt (S8 smooth, S9–S10 round-overs). Version 9 = **M05** (the crisp-cut fallback), 8 = **M04** (the dome), 5 = **M03**.
+- **Project** "fusion-luthier" (`fusion_project`). **Rebuild design** "offset-fly" (`fusion_doc`): version 11 = **M07** (15 Dec: S8 smooth crease tool, S9–S10 round-overs; healthy; 3391.424 cm³; known defect: the scoop streaks). Version 10 = **M06** (the wavy crease), 9 = **M05** (the crisp-cut fallback), 8 = **M04** (the dome), 5 = **M03**.
 - **Reference:** "ref - prev project import - read-only" in Admin Project, the 12 Dec model (outline, blank, layout sketches, Form carve to draft 11; no parameters, no floor under the neck, Fender-sized trem routes). Never build on it.
-- **Last snapshot:** 14 Dec, M06 (`fusion/state/versions/M06/`: state report, measured top `offset-fly_M06_2026-12-14_top_grid.json`, and the `.f3d`, git-ignored): version 10, saved, healthy; tag `M06`. M05 and M04 snapshots sit beside it.
+- **Last snapshot:** 15 Dec, M07 (`fusion/state/versions/M07/`: state report, measured top, and the `.f3d`, 10.2 MB, git-ignored; `last.json` and `top_grid.json` updated): version 11, saved, healthy; tag `M07`. M06, M05 and M04 snapshots sit beside it.
 
 ## Code tasks (do each when first needed, not now)
 
