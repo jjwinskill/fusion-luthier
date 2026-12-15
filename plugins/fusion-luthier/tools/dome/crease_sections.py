@@ -44,3 +44,37 @@ for f in STATIONS:
     out.append(dict(fraction=f, crease_point=[float(c[0]), float(-c[1]), z0], depth=float(r["depth"][i]), floor=floor, top=TOP))
 json.dump(dict(name=name, rise=RISE, stations=out), open(os.path.join(OUT, f"{name}_sections.json"), "w"), indent=0)
 print({s["fraction"]: (round(s["depth"], 1), len(s["floor"])) for s in out})
+
+# ---- parallel sections (default for S8): planes at fixed design y, so sections can't cross inside the crease's
+# bend (sections square to the crease did: Fusion's loft "would intersect itself", 14 Dec). In each plane the scoop
+# is on the bass side (-x) of the crease. The tool starts in air past the arm and ends where the cut has faded,
+# lifted just above the dome, so neither end leaves a wall.
+from shapely.geometry import LineString as _LS
+crease_ext = np.vstack([C[0] - 40 * T[0], C])                     # the first stretch carried back past the arm
+cl = _LS(crease_ext)
+def raw_at(x, y): return cut(np.c_[np.atleast_1d(y), np.atleast_1d(x)])
+par = []
+for yv in np.arange(-215.0, 160.0, 12.0):
+    xs_ = np.arange(-260.0, 60.0, 1.0)
+    hit = shapely.get_coordinates(cl.intersection(_LS([(-300, yv), (100, yv)])))
+    rc = raw_at(xs_, np.full_like(xs_, yv)); rc = np.nan_to_num(rc)
+    if len(hit): xc = float(hit[:, 0].max())
+    else:
+        has = np.where(rc > 0.05)[0]
+        if not len(has): break
+        xc = float(xs_[has].max())
+    inside_ = shapely.contains_xy(body, xs_, np.full_like(xs_, yv)) & (xs_ < xc)
+    xo = float(xs_[inside_].min()) - PAST if inside_.any() else xc - 60      # near the arm the first sections sit in air on purpose
+    xx = np.arange(xo, xc + 0.01, STEP)[::-1]
+    zf = dome(np.c_[np.full_like(xx, yv), xx]) - np.nan_to_num(raw_at(xx, np.full_like(xx, yv)))
+    zf = np.where(np.isnan(zf), np.nanmin(zf) if np.isfinite(zf).any() else 30.0, zf)
+    z0 = float(dome(np.array([[yv, xc]]))[0])
+    xin = np.arange(xc + INSIDE, xc, -STEP)
+    pts_ = [[float(x), float(-yv), float(z0 + RISE * (x - xc))] for x in xin] + [[float(x), float(-yv), float(z)] for x, z in zip(xx, zf)]
+    inb = shapely.contains_xy(body, xx, np.full_like(xx, yv))
+    maxcut = float(np.nan_to_num(raw_at(xx, np.full_like(xx, yv)))[inb].max()) if inb.any() else 0.0   # inside the body only
+    par.append(dict(y=float(yv), fusion_y=float(-yv), crease_x=xc, max_cut=round(maxcut, 2), floor=pts_, top=TOP))
+    if maxcut < 0.05 and yv > -120: break                         # the cut has faded inside the body: this is the last
+if par: par[-1]["floor"] = [[x, y, z + 0.3] for x, y, z in par[-1]["floor"]]   # lift the last just above
+json.dump(dict(name=name, rise=RISE, mode="parallel", sections=par), open(os.path.join(OUT, f"{name}_parsections.json"), "w"), indent=0)
+print("parallel:", [(round(p["y"]), p["max_cut"]) for p in par])
