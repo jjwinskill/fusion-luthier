@@ -21,7 +21,7 @@
 
 ## Next three actions
 
-1. **S8 rebuilt smooth, then S9–S10** (running 15 Dec): when the helper reports, check its gate numbers (crease bend smooth, wobble under 0.1 mm, within about 0.2 mm of L10) and pictures, then Josh looks in Fusion. Keep it, then checkpoint **M07** on his say-so (P31); then set `edge_r_back`/`edge_r_top` in `parameters.md` and a D-number for the final sizes. Still to ask once: strength-test the treble horn after the round-overs (C-12; D-116).
+1. **Finish S8–S10** (open design, unsaved; log 15 Dec): the crease line is now smooth and the horn and elbow fixes are in, but streaks fan across the scoop just below where the crease meets the bass edge, and the 1/8" rounding there picks them up as bumps. Josh to look at the rest in Fusion. Proposed fix: the smoother 47–48-section tool, with the edge rounding at that junction built into the cutting tool instead of a fillet (the trade's way with tricky blends; playbook "dome-crease-edges"). Then Josh looks; keep → checkpoint **M07** on his say-so (P31), set `edge_r_back`/`edge_r_top` and a D-number. Pending yes/no from Josh: C-13 (100 kg rule replaces D-038's strength line) and C-12 (one treble-horn strength run on the final body, before the shop).
 2. **Pockets and holes (S11+):** gated by OPEN-01 (pocket depth: the bridge bought and its saddles measured) and C-10 (bridge rows still carry the Gotoh 510's figures).
 3. **Josh's errands:** order wave 1 (P35; the bridge first). If he still sees the shop on Wednesday, ask which round-over bits and ball-nose sizes they have (question 8 in `playbooks/shop/questions.md`). The shop pack waits until the body is close to final (D-118); export it from the latest checkpoint then, or from M06 if Josh asks.
 
