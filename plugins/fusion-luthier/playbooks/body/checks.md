@@ -105,6 +105,7 @@ Every change procedure ends by re-running the P14 rows it names. Run the full ta
 ## P8. Strength: is it strong enough, can the arm or horn be thinner?
 
 **When:** "is it strong enough?"; "thin the arm"; "make the horn thinner"; Josh quotes a strength result; horn rows moved in P5; a horn or the armpit moved in P7; the wood changed in P12.
+**Cost first:** the fine mesh takes 5–10 minutes a run and real usage. On offset-fly Josh stopped routine runs (D-116): run P8 only when he asks, or raise it once when a change thins a horn or the armpit well beyond what was tested.
 **Reads:** this section; `tools/strength/` and the results in `<project>/design/strength/`; `horn_force_min`, `horn_ref_force`, `horn_bass_pinch`, and "Words" in `<project>/design/parameters.md`; OPEN-09 and OPEN-10; D-038, D-115 and checks C-9, C-12, C-13.
 
 **What we know** (finite element analysis, FEA, 13–14 Dec) [E1-T05, E1-M4]:
