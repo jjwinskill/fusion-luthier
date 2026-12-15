@@ -19,7 +19,7 @@
 
 ## Next three actions
 
-1. **Josh picks the crease and scoop** in the viewer (artifact "Dome in 3D"): L8 (F8's crisp crease, a gradual lower join) or L10 (the same, a little deeper). Then S8 in Fusion (no strength run: D-116): build the scoop tool from lofted sections or the graded surface (a single sweep folds inside the bend), cut, the variable fade fillet; then P5/P6 checks. S7 (the Split) is done, unsaved.
+1. **S8 in Fusion from option L10 (D-117):** first check the bass arm where the viewer showed choppy bites (preview or real; if real, fix in the cut). Then build the scoop tool from lofted sections or the graded surface (a single sweep folds inside the bend), cut, the variable fade fillet, P5/P6 checks; measure and compare with `design/dome/crease_L10_grid.json`; Josh judges in 3D; save when he says (M05). No strength run (D-116). S7 (the Split) is done, unsaved.
 2. **Then the round-overs (S9–S10)**, Josh judging the radius; strength runs on hold (D-116): ask Josh once before S10 whether he wants the treble horn checked (C-12). Before S11: check C-10 and settle OPEN-01 (pocket depth).
 3. **Josh's errands:** order wave 1 (P35, stock re-checked 13 Dec: at StewMac the VS-100N bridge #3533, the Modern P-90 pair, two pots #0117; at Allparts the chrome mini toggle EP-0080-010); and at the shop on Wed 16 Dec, ask which bits they stock (question 8 in `playbooks/shop/questions.md`), against D-106.
 

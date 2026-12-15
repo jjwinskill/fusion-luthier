@@ -96,7 +96,7 @@ The one place this guitar's numbers live, apart from the outline's points, which
 | `crease_r` | 40 | mm | yes | decision D-040 | tangent arc |
 | `crease_a2` | 112 | ° | yes | decision D-040 | second line, down the waist |
 | `crease_y_end` | −40 | mm | yes | decision D-040 | where the line ends and fades |
-| `crease_tilt`, `scoop_r`, `scoop_depth_edge`, `fade_r_start`, `fade_r_mid`, `fade_r_end` | not set | mm, ° | no | — | set at the rebuild (P6); `scoop_r` ≥ `r_ball` |
+| `crease_tilt`, `scoop_r`, `scoop_depth_edge`, `fade_r_start`, `fade_r_mid`, `fade_r_end` | **option L10 (D-117):** scoop depth at the edge up to 10, capped so the bass edge only falls; the lower bout eased 2 down; fade from 45% of the crease; blend radius 2 at the arm, 6 through the curve (to 55%), widening to 40; the hollow runs on 90 past the crease's end and 12 past the edge at the arm | mm | no | decision D-117 | `tools/dome/crease.py crease_L10 --depth 10 --edge-follow --bout-drop 2 --fade-from 0.45 --widen-from 0.55 --r-start 2 --r-mid 6 --r-end 40 --end-run 90`; the Fusion cut (S8) builds from these, never a single sweep |
 | `edge_r_top` | 2.5–5 | mm | no | estimate | top round-over; Josh judges |
 | `edge_r_back` | 4–6 | mm | no | estimate | back round-over, its own feature |
 | `belly_angle`, `belly_depth`, `belly_start_y`, `belly_end_x` (a forearm bevel: `bevel_*`, the same set) | not set | °, mm | no | — | only if Josh adds a belly cut or forearm bevel (P9); none planned. Production depths unpublished [B1-C8] |
