@@ -1,0 +1,347 @@
+{
+ "name": "G2",
+ "edge_overrides": "horn_bass_tip=37,pt_1=36,shoulder_bass=32",
+ "radial": true,
+ "blur": 0.0,
+ "no_floors": true,
+ "flats": "bridge",
+ "loops": true,
+ "loop_x": "65",
+ "loop_y": "40",
+ "crown": 2.0,
+ "level_ridge": false,
+ "ridge": {
+  "y": [
+   -182.0,
+   -158.2,
+   -121.8,
+   -62.2,
+   -25.8,
+   -22.85,
+   200.0
+  ],
+  "h": [
+   42.0,
+   42.4,
+   42.8,
+   43.45,
+   43.85,
+   43.9,
+   43.9
+  ]
+ },
+ "seat": 43.9,
+ "edge": {
+  "mouth_bass": 40.0,
+  "horn_bass_inner": 42.0,
+  "detail_1": 42.0,
+  "horn_bass_tip": 37.0,
+  "pt_1": 36.0,
+  "shoulder_bass": 32.0,
+  "waist_bass": 33.0,
+  "bout_bass": 25.0,
+  "tail": 38.5,
+  "bout_treble": 37.0,
+  "waist_treble": 37.0,
+  "pt_3": 36.5,
+  "pt_2": 35.0,
+  "shoulder_treble": 31.0,
+  "horn_treble_tip": 28.0,
+  "cutaway_treble": 38.0,
+  "mouth_treble": 40.0,
+  "floor_apex": 40.0
+ },
+ "handle_z": [
+  [
+   38.2,
+   33.31,
+   37.69,
+   37.7,
+   35.26,
+   35.81,
+   43.9,
+   32.42,
+   20.41,
+   31.32,
+   30.37
+  ],
+  [
+   31.11,
+   33.04,
+   36.28,
+   38.54,
+   38.4,
+   38.66,
+   38.86,
+   33.41,
+   28.47,
+   29.58,
+   26.7
+  ],
+  [
+   30.65,
+   33.16,
+   39.76,
+   40.65,
+   40.6,
+   40.56,
+   38.45,
+   35.23,
+   32.96,
+   32.7,
+   32.09
+  ],
+  [
+   32.06,
+   30.95,
+   35.53,
+   42.34,
+   42.68,
+   42.45,
+   39.33,
+   38.86,
+   37.9,
+   35.03,
+   32.86
+  ],
+  [
+   20.55,
+   28.05,
+   35.03,
+   39.4,
+   42.79,
+   43.9,
+   41.99,
+   40.94,
+   37.49,
+   35.28,
+   34.87
+  ],
+  [
+   21.53,
+   31.7,
+   42.24,
+   42.91,
+   43.9,
+   43.9,
+   43.9,
+   43.9,
+   39.06,
+   36.26,
+   35.28
+  ],
+  [
+   17.63,
+   29.1,
+   41.54,
+   43.9,
+   43.9,
+   43.9,
+   43.9,
+   43.9,
+   43.9,
+   38.36,
+   34.31
+  ],
+  [
+   18.82,
+   27.01,
+   36.99,
+   42.99,
+   43.9,
+   43.9,
+   43.9,
+   43.52,
+   43.18,
+   38.62,
+   33.86
+  ],
+  [
+   26.76,
+   27.29,
+   30.35,
+   33.11,
+   36.49,
+   41.11,
+   42.29,
+   41.51,
+   40.93,
+   37.59,
+   35.58
+  ],
+  [
+   31.69,
+   28.25,
+   26.96,
+   28.98,
+   27.34,
+   30.74,
+   34.68,
+   36.06,
+   35.93,
+   35.44,
+   39.47
+  ]
+ ],
+ "checks": {
+  "crest": {
+   "z": 43.9,
+   "x": 0.4,
+   "y": 7.4,
+   "limit": 43.9
+  },
+  "within_1mm_of_crest_pct": 23.8,
+  "within_2mm_of_crest_pct": 36.1,
+  "lowest_inside": 26.62,
+  "seats": {
+   "bridge plate": {
+    "min": 43.77,
+    "max": 43.9,
+    "range": 0.13,
+    "off_plane": 0.11,
+    "tilt_across_deg": 0.01,
+    "tilt_along_deg": 0.03
+   },
+   "bridge pickup": {
+    "min": 43.31,
+    "max": 43.88,
+    "range": 0.57,
+    "off_plane": 0.44,
+    "tilt_across_deg": 0.01,
+    "tilt_along_deg": 0.37
+   },
+   "neck pickup": {
+    "min": 40.4,
+    "max": 43.15,
+    "range": 2.76,
+    "off_plane": 1.36,
+    "tilt_across_deg": -1.03,
+    "tilt_along_deg": 1.19
+   },
+   "pocket end": {
+    "min": 40.48,
+    "max": 42.38,
+    "range": 1.9,
+    "off_plane": 0.44,
+    "tilt_across_deg": -1.66,
+    "tilt_along_deg": 1.45
+   }
+  },
+  "cover_rims": {
+   "bridge pickup": {
+    "rim": 39.3,
+    "lowest_round_route": 43.32,
+    "margin": 4.02,
+    "ok": true
+   },
+   "neck pickup": {
+    "rim": 36.2,
+    "lowest_round_route": 40.33,
+    "margin": 4.13,
+    "ok": true
+   }
+  },
+  "climb_after_dip": {
+   "worst_mm": 0.0,
+   "at_deg": 120.0,
+   "ok": true
+  },
+  "knob_tilt_25mm": {
+   "volume": 0.96,
+   "tone": 1.72,
+   "toggle": 2.28
+  },
+  "side_jack_2mm_in": 37.99,
+  "edges": {
+   "mouth_bass": {
+    "edge_h": 40.0,
+    "surface_2mm_in": 40.48
+   },
+   "horn_bass_inner": {
+    "edge_h": 42.0,
+    "surface_2mm_in": 40.22
+   },
+   "detail_1": {
+    "edge_h": 42.0,
+    "surface_2mm_in": 38.33
+   },
+   "horn_bass_tip": {
+    "edge_h": 37.0,
+    "surface_2mm_in": 38.17
+   },
+   "shoulder_bass": {
+    "edge_h": 32.0,
+    "surface_2mm_in": 33.38
+   },
+   "waist_bass": {
+    "edge_h": 33.0,
+    "surface_2mm_in": 35.78
+   },
+   "bout_bass": {
+    "edge_h": 25.0,
+    "surface_2mm_in": 27.01
+   },
+   "tail": {
+    "edge_h": 38.5,
+    "surface_2mm_in": 38.7
+   },
+   "bout_treble": {
+    "edge_h": 37.0,
+    "surface_2mm_in": 37.54
+   },
+   "waist_treble": {
+    "edge_h": 37.0,
+    "surface_2mm_in": 38.4
+   },
+   "shoulder_treble": {
+    "edge_h": 31.0,
+    "surface_2mm_in": 32.7
+   },
+   "horn_treble_tip": {
+    "edge_h": 28.0,
+    "surface_2mm_in": 32.65
+   },
+   "cutaway_treble": {
+    "edge_h": 38.0,
+    "surface_2mm_in": 38.21
+   },
+   "mouth_treble": {
+    "edge_h": 40.0,
+    "surface_2mm_in": 40.06
+   }
+  },
+  "fit_rms_inside": 0.22,
+  "handles": {
+   "cols": [
+    -187.61,
+    -140.71,
+    -93.81,
+    -65.0,
+    -46.9,
+    0.0,
+    46.9,
+    65.0,
+    93.81,
+    140.71,
+    187.61
+   ],
+   "rows": [
+    -360.59,
+    -298.24,
+    -235.88,
+    -173.53,
+    -111.17,
+    -48.82,
+    13.53,
+    40.0,
+    75.89,
+    138.24
+   ],
+   "faces": [
+    10,
+    9
+   ]
+  }
+ },
+ "note": "Proposal for the rough-in (D-108). Design frame (x bass -, y neck -) except the grid file, which is in Fusion's frame."
+}

@@ -36,7 +36,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "outline"))
 import hobby
 
 ap = argparse.ArgumentParser()
-ap.add_argument("name"); ap.add_argument("--loops", action="store_true"); ap.add_argument("--crown", type=float, default=1.5); ap.add_argument("--loop-x", default="65"); ap.add_argument("--loop-y", default="40"); ap.add_argument("--flats", default="bridge", choices=["bridge", "all"]); ap.add_argument("--radial", action="store_true"); ap.add_argument("--plate-w", type=float, default=20.0); ap.add_argument("--dump-target", action="store_true"); ap.add_argument("--blur", type=float, default=0.0); ap.add_argument("--no-floors", action="store_true"); ap.add_argument("--level-ridge", action="store_true"); ap.add_argument("--project", default="offset-fly")
+ap.add_argument("name"); ap.add_argument("--loops", action="store_true"); ap.add_argument("--crown", type=float, default=1.5); ap.add_argument("--loop-x", default="65"); ap.add_argument("--loop-y", default="40"); ap.add_argument("--flats", default="bridge", choices=["bridge", "all"]); ap.add_argument("--radial", action="store_true"); ap.add_argument("--plate-w", type=float, default=20.0); ap.add_argument("--dump-target", action="store_true"); ap.add_argument("--blur", type=float, default=0.0); ap.add_argument("--no-floors", action="store_true"); ap.add_argument("--edge", default=""); ap.add_argument("--level-ridge", action="store_true"); ap.add_argument("--project", default="offset-fly")
 A = ap.parse_args()
 PROJ = os.path.join(ROOT, "projects", A.project)
 OUT = os.path.join(PROJ, "design", "dome"); os.makedirs(OUT, exist_ok=True)
@@ -52,6 +52,8 @@ EDGE = {"mouth_bass": 40.0, "horn_bass_inner": 42.0, "detail_1": 42.0, "horn_bas
         "waist_treble": 37.0, "pt_3": 36.5, "pt_2": 35.0, "shoulder_treble": 31.0, "horn_treble_tip": 28.0,
         "cutaway_treble": 38.0, "mouth_treble": 40.0, "floor_apex": 40.0}
 LOOP_X, LOOP_Y = 65.0, 40.0
+for kv in filter(None, A.edge.split(",")):      # --edge name=h,...: override proposal edge heights
+    k_, v_ = kv.split("="); EDGE[k_.strip()] = float(v_)
 
 # ---- outline and edge heights (design frame: x bass -, y neck -) ----------------------------------------------
 d = hobby.load(os.path.join(PROJ, "design", "outline", "design.json"))
@@ -287,7 +289,7 @@ checks = dict(
     side_jack_2mm_in=round(float(surface(134.4 - 2 * 0.7071, 83.8 - 2 * 0.7071)), 2),
     edges=named_in, fit_rms_inside=round(float(np.sqrt(np.mean((S[inside] - target(PX, PY)[0][inside]) ** 2))), 2),
     handles=dict(cols=[float(v) for v in CX], rows=[float(v) for v in RY], faces=[len(CX) - 1, len(RY) - 1]))
-rec = dict(name=A.name, radial=A.radial, blur=A.blur, no_floors=A.no_floors, flats=A.flats, loops=A.loops, loop_x=A.loop_x, loop_y=A.loop_y, crown=A.crown, level_ridge=A.level_ridge, ridge=dict(y=RIDGE_Y, h=RIDGE_H), seat=SEAT, edge=EDGE, handle_z=[[round(float(v), 2) for v in r] for r in Z],
+rec = dict(name=A.name, edge_overrides=A.edge, radial=A.radial, blur=A.blur, no_floors=A.no_floors, flats=A.flats, loops=A.loops, loop_x=A.loop_x, loop_y=A.loop_y, crown=A.crown, level_ridge=A.level_ridge, ridge=dict(y=RIDGE_Y, h=RIDGE_H), seat=SEAT, edge=EDGE, handle_z=[[round(float(v), 2) for v in r] for r in Z],
            checks=checks, note="Proposal for the rough-in (D-108). Design frame (x bass -, y neck -) except the grid file, which is in Fusion's frame.")
 json.dump(rec, open(os.path.join(OUT, f"{A.name}.json"), "w"), indent=1)
 json.dump(grid, open(os.path.join(OUT, f"{A.name}_grid.json"), "w"))
