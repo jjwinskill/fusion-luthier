@@ -1,1 +1,1 @@
-{"stage": "s01 parameters", "rows": 91, "added": 2, "updated": [], "unchanged": 89, "extra": [], "derived": {"f1": 36.353, "f12": 323.85, "f22": 465.945, "heel_end_y": -176.0, "pu_l_neck": 87.3}, "features": 0, "unhealthy": []}
+{"stage": "s01 parameters", "rows": 91, "added": 0, "updated": ["plate_w", "plate_l", "plate_t", "pivot_from_front", "saddle_pitch", "arm_d"], "unchanged": 85, "extra": [], "derived": {"f1": 36.353, "f12": 323.85, "f22": 465.945, "heel_end_y": -176.0, "pu_l_neck": 87.3}, "features": 0, "unhealthy": []}

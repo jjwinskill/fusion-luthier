@@ -13,7 +13,7 @@ TRIAL = True builds, checks, writes the report, then raises so Fusion rolls ever
 PARTS picks what to build (split the run if a call nears 60 s). Report: <project>/fusion/state/s11.json"""
 import adsk.core, adsk.fusion, json, math, os, re, time
 
-TRIAL = True
+TRIAL = False
 PARTS = ("pocket", "pickups", "well", "trem")
 STAGE, AFTER, REPORT = "s11 top routes", "s10 top round-over", "s11.json"
 NEED = ["t_blank", "scale", "heel_end_y", "pocket_w", "pocket_r", "pu_y_neck", "pu_y_bridge", "pu_l_bridge", "pu_w_bridge",
