@@ -6,6 +6,19 @@ What the shop has told us, newest first, with the date and who said it. P20 (`pl
 
 - **The shop's machine runs a Xilog program (`.pgm`).** That's the file the router runs; Maestro normally writes it from DXF with the shop's own tools. Open: whether their Maestro can make the 3D top, or whether we supply the 3D toolpaths as a `.pgm` (Fusion CAM with an SCM Xilog post). That needs their tool list, machine set-up and zero, and the post they use.
 
+## 2026-12-16: an example program from the shop (kept private, outside the repo)
+
+- **The format:** a binary Xilog3 (version 8.0) `.pgm`, written by a cabinet-CAM post, with readable blocks inside.
+- **The header:** a panel header (`H DX= DY= DZ=`; sheet goods about 2464 × 1245 × 21.4 mm) in millimetres (`*MM`).
+- **The moves:**
+  - ISO-style G0, G1 and G3 moves;
+  - `T=` tool numbers from the shop's own table, with `S=18000` rpm;
+  - `V=` feeds: about 4 plunging, about 15 cutting;
+  - Z as depth below the panel top, with through cuts 0.1 mm into the spoilboard.
+- **What it implies for us:**
+  - a program for our body needs their tool numbers and feeds, the blank's DZ (44) and its position on the table;
+  - whether to hand over an ASCII `.xxl` for Xilog to convert, or a `.pgm`, is being researched (F10).
+
 ## 2026-12-15: files (relayed by Josh from the shop's earlier message)
 
 - **The shop:** they can work with any DXF for files to run, and Maestro applies the CAM to the DXF. That's the same as 12 Dec, now with "any .dxf".
