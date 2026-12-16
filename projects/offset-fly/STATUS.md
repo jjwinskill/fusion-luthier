@@ -34,6 +34,7 @@
    - OPEN-30: the belly cut (P9; a 3D carve on the back);
    - OPEN-29: the heel flow;
    - quick yes or no: C-13 and C-12.
+   - C-20: the scoop's wavy run-out edge below the crease end (Josh saw it in shaded mode): draw 2–3 cleaner run-outs in the 3D viewer, then rebuild S8–S10 from M09's scripts.
    Also a fresh-eyes review (P16) before calling the shape final.
 3. **Errands:** order wave 1 (P35), the bridge first. Code: fix `fusion/checks/cuttability.py` walls mode (it measures gaps between floor levels, not wood between routes); add routes to the true-scale plan pictures.
 

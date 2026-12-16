@@ -266,6 +266,7 @@ Conflicts found between sources and a settled decision. Work to the decision; co
 - **C-17. The cavity cover's corner lands on the back round-over,** about 0.55 mm proud (D-042). A 35 mm ledge corner would clear it.
 - **C-18. The stud-insert holes are 3.25 mm from the block pocket,** under the 4 mm minimum wall.
 - **C-19. The bridge seat sits 0.10–0.41 mm below the top datum on M07** (D-089 wants a flat seat at the full 44 mm). The plate seat isn't cut yet; the S11 script measures it.
+- **C-20. A wavy shading line below and beside the crease's lower end (M09).** Josh, 15 Dec (screenshot, shaded mode): "a strong warble of a line on the top". It is not the crease: the crease follows its layout line and ends mid-body. It's the soft edge where the scoop blends back into the dome. The design carries the scoop 90 mm past the crease end (`end_run`) and widens it 45 → 88.7 mm, so that edge has no deliberate path (seen in `design/dome/crease_S10_grid.json`'s bend map). Fix after the shop meeting: give the run-out a smooth, deliberate edge (a steady width, a clean fading curve, or a shorter run), shown in the 3D viewer first.
 
 ## Not Josh's calls
 
