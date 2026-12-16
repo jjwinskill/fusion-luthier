@@ -44,9 +44,9 @@
 
 ## Fusion state
 
-- **Project** "fusion-luthier" (`fusion_project`). **Rebuild design** "offset-fly" (`fusion_doc`): version 11 = **M07** (15 Dec: S8 smooth crease tool, S9–S10 round-overs; healthy; 3391.424 cm³; known defect: the scoop streaks). **Open now, unsaved:** S8–S10 rebuilt for Meets 10 mm down (3388.25 cm³; the top rounding pinches on the low bass side). Version 10 = **M06** (the wavy crease), 9 = **M05**, 8 = **M04**, 5 = **M03**.
+- **Project** "fusion-luthier" (`fusion_project`). **Rebuild design** "offset-fly" (`fusion_doc`): version 12 = **M08** (15 Dec: S8 crease without the rail, 48 sections, Meets 10 mm down; S9–S10 round-overs; healthy; 3386.82 cm³; no pinch, ripple 0.005 mm). Version 11 = **M07**, 10 = **M06**, 9 = **M05**, 8 = **M04**, 5 = **M03**.
 - **Reference:** "ref - prev project import - read-only" in Admin Project, the 12 Dec model (outline, blank, layout sketches, Form carve to draft 11; no parameters, no floor under the neck, Fender-sized trem routes). Never build on it.
-- **Last snapshot:** 15 Dec, M07 (`fusion/state/versions/M07/`: state report, measured top, and the `.f3d`, 10.2 MB, git-ignored; `last.json` and `top_grid.json` updated): version 11, saved, healthy; tag `M07`. M06, M05 and M04 snapshots sit beside it.
+- **Last snapshot:** 15 Dec, M08 (`fusion/state/versions/M08/`: state report and the `.f3d`, git-ignored; top_grid skipped): version 12, saved, healthy; tag `M08`.
 
 ## Code tasks (do each when first needed, not now)
 
