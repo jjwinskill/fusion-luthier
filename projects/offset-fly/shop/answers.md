@@ -2,6 +2,10 @@
 
 What the shop has told us, newest first, with the date and who said it. P20 (`playbooks/shop/after-feedback.md`) turns each answer into parameter and file changes.
 
+## 2026-12-16: the machine program (relayed by Josh, after the meeting)
+
+- **The shop's machine runs a Xilog program (`.pgm`).** That's the file the router runs; Maestro normally writes it from DXF with the shop's own tools. Open: whether their Maestro can make the 3D top, or whether we supply the 3D toolpaths as a `.pgm` (Fusion CAM with an SCM Xilog post). That needs their tool list, machine set-up and zero, and the post they use.
+
 ## 2026-12-15: files (relayed by Josh from the shop's earlier message)
 
 - **The shop:** they can work with any DXF for files to run, and Maestro applies the CAM to the DXF. That's the same as 12 Dec, now with "any .dxf".
