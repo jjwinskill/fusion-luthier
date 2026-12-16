@@ -21,7 +21,7 @@
 
 ## Next three actions
 
-1. **The armpit, "Meets 10 mm down" (D-124), being built in Fusion** on top of M07, unsaved (15 Dec): first a check of the bass horn underside "blotchiness" Josh saw in the viewer, then the crease tool from `crease_S10` with the gate plus a scoop-streak check, then S9–S10 rebuilt. When it reports: check the numbers and pictures; Josh looks in Fusion; checkpoint **M08** on his say-so. Before calling the shape fixed: a fresh-eyes review (P16, rule 10). Pending yes/no from Josh: C-13 (100 kg rule replaces D-038's strength line) and C-12 (one treble-horn strength run on the final body, before the shop).
+1. **The armpit, "Meets 10 mm down" (D-124), built in the open design, unsaved** (log 15 Dec): crease and back rounding good; the top rounding pinches along about 20 cm of the low bass side (s ~391–596), probably from the rail's ripple. **Waiting for Josh:** switch to the 48-section tool without the rail (ripple about 8× lower, crease wander 0.052 mm), redo S8–S10 and re-measure. Then Josh looks; checkpoint **M08** on his say-so; a fresh-eyes review (P16) before calling the shape fixed. If Fusion is closed without saving, the design returns to M07 (version 11). Pending yes/no from Josh: C-13 and C-12.
 2. **Pockets and holes (S11+):** gated by OPEN-01 (pocket depth: the bridge bought and its saddles measured) and C-10 (bridge rows still carry the Gotoh 510's figures).
 3. **Josh's errands:** order wave 1 (P35; the bridge first). If he still sees the shop on Wednesday, ask which round-over bits and ball-nose sizes they have (question 8 in `playbooks/shop/questions.md`). The shop pack waits until the body is close to final (D-118); export it from the latest checkpoint then, or from M06 if Josh asks.
 
@@ -41,7 +41,7 @@
 
 ## Fusion state
 
-- **Project** "fusion-luthier" (`fusion_project`). **Rebuild design** "offset-fly" (`fusion_doc`): version 11 = **M07** (15 Dec: S8 smooth crease tool, S9–S10 round-overs; healthy; 3391.424 cm³; known defect: the scoop streaks). Version 10 = **M06** (the wavy crease), 9 = **M05** (the crisp-cut fallback), 8 = **M04** (the dome), 5 = **M03**.
+- **Project** "fusion-luthier" (`fusion_project`). **Rebuild design** "offset-fly" (`fusion_doc`): version 11 = **M07** (15 Dec: S8 smooth crease tool, S9–S10 round-overs; healthy; 3391.424 cm³; known defect: the scoop streaks). **Open now, unsaved:** S8–S10 rebuilt for Meets 10 mm down (3388.25 cm³; the top rounding pinches on the low bass side). Version 10 = **M06** (the wavy crease), 9 = **M05**, 8 = **M04**, 5 = **M03**.
 - **Reference:** "ref - prev project import - read-only" in Admin Project, the 12 Dec model (outline, blank, layout sketches, Form carve to draft 11; no parameters, no floor under the neck, Fender-sized trem routes). Never build on it.
 - **Last snapshot:** 15 Dec, M07 (`fusion/state/versions/M07/`: state report, measured top, and the `.f3d`, 10.2 MB, git-ignored; `last.json` and `top_grid.json` updated): version 11, saved, healthy; tag `M07`. M06, M05 and M04 snapshots sit beside it.
 

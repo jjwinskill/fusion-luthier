@@ -11,6 +11,9 @@ leaves out, so it is the harder test. Measured:
      strip along the arm's underside the design cut by mistake (D-117's "choppy bites").
 Also: nothing cut along the arm's underside, the tool's inboard face and end caps clear of the body.
 
+Also: 4. the streaks (M07's defect): the scoop's tilt high-passed along y, and its curvature at the section planes
+against midway, the loft against the field. The model leaves out the rail, which in Fusion ripples the scoop +-0.03 mm
+at the section pitch (15 Dec evening, diag_probe MODE face): so read Fusion's face back too.
 Usage: $PY crease_tool_check.py <name> [--before <diag crease.json>] [--fusion <crease.json> --fusion-grid <grid.json>]
        [--sheet <png>] [--label "<text>"]
 Writes <project>/design/dome/<name>_smoothsections_check.json (and the sheet, if asked)."""
@@ -120,6 +123,26 @@ tq, dq, _ = tool.frame(XQ, YQ); away = inside(XQ, YQ) & (dq - tool.dxs(tq) > 3) 
 dk = np.abs(kl - kf)[away]
 rep["scoop_curvature_y_model_minus_field_per_mm"] = {"p99": round(float(np.percentile(dk, 99)), 4), "max": round(float(dk.max()), 4)}
 
+# ---- the streaks (M07's defect, 15 Dec): banding of the scoop at the section planes, the loft against the field it
+#      was cut from, in the scoop away from the fold and the edge. (a) the surface's tilt, high-passed along y (what
+#      raking light shows as streaks), degrees; (b) the curvature along y at a section plane and midway between two.
+#      Reference: M07's tool (crease_L10), which streaked in Fusion.
+def streaks(Zm, Zr, mask, h, y_axis, planes, sig_mm=8.0, xy=None):
+    gmy, gmx = np.gradient(Zm, h); gry, grx = np.gradient(Zr, h)
+    hp = lambda A_: A_ - gaussian_filter1d(A_, sig_mm / h, axis=0)
+    tilt = np.hypot(np.degrees(np.arctan(hp(gmy - gry))), np.degrees(np.arctan(hp(gmx - grx))))
+    r = np.gradient(gmy - gry, h, axis=0)
+    pl = np.sort(planes); yy = np.broadcast_to(y_axis[:, None], Zm.shape)
+    i = np.clip(np.searchsorted(pl, yy), 1, len(pl) - 1); a, b = pl[i - 1], pl[i]
+    ph = np.clip((yy - a) / np.maximum(b - a, 1e-9), 0, 1); ph = np.minimum(ph, 1 - ph)    # 0 at a plane, 0.5 midway
+    at, mid = mask & (ph < 0.15), mask & (ph > 0.35)
+    k = np.argmax(np.where(mask, tilt, -1)); out = {
+        "tilt_wobble_deg": {"p99": round(float(np.percentile(tilt[mask], 99)), 3), "max": round(float(tilt[mask].max()), 3)},
+        "curv_y_residual_rms_per_mm": {"at_planes": round(float(np.sqrt((r[at] ** 2).mean())), 5), "midway": round(float(np.sqrt((r[mid] ** 2).mean())), 5)}}
+    if xy is not None: out["tilt_wobble_deg"]["max_at"] = [round(float(xy[0].ravel()[k]), 1), round(float(xy[1].ravel()[k]), 1)]
+    return out
+rep["scoop_streaks"] = streaks(ZL, ZF, away, hq, yq, ys, xy=(XQ, YQ))
+
 # ---- the tool clears the body inboard and at its ends ----
 worst = 9.0
 for y in np.arange(ys[0] + 0.01, ys[-1], 0.5):
@@ -190,7 +213,7 @@ if A.sheet:
         a_, b_ = pq - 8 * nq, pq + 8 * nq
         tw.append((tq, pq[1], np.degrees(np.arccos(np.clip(_nrm(zl, *a_) @ _nrm(zl, *b_), -1, 1)))))
     tw = np.array(tw); sw = np.interp(-tw[:, 1], -F[:, 1], sa)
-    ax.plot(sw, tw[:, 2], color="tab:green", lw=1.2, ls="--", label="the design (L10): the whole turn across the crease, 8 mm either side")
+    ax.plot(sw, tw[:, 2], color="tab:green", lw=1.2, ls="--", label=f"the design ({A.name}): the whole turn across the crease, 8 mm either side")
     ax.legend(fontsize=9, loc="upper right")
     for yv in ys:
         kk = np.argmin(np.abs(F[:, 1] - yv))
@@ -213,5 +236,5 @@ if A.sheet:
     ax.plot(tool.OL[:, 0], tool.OL[:, 1], "k", lw=0.8); ax.plot(F[:, 0], F[:, 1], color="tab:blue", lw=0.8)
     ax.set_xlim(-175, -40); ax.set_ylim(-80, 215); ax.set_aspect("equal"); cb = fig.colorbar(sc, ax=ax, shrink=0.8)
     cb.set_label("cut (model) minus design, mm (red = left high)", fontsize=8)
-    ax.set_title(f"Cut against the design (L10), offline model:\nmean {rep['match_mm']['mean']:.3f} mm, 95% within {rep['match_mm']['p95']:.3f} mm", fontsize=9.5, loc="left")
+    ax.set_title(f"Cut against the design ({A.name}), offline model:\nmean {rep['match_mm']['mean']:.3f} mm, 95% within {rep['match_mm']['p95']:.3f} mm", fontsize=9.5, loc="left")
     fig.savefig(A.sheet, dpi=100); plt.close(fig); print("sheet", A.sheet)

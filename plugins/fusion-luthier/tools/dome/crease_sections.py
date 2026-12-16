@@ -58,7 +58,10 @@ EXT, XMIN, RMIN = 12.0, -163.0, 60.0  # past the outline the floor carries on st
 RHO1, W1 = 24.0, 0.45     # parameter: the first RHO1 mm from the corner take W1 of each section, the same in all
 KNOTS_IN, KNOTS_OUT = (12, 5), 10
 Y0 = 206.0                # first section (in the air past the arm); the last is 8 mm past where the line leaves the body
-SPACING = ([-100, -40, -25, 100, 120, 160, 175, 186, 300], [6, 6, 12, 12, 10, 7, 5, 3, 3])   # section spacing by y (Fusion)
+SPACING = ([-100, -40, -25, 100, 120, 130, 160, 175, 186, 300], [6, 6, 12, 12, 8, 5, 4, 4, 3, 3])   # section spacing by y (Fusion)
+# 15 Dec evening (S10, 42 sections): 4-5 mm from y 130 up. M07's 36 (10, 7, 5 mm there) left the scoop banded at the
+# planes, M07's streaks; the gate's streak check halves with this (crease_tool_check.py, scoop_streaks). L10/M07 used
+# ([-100, -40, -25, 100, 120, 160, 175, 186, 300], [6, 6, 12, 12, 10, 7, 5, 3, 3]).
 RAIL_STEP = 1.0
 
 

@@ -1,20 +1,22 @@
 """s08_crease_cut.py: stage S8, the crease and scoop cut (`playbooks/body/dome-crease-edges.md`, S8, from option
-`NAME`, D-117), from the smooth tool of `tools/dome/crease_sections.py` (`design/dome/<NAME>_smoothsections.json`,
+`NAME`, D-117; D-124 from 15 Dec evening), from the smooth tool of `tools/dome/crease_sections.py` (`design/dome/<NAME>_smoothsections.json`,
 15 Dec; checked offline first by `tools/dome/crease_tool_check.py`).
 In Body: a construction plane at each section's y (Fusion frame), one sketch on each holding that section: the floor
 as one exact cubic NURBS (all sections share its knots, so the loft matches them point to point), starting at the
 crease's corner; from the corner a line rising clear of the dome inboard; closed over the top at TOP. A sketch
-"S8 crease rail" holds one 3D NURBS through every corner (the crease's line, LIFT above the dome). A solid loft
-through the sections, guided by the rail (RAIL), is the tool; Combine (cut) with the body.
+"S8 crease rail" holds one 3D NURBS through every corner (the crease's line, LIFT above the dome), guiding the loft
+(RAIL). A solid loft through the sections is the tool; Combine (cut) with the body.
 Guards: document, nothing open for editing, timeline healthy and at its end, S7 done, no cut yet.
 TRIAL = True rolls back after the report. Report: <project>/fusion/state/s08.json"""
 import adsk.core, adsk.fusion, json, os
 
 PROJECT = os.path.expanduser("~/Documents/dev/fusion-luthier/projects/offset-fly")
-DOC_NAME, STAGE, COMP, BODY, NAME = "offset-fly", "s08 crease", "Body", "Body blank", "crease_L10"
+DOC_NAME, STAGE, COMP, BODY, NAME = "offset-fly", "s08 crease", "Body", "Body blank", "crease_S10"   # D-124 (M07: crease_L10)
 TRIAL = False
 SECTIONS = "_smoothsections.json"
-RAIL = True               # guide the loft by the crease rail
+RAIL = True               # guide the loft by the crease rail. 15 Dec evening: the rail ripples the scoop +-0.03 mm at the
+                          # section pitch (accepted by Josh: within the CNC's own scallops). Without it the scoop is within
+                          # 0.006 mm (p95) of the field, but the crease line wanders up to 0.15 mm between sections 12 mm apart
 MERGE_TANGENT = True      # merge tangent loft faces
 def mm(v): return v * 0.1
 H = adsk.fusion.FeatureHealthStates

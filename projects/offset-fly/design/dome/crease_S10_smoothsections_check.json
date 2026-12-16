@@ -1,0 +1,104 @@
+{
+ "sections": 42,
+ "control_points_each": 30,
+ "rail": {
+  "through_corners_max_mm": 3.903379823078744e-06,
+  "above_dome_mm": [
+   0.0299,
+   0.03,
+   0.0301
+  ]
+ },
+ "bend_deg": {
+  "range": [
+   3.25,
+   14.25
+  ],
+  "model_minus_field_max": 0.351,
+  "at_section_planes_mean": -0.004,
+  "between_mean": 0.006,
+  "eases_only": false
+ },
+ "wobble_mm": {
+  "vs_planned_line": {
+   "max": 0.051,
+   "rms": 0.015
+  },
+  "vs_own_20mm_smoothing": {
+   "max": 0.137,
+   "rms": 0.01
+  }
+ },
+ "match_mm": {
+  "nodes": 17497,
+  "mean": 0.0077,
+  "p95": 0.0343,
+  "max": 0.142,
+  "max_at": [
+   -62.0,
+   154.0
+  ],
+  "where_the_design_cuts": {
+   "nodes": 5463,
+   "mean": 0.0189,
+   "p95": 0.0842
+  },
+  "over_0.2": []
+ },
+ "arm_underside_cut_mm": 0.0935,
+ "scoop_curvature_y_model_minus_field_per_mm": {
+  "p99": 0.0032,
+  "max": 0.0157
+ },
+ "scoop_streaks": {
+  "tilt_wobble_deg": {
+   "p99": 0.178,
+   "max": 0.821,
+   "max_at": [
+    -98.0,
+    186.0
+   ]
+  },
+  "curv_y_residual_rms_per_mm": {
+   "at_planes": 0.00074,
+   "midway": 0.00077
+  }
+ },
+ "clearance_mm": {
+  "inboard_face_min": 0.046,
+  "end_caps_floor_inside_body_min": [
+   null,
+   null
+  ]
+ },
+ "fusion": {
+  "bend_deg": {
+   "range": [
+    3.19,
+    14.08
+   ],
+   "minus_field_max": 0.576,
+   "minus_field_rms": 0.076
+  },
+  "wobble_mm": {
+   "vs_planned_line": {
+    "max": 0.036,
+    "rms": 0.009
+   },
+   "vs_own_20mm_smoothing": {
+    "max": 0.137,
+    "rms": 0.014
+   }
+  }
+ },
+ "fusion_match_mm": {
+  "nodes": 6571,
+  "mean": 0.0201,
+  "p95": 0.0814,
+  "max": 0.142,
+  "max_at": [
+   -62.0,
+   154.0
+  ]
+ }
+}

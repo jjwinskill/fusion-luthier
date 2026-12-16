@@ -114,10 +114,14 @@ _, K = tree.query(P); V_ = P - C[K]
 Dsg = np.einsum("ij,ij->i", V_, N[K]); ALG = np.einsum("ij,ij->i", V_, T[K])
 IN = shapely.contains_xy(body, P[:, 0], P[:, 1])
 BEYOND = (K == len(C) - 1) & (ALG > 0.5)
+# with the step option, nothing is cut past the crease's arm end: there the crease's straight carry-on runs just inside
+# the horn's curved underside edge, and the sliver between them was cut (D-117's "choppy bites"; on S10 up to 2.4 mm at
+# the edge, seen in the viewer 15 Dec). The Fusion tool never cut it (crease_sections.py). S15's files predate this.
+BEFORE = (K == 0) & (ALG < -0.5) & (A.step_w > 0)
 runout = (~IN) & (Dsg > 0) & (shapely.distance(LineString(C[:41]), shapely.points(P)) < A.runout)
 END_RUN = A.end_run                                                                  # the hollow runs on past the crease's end, fading
 BEYOND_FAR = BEYOND & (np.hypot(*(P - C[-1]).T) > END_RUN)
-OMEGA = (IN | runout) & (Dsg > 0) & ~BEYOND_FAR
+OMEGA = (IN | runout) & (Dsg > 0) & ~BEYOND_FAR & ~BEFORE
 shape = PX.shape; om = OMEGA.reshape(shape)
 def soap(fixed_val, fixed_mask):
     ny, nx = shape; ids = -np.ones(shape, int); ids[om] = np.arange(om.sum())
@@ -170,7 +174,7 @@ CUT = np.where(om, DF * PROF, 0.0)
 RAW = CUT.copy()                                                                      # the crisp cut, before the blend (S8's tool)
 from scipy.ndimage import distance_transform_edt                                     # carry the cut past the edge (outboard
 _, (iy_, ix_) = distance_transform_edt(~om, return_indices=True)                     # cells off the body take their nearest
-fill = (~om) & ~inboard                                                              # hollow value), so the softening below
+fill = (~om) & ~inboard & ~BEFORE.reshape(shape)                                     # hollow value), so the softening below
 CUT = np.where(fill, CUT[iy_, ix_], CUT)                                             # doesn't lift the top at the edge
 FR = (K / (len(C) - 1)).reshape(shape)                                               # where along the crease each cell sits
 ap_ = A.widen_from                                                                    # keep the crease's own blend until here
@@ -218,6 +222,7 @@ for i in range(0, len(C), 5):
     if len(z_) > 4:
         z1 = np.gradient(z_); z2 = np.gradient(z1)
         k_ = z2 / (1 + z1 ** 2) ** 1.5
+        k_ = k_[shapely.contains_xy(body, Q[:, 0], Q[:, 1])]                          # on the body only (near the arm the line runs into the air)
         if (k_ > 1e-6).any(): rmin = min(rmin, float(1 / k_[k_ > 1e-6].max()))
 checks = dict(crease_length_mm=round(Ltot, 1), scoop_width_mm=[round(float(W.min()), 1), round(float(W.max()), 1)],
               depth_at_edge_mm=A.depth, armpit_5mm_in=dict(lowest=round(low[2], 2), at=[round(low[0], 1), round(low[1], 1)], before=round(low[3], 2),
@@ -230,11 +235,11 @@ grid = dict(target=f"crease option {A.name}", version="proposal", grid_mm=G, xs=
             z=[[round(float(v), 3) for v in row] for row in Zg[::-1]], inside=["".join("1" if v else "0" for v in row) for row in inside[::-1]],
             edge_in_mm=5.0, edge=[], cage=[], ring=ringF)
 json.dump(grid, open(os.path.join(OUT, f"{A.name}_grid.json"), "w"))
-RAWc = np.where((~om) & ~inboard, RAW[iy_, ix_], RAW) if 'iy_' in dir() else RAW
+RAWc = np.where(fill, RAW[iy_, ix_], RAW) if 'iy_' in dir() else RAW
 json.dump(dict(xs=[float(v) for v in px], ys=[float(v) for v in py], cut=[[round(float(v), 3) for v in row] for row in RAWc],
                crease=[[round(float(x), 3), round(float(y), 3)] for x, y in C], tangent=T.round(5).tolist(), normal=N.round(5).tolist(),
                depth=Dd.round(3).tolist()), open(os.path.join(OUT, f"{A.name}_rawcut.json"), "w"))
-json.dump(dict(name=A.name, depth=A.depth, step_w=A.step_w, step_until=A.step_until, edge_follow=A.edge_follow, runout=A.runout, bout_drop=A.bout_drop, end_run=A.end_run, fade_from=A.fade_from, fillet=[A.r_start, A.r_mid, A.r_end], base=os.path.relpath(BASE, ROOT),
+json.dump(dict(name=A.name, depth=A.depth, step_w=A.step_w, step_until=A.step_until, widen_from=A.widen_from, min_width=A.min_width, edge_follow=A.edge_follow, runout=A.runout, bout_drop=A.bout_drop, end_run=A.end_run, fade_from=A.fade_from, fillet=[A.r_start, A.r_mid, A.r_end], base=os.path.relpath(BASE, ROOT),
                crease=[[round(float(x), 2), round(float(y), 2)] for x, y in C[::5]], checks=checks), open(os.path.join(OUT, f"{A.name}.json"), "w"), indent=1)
 print(json.dumps(checks))
 if '--debug' in sys.argv[0:0] or os.environ.get('CREASE_DEBUG'): print(worst_prof)
