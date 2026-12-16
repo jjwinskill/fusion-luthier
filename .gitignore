@@ -26,3 +26,6 @@ __pycache__/
 # Fusion archives (.f3d): local backups, kept out of git unless Josh wants them (P31 step 7)
 *.f3d
 projects/*/fusion/state/*_dense.json
+
+# Files handed to the shop (exports): local only
+projects/*/shop/outbox/*/

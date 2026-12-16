@@ -24,9 +24,9 @@
 **Overnight 15–16 Dec, for the shop meeting on Wed 16 Dec, morning (D-126).** Three helpers started at about 19:00:
 1. **The curves (Fusion):** redo the crease (48 sections, no rail, Meets 10 mm down), S9–S10, the radius check (does the low bass side still pinch? one hour at most to fix, else note it "rounded with a router bit"), pictures including true-scale plans top and back. Unsaved until Josh OKs saves.
 2. **The routes and pockets (offline, then Fusion):** `design/routes_s11-s13.md`, scripts `s11_top_routes.py`, `s12_back_routes.py`, `s13_holes.py`, C-10's bridge rows to the VS-100N spec (provisional), `design/cuttability_checks.md`. Then a Fusion run after the curves, then the checks.
-3. **The deck** "Offset fly body: shop consultation, 16 Dec" (Slides artifact, private to Josh): first version from what exists, updated as stages land.
+3. **Files for the shop, not a deck** (D-127): after M09, export STEP, STL and DXF (outline, top routes, back routes), the plans and a README into `shop/outbox/2026-12-16/` (git-ignored). M08 saved (version 12).
 
-**Asked of Josh, not yet answered:** save checkpoints overnight (M08 after the curves, M09 after the routes)? Export STEP and DXF for the shop (D-008)? Pockets from spec sheets, provisional? The meeting time. Also pending: C-13, C-12.
+**Josh:** checkpoints overnight, yes; files for the shop, yes (D-127). Still unanswered: the meeting time. Also pending: C-13, C-12, and C-15 (the stack-up: the pocket likely deeper).
 
 **Usage:** about 8% of the weekly allowance left until Wed 16 Dec, 8 AM Pacific; work pauses at the limit and resumes after the reset.
 
