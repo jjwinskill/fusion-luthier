@@ -61,3 +61,5 @@ Full list with trade-offs: `<project>/decisions/OPEN.md`.
 ## The plan after the cut
 
 Body off the machine and inspected (P24) → about 1 hour of careful hand sanding [D1-C10] → neck built and fitted, every hole drilled, bare-wood strung mock-up [E6 §1 #1], including the mini toggle test (D-100) → finish and cure, 3–5 weeks [E5 §1 #4] → wiring, assembly and set-up (P25).
+
+- **When sanding the body:** check the scoop under a low raking light for faint ripple bands from the model (D-125); sand them out before any gloss finish.
