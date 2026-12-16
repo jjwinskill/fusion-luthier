@@ -15,6 +15,7 @@ The one place this guitar's numbers live, apart from the outline's points, which
 - **yes:** every name in the row has one settled number or an expression, and a stage script reads it to build geometry. "About", "(start)" and "(default)" values count as settled for modelling; their status comment says what they are.
 - **no:** open, proposed or not set; a range or a choice; a list or a point; text; a check target or a record. A feature that needs a "no" value waits until Josh settles it (its OPEN item's Raise line says when). If Josh wants to model ahead, load it under its own name at a value he gives, with the comment `status: placeholder`, and the state report lists it until it's replaced. A row of a part's several sizes (a dummy, a route) is split into single-value names, each set to yes, by the stage that first needs it.
 - When P33 or P17 settles a row to one number, set it to yes.
+- **placeholder `v`:** a provisional single value for modelling ahead of a decision or a measured part (D-126, 15 Dec: routes and holes for the shop meeting). The stage that needs it (S11–S13 today) loads it with the comment `status: placeholder`; S1 skips it, and the state report lists it until P33 or P17 replaces it. Each such row says why it is provisional.
 
 **Words.** "The arm" in Josh's words is usually the bass horn (D-040's "bass arm"); `arm_socket` and `arm_d` are the vibrato arm; a forearm bevel uses `bevel_*`. A horn's "thickness" is top to back (judged by strength, `horn_force_min`); its "width" is in plan (`horn_bass_pinch`). Ask which, if it isn't clear.
 
@@ -102,7 +103,7 @@ The one place this guitar's numbers live, apart from the outline's points, which
 | `belly_angle`, `belly_depth`, `belly_start_y`, `belly_end_x` (a forearm bevel: `bevel_*`, the same set) | not set | °, mm | no | — | only if Josh adds a belly cut or forearm bevel (P9); none planned. Production depths unpublished [B1-C8] |
 | **Neck pocket and joint** | | | | | |
 | `pocket_w` | 56 | mm | yes | decision D-034 | `design.json` `pocket_width_mm` |
-| `pocket_d` | **open**: 15.9 today; 19.5–20.5 proposed | mm | no | OPEN-01 | deferred until the rebuild models the pocket; the options and their trade-offs are in OPEN-01 |
+| `pocket_d` | **open**: 15.9 today; 19.5–20.5 proposed | mm | placeholder 15.9 | OPEN-01 | deferred until the rebuild models the pocket; the options and their trade-offs are in OPEN-01 |
 | `pocket_r` | 6.35 | mm | yes | estimate | pocket end corners; end-corner cutter ≤ 12.7 [B3-K5] |
 | `pocket_end_y` | −176 | mm | yes | decision D-034 | pocket's closed end (run brief) |
 | `heel_end_y` | `pocket_end_y` (−176) | mm | yes | C2-H5 | Fusion expression `= pocket_end_y`; the lever for the pitch in the stack-up |
@@ -128,14 +129,14 @@ The one place this guitar's numbers live, apart from the outline's points, which
 | `neck_screw_len` | 32–35 | mm | no | estimate | E6 §1 #4: tip ≥ 3 mm short of the board glue line. Measure the ferrule and heel |
 | `ferrule_d` | about 15 | mm | no | Koch p.23 | round neck ferrule, about 4 mm thick, in a 15–16 mm counterbore; estimate until the ferrule is bought (OPEN-23) |
 | `ferrule_seat` | about 4 | mm | no | estimate | the ferrule's seat depth (its thickness under the flange) [Koch p.23]; measure the part [E6, B3-K8] |
-| `ferrule_cb_d` / `ferrule_cb_depth` | 15–16 / `ferrule_seat` (about 4) | mm | no | estimate | the counterbores on the back of the body, so the ferrules sit flush [Koch p.23]; final from the ferrule bought (OPEN-23) |
+| `ferrule_cb_d` / `ferrule_cb_depth` | 15–16 / `ferrule_seat` (about 4) | mm | placeholder 15.5 / 4 | estimate | the counterbores on the back of the body, so the ferrules sit flush [Koch p.23]; final from the ferrule bought (OPEN-23) |
 | **Pickups and wire** | | | | | |
 | `pu_l_bridge` × `pu_w_bridge`, `pu_r_bridge` | 87.3 × 36.5, 4 | mm | yes | decision D-051 (`pu_r_bridge`: estimate) | bridge route, the standard soapbar size; the corner radius is checked against the cover's corners |
 | `pu_l_neck` × `pu_w_neck`, `pu_r_neck` | `pu_l_bridge` × `pu_w_bridge`, `pu_r_bridge` | mm | yes | decision D-051 | neck route: Fusion expressions, so the two match until a part for one position differs (P11) |
 | `pu_clr` | 0.85 | mm | no | decision D-051 | route over the cover, a side: the standard route over an 85.6 × 34.8 cover. When P17 measures a cover, route = cover + 2 × `pu_clr` |
 | `pu_d_bridge` | 19 (start) | mm | yes | C2-S5 | from the top datum; final from the stack (OPEN-01) and the pickups bought |
 | `pu_d_neck` | 21 (start) | mm | yes | C2-S5 | as above |
-| `wire_well_bridge` | about 12 × 20, to z 15 (29 from the datum) | mm | no | C2 §2.4 | hidden in the bridge route at its front wall; a neck-route well is optional |
+| `wire_well_bridge` | about 12 × 20, to z 15 (29 from the datum) | mm | no | C2 §2.4 | hidden in the bridge route at its front wall; a neck-route well is optional. Split for S11 into `well_*` (provisional section below): placed at the route's treble end, so it stays `min_wall` clear of the spring cavity under the route |
 | `pu_spring` | 3–8 | mm | no | estimate | spring or foam under the pickup [C2 §2.3] |
 | `pu_rim_below_top` | ≥ 2 | mm | no | C2-P4 | cover rim below the carved surface |
 | `string_to_floor` | ≥ 30 (≥ 34 for tall P-90s) | mm | no | C3-S5 | low E string to each route floor |
@@ -144,30 +145,30 @@ The one place this guitar's numbers live, apart from the outline's points, which
 | `chan_lead_d` / `chan_ground_d` | 6.35 / 3.2–4.8 | mm | no | C2-W2 | hand-drilled channels, 305 mm (12") aircraft bits |
 | `chan_cover_min` | 3 | mm | no | C2 §2.4 | wood above a channel |
 | `chan_slopes` | neck→bridge well 14.4–16.0; bridge→cavity 16.5–24.9; ground about 9 (rising) | ° | no | C2 §2.4 | drillable windows; neck→bridge isn't drillable without the well (OPEN check C-8) |
-| **Gotoh 510TS-FE1** (stud frame unless marked) | | | | | |
+| **Bridge: Wilkinson/Gotoh VS-100N** (D-093; the backup Gotoh 510TS-FE1 is routed in the same envelope; stud frame unless marked) | | | | | |
 | `stud_y` | −6.35 | mm | yes | C2-B2 | design y of the stud line (StewMac: 25-1/4" from the nut). Final from the measured saddle travel; if the rear limit is short by Δ, move it Δ toward the tail [C2-B4] |
 | `stud_sp` | 56 (measure: 55.6–56.8) | mm | yes | drawing | StewMac gives 55.56, Gotoh's drawing 56.8 at the notch centres; knife edges accept about 55.5–57. Measure the bought VS-100N [F2-16] |
 | `stud` | M6 × 23.5 | mm | no | drawing | |
 | `insert` | Ø10 × 22.5, knurled | mm | no | drawing | |
-| `insert_d` | 9.5–9.8 | mm | no | estimate | hole for the insert: measure the knurl [C2 §2.5] |
+| `insert_d` | 9.5–9.8 | mm | placeholder 9.5 | estimate | hole for the insert: measure the knurl [C2 §2.5]. The placeholder takes the small end: a tight hole can be opened by hand, a loose one can't be closed. The VS-100N's inserts are the 510's (Ø10 × 22.5, knurled) [F2-2] |
 | `insert_depth` | 24 | mm | yes | C2 §2.5 | from the plate seat, insert flush; CNC from the top |
-| `plate_w` / `plate_l` / `plate_t` | 73.5 (83.5 with the arm boss) / 40 / 2.6 | mm | yes | drawing | arm boss 10 wide on the treble side, rear 23.5 only |
-| `plate_seat` | union of VS-100N (x about −41.2 to +47.6) and 510 (x −36.75 to +46.75); y from the stud line | mm | no | drawing | flat seat at `t_blank` [D-089]; confirm with P13 on both drawings [F2-16] |
-| `pivot_from_front` | 3.8 | mm | yes | drawing | stud notch behind the plate front edge |
-| `saddle_pitch` | 10.8 (54 E to E) | mm | yes | drawing | saddle 10.8 × 20 × 6 tall |
+| `plate_w` / `plate_l` / `plate_t` | 88.8 / 38 / 3.2 | mm | yes | drawing (Gotoh's VS-100N drawing via Amplified Parts, F2-2, read again 15 Dec); provisional (spec sheet, unmeasured) | VS-100N: 88.8 overall (41.2 bass, 47.6 treble of the centreline) over the rear 25.5 mm; the front 12.5 mm is 72.6 wide (36.5 bass, 36.1 treble); arm boss on the treble rear. `plate_t` 3.2 is read from the side view [approximate]. **Was 73.5 (83.5 with the arm boss) / 40 / 2.6, the 510's [H1 §1]** (check C-10) |
+| `plate_seat` | union of VS-100N (front 12.5 mm: x −36.5 to +36.1; rear 25.5 mm: x −41.2 to +47.6; y −4 to +34) and 510 (x −36.75 to +36.75, boss to +46.75; y −3.8 to +36.2) | mm | no | drawing; provisional (spec sheet, unmeasured) | flat seat at `t_blank` [D-089]; confirm with P13 on both drawings [F2-16] |
+| `pivot_from_front` | 4 | mm | yes | drawing (VS-100N drawing, F2-2); provisional (spec sheet, unmeasured) | stud notch behind the plate front edge. **Was 3.8, the 510's [H1 §1]** (check C-10) |
+| `saddle_pitch` | 10.8 (54 E to E) | mm | yes | drawing (VS-100N drawing, F2-2); provisional (spec sheet, unmeasured) | the same on both bridges. VS-100N saddles 10 wide × 31.8 long, 5.6 tall (strings 1 and 6), 6.0 (2 and 5), 6.3 (3 and 4). **Was noted as the 510's saddle, 10.8 × 20 × 6 tall** (check C-10) |
 | `block_w` / `block_h` | 64 / 42 (shared envelope) | mm | yes | decision D-093 | VS-100N block 63 × 41; backup 510TS-FE1 64 × 42. Route the envelope of both [F2-16] |
-| `block_y` | front 13.7 at the plate (15.7 below the chamfer); rear about 28.7 | mm | no | drawing | rear and thickness (about 13) are scaled estimates |
-| `arm_socket` | centre about +39.0, +25.2; nut envelope to x +44.9, y +31.2; insert about 28 below the plate | mm | no | drawing | centre and depth are scaled estimates [H1 §1] |
-| `arm_d` | 5.5 | mm | yes | drawing | |
-| `trem_top_route` | start x ±34, y +11.5 to +35 (68 × 23.5), 28.6 deep | mm | no | estimate | H1's 42 mm-block size, the closer start for the 41/42 envelope; re-size from the VS-100N drawing [F2-16] |
-| `trem_arm_notch` | x +34 to +46, y +17 to +36, 31–32 deep | mm | no | estimate | H1 §1, C3 §3 #2 |
-| `trem_block_cav` | x ±36 (72 wide; ≥ 66), y +8 to +42, to 4.8 under the top | mm | no | estimate | from the back [H1 §1, C2 §2.1] |
+| `block_y` | front 13.7 at the plate (15.7 below the chamfer); rear about 28.7 | mm | no | drawing | the 510's; rear and thickness (about 13) are scaled estimates. **The VS-100N drawing doesn't place its block along the strings: measure it (P17)** before the routes are final |
+| `arm_socket` | 510: centre about +39.0, +25.2; nut envelope to x +44.9, y +31.2; insert about 28 below the plate. VS-100N: centre about +38.5, +18.3 (22.3 behind the plate's front edge: 16.7 + 11.2 / 2 on the side view); nut 11.2 across, so about y +12.7 to +23.9; insert about 27–28 below the plate | mm | no | drawing; provisional (spec sheet, unmeasured) | centres and depths are scaled estimates [H1 §1; VS-100N drawing, read 15 Dec]. F2-2's "about 22 mm behind the stud line" reads as behind the plate's front edge |
+| `arm_d` | 5.5 | mm | yes | drawing (VS-100N drawing, F2-2); provisional (spec sheet, unmeasured) | Ø5.5 on both bridges (check C-10: the value was the 510's, and is the same) |
+| `trem_top_route` | start x ±34, y +11.5 to +35 (68 × 23.5), 28.6 deep | mm | no | estimate | H1's 42 mm-block size, the closer start for the 41/42 envelope [F2-16]. Split for S11 into `trem_top_*` (provisional section below). The VS-100N's plate ends at y +34, so the envelope's rear wall (+35) shows 1 mm behind it at rest |
+| `trem_arm_notch` | x +34 to +46, y +17 to +36, 31–32 deep | mm | no | estimate | H1 §1, C3 §3 #2 (the 510). The VS-100N's socket sits about 7 mm further forward (`arm_socket`), so S11's envelope runs y +11.5 to +36 (`notch_*` below); its rear shows 2 mm behind the VS-100N's plate at rest |
+| `trem_block_cav` | x ±36 (72 wide; ≥ 66), y +8 to +42, to 4.8 under the top | mm | no | estimate | from the back [H1 §1, C2 §2.1]; split for S12 into `trem_cav_*` (provisional section below) |
 | `spring_cav_d` | 15.9 | mm | yes | C2-B1 | from the back (StewMac i-2270) |
-| `spring_cav_w` / total rear length | 57–60 forward of the block / about 125–130 | mm | no | estimate | fits under an 86 × 138 cover with ≥ 4 mm margin [H1 §1] |
+| `spring_cav_w` / total rear length | 57–60 forward of the block / about 125–130 | mm | no | estimate | fits under an 86 × 138 cover with ≥ 4 mm margin [H1 §1]; split for S12 into `spring_cav_*` (provisional section below) |
 | `claw_screw` | 11.1 from the back; 2.8 pilot | mm | no | C2-B1 | claw screws through the spring cavity's front wall, by hand, 305 mm aircraft bit |
 | `dive_max` / `pullup_max` | 12 / 6 | ° | yes | estimate | travel the routes must clear; block bottom swings about 8 mm toward the tail at full dive |
 | `float_gap` | **open**: 0 (decked) or 2.4–3.2 (floating) | mm | no | OPEN-12 | rear gap of the plate |
-| `sad_min` / `sad_max` | 8.6–10.3 / 12.6–14.3 | mm | no | estimate | the string's underside at the saddle, above the plate's underside (the surface the plate sits on), saddles fully down / up [C2-H3]. Measure (P17) |
+| `sad_min` / `sad_max` | 8.8–10.5 / 11.8–15.5 | mm | no | estimate; provisional (spec sheet, unmeasured) | the string's underside at the saddle, above the plate's underside (the surface the plate sits on), saddles fully down / up [C2-H3]. VS-100N: 3.2 plate + 5.6 saddle decked, 1–1.7 more floating [F2-15]; up = down + 3–5 of height-screw travel (C2's rule). **Was 8.6–10.3 / 12.6–14.3, the 510's.** Measure (P17) |
 | `h_sad_lo` / `h_sad_hi` | 2.1 / 3.5 | mm | no | C2-H1 | string height needed over the fret plane at the saddle |
 | `witness_targets` | high E 7.9–8.9; low E 9.9–11.4 behind the studs | mm | no | C2-B2 | must lie inside the measured travel less 0.5 mm |
 | `sad_rear_lim` | about 10.6 behind the studs | mm | no | estimate | rearmost saddle front edge; the low E is at or past it [C2 §2.1]. Measure |
@@ -187,7 +188,7 @@ The one place this guitar's numbers live, apart from the outline's points, which
 | `toggle_hole_d` | 6.5 | mm | yes | C2-Ho3 | mini toggle, 1/4" thread |
 | `toggle_alt_hole_d` | 12.7 | mm | no | decision D-100; StewMac #1242 | drill-out for the Switchcraft short (15/32-32 bushing), only if the mini fails at the bare-wood mock-up, before the finish. Not modelled |
 | `pot_lug_d` / `pot_lug_off` | 3 / 10.4 | mm | yes | C2-Ho2 | anti-rotation lug hole from inside the cavity, or snap the lug off; estimate until the pot is in hand |
-| `ledge_w` | 7–8 | mm | no | C2-W4 | cover ledge where screws go |
+| `ledge_w` | 7–8 | mm | placeholder 7.5 | C2-W4 | cover ledge where screws go. At 7.5 the ledge's tail-treble corner comes 9.0 mm from the body edge, inside the back's 12.7 mm round-over (D-042 wants the back flat under the cover): see `design/routes_s11-s13.md` |
 | `cover_t` | **open** | mm | no | OPEN-06 | wood 3–4, plastic 2–3 |
 | `cover_clr` | 0.2–0.3 | mm | no | B2 §Routes | cover to rebate |
 | `foil_t` | 0.065–0.075 a layer (0.07–0.15 on the ledge) | mm | no | C2-W3 | copper tape; doubled at overlaps. Measure the tape |
@@ -213,6 +214,24 @@ The one place this guitar's numbers live, apart from the outline's points, which
 | `sand_allow` | 0.3–0.4 | mm | no | D1-C7 | hand sanding removes this; leave no more |
 | `tol_wood` | ±0.025–0.13 | mm | no | D1-S4 | production router tolerance in wood |
 | `finish_t` | **open**: nitro 0.10; wipe-on poly 0.13; Tru-Oil 0.18 a face | mm | no | OPEN-03 | unmasked features only [E5 Proc. 12] |
+| **Routes and holes for S11–S13: provisional single values** (D-126; stud frame for `trem_*`, `notch_*` and `spring_cav_*`; design frame elsewhere; every row waits on a measured part or a decision before it can be final) | | | | | |
+| `trem_top_x0` / `trem_top_x1` / `trem_top_y0` / `trem_top_y1` | −34 / 34 / 11.5 / 35 | mm | placeholder −34 / 34 / 11.5 / 35 | estimate | top half of the through slot, from `trem_top_route` (H1's 510 size); the VS-100N's block position along the strings isn't published (`block_y`) |
+| `trem_top_d` | 28.6 | mm | placeholder 28.6 | estimate (StewMac i-2270, 1-1/8") | from the datum, as StewMac's template depth [H1 §1] |
+| `notch_x0` / `notch_x1` / `notch_y0` / `notch_y1` | 30 / 46 / 11.5 / 36 | mm | placeholder 30 / 46 / 11.5 / 36 | estimate | arm-insert notch: the envelope of the 510's socket (H1) and the VS-100N's, about 7 mm further forward (`arm_socket`), plus the 12° dive swing |
+| `notch_d` | 32 | mm | placeholder 32 | estimate | from the datum: the insert hangs about 28 below the plate [H1 §1] |
+| `trem_r` | 5.5 | mm | placeholder 5.5 | estimate | slot and notch corners: a 3/8" bit (4.76 radius + `corner_margin`); keeps the 510 block's corners clear |
+| `trem_cav_x0` / `trem_cav_x1` / `trem_cav_y0` / `trem_cav_y1` | −36 / 36 / 8 / 42 | mm | placeholder −36 / 36 / 8 / 42 | estimate | block pocket from the back, from `trem_block_cav` [H1 §1] |
+| `trem_cav_lid` | 4.8 | mm | placeholder 4.8 | estimate (StewMac i-2270, 3/16") | wood left under `t_blank` over the block pocket |
+| `trem_cav_r` | 7 | mm | placeholder 7 | estimate | block-pocket corners: a 1/2" bit (D-106) |
+| `spring_cav_x0` / `spring_cav_x1` / `spring_cav_y0` / `spring_cav_y1` | −29 / 29 / −85.5 / 10 | mm | placeholder −29 / 29 / −85.5 / 10 | estimate | 58 wide (the middle of 57–60), running forward from the block pocket; 127.5 long overall with it, under the 86 × 138 cover with ≥ 4 mm margin [H1 §1] |
+| `spring_cav_r` | 10 | mm | placeholder 10 | estimate | a 1/2" bit (D-106) |
+| `well_x0` / `well_x1` | 33 / 42 | mm | placeholder 33 / 42 | estimate | bridge wire well across the strings (design x): `min_wall` clear of the spring cavity (x ≤ 29) and inside the route's treble corner |
+| `well_in` / `well_l` | 1 / 20 | mm | placeholder 1 / 20 | estimate | the well starts `well_in` behind the bridge route's front wall and runs `well_l` toward the tail [C2 §2.4] |
+| `well_d` | 29 | mm | placeholder 29 | C2 §2.4 | from the datum (floor at z 15); safe because it is beside the spring cavity, not over it |
+| `well_r` | 3.7 | mm | placeholder 3.7 | estimate | `r_tool` + `corner_margin`: a 1/4" bit |
+| `rebate_d` | 3.2 | mm | placeholder 3.2 | estimate | cover ledge depth from the back: `cover_t` (open, OPEN-06; a 3 mm cover assumed) + foil; fixed once the cover material is chosen |
+| `lid_toggle_set` | 4 | mm | placeholder 4 | decision D-101 (target inside it) | wood left over the toggle relief at the toggle's centre: inside `lid_min`–`lid_toggle` (3.2–4.5) until the switch is measured |
+| `z_top_toggle` | measured by S12 on the model (M07: 40.93) | mm | no | measured (model) | the carved top at the toggle; S12 stores it as a parameter, and the relief's ceiling is `z_top_toggle` − `lid_toggle_set` |
 | **Flex test ranges** (E3's starting ranges; Claude sets them, D-103) | | | | | |
 | `t_blank` flex | `flex_min` 42, `flex_max` 46 | mm | no | estimate (E3 flex list) | the range each feature must survive (`playbooks/fusion/working-loop.md`, flex test) |
 | `pocket_d` flex | `flex_min` 15.9, `flex_max` 20.5 | mm | no | estimate (E3 flex list) | covers both sides of OPEN-01 |
