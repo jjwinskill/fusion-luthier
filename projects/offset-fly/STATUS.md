@@ -21,15 +21,18 @@
 
 ## Next three actions
 
-1. **Finish the armpit build (D-124), no-rail crease** (log 15 Dec, last entry): the 48-section crease without the rail is cut in the open design, unsaved and healthy; Fusion was then stuck on a read-only probe. **Next:** when Fusion answers (or after Josh force-quits it and the cut is redone with `s08_crease_cut.py`, about 4 minutes), build S9–S10, run the radius check (does the low bass side still pinch?) and take the pictures. If it still pinches: draw our own rounding along that stretch (a swept profile or built into the tool), and ask the shop who cuts the rounded edges (round-over bit with a bearing after the CNC, per F7). Then Josh looks; checkpoint **M08** on his say-so; a fresh-eyes review (P16). Pending yes/no from Josh: C-13 and C-12.
-2. **Pockets and holes (S11+):** gated by OPEN-01 (pocket depth: the bridge bought and its saddles measured) and C-10 (bridge rows still carry the Gotoh 510's figures).
-3. **Josh's errands:** order wave 1 (P35; the bridge first). If he still sees the shop on Wednesday, ask which round-over bits and ball-nose sizes they have (question 8 in `playbooks/shop/questions.md`). The shop pack waits until the body is close to final (D-118); export it from the latest checkpoint then, or from M06 if Josh asks.
+**Overnight 15–16 Dec, for the shop meeting on Wed 16 Dec, morning (D-126).** Three helpers started at about 19:00:
+1. **The curves (Fusion):** redo the crease (48 sections, no rail, Meets 10 mm down), S9–S10, the radius check (does the low bass side still pinch? one hour at most to fix, else note it "rounded with a router bit"), pictures including true-scale plans top and back. Unsaved until Josh OKs saves.
+2. **The routes and pockets (offline, then Fusion):** `design/routes_s11-s13.md`, scripts `s11_top_routes.py`, `s12_back_routes.py`, `s13_holes.py`, C-10's bridge rows to the VS-100N spec (provisional), `design/cuttability_checks.md`. Then a Fusion run after the curves, then the checks.
+3. **The deck** "Offset fly body: shop consultation, 16 Dec" (Slides artifact, private to Josh): first version from what exists, updated as stages land.
 
-**Usage:** about 14% of the weekly allowance left until Wednesday 16 Dec, about 8 AM Pacific. Keep sessions lean.
+**Asked of Josh, not yet answered:** save checkpoints overnight (M08 after the curves, M09 after the routes)? Export STEP and DXF for the shop (D-008)? Pockets from spec sheets, provisional? The meeting time. Also pending: C-13, C-12.
+
+**Usage:** about 8% of the weekly allowance left until Wed 16 Dec, 8 AM Pacific; work pauses at the limit and resumes after the reset.
 
 ## Coming up
 
-- **Wed 16 Dec, morning:** Josh may meet the shop. No pack this time (D-118); the first-conversation questions are in `playbooks/shop/questions.md` (P19), round-over bits included.
+- **Wed 16 Dec, morning:** the shop meeting: a consultation on whether the body is cuttable (D-126). Bring the deck; the questions are in `playbooks/shop/questions.md` (P19), round-over bits and balls included.
 
 ## Blockers
 
