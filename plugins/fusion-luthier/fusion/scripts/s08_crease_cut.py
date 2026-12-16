@@ -14,7 +14,8 @@ PROJECT = os.path.expanduser("~/Documents/dev/fusion-luthier/projects/offset-fly
 DOC_NAME, STAGE, COMP, BODY, NAME = "offset-fly", "s08 crease", "Body", "Body blank", "crease_S10"   # D-124 (M07: crease_L10)
 TRIAL = False
 SECTIONS = "_smoothsections.json"
-RAIL = True               # guide the loft by the crease rail. 15 Dec evening: the rail ripples the scoop +-0.03 mm at the
+RAIL = False              # 15 Dec night: no rail, 48 sections (8 mm apart low down; Josh: "yes"). Was True:
+                          # guide the loft by the crease rail. 15 Dec evening: the rail ripples the scoop +-0.03 mm at the
                           # section pitch (accepted by Josh: within the CNC's own scallops). Without it the scoop is within
                           # 0.006 mm (p95) of the field, but the crease line wanders up to 0.15 mm between sections 12 mm apart
 MERGE_TANGENT = True      # merge tangent loft faces
