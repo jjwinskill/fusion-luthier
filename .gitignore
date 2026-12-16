@@ -29,3 +29,4 @@ projects/*/fusion/state/*_dense.json
 
 # Files handed to the shop (exports): local only
 projects/*/shop/outbox/*/
+projects/*/shop/outbox/*.zip
