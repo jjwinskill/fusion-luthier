@@ -2,6 +2,11 @@
 
 What the shop has told us, newest first, with the date and who said it. P20 (`playbooks/shop/after-feedback.md`) turns each answer into parameter and file changes.
 
+## 2026-12-15: files (relayed by Josh from the shop's earlier message)
+
+- **The shop:** they can work with any DXF for files to run, and Maestro applies the CAM to the DXF. That's the same as 12 Dec, now with "any .dxf".
+- **What it means for us:** the 2D routes (outline, pockets, cavities) go as DXF, each on a layer named by its depth. The carved top is 3D and can't be a DXF, so ask (P19 question 1) whether their Maestro has the 3D module, or whether the top is carved another way. The 16 Dec file set includes STEP and STL for that (D-127).
+
 ## 2026-12-12: the machine and the files (relayed by Josh)
 
 Recorded from the old run journal (TODO, 12 Dec) and D-020; not asked through P19.
