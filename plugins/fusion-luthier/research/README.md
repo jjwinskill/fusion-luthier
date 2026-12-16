@@ -36,10 +36,11 @@ The evidence behind the playbooks. Playbooks cite it; read a research file only 
 | F7 | `F7-roundover-practice.md` | Body round-over radii (Strat, Tele, Les Paul, others), carved-top and horn-tip geometry, how it is cut; sharp-horn makers (Soloist 3/16" only figure; tips otherwise not published); for S9 and S10 (D-119) | 14 Dec 2026 |
 | F8 | `F8-fillet-failure-and-crease-tool.md` | Why Fusion's top round-over fails on the lofted crease tool; whether lofted tool plus scripted variable fillet is sound practice; ranked fixes (S8, S10) | 15 Dec 2026 |
 | F9 | `F9-scoop-ripple-and-smooth-hollow.md` | Why Fusion's loft ripples the scoop between sections; ranked ways to a smooth hollow (fewer control-point sections, 2D-smoothed field, one fitted NURBS surface via `BRepBodyDefinition`); whether +-0.03 mm matters physically (S8) | 15 Dec 2026 |
+| F10 | `F10-fusion-cam-xilog-post.md` | Fusion CAM to SCM Xilog: the library SCM post (`scm.cps`, writes `.xxl`), Personal-use CAM limits (no rapids, no tool changes), what to get from the shop, Maestro 3D and other routes | 16 Dec 2026 |
 
 **Briefs:** `C-round-brief-common.md`, `D-round-brief-common.md` and `E-round-brief-common.md` hold the rules each round worked to, including how sources are weighted.
 
-**Next free ID** for a new research note (P32): **F9**. Name it `F9-<slug>.md`, with findings `F9-1`, `F9-2`…
+**Next free ID** for a new research note (P32): **F11**. Name it `F11-<slug>.md`, with findings `F11-1`, `F11-2`…
 
 ## Finding IDs and tags
 
