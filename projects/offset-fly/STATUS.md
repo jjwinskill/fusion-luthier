@@ -1,10 +1,10 @@
 # Status
 
-**Updated:** 15 Dec 2026 (orchestrator session): the crease rebuilt smooth and the round-overs revised, saved as **M07** (Fusion version 11). Next: the scoop streaks, via Josh's armpit idea. Rewrite this file at the end of every session (P0).
+**Updated:** 15 Dec 2026, late (orchestrator session): the body is modelled top and back and saved as **M09** (Fusion version 13): the smooth crease without the rail, round-overs with no pinch, routes and holes at provisional sizes. Files for the shop meeting are in `shop/outbox/2026-12-16/` (D-127). Rewrite this file at the end of every session (P0).
 
 ## Stage
 
-**The rebuild is under way: S1–S8 done.** The outline, the blank, the dome (option G), the split, and the crease and scoop (L10) are in; saved as **M06** (Fusion version 10). Next: S9–S10, the round-overs. Not modelled yet: round-overs, pockets, holes. Wave 1 parts are chosen; none are bought yet.
+**The rebuild has reached a whole body: S1–S13 done, saved as M09.** Outline, blank, dome G, the split, the crease and scoop (Meets 10 mm down, no rail), round-overs (Strat-like, eased at the horns, Crisp fold at the crease), top and back routes and holes (provisional: no part bought, pocket depth open). Not modelled: the cover (S14), hardware dummies (S15), the belly cut (OPEN-30), the neck. Wave 1 parts are chosen; none are bought yet.
 
 ## Last thing done
 
@@ -21,14 +21,23 @@
 
 ## Next three actions
 
-**Overnight 15–16 Dec, for the shop meeting on Wed 16 Dec, morning (D-126).** Three helpers started at about 19:00:
-1. **The curves (Fusion):** redo the crease (48 sections, no rail, Meets 10 mm down), S9–S10, the radius check (does the low bass side still pinch? one hour at most to fix, else note it "rounded with a router bit"), pictures including true-scale plans top and back. Unsaved until Josh OKs saves.
-2. **The routes and pockets (offline, then Fusion):** `design/routes_s11-s13.md`, scripts `s11_top_routes.py`, `s12_back_routes.py`, `s13_holes.py`, C-10's bridge rows to the VS-100N spec (provisional), `design/cuttability_checks.md`. Then a Fusion run after the curves, then the checks.
-3. **Files for the shop, not a deck** (D-127): after M09, export STEP, STL and DXF (outline, top routes, back routes), the plans and a README into `shop/outbox/2026-12-16/` (git-ignored). M08 saved (version 12).
+1. **The shop meeting (Wed 16 Dec, morning):** Josh hands over `shop/outbox/offset-fly_2026-12-16.zip`; re-zip it first (the zip from 22:56 holds the S11-only set). Ask:
+   - can their Maestro carve the 3D top from the STEP (the 3D module), or how would they do it?
+   - who cuts the round-overs (a bearing bit after, or the machine)?
+   - their bits and ball-nose sizes;
+   - how they flip and register the two sides (OPEN-04), and whether that needs extra waste for pins;
+   - their read on the files (P19 questions).
+   Afterwards: record the answers in `shop/answers.md` (paraphrased, no names) and run P20.
+2. **Josh's calls, at their stages:**
+   - C-15: the stack-up fails at `pocket_d` 15.9; the pocket is likely deeper. Settle when the bridge is measured (OPEN-01);
+   - C-16 to C-19: small fits round the bridge and the cover;
+   - OPEN-30: the belly cut (P9; a 3D carve on the back);
+   - OPEN-29: the heel flow;
+   - quick yes or no: C-13 and C-12.
+   Also a fresh-eyes review (P16) before calling the shape final.
+3. **Errands:** order wave 1 (P35), the bridge first. Code: fix `fusion/checks/cuttability.py` walls mode (it measures gaps between floor levels, not wood between routes); add routes to the true-scale plan pictures.
 
-**Josh:** checkpoints overnight, yes; files for the shop, yes (D-127). Still unanswered: the meeting time. Also pending: C-13, C-12, and C-15 (the stack-up: the pocket likely deeper).
-
-**Usage:** about 8% of the weekly allowance left until Wed 16 Dec, 8 AM Pacific; work pauses at the limit and resumes after the reset.
+**Usage:** the weekly allowance resets Wed 16 Dec, 8 AM Pacific.
 
 ## Coming up
 
@@ -44,9 +53,9 @@
 
 ## Fusion state
 
-- **Project** "fusion-luthier" (`fusion_project`). **Rebuild design** "offset-fly" (`fusion_doc`): version 12 = **M08** (15 Dec: S8 crease without the rail, 48 sections, Meets 10 mm down; S9–S10 round-overs; healthy; 3386.82 cm³; no pinch, ripple 0.005 mm). Version 11 = **M07**, 10 = **M06**, 9 = **M05**, 8 = **M04**, 5 = **M03**.
+- **Project** "fusion-luthier" (`fusion_project`). **Rebuild design** "offset-fly" (`fusion_doc`): version 13 = **M09** (15 Dec: S11–S13 routes and holes, provisional; healthy; 2851.66 cm³). Version 12 = **M08** (the curves), 11 = **M07**, 10 = **M06**, 9 = **M05**, 8 = **M04**, 5 = **M03**.
 - **Reference:** "ref - prev project import - read-only" in Admin Project, the 12 Dec model (outline, blank, layout sketches, Form carve to draft 11; no parameters, no floor under the neck, Fender-sized trem routes). Never build on it.
-- **Last snapshot:** 15 Dec, M08 (`fusion/state/versions/M08/`: state report and the `.f3d`, git-ignored; top_grid skipped): version 12, saved, healthy; tag `M08`.
+- **Last snapshot:** 15 Dec, M09 (`fusion/state/versions/M09/`: state report and the `.f3d`, git-ignored; top_grid skipped): version 13, saved, healthy; tag `M09`.
 
 ## Code tasks (do each when first needed, not now)
 

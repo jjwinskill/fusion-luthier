@@ -12,7 +12,7 @@ Done when every hole sits on its layout point within 0.05 mm. TRIAL = True build
 raises so Fusion rolls everything back. S12 must be in the timeline. Report: <project>/fusion/state/s13.json"""
 import adsk.core, adsk.fusion, json, math, os, re, time
 
-TRIAL = True
+TRIAL = False
 STAGE, AFTER, REPORT = "s13 holes", "s12 back routes", "s13.json"
 NEED = ["t_blank", "cav_d", "pot_hole_d", "toggle_hole_d", "vol_x", "vol_y", "tone_x", "tone_y", "toggle_x", "toggle_y",
         "stud_y", "stud_sp", "insert_depth", "clear_d", "screw_across", "screw_rear_from_end", "heel_end_y",

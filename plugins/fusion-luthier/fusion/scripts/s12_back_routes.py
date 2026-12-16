@@ -14,7 +14,7 @@ TRIAL = True builds, checks, writes the report, then raises so Fusion rolls ever
 timeline (built, not trialled). Report: <project>/fusion/state/s12.json"""
 import adsk.core, adsk.fusion, json, math, os, re, time
 
-TRIAL = True
+TRIAL = False
 STAGE, AFTER, REPORT = "s12 back routes", "s11 top routes", "s12.json"
 NEED = ["t_blank", "scale", "cav_x", "cav_y", "cav_w", "cav_h", "cav_r", "cav_d", "toggle_x", "toggle_y", "toggle_relief_d",
         "spring_cav_d", "stud_y", "vol_x", "vol_y", "tone_x", "tone_y"]

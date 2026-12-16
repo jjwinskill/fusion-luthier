@@ -100,6 +100,8 @@ def routes_mode(design, out):
     out["sketches"] = rows
 
 def walls_mode(app, design, comp, body, out):
+    # BROKEN (15 Dec): native faces raise "invalid argument geometryOne"; occurrence proxies run but return floor-plane
+    # gaps (neck pocket to neck pickup 5.1 = 28.1 - 23, against 17.8 of wood in plan). Fix before trusting it.
     feats = {f.name: f for f in comp.features.extrudeFeatures}
     mm = app.measureManager; walls = []
     for a, b in WALL_PAIRS:
@@ -119,7 +121,11 @@ def walls_mode(app, design, comp, body, out):
     out.update(walls=walls, min_wall=MIN_WALL, floors=floors, floor_pocket_min=FLOOR_POCKET_MIN)
 
 def stack_mode(design, body, out):
-    v = lambda n: design.userParameters.itemByName(n).value * 10
+    FALLBACK = {"fret_h": 1.45}                              # parameters.md row `fret_w` / `fret_h`; not loaded into Fusion (15 Dec)
+    def v(n):
+        p = design.userParameters.itemByName(n) or design.allParameters.itemByName(n)
+        if p is None: out.setdefault("not_in_fusion", {})[n] = FALLBACK[n]; return FALLBACK[n]
+        return p.value * 10
     best = None
     for f in body.faces:                                     # the top at X 0, Y 0 (the saddles), by projection
         bb = f.boundingBox
