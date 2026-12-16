@@ -13,7 +13,7 @@ Values are named, not quoted: see `<project>/design/parameters.md`. Finding IDs 
 | OPEN-01 | Pocket depth versus pitch (string-height stack-up) | **Deferred** until the rebuild models the pocket |
 | OPEN-02 | Neck: any CNC, or all by hand? | Before the shop package (P18) |
 | OPEN-03 | Finish type, look and masking | Masking list before P18; finish after the neck fits |
-| OPEN-04 | Flip and back cut (stock, hold-down, registration) | **Pinned**: only when Josh raises it |
+| OPEN-04 | Flip and back cut (stock, hold-down, registration) | **Raised by Josh 15 Dec:** ask the shop on 16 Dec how they flip and register |
 | OPEN-05 | Neck details: radius, board wood, nut width, profile, tuners, truss rod, heel fit | Neck stage (P21); heel fit before P18 |
 | OPEN-06 | Cavity cover material | Before P18 |
 | OPEN-07 | Upper strap-button position | Before P18 |
@@ -80,7 +80,7 @@ Values are named, not quoted: see `<project>/design/parameters.md`. Finding IDs 
 **Sets:** `finish_t` for unmasked features (one value per finish, in `<project>/design/parameters.md`) and the masking list [C2-F2, C2-F3]. Before the body is cut, a finish choice is logged here as a proposal (`body-prep-finish.md`).
 **Research:** E5 (whole report), C2 §2.6.
 
-### OPEN-04. The flip and the back cut (pinned)
+### OPEN-04. The flip and the back cut (raised by Josh, 15 Dec)
 
 **Raise:** pinned by Josh on 12 Dec: "the body blank and cut to the back are something you and I will need to discuss later, so let's put a pin in that". Open it only when Josh raises it. Keep it off the shop questions until then: nothing about the back side, through features lining up, the flip, pins, tabs, stock size or hold-down (`playbooks/shop/questions.md`). Also on his pins list.
 
