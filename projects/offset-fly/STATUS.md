@@ -1,6 +1,6 @@
 # Status
 
-**Updated:** 15 Dec 2026, late (orchestrator session): the body is modelled top and back and saved as **M09** (Fusion version 13): the smooth crease without the rail, round-overs with no pinch, routes and holes at provisional sizes. Files for the shop meeting are in `shop/outbox/2026-12-16/` (D-127). Rewrite this file at the end of every session (P0).
+**Updated:** 17 Dec 2026: after the shop meeting, the first shop is out (D-128); the next machine is a friend's CNC or a community-college maker space's (not chosen). The body is whole at **M09** (Fusion version 13). Rewrite this file at the end of every session (P0).
 
 ## Stage
 
@@ -21,28 +21,20 @@
 
 ## Next three actions
 
-1. **The shop meeting (Wed 16 Dec, morning):** Josh hands over `shop/outbox/offset-fly_2026-12-16.zip`; re-zip it first (the zip from 22:56 holds the S11-only set). Ask:
-   - can their Maestro carve the 3D top from the STEP (the 3D module), or how would they do it?
-   - who cuts the round-overs (a bearing bit after, or the machine)?
-   - their bits and ball-nose sizes;
-   - how they flip and register the two sides (OPEN-04), and whether that needs extra waste for pins;
-   - their read on the files (P19 questions).
-   Afterwards: record the answers in `shop/answers.md` (paraphrased, no names) and run P20.
-2. **Josh's calls, at their stages:**
-   - C-15: the stack-up fails at `pocket_d` 15.9; the pocket is likely deeper. Settle when the bridge is measured (OPEN-01);
-   - C-16 to C-19: small fits round the bridge and the cover;
-   - OPEN-30: the belly cut (P9; a 3D carve on the back);
-   - OPEN-29: the heel flow;
-   - quick yes or no: C-13 and C-12.
-   - C-20: the scoop's wavy run-out edge below the crease end (Josh saw it in shaded mode): draw 2–3 cleaner run-outs in the 3D viewer, then rebuild S8–S10 from M09's scripts.
-   Also a fresh-eyes review (P16) before calling the shape final.
-3. **Errands:** order wave 1 (P35), the bridge first. Code: fix `fusion/checks/cuttability.py` walls mode (it measures gaps between floor levels, not wood between routes); add routes to the true-scale plan pictures.
-
-**Usage:** the weekly allowance resets Wed 16 Dec, 8 AM Pacific.
+1. **Choose the machine (D-128):** a friend's CNC or the maker space's. For each, ask P19's first-conversation questions, plus the work area (about 360 × 490 mm or more), Z travel (44 mm plus the tool), the controller and CAM, the ball-nose and how they'd flip and register (OPEN-04). Then make that machine's programs (Fusion CAM with its post; `tools/cam/rough_xxl.py` only if it's an SCM). Files to bring: `shop/outbox/2026-12-16/` (STEP, STL, DXF, README).
+2. **Design, at Josh's pace:**
+   - C-20, the scoop's wavy run-out: 2–3 cleaner endings in the 3D viewer;
+   - OPEN-30, the belly cut;
+   - C-15, the pocket depth, once the bridge is measured;
+   - C-16 to C-19;
+   - OPEN-29;
+   - C-13 and C-12 (quick yes or no);
+   - a fresh-eyes review before calling the shape final.
+3. **Lessons pass (P32 step 7):** write 15–16 Dec's lessons into the playbooks: the no-rail crease method and its gates; round-over practice (the tip rule, eases from the armpit, radius points every 5 mm, measure all round); the Fly's armpit; hand-written R12 DXFs with depth layers; Xilog `.xxl`; keeping Josh's real-world dates in every plan; check-ins on long jobs. Also: order wave 1 (the bridge first); fix the cuttability walls check.
 
 ## Coming up
 
-- **Wed 16 Dec, morning:** the shop meeting: a consultation on whether the body is cuttable (D-126). Bring the deck; the questions are in `playbooks/shop/questions.md` (P19), round-over bits and balls included.
+- Nothing dated. The machine is to be chosen (D-128).
 
 ## Blockers
 

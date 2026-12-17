@@ -2,6 +2,10 @@
 
 What the shop has told us, newest first, with the date and who said it. P20 (`playbooks/shop/after-feedback.md`) turns each answer into parameter and file changes.
 
+## 2026-12-17: not this shop (D-128)
+
+- Josh, after the meeting: this shop's set-up isn't the right one for this body. The next candidates are a friend with a CNC, or a community-college maker space's CNC. Ask each the P19 questions, plus the work area (at least about 360 × 490 mm), the Z travel (44 mm blank plus tool), the controller and CAM, and a ball-nose.
+
 ## 2026-12-16: the machine program (relayed by Josh, after the meeting)
 
 - **The shop's machine runs a Xilog program (`.pgm`).** That's the file the router runs; Maestro normally writes it from DXF with the shop's own tools. Open: whether their Maestro can make the 3D top, or whether we supply the 3D toolpaths as a `.pgm` (Fusion CAM with an SCM Xilog post). That needs their tool list, machine set-up and zero, and the post they use.
