@@ -115,11 +115,22 @@ Claude scripts the set-up: `fusion/scripts/s06_dome.py` does steps 1–3 in one 
    - **Deeper with the edge still falling** (`--bout-drop`): the edge can't go below its lowest point, the lower bout, so a deeper scoop needs the lower bout eased down a little too, fading out toward the tail (`--end-run 90`) [tested 2026-12-14].
    - **Josh found a crisp crease "joins the dome too abruptly"** (14 Dec): blend radius 7 at the arm, 16 through the turn, 32 into the fade, fading from 30% of the way, read as smooth; a 3 mm start showed as a thin bright line in raking light. Judge the patchiness of a preview with care: a flat-faceted mesh over a 2 mm grid looked "chunky and patchy"; `viewer_data.py` now interpolates cubically [tested 2026-12-14].
    - The one climb the check finds is at the crease's start, where a line from the bridge crosses from the scoop onto the arm: the crease edge standing above the hollow, as meant (offset-fly: 0.04 / 0.33 / 0.72 mm for 5 / 8 / 11 mm scoops).
+   - **Where the crease meets the edge (the armpit), take the drop in a short steep face** (`--step-w <mm>`, handing back to the graded scoop along the crease by `--step-until`): the horn keeps its height, and the body beside it meets the horn's side lower down (offset-fly: about 10 mm down, a 12 mm face at about 52°, "Meets 10 mm down", D-124). The idea came from how the Fly's body meets its horn; take it as an idea, not data (rule 6). Grading the same drop across the whole scoop fanned it out to the edge, and the fan showed as streaks in the scoop and bumps in the round-over [tested 2026-12-15].
+   - **Nothing is cut past the crease's arm end** with the step option: the crease's straight carry-on runs just inside the horn's curved underside, and the old grid cut a sliver between them (up to 2.4 mm at the edge, seen as "blotchiness" in the viewer). Fixed in `crease.py`; the Fusion tool never cut it. Grids made before 15 Dec still carry it [tested 2026-12-15].
+   - **`--widen-from`** (default 0.65) sets how far down the crease its own blend holds before widening toward the lower join; record the value used, because the cutting tool (step 2) is rebuilt from the grid.
    Done when: the options are in the viewer, their checks printed, and Josh has picked one.
 1. **Draw the line in `LAYOUT_crease`.** Project the outline point where the bass arm's underside enters the body (offset-fly: `fit_14`), linked, so outline edits move the line. Draw the first line from it, running into the body at the underside's overall direction (`crease_a1`), `crease_l1` long. Fusion's API can't make a line tangent to a projected spline [tested 2026-12-13, A3]. Join a tangent arc of `crease_r`, then a tangent line at `crease_a2` to `crease_y_end`. Never use a freeform spline: the "wonky question mark" was rejected [E1-M3].
    Done when: the sketch is fully constrained, each line reads back at its intended direction (an angle dimension can settle on the mirror-image solution: tie line 2 to line 1 by their corner angle), and moving the start point moves the line with it.
-2. **Make the tool body.** [Offset-fly, tested 2026-12-14: a solid loft through sections in **parallel planes** (fixed design y) from `tools/dome/crease_sections.py`, starting in air past the arm and ending where the cut inside the body is zero, lifted 0.3 mm: healthy; sections square to the crease self-intersected inside the bend. `fusion/scripts/s08_crease_cut.py` does the loft and the Combine.] Sweep one profile along the crease path. If the depth must change along it, loft 3–5 section profiles on planes normal to the path instead, with the crease as a rail. Rails must touch every profile exactly: use Project or Intersect [B1-C2, B1-C3].
+2. **Make the tool body: a solid loft through many sections, without a rail.** The general method is one profile swept along the path, or 3–5 sections lofted with the crease as a rail [B1-C2, B1-C3]. A crease carried from a design grid needs far more sections than that, and then the rail hurts (below). What works [tested 2026-12-15, M08; F8, F9]:
+   - `tools/dome/crease_sections.py <name>` writes about 48 sections in **parallel planes** (fixed design y; planes square to the crease self-intersect inside its bend), spaced closest where the crease is tightest and where it meets the edge (3–5 mm), up to 8 mm apart low down. Each section is one exact cubic B-spline (common knots across all sections) with **the crease as an explicit corner point**, lifted just above the dome; inboard of the corner the tool rises clear. The tool starts in air past the arm and ends where the cut inside the body is zero.
+   - `fusion/scripts/s08_crease_cut.py` (`RAIL = False`) lofts them as a solid and cuts with Combine.
+   - **Why not a rail:** a rail through every corner held the crease exactly at each section but swung the scoop S-shaped between them (±0.03 mm, 3–4° of tilt in bands at the section spacing), and the top round-over then swelled and pinched along that edge. Without the rail, 48 sections kept the crease within 0.05 mm and the scoop within 0.007 mm of the design (`script-conventions.md`).
+   - **Why not fewer, point-fitted sections:** 23 dense sections fitted through points, with no corner and no rail, put the crease in the middle of each fitted curve; its sharpness pulsed at every section plane and its line wobbled ±0.5 mm (M06's wavy crease) [tested 2026-12-15].
    Done when: one healthy tool body.
+2a. **Gate the tool offline, then in Fusion.**
+   - Offline, before anything goes to Fusion: `tools/dome/crease_tool_check.py <name>`. Pass: the bend between dome and scoop changes smoothly along the crease, with no pulse at any section plane; the crease line wobbles under 0.1 mm; what the cut leaves matches the design within 0.2 mm; and the streak measure (the scoop's tilt, high-passed along the crease, against the design) shows no banding. Offset-fly's 48-section tool: bend 3.25–14.25°, wobble 0.046 mm, match mean 0.008 mm, streak tilt 0.17° p99 [tested 2026-12-15].
+   - The offline model leaves out Fusion's loft itself, so read back what Fusion built with the same numbers: `fusion/checks/diag_probe.py` (`MODE crease`, `face`, `topz`), which samples the faces with their own evaluators in batches, then `crease_tool_check.py --fusion <crease.json> --fusion-grid <grid.json>`. Never a ray grid (`script-conventions.md`).
+   Done when: both gates pass, or the failure is shown to Josh with a picture.
 3. **Shape the profile.** Its top edge starts at the crease and falls outboard at `crease_tilt`. For a hollow scoop, make it a concave arc of `scoop_r`, at least the finishing ball's radius (below) [B1-N4, D1-S1].
    Done when: `scoop_r` ≥ `r_ball`, printed.
 4. **Make the tool leave cleanly.** At the horn end it runs out past the outline; at the fade end it passes just above the dome; along the crease it crosses the dome at a clear angle. Tangent intersections are where Split and Combine fail [B1-R4].
@@ -141,7 +152,7 @@ Claude scripts the set-up: `fusion/scripts/s06_dome.py` does steps 1–3 in one 
 
 1. **Pin the change to parameters:** the line (`crease_l1`, `crease_r`, `crease_a2`, `crease_y_end`), the profile (`crease_tilt`, `scoop_r`, `scoop_depth_edge`) or the fade radii. The first line follows the arm's edge, so moving where it starts is an outline change (P7) [E1-M3, D-040].
    Done when: Josh confirms the parameter and its new value.
-2. **Make the change through P3:** upsert, `computeAll`, health with zero warnings, including the projection in `LAYOUT_crease` [E3·3 pp.22–23].
+2. **Make the change through P3:** upsert, `computeAll`, health with zero warnings, including the projection in `LAYOUT_crease` [E3·3 pp.22–23]. A change to the scoop's shape means a new cutting tool: re-run `crease.py` (step 0), show it in the viewer, then `crease_sections.py` and both gates of S8 step 2a before the cut; then rebuild S9–S10 and measure them all round (the round-over follows the crease) [tested 2026-12-15].
    Done when: zero errors and zero warnings.
 3. **Re-run P5 steps 3–7,** and ask Josh for Minimum Radius at `r_ball` on the scoop and fade.
    Done when: each has a result in the report.
@@ -152,16 +163,29 @@ Claude scripts the set-up: `fusion/scripts/s06_dome.py` does steps 1–3 in one 
 
 ## The round-over (stages S9 and S10)
 
-1. **Top edge (S10):** one variable fillet on the top's perimeter, smaller where it meets the neck pocket and the waist, larger at the lower bout, sized from `edge_r_top`. Josh judges it [B1·7].
-   - For scale: a Strat is 12.7 mm, a Tele about 3.2 mm; nobody publishes Fly numbers [B1-R1, B1-O1].
-   - Keep it small where it meets the pocket [B1-P5].
-
-   Done when: the fillet is healthy and Josh approves the look.
-2. **Back edge (S9):** its own feature, from `edge_r_back`, so the back's set-up can select it [B1-R6]. Stop it short of the neck-screw area: the back stays flat under the ferrules [Koch p.115].
-   Done when: a separate, healthy feature, with the back flat round every ferrule.
+0. **Size it from trade practice, then draw it** (sizes below). Draw true-scale edge sections of the real body at the standard bit sizes (`tools/edges/roundover_sections.py`, from a read-only `edge_probe.py`) and the plan with each size marked, before anything is built [tested 2026-12-14].
+   Done when: the owner has picked sizes by place.
+1. **Top edge (S10):** variable fillets on the top's perimeter, sized by place from `edge_r_top` (`fusion/scripts/s10_top_roundover.py`): smaller where it meets the neck pocket [B1-P5] and at tight corners, larger along the bouts. Josh judges it [B1·7].
+   Done when: the fillet is healthy, the built radius is measured all round (below), and Josh approves the look.
+2. **Back edge (S9):** its own feature, from `edge_r_back`, so the back's set-up can select it [B1-R6] (`fusion/scripts/s09_back_roundover.py`). Stop it short of the neck-screw area: the back stays flat under the ferrules [Koch p.115].
+   Done when: a separate, healthy feature, measured all round, with the back flat round every ferrule.
 
 3. **Strength after the round-over:** re-run P8 on the rounded body (both horns and the elbow), with the round-overs modelled in `horn_test.py` first; it draws square edges today. Likewise after the crease and scoop (S8). Offset-fly starts about 2× above its 100 kg floor (C-12).
    Done when: P8 passes on the rounded body, or Josh has the result.
+
+**Round-over sizes** (F7):
+- **Trade sizes on flat bodies:** a Strat about 7/16"–1/2" (11.1–12.7 mm) all round, tightening to 1/8" (3.2 mm) at the neck heel; a Tele 1/8"–1/4" (3.2–6.4 mm); a Les Paul back 1/8" [F7-1, F7-2, F7-5, F7-9]. Sharp-horned bodies run smaller: a Jackson-style Soloist 3/16" (4.8 mm) [F7-11, forum, one data point].
+- **On a carved top the same radius looks smaller:** where the top falls toward the edge at angle a, the round-over's visible width is r × tan((90° − a)/2), about 0.7 r at 20° [F7-7, derived].
+- **The tip rule:** a round-over larger than a corner's plan radius pinches into a ridge, and a CAD (computer-aided design) fillet tends to fail there. At or just under the plan radius it works [F7-8, derived]. Offset-fly's 6.5 mm horn tips take 3/16" (4.8 mm); 1/4" just fits [tested 2026-12-14].
+- **Change size gradually, over a long run, never on a tight curve.** Ease from one size to the next over about 30–50 mm of straight-ish edge; on a horn, one ease from the armpit to the tip, not a quick drop near the tip, which left "this point on it that just juts out" [D-120 on offset-fly; tested 2026-12-15]. A size close to a corner's plan radius narrows visibly just past it (5/16", 76% of a 10.4 mm corner: 7.9 → 5.7 mm wide) [tested 2026-12-15].
+- **Who cuts it in practice:** a bearing-guided round-over bit in a hand or table router after the CNC (computer numerical control) cut, in two passes, with tight spots finished by hand [F7-6, F7-15; Koch p.115]. The ball-nose can cut it in the 3D pass instead; that's the shop's call (below). Keep the fillet in the model either way [D1-F5].
+
+**Building round-overs in Fusion** [tested 2026-12-14 and 2026-12-15, M07–M08]:
+- **Radius points evenly every 5 mm along the edge, placed by length** (positions are fractions of the edge's length). Sparse points let the fillet sag between them: 3.2 mm under plan, 32 mm before a horn tip. Radius points driven by parameters failed to build.
+- **Chain tangent edges into one edge set** per tangent run; every set reads the same sizes-by-place, so they agree where they meet.
+- **Heal first:** a notch left by an earlier cut in the top edge (S8 left one 5.4 mm deep) stops the fillet; Delete Face heals it (`s10_top_roundover.py`, `HEAL`).
+- **Measure the built radius all round** (`fusion/checks/diag_probe.py`, `MODE radius` and `roundover`, every 2 mm): **Fusion reports a pinched fillet as healthy.** On offset-fly a 3/8" round-over was healthy while it swelled to 8.4 mm, pinched to a point, then ran on as a sliver from 0.3 mm wide. Pass: no spot narrowing to a point, and the readings close to plan (M08: mean 0.02 mm, p95 0.12 mm) [judgement]; also check the short edges and tiny faces in the stage report.
+- **It fails at a shallow fold** where the crease meets the edge (the dome and scoop 3–14° apart: at 3° it built garbage; at 10–15° it built) [F8], and **along a rippled edge** (the rail-lofted scoop, step 2 of S8). Fix the shape upstream; setback corners (`isRollingBallCorner = False`) changed nothing.
 
 **Autodesk's fillet rules:** fillets late; one feature per radius; big before small; concave before convex. At awkward junctions, pick edges one at a time: the edge with no preview is the culprit [B1-D3, B1-R3].
 
@@ -175,7 +199,7 @@ Fix them upstream: give the dome a clear edge angle (about 20° or more [judgeme
 
 **Open, Josh's call:**
 - **OPEN-15:** the Fly's rolled, no-lip edge fights a fillet's need for a clear edge angle. Where they clash, show him both, with screenshots [B1-O5].
-- **Who cuts the round-over** (the ball, a round-over cutter, or Josh by hand) is a shop question (P19). Keep the fillet in the model either way [D1-F5].
+- **Who cuts the round-over** (the ball, a round-over cutter, or Josh by hand) is a shop question (P19).
 
 A rolled edge that wraps under the body splits at its widest line: the top half is cut from above, the bottom half after the flip or by hand [B1-P1, B1-R6].
 

@@ -65,3 +65,14 @@ These are rules learned on this project, each with the reason it exists. They co
     *Why:* "use MCP where you can, ping me only on the things you can't" (13 Dec, P34 step 0).
 20. **Josh is new to Fusion: talk about the guitar and his screen, not our names for things.** Name each thing by what it is on the guitar and where it is on his screen (the list on the left, the strip along the bottom), never by our internal names (`LAYOUT_outline`, "the s04 layout group", "timeline item 5"). For anything he must do in Fusion, say which button, where it is, and what he'll see when it works. Before asking him to shape something, show what it will become after the steps that follow.
     *Why:* "you are working with somebody who does not know how to use fusion … I can't even figure out how to get a 360 degree view … I don't really know what the timeline is" (14 Dec, the first tour).
+
+## Plans and long jobs
+
+21. **Keep Josh's real-world dates in front of every plan.** Meetings, deadlines and hand-offs set what "done" means this week. Restate the next one at the top of any plan, and check each plan reaches it; when he sets one, write it in `<project>/STATUS.md`. In git, write "the shop", never its name.
+    *Why (15 Dec):* "You seem to be forgetting that tomorrow is when I'm meeting with [the shop] … I was hoping to have the curves done and the pockets done today." A plan had dropped the next day's meeting.
+22. **Ask what a deliverable is for, and who gets it, before building it.** Then make the plainest thing that serves it: files to hand a friend need a README, not slides.
+    *Why (15 Dec):* a presentation deck was built for the shop meeting before Josh said "I don't want to worry about the deck … This is a buddy who I'm going to hand some files to and he'll tell me how far off I am" (D-127).
+23. **On long jobs, check in at each milestone:** a stage built, a check passed or failed, before a save. Numbers and a picture, then carry on unless he redirects (`playbooks/fusion/working-loop.md`, "Long jobs").
+    *Why (15 Dec):* "Please check in with me along the way … once you're done, I want you to check for that same sort of waviness".
+24. **Estimate usage honestly, and high.** Before a long job, say what it will likely cost of the weekly limit and what gets cut if it runs over; read the usage before and after, and report the real figure (P32 step 4).
+    *Why:* past estimates ran low. On 15 Dec the overnight build left 4% of the weekly allowance at 22:40 with S12–S13 still to do.

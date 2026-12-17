@@ -71,6 +71,12 @@ Acronyms here: MCP (Model Context Protocol), API (application programming interf
    3. `/mcp` or `claude mcp list` shows `fusion` connected [A1·10].
    4. The session started after Fusion. If not, restart Claude Code in the repository folder [A1·10][A1·18].
    Done when: a `fusion_mcp_read` `licensing` call answers.
+1a. **Fusion busy and answering nothing for a long time** (a heavy probe, a long build): wait while its CPU use shows it working, and check the stage's report file. If it stays stuck, Josh force-quits Fusion [tested 2026-12-15]:
+   - only unsaved work is lost; the last saved version is intact;
+   - reopen the document at its last saved version; if Fusion offers to recover the unsaved document, decline, so the model is in a known, clean state;
+   - run the state check against that version's snapshot (P31), then redo the lost stages with their scripts (offset-fly's crease cut took about 4 minutes to redo);
+   - on 15 Dec the cause was a heavy probe, not memory: look at what was running before blaming the machine.
+   Done when: the document is open at a known version and the state check matches its snapshot.
 2. Probe from the shell: `python3 fusion/lib/fusion_mcp.py read '{"queryType": "licensing"}'`. If the shell answers but the native tools don't, work through the shell client for this session [tested 2026-12-12].
    Done when: you know whether the server is down or only this session's tools are.
 3. **Fix the set-up before changing route.** If Fusion misbehaves (a sign-in loop, offline mode, the server not listening), use Autodesk's MCP troubleshooting page [A1·3] and ask Josh to repair or restart Fusion. Don't switch to another tool or to home-made geometry code without his decision. A fixable sign-in loop once led to eleven code-built drafts that didn't converge, and Josh's repair later took minutes [E1-C5][E1-T36]. Never install "Autodesk Fusion Data MCP Server" as a fix: it is a separate cloud server [A1-N3].

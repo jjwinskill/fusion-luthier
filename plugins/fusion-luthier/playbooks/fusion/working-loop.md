@@ -98,6 +98,16 @@ Test as you go: push each parameter you expect to change across its range while 
 5. A feature that fails inside the range has a fragile reference. Fix it now with the reference rules in `script-conventions.md`, while the stage is fresh [E3·3 p. 20][E3·4].
    Done when: every listed parameter reaches both ends with zero errors and zero warnings.
 
+## Long jobs (a build or check run that takes hours)
+
+What the 15 Dec overnight build taught (S8–S13 rebuilt, checked and exported in one night) [tested 2026-12-15]:
+- **Tell the owner first that Fusion's window freezes while a script runs.** He can't turn the model or click anything until it ends, and every later call, read-only included, queues behind it.
+- **Check in with the owner at each milestone:** a stage built, a check passed or failed, before a save. Send the numbers and a picture, then carry on unless he redirects. Josh, 15 Dec: "Please check in with me along the way".
+- **Confirm from the report files, with short checks.** The native MCP call gives up at about 60 s and the shell client (`fusion/lib/fusion_mcp.py`) at 600 s; Fusion finishes the script either way. Each stage script writes its report to `<project>/fusion/state/`: read that file, or run a short read-only state check, rather than sitting in a long wait or a polling loop. Never send a second call while one is still running.
+- **Keep each probe light.** A big ray grid on the carved body held Fusion at about 80% CPU (central processing unit) for 20+ minutes (`script-conventions.md`). When Fusion stops answering, look for a macOS pop-up, then at Fusion's CPU use; on 15 Dec memory was not the cause (74% of 32 GB free), the probe was.
+- **Budget the save:** a save recomputes the whole timeline (P31), about 30 minutes on a carved body with variable round-overs.
+- **If it hangs for good,** P30's force-quit step.
+
 
 ## P4. Coach Josh through a dialog
 

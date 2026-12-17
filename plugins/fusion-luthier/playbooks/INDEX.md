@@ -29,7 +29,10 @@ Match what Josh says, or means, to a procedure. Then read that procedure's file 
 | "Can I get X?", "is it in stock?", "choose a bridge or pickups", "what should I buy?" | **P35** | `playbooks/sourcing.md` |
 | "The parts arrived", "I measured X" | **P17** | `playbooks/parts.md` |
 | "Get the files ready for the shop" (before the rebuild, a first meeting: P19's "First conversation") | **P18** | `playbooks/shop/export-package.md` |
+| "Export for a CNC", "files for my friend's machine" or a maker space, "hand them the files" | **P18** (ask what the files are for first, rule 22) | `playbooks/shop/export-package.md` |
 | "What do we ask the shop?", "what do I bring to the shop meeting?" | **P19** | `playbooks/shop/questions.md` |
+| "What do we ask about this machine?", a new CNC, a friend's machine, a maker space | **P19** ("A new machine") | `playbooks/shop/questions.md` |
+| "Make the cutting program", "a roughing pass", "write the G-code", "post it for their machine" | **P37** | `playbooks/shop/export-package.md` |
 | "the shop said…", "the shop came back" | **P20** | `playbooks/shop/after-feedback.md` |
 | "Design the neck", "change the neck" | **P21** | `playbooks/neck/model.md` |
 | "Neck files for the CNC" (optional: see `<project>/decisions/OPEN.md`) | **P22** | `playbooks/neck/cnc.md` |

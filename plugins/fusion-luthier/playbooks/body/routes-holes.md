@@ -17,6 +17,15 @@ Each stage is one script through P3, following the rules below. Finish each with
 5. **S15, hardware dummies,** one component each, built in place from layout points by script, never dragged, with travel states for the vibrato (P13) [E3·3 pp.45–46].
    Done when: P13's Interference check runs clean at every travel state.
 
+**How S11–S13 ran** (offset-fly, 15 Dec: `fusion/scripts/s11_top_routes.py`, `s12_back_routes.py`, `s13_holes.py`; `fusion/checks/cuttability.py`) [tested 2026-12-15, M09]:
+- **Before routing, check the hardware rows match the chosen part.** The bridge rows in `parameters.md` still carried the backup bridge's figures after the bridge choice changed; caught only at S11 (offset-fly check C-10). Re-read each route's part rows from the chosen part's drawing first, and say which values are from a drawing and which are measured.
+- **Write the route list first** (`<project>/design/routes_s11-s13.md`): each route in plain words, its sketch source, depth and floor, corners and bit, parameters, and firm or provisional with why.
+- **TRIAL first.** Each script has `TRIAL = True`: it builds, checks, writes its report to `<project>/fusion/state/`, then raises so Fusion rolls everything back. Run it for real only once the trial report is right.
+- **Placeholders come from `parameters.md`:** a row whose Fusion cell reads "placeholder <value>" is upserted with the comment `status: placeholder`; a parameter already settled wins. The state report lists every placeholder, so nothing provisional passes for a decision.
+- **Heights by projection, never rays.** Route-edge heights, lids and local depths come from projecting points onto the faces' own surfaces. Once the variable round-overs exist, rays crawl, and big ray grids freeze Fusion (`script-conventions.md`).
+- **The stack-up check fires when the pocket is first modelled:** run P14's string-height stack-up at S11. On offset-fly it failed by 1.7–5.4 mm at the placeholder `pocket_d` (C-15, OPEN-01), so the pocket was cut provisional and the failure went in the README.
+- **The checks** run read-only after S13, one mode per call (`faces`, `routes`, `walls`, `stack`), sampling faces with their evaluators. The `walls` mode measured gaps between floor levels instead of wall thickness; until it's fixed, take wall thickness from the drawing and say so.
+
 ## Rules for every route
 
 - **Sketch top routes on `Top of blank` and cut down by distance.** Each floor then lands at an absolute height that doesn't move when Josh reshapes the dome. The shop measures depth the same way, positive down from the top of stock [B2-D1, B2·12, B2·27].

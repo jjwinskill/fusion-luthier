@@ -1,6 +1,6 @@
-# The shop package (P18), and stock and flip geometry (P28, pinned)
+# The shop package (P18), a cutting program (P37), and stock and flip geometry (P28, pinned)
 
-What we hand a commercial 3-axis wood shop: clean geometry, one stated origin, and a depth table. How the shop holds the blank, which tools it uses and how it programs the cut are the shop's call. We offer, we don't impose [D2-H2].
+What we hand a 3-axis CNC's owner (a commercial wood shop, a friend's machine, a maker space): clean geometry, one stated origin, and a depth table. How the owner holds the blank, which tools they use and how they program the cut are their call. We offer, we don't impose [D2-H2]. Before building anything, ask what the files are for and who gets them (rule 22): on offset-fly a presentation deck was half built when the need was files to hand a friend (D-127).
 
 Acronyms in this file: CNC (computer numerical control), CAM (computer-aided manufacturing), DXF (drawing exchange format), STEP (standard for the exchange of product model data), STL (stereolithography mesh), PDF (portable document format).
 
@@ -12,6 +12,15 @@ The shop programs in SCM's Maestro. From its user manual (rev. 23, 2021) [D2·15
 - **Layers:** `XLYP<face>T$<technology>$`, faces 1 (upper) to 6 (lower). Layer order is machining order. **Depth comes from the shop's named technology, not from the layer name.** So the depth table is what the shop keys in.
 - **Profile direction matters:** with tool compensation, clockwise and anticlockwise profiles are cut on opposite sides. Imported curves can arrive unjoined or reversed [B2·27].
 - Maestro is SCM's own; whether the shop's licence finishes a 3D surface on a 3-axis machine is a question for them (P19).
+
+## CAM by machine
+
+Acronyms here: CAM (computer-aided manufacturing), DXF (drawing exchange format), STEP, STL as above.
+
+- **A DXF is 2D.** It carries the outline and the flat-floored routes, never the carved top. The carve needs 3D CAM working from the STEP (or STL) on the owner's side, or a program we make (P37). Ask who makes the 3D program in the first conversation, before anything else is built (P19, question 1) [F10-4].
+- **SCM machines running Xilog** take `.pgm` programs, a binary format with no public description. Xilog converts its plain-text source, `.xxl`, to `.pgm`, so `.xxl` is what we hand over. Autodesk's library post `scm.cps` ("SCM-Prisma 110, generic post") writes `.xxl` for 2.5D drill-and-route work: it linearises 3D moves, refuses cutter compensation and writes the tool as `T=` on each block, so treat it as a base to edit [F10-1, F10-2]. One known-good program from the machine shows its header, tool numbers, origin and Z sign; get one first.
+- **Fusion's CAM on a Personal licence** keeps 3-axis milling but has no rapid moves (every link runs at cutting feed: safe, but slow on a deep carve) and no automatic tool changes (one tool per program unless the operator changes tools by hand) [F10-3].
+- **Other controllers** (Mach, GRBL, a maker space's ShopBot or similar): find the matching post in Autodesk's library, or use the CAM the machine's owner already runs; many hobby CAM programs take STL for 3D carving [judgement].
 
 ## P18. Get the files ready for the shop
 
@@ -35,19 +44,24 @@ The shop programs in SCM's Maestro. From its user manual (rev. 23, 2021) [D2·15
    - cover corners ≥ the ledge's corners [B2-R3];
    - names are labels only; use the shop's technology names once they've given them [D2·15].
    Done when: the script lists every export sketch as closed, with its corner radii passing.
-4. **Export DXF**, one file per operation per side, from the sketches, in mm, with construction lines, points and projected geometry switched off [B2·8, B2-P6].
-   Done when: the files are in a staging folder, one per operation and side.
+4. **Write the DXFs outside Fusion.** Fusion refused its sketch DXF export through the API (15 Dec), so read each export sketch's curves in a read-only script (points along every curve from its own evaluator) and write plain **R12 DXF** with **one closed POLYLINE per contour**, points no more than 0.2 mm apart, every Z = 0, in mm. Check each against its sketch: within 0.005 mm (offset-fly: 0.003 mm, 25 contours on 17 layers) [tested 2026-12-15]. The 15 Dec writer was a one-off; write `tools/shop/dxf_r12.py` the first time it's needed again.
+   - **Files:** the outline; the top routes; the back routes, drawn in the same top view as the STEP (state in the README that they flip with the body, X to −X); and one file with everything.
+   - **Layers:** until the machine's owner gives a layer scheme, one layer per route, named by what it is and its depth, with `_PROV` for a provisional size and `_BACK` for the back: `NECK_POCKET_D15.9_PROV`, `CAVITY_D35_PROV_BACK`, `POT_HOLE_DIA10_D26.5`. Once they give their own names (for Maestro, technology names), use theirs [D2·15].
+   - If the owner wants true arcs, or one LWPOLYLINE with arc bulges per profile, convert (step 5).
+   Done when: the files are in a staging folder and every contour is within 0.005 mm of its sketch.
 5. **Clean and check every DXF outside Fusion** with `tools/dxf_check.py` (ezdxf; write it the first time it's needed) [B2-E3]:
-   - join each closed profile into one LWPOLYLINE with arc bulges, wound one way (clockwise seen from that face), and record the direction [D2-SC2];
+   - each profile closed, wound one way (clockwise seen from that face), with the direction recorded [D2-SC2]; arcs or bulges only if the owner asks;
    - flatten splines to lines and arcs within 0.01 mm, unless the shop has said 2D splines are fine [B2-D6][B2·10][judgement on the tolerance];
-   - back-side files: mirror x → −x about the flip axis, so each reads as the machine sees it after the flip [C1-L18]. If the shop wants one file with face layers instead, ask how they draw face 6 before mirroring;
+   - back-side files: mirror x → −x about the flip axis, so each reads as the machine sees it after the flip [C1-L18]. If the shop wants one file with face layers instead, ask how they draw face 6 before mirroring. A review set before that's asked may keep the back in the top view, as long as the README says so (offset-fly, 15 Dec);
    - then check: only Maestro's 2D entity types; every Z = 0; every profile closed; no duplicates or overlaps; units mm; DXF version 2013 or older [D2·15].
    Done when: `dxf_check.py` passes on every file.
 6. **Export STEP:** one closed solid per side, in the same frame as that side's DXF [D2-SC1][B2-J8]. Export the Body only: no dummies, Stock or Neck.
    - Back side: Move/Copy the body 180° about the flip axis, export it, then undo. It's for export only [B2-P4].
    - Check the `FILE_SCHEMA` line (AP, application protocol, 214 or 242) [B2-C9].
-   - STL only if the shop asks, at custom refinement [D2-S3][B2·5].
+   - STL at custom refinement, as well as the STEP, when the machine's CAM isn't known yet: many hobby CAM programs carve from STL. The STEP stays the master [D2-S3][B2·5]. Offset-fly, 15 Dec: STEP AP214 11 MB, binary STL 65 MB [tested 2026-12-15].
    Done when: one STEP per side exists and its schema is noted.
+6a. **True-scale plan pictures** of the top and the back (a plan view from Fusion, or a sheet drawn from the measured top), labelled with the version, at a stated scale that prints 1:1 at 100% (offset-fly: 0.25 mm per pixel, with a 100 mm bar to check the print). Take them after the routes, or say in the README that they show none [tested 2026-12-15].
+   Done when: both pictures exist and the bar measures 100 mm on a 100% print.
 7. **Round trip** [B2-C8]:
    - insert each DXF into a scratch sketch at Z = 0, compare entity count and extents with the source (within 0.01 mm), then undo;
    - read each STEP outside Fusion with a free tool (for example build123d) and compare its volume with Fusion's, within 0.1 % [judgement].
@@ -63,7 +77,7 @@ The shop programs in SCM's Maestro. From its user manual (rev. 23, 2021) [D2·15
     Done when: the PDF exists with a scale bar, or Josh has said no.
 12. **README for the shop** (template below).
     Done when: every line of the template is filled.
-13. **Outbox.** Copy the package into a new folder, `<project>/shop/outbox/YYYY-MM-DD/`. Never overwrite an earlier folder. Josh reviews it and sends it; Claude never sends.
+13. **Outbox.** Copy the package into a new folder, `<project>/shop/outbox/YYYY-MM-DD/`, and zip it (`<project>/shop/outbox/<fusion_doc>_YYYY-MM-DD.zip`) for handing over. The outbox is git-ignored: the files are large and can carry the shop's details. Never overwrite an earlier folder; after a later build, remake the zip. Josh reviews it and sends it; Claude never sends.
     Done when: Josh says it's sent.
 
 **Log:** in `<project>/decisions/log/YYYY-MM.md`: the date, the version, the file list and what was sent. In `<project>/STATUS.md`: "package sent, waiting for the shop".
@@ -102,6 +116,7 @@ Neck-pocket floor and walls; the heel; the stud insert holes; the cover rebates;
 
 ### README for the shop
 
+A plain-text file, `README.txt`, written for someone outside the project, in this order [tested 2026-12-15]: what the set is ("a work in progress, not cut-ready", or "for cutting"); the file list, one line each on what it is and its format; the blank and the coordinates (units, which face is Z = 0, the axes and the body's extents); a depth table per side (layer, what it is, floor or ceiling Z, corner radius, bit); what isn't final, in plain words; what's done by hand; and the check results, passes and fails alike. Also:
 - The origin in words: "X/Y zero is the origin point on the string centreline (pin 1 if pins are used), never the stock-box centre" [C1-L14].
 - Which face is Z = 0 for each side; depths are positive down from that face's top of stock.
 - Maestro will turn the STEP so its longest side runs along X; here is where our origin and flip axis are [D2·15].
@@ -113,9 +128,26 @@ Neck-pocket floor and walls; the heel; the stud insert holes; the cover rebates;
 ### Never
 
 - Never put a 3D curve in a DXF: Maestro drops it [D2-A13]. Planar entities on Z = 0 only.
-- Never send STL unless the shop asks [D2-S3].
-- Never invent a layer template. Ask for the technology names [D2·15].
+- Never send STL as the master file: the STEP is [D2-S3].
+- Never present our layer names as the owner's scheme. Ask for their technology names or layer template, and switch to it once given [D2·15].
 - Never put cutting instructions (tools, stepover, tabs, feeds) in the package. Strater's numbers aren't targets, and those are the shop's choices [D2-A13]. Offer what we know in conversation instead.
+
+## P37. Make a cutting program (a roughing pass, a CAM draft)
+
+**When:** "make the cutting program", "can you output a roughing pass?", "write the G-code", "post it for their machine".
+**Reads:** "CAM by machine" above; research F10; `<project>/shop/answers.md`; the latest design grid of the top (`<project>/design/dome/<name>_grid.json`) or the STEP.
+
+The machine's owner normally programs the cut from our STEP or STL, in the CAM they know. A program from us is a draft for them to check, never something to run unseen [F10-4, judgement].
+1. **Get the machine facts first** (P19, "A new machine"): controller and file format, work area and Z travel, tool table, zero and Z sign, hold-down. Anything not yet answered is an assumption, listed at the top of the program and in the README.
+   Done when: every fact is answered or listed as an assumption.
+2. **Pick the route,** in this order: the owner's own CAM from our files; Fusion's Manufacture workspace with the library post for their controller (Personal limits in "CAM by machine"); our own generator for a roughing pass only. `tools/cam/rough_xxl.py` writes a Z-level raster roughing pass with a flat bit as Xilog `.xxl` from the design grid: levels of a set step-down, a set stepover, stock left for the ball-nose finish, the bit's full width checked against the carve so it never cuts the finished shape, and ramped entries. It's a draft for one controller; adapt the writer for another [tested 2026-12-16, untested on a machine].
+   Done when: the route is named, with why.
+3. **Make it, labelled DRAFT,** with a picture of the toolpath and the assumptions in the file's header and the README (offset-fly: the tool number, spindle speed, feeds, origin, axes and blank size were all assumed).
+   Done when: the program, its preview picture and the README section are in the outbox.
+4. **Simulate before anything runs,** in the owner's software, and ask them to confirm each assumption.
+   Done when: the owner has simulated it, or the README asks them to.
+
+**Log:** the route, the assumptions and where the files are. If the machine changes (offset-fly, D-128), mark the draft shelved and keep the files machine-neutral.
 
 ## P28. Stock and flip geometry (pinned)
 

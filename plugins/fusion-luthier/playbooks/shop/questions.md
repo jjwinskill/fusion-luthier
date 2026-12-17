@@ -35,6 +35,19 @@ What Josh brings:
 
 Done when: Josh has the two files, the one-page plan and his picked questions, and none of them states an open value.
 
+### A new machine (a friend's CNC, a maker space, another shop)
+
+Ask these first, in the first conversation, before building files or a program for it; each one changes what we make [F10-4; tested 2026-12-16, when a shop's machine turned out to need its own binary program format and its set-up didn't suit the body, D-128 on offset-fly]:
+1. **Who makes the 3D program for the carved top,** and in what CAM? A DXF is 2D and carries only the outline and routes (list question 1).
+2. **Work area and Z travel:** does the blank fit (offset-fly needs about 360 × 490 mm), and is there Z travel for the full blank thickness plus the tool's length?
+3. **Controller and file format:** which controller, which CAM software, and which file it runs (G-code, Xilog `.pgm`, ShopBot `.sbp`)? Could they share one program that ran well on it, so ours can match its header, units and conventions?
+4. **Tool table:** every bit by number, with type (flat, ball-nose, compression), diameter, cutting length and speeds; which ball-nose sizes they have for the finish (list question 4).
+5. **Zero and Z sign:** which corner or point is X/Y zero, whether Z = 0 is the top of the blank or the table, and whether Z counts up or down as depth (list question 3).
+6. **Hold-down:** vacuum, clamps, screws or a jig, and where clamps sit, so the program keeps clear of them.
+7. **Flip and registration** (only if the flip topic is open: OPEN-04 on offset-fly): how they flip the blank and line up the second side (pins, a jig, squared edges), and how much waste that needs round the outline.
+
+Done when: each answer is in `<project>/shop/answers.md`, or listed there as still open.
+
 ## The list
 
 1. **3D finishing.** Can your Maestro set-up finish a 3D surface on your 3-axis machine from an imported STEP solid, with ball-nose passes from above? If it can't, how would you approach the carved top? (If you'd run a toolpath made in other software, which controller and post-processor would it need?)

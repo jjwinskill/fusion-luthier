@@ -181,3 +181,12 @@ All in rolled-back trial runs; nothing is in the model yet. Tools: `tools/outlin
 - **Split preview on G:** healthy, 2 pieces, body 3483.7 cm³ + offcut 375.4 cm³. Zebra both ways: continuous.
 - **Save:** `save_version.py` as M04 → Fusion version 8, `.f3d` 270,610 bytes.
 - **Strength runs** (`tools/strength/horn_test.py`, outside Fusion): the 13 Dec numbers depended on the mesh (reference horn 2.15 / 2.17 / 1.87 kN at 5 / 3 / 2 mm pieces; 4–10% from outline sampling alone). A 1.5 mm, 10-layer mesh filled 24 GB of swap. The fine mesh found a top-surface hot spot at G's wrist the coarse missed (2.55 → 1.97 kN). A run took 27 min of clock for 25 s of work while the laptop slept. Details: P8, "Mesh check" and "Running it".
+
+## 15–16 Dec 2026: the crease without a rail, the round-overs, the routes and the shop files
+
+Written in the lessons pass of 17 Dec; detail in the offset-fly log (15–16 Dec) and the playbooks named.
+- **Crease tool loft** (`s08_crease_cut.py`): with a rail through every section's corner the scoop rippled ±0.03 mm between sections (3–4° of tilt at the section spacing); without the rail, 48 sections (3–8 mm apart) kept the crease within 0.05 mm and the scoop within 0.007 mm of the design. 23 point-fitted sections with no corner point pulsed at every plane and wobbled ±0.5 mm (M06). `dome-crease-edges.md`, S8 step 2.
+- **Variable fillets:** radius points every 5 mm by length; a pinched 3/8" round-over (swelling to 8.4 mm, then a point, then a 0.3 mm sliver) reported healthy, so measure the built radius (`diag_probe.py` `MODE radius`); setback corners changed nothing; radius points driven by parameters failed to build; at a 3° fold the fillet built garbage. `dome-crease-edges.md`, round-overs.
+- **Hangs:** an 8,165-ray probe kept Fusion at about 82% CPU for 20+ minutes with 74% of 32 GB free; a force-quit lost only the unsaved cut, and the document reopened at its last saved version. A save on the M08 body took about 30 minutes (the whole timeline recomputes). `working-loop.md`, "Long jobs"; `recovery.md` step 1a.
+- **Routes by projection:** heights from the faces' own surfaces, not rays, once variable round-overs exist; TRIAL runs roll back. `routes-holes.md`.
+- **DXF:** the sketch DXF export was refused through the API; R12 closed polylines written outside Fusion matched the sketches within 0.003 mm. STEP export wrote AP214. `export-package.md`, P18.
