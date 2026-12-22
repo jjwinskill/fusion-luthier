@@ -1,0 +1,29 @@
+partdown 2
+part "Print: neck" {
+  material "PLA"
+  color "#b9854f"
+  made by print(walls: 4, infill: 25, supports: false, in_place: true)
+  // Heel to nut in one piece, flat side down, so the rounded back comes out clean with no supports.
+  param size: ratio = 0.8 in 0.5..0.8 "Scale of the model"
+  // why: a printed heel needs a little room in a printed pocket, and M3 screws need 2.6 holes to bite.
+  use whole = part("neck.part", heel_w: 55.5, corner_r: 7, pilot: 3.25, rod_deep: 0.5, access_deep: 4.6, sweep_len: 3.2)
+  neck = import(whole, scale: size)
+  let nut_at = whole.nut_y * size
+  let face_at = 0 - whole.head_drop * size
+  // The headstock is a print of its own. Its tongue glues into this end, under the fretboard.
+  sketch joint_side on yz {
+    off = polygon([[nut_at, face_at], [nut_at + 200, face_at], [nut_at + 200, 5], [nut_at + 260, 5], [nut_at + 260, -40], [nut_at, -40]])
+  }
+  head_off = cut(joint_side, both: true, depth: 200)
+  sketch mortise_plan on xz(0 - nut_at) {
+    hole_shape = rect(14.3, 6.3, center: [0, face_at - 3])
+  }
+  mortise = cut(mortise_plan, both: true, depth: 73)
+  // A little off the heel's end, so it drops into the pocket.
+  sketch heel_end on yz { sliver = polygon([[0.2, 3], [0.2 + 25 * tan(whole.pitch), -22], [-5, -22], [-5, 3]]) }
+  heel_room = cut(heel_end, both: true, depth: 80)
+  frame seat = place(origin: [0, whole.heel_t * sin(whole.pitch) * size, 0 - whole.heel_t * cos(whole.pitch) * size], z: [0, sin(whole.pitch), 0 - cos(whole.pitch)], x: [1, 0, 0])
+  frame glue = place(origin: [0, nut_at, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame head_seat = place(origin: [0, nut_at, face_at], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 180, 0], z: [0, 0, 1], x: [sin(43 deg), cos(43 deg), 0])
+}

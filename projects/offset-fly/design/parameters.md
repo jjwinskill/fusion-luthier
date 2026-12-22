@@ -103,7 +103,7 @@ The one place this guitar's numbers live, apart from the outline's points, which
 | `belly_angle`, `belly_depth`, `belly_start_y`, `belly_end_x` (a forearm bevel: `bevel_*`, the same set) | not set | °, mm | no | — | only if Josh adds a belly cut or forearm bevel (P9); none planned. Production depths unpublished [B1-C8] |
 | **Neck pocket and joint** | | | | | |
 | `pocket_w` | 56 | mm | yes | decision D-034 | `design.json` `pocket_width_mm` |
-| `pocket_d` | **open**: 15.9 today; 19.5–20.5 proposed | mm | placeholder 15.9 | OPEN-01 | deferred until the rebuild models the pocket; the options and their trade-offs are in OPEN-01 |
+| `pocket_d` | **open**: 15.9 in Fusion (M09); 19.5 in the print model (D-129); 19.5–20.5 proposed | mm | placeholder 15.9 | OPEN-01 | the cut depth waits for the measured bridge; the options and their trade-offs are in OPEN-01 |
 | `pocket_r` | 6.35 | mm | yes | estimate | pocket end corners; end-corner cutter ≤ 12.7 [B3-K5] |
 | `pocket_end_y` | −176 | mm | yes | decision D-034 | pocket's closed end (run brief) |
 | `heel_end_y` | `pocket_end_y` (−176) | mm | yes | C2-H5 | Fusion expression `= pocket_end_y`; the lever for the pitch in the stack-up |
@@ -252,18 +252,18 @@ The one place this guitar's numbers live, apart from the outline's points, which
 | `rho_neck` / `rho_board` | 0.68 / 0.80 | g/cm³ | no | estimate | for the balance script [C2 §2.7]. `rho_board` assumes a maple board; ebony is about 1.1–1.2 (board wood: OPEN-05 #2) |
 | `balance_t_min` | 0.25 (estimate today 0.44) | — | no | C2-Ba2 | centre of mass along the strap line from the upper button |
 | **Neck** | | | | | |
-| `nut_w` | **open**: 42 or 43 | mm | no | OPEN-05 | brief |
+| `nut_w` | **open**: 42 or 43 | mm | no | OPEN-05 | brief; the print model uses 43 |
 | `fb_end_w` | about 55 (or 56 to match the heel) | mm | no | B3 §2.3 | OPEN-05 #7 |
 | `fb_thk` | 5.95 | mm | yes | drawing | StewMac board; measure |
 | `fb_w_blank` | 60.3 | mm | yes | drawing | StewMac board before tapering |
 | `fb_slot` / `nut_slot` | 0.58 / 3.18 | mm | yes | drawing | StewMac, slotted for 24 frets |
-| `fb_r_nut` / `fb_r_end` | **open**: 241.3 / 241.3 (9.5") as bought | mm | no | B3 §2.3; OPEN-05 #1 | 7.25" is 184.15; unequal values make a cone |
-| `d1` / `d12` | **open**: 21.0 / 22.4–22.9 to start | mm | no | B3 §3.1; OPEN-05 #4 | depth with the board, without frets |
+| `fb_r_nut` / `fb_r_end` | **open**: 241.3 / 241.3 (9.5") as bought | mm | no | B3 §2.3; OPEN-05 #1 | 7.25" is 184.15; unequal values make a cone; the print model uses 9.5" |
+| `d1` / `d12` | **open**: 21.0 / 22.4–22.9 to start | mm | no | B3 §3.1; OPEN-05 #4 | depth with the board, without frets; the print model uses 21.0 / 22.5 |
 | `back1` / `back12` | `d1 - fb_thk` / `d12 - fb_thk` | mm | no | B3 §2.3 | maple alone |
 | `side_flat` | 1.5 | mm | yes | estimate | vertical side under the board edge [B3-G3] |
 | `rho1` / `rho12` / `rho_heel` | **open**: 0.45 / 0.45 / 0.45 to start | — | no | B3 §3.2; OPEN-05 #4 | conic profile shape: C 0.41–0.45, D 0.5–0.6, U 0.6–0.7 |
 | `hs_thk` | 13.7 (13.7–15.5 by tuner) | mm | no | B3·15 | set from the tuner bought (OPEN-05 #5) |
-| `hs_drop` | 0–3 | mm | no | B3 §5.2 | headstock face below the glue plane; OPEN-05 #5 |
+| `hs_drop` | 0–3 | mm | no | B3 §5.2 | headstock face below the glue plane; OPEN-05 #5. The print model uses 3, which leaves four strings short of `break_min` (check C-21) |
 | `hs_trans` | 40 | mm | yes | estimate | neck-to-headstock transition length, starting behind the adjuster pocket [B3-G3] |
 | `tr_w` / `tr_d` / `tr_len` | 6.35 / 9.53 / 457 | mm | no | drawing | StewMac Hot Rod Low-profile 18" (#2652); OPEN-05 #6 |
 | `tr_adj_w` / `tr_adj_len` | 9.53 / 54 | mm | no | drawing | adjuster pocket at the headstock |

@@ -1,0 +1,23 @@
+partdown 2
+part "Nut" {
+  material "Bone" (density: 0.0019 g/mm3)
+  color "#efe8d8"
+  bought
+  designation "Bone nut blank, 43 × 3.2 × 9 mm"
+
+  use neck = part("neck.part")
+  use board = part("fretboard.part")
+  let base_z = 2.9
+  let top_r = board.crown_r + 1.45 + 1
+  let top_c = neck.board_t - board.crown_r
+  sketch face on xz {
+    outline = path([0 - neck.nut_w / 2 + 0.1, base_z], line([neck.nut_w / 2 - 0.1, base_z]), line([neck.nut_w / 2 - 0.1, top_c + sqrt(top_r * top_r - neck.nut_w * neck.nut_w / 4)]), arc([0 - neck.nut_w / 2 + 0.1, top_c + sqrt(top_r * top_r - neck.nut_w * neck.nut_w / 4)], through: [0, top_c + top_r]))
+  }
+  bar = extrude(face, 3.18, down: true)
+  // String slots, 7.2 apart, 36 from the low E to the high E.
+  sketch slots on xz(1) {
+    cuts = repeat(polygon([[-0.25, 0], [0.25, 0], [0.8, 3], [-0.8, 3]]), at: plot(i, from: 0, to: 5, count: 6, at: [-18 + 7.2 * i, top_c + sqrt((top_r - 0.75) * (top_r - 0.75) - (-18 + 7.2 * i) * (-18 + 7.2 * i))]))
+  }
+  string_slots = cut(slots)
+  frame at_board = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

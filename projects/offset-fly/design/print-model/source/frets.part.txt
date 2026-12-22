@@ -1,0 +1,33 @@
+partdown 2
+part "Frets" {
+  // rough: jumbo wire from the maker's sizes; not bought yet.
+  material "304 stainless"
+  color "#c9ccd1"
+  bought
+  designation "Jumbo stainless fret wire, 2.79 × 1.45 mm crown, 22 frets"
+
+  use neck = part("neck.part")
+  use board = part("fretboard.part")
+  param crown_w: length = 2.79 in 2..3 "Crown width"
+  param sink: length = 0 in 0..1 "Depth under the board, for a joined print"
+  param crown_h: length = 1.45 in 0.9..1.6 "Crown height"
+
+  // Distance of each fret from the nut, for a 647.7 mm (25.5 inch) scale.
+  let fret_y = [-36.353, -70.665, -103.051, -133.620, -162.473, -189.707, -215.412, -239.675, -262.575, -284.191, -304.593, -323.850, -342.026, -359.182, -375.376, -390.660, -405.087, -418.703, -431.556, -443.687, -455.138, -465.945]
+  let top_z = neck.board_t
+  sketch crowns on yz {
+    crown = path([0 - crown_w / 2, top_z - sink], line([crown_w / 2, top_z - sink]), line([crown_w / 2, top_z + 0.2]), arc([0 - crown_w / 2, top_z + 0.2], through: [0, top_z + crown_h]))
+    all = repeat(crown, at: plot(n, from: 0, to: 21, count: 22, at: [fret_y[n], 0]))
+  }
+  right_half = revolve(crowns, axis: x, at: top_z - board.crown_r, angle: 8 deg)
+  left_half = mirror(right_half, across: yz)
+  // Trimmed to the board's edges, a hair inside.
+  let reach_y = formula(y, is: neck.nut_y + min(y, 0))
+  let taper = formula(y, is: min(max(y - 36, 0), 32) * min(max(y - 36, 0), 32) / 64 + max(y - 68, 0))
+  let half = formula(y, is: neck.heel_w / 2 - 0.3 + (neck.nut_w - neck.heel_w) / 2 * taper(reach_y(y)) / taper(neck.nut_y))
+  sketch edges_plan on xy {
+    outline = polygon([[half(0), 0], [half(-400), -400], [half(-480), -480], [0 - half(-480), -480], [0 - half(-400), -400], [0 - half(0), 0]])
+  }
+  trimmed = cut(edges_plan, outside: true)
+  frame at_nut = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

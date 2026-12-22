@@ -1,0 +1,26 @@
+partdown 2
+part "Print: hardware stand-ins" {
+  material "PLA"
+  color "#c6cacf"
+  made by print(walls: 3, infill: 25, supports: false)
+  // Two pickups, the bridge, two knobs, the toggle and six tuners, laid out ready to print at four fifths of full size.
+  use bridge_whole = part("bridge.part")
+  bridge = import(bridge_whole, scale: 0.8, origin: [0.000, 50.000, 0.000])
+  no_block = cut(below: xy)
+  use pickup_whole = part("pickup.part")
+  pickup_a = import(pickup_whole, scale: 0.8, origin: [0.000, 0.000, 0.000])
+  pickup_b = import(pickup_whole, scale: 0.8, origin: [0.000, -45.000, 0.000])
+  use knob_whole = part("knob.part")
+  knob_a = import(knob_whole, scale: 0.8, origin: place(origin: [65.000, 0.000, 14.000], z: [0, 0, -1], x: [1, 0, 0]))
+  knob_b = import(knob_whole, scale: 0.8, origin: place(origin: [65.000, 30.000, 14.000], z: [0, 0, -1], x: [1, 0, 0]))
+  use toggle_whole = part("toggle.part")
+  toggle = import(toggle_whole, scale: 0.8, origin: [65.000, 30.000, -8.000])
+  use tuner_whole = part("tuner.part")
+  tuner_1 = import(tuner_whole, scale: 0.8, origin: [-67.500, 37.500, -23.700])
+  tuner_2 = import(tuner_whole, scale: 0.8, origin: [-67.500, 10.000, -23.700])
+  tuner_3 = import(tuner_whole, scale: 0.8, origin: [-67.500, -17.500, -23.700])
+  tuner_4 = import(tuner_whole, scale: 0.8, origin: [-112.500, 37.500, -23.700])
+  tuner_5 = import(tuner_whole, scale: 0.8, origin: [-112.500, 10.000, -23.700])
+  tuner_6 = import(tuner_whole, scale: 0.8, origin: [-112.500, -17.500, -23.700])
+  frame print_bed = place(origin: [20, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

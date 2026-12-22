@@ -1,0 +1,28 @@
+partdown 2
+assembly "Offset fly guitar" {
+  use body = part("body.part")
+  use neck = part("neck.part")
+  use board = part("fretboard.part")
+  use frets = part("frets.part")
+  use nut = part("nut.part")
+  joint neck_joint = fixed(body.pocket, neck.seat)
+  joint glue_joint = fixed(neck.glue, board.glue)
+  joint fretting = fixed(board.top_at, frets.at_nut)
+  joint nut_joint = fixed(board.top_at, nut.at_board)
+
+  // Stand-ins for the hardware, so the whole guitar can be judged. Only the pickups and bridge models are chosen.
+  use neck_pickup = part("pickup.part")
+  use bridge_pickup = part("pickup.part")
+  use bridge = part("bridge.part")
+  use volume_knob = part("knob.part")
+  use tone_knob = part("knob.part")
+  use selector = part("toggle.part")
+  use tuners = part("tuner.part", copies: 6)
+  joint neck_pickup_joint = fixed(body.neck_pickup, neck_pickup.foot)
+  joint bridge_pickup_joint = fixed(body.bridge_pickup, bridge_pickup.foot)
+  joint bridge_joint = fixed(body.stud_line, bridge.seat)
+  joint volume_joint = fixed(body.volume_knob, volume_knob.seat)
+  joint tone_joint = fixed(body.tone_knob, tone_knob.seat)
+  joint selector_joint = fixed(body.selector, selector.seat)
+  joint tuner_joint = fixed(neck.posts_at, tuners.seat)
+}

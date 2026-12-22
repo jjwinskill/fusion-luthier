@@ -1,0 +1,15 @@
+partdown 2
+part "Mini toggle" {
+  // rough: a stand-in for the 3-way mini toggle.
+  material "360 brass"
+  color "#c6cacf"
+  bought
+  designation "3-way mini toggle, on-on-on"
+  sketch nut_plan on xy { nut = ngon(6, across: 9) }
+  nut = extrude(nut_plan, 2.2)
+  sketch stem_plan on nut.bottom { stem = circle(d: 6.1) }
+  stem = extrude(stem_plan, 8)
+  sketch lever_side on xz { half = polygon([[0, 2], [2.6, 2], [2, 5], [1.7, 13], [2.6, 17], [1.6, 18.5], [0, 18.5]]) }
+  lever = revolve(lever_side, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

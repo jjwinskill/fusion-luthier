@@ -1,0 +1,25 @@
+partdown 2
+part "Vibrato bridge" {
+  // rough: a stand-in from the VS-100N drawing. The block's place along the strings isn't published, and the arm is left out.
+  material "360 brass"
+  color "#c6cacf"
+  bought
+  designation "Wilkinson/Gotoh VS-100N, chrome"
+  // Origin: on the body, where the line between the two studs crosses the middle. +Y runs to the neck.
+  param block_h: length = 41 in 8..42 "Block length below the plate"
+  sketch plate_plan on xy {
+    front_part = rect(72.6, 13, center: [-0.2, -2.5])
+    rear_part = rect(88.8, 25.5, center: [3.2, -21.25], corner: 3)
+    outline = front_part + rear_part - circle(d: 7, center: [-28, 4]) - circle(d: 7, center: [28, 4])
+  }
+  plate = extrude(plate_plan, 3.2)
+  sketch saddle_side on yz { saddle = polygon([[-6, 3], [-6, 11.6], [-8.5, 12.4], [-13, 11], [-26, 7.6], [-31, 7.6], [-31, 3]], corner: 0.8) }
+  sketch saddle_gaps on xy(20) { gaps = repeat(rect(0.8, 40, center: [0, -18]), at: row(from: [-21.6, 0], to: [21.6, 0], count: 5)) }
+  saddles = extrude(saddle_side, 64, both: true)
+  between = cut(saddle_gaps, depth: 16.8)
+  sketch block_plan on plate.bottom { block_shape = rect(63, 13, center: [0, 20.4]) }
+  block = extrude(block_plan, block_h)
+  sketch stud_plan on xy(0) { studs = circle(d: 10, center: [-28, 4.2]) + circle(d: 10, center: [28, 4.2]) }
+  studs = extrude(stud_plan, 5.2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

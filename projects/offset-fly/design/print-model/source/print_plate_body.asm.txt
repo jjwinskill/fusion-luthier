@@ -1,0 +1,7 @@
+partdown 2
+assembly "Print plate: body" {
+  // why: turned so the whole body clears a 340 x 320 plate by more than 12 all round.
+  use body = part("print_body.part")
+  frame spot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint lay = fixed(spot, body.print_bed)
+}

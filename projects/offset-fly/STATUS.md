@@ -1,36 +1,22 @@
 # Status
 
-**Updated:** 17 Dec 2026: after the shop meeting, the first shop is out (D-128); the next machine is a friend's CNC or a community-college maker space's (not chosen). The body is whole at **M09** (Fusion version 13). Rewrite this file at the end of every session (P0).
+**Updated:** 22 Dec 2026: a printable 80% model of the whole guitar, with the first neck and headstock, is ready to print. Rewrite this file at the end of every session (P0).
 
 ## Stage
 
-**The rebuild has reached a whole body: S1–S13 done, saved as M09.** Outline, blank, dome G, the split, the crease and scoop (Meets 10 mm down, no rail), round-overs (Strat-like, eased at the horns, Crisp fold at the crease), top and back routes and holes (provisional: no part bought, pocket depth open). Not modelled: the cover (S14), hardware dummies (S15), the belly cut (OPEN-30), the neck. Wave 1 parts are chosen; none are bought yet.
+**The body is whole at M09 in Fusion; a print model runs ahead of it.** The print model (3D Builds page "Offset fly guitar", private; `design/print-model/README.md`) adds a deeper neck pocket, a smoothed crease run-out, and the first complete neck and headstock [D-129, D-130]. Josh prints it, judges the look and lists changes; then the liked changes go into Fusion and the CNC model is finished. Not modelled in Fusion: the cover (S14), hardware dummies (S15), the belly cut (OPEN-30), the neck. No parts are bought.
 
 ## Last thing done
 
-- 15 Dec, **Josh's review of the round-over trial, and the fixes** (log, 15 Dec): the bass horn's top liked; the treble horn's size change too abrupt (a jutting point), the back should ease from the armpit (D-120); a lip on the back at the bass elbow; the crease ugly where it meets the edge, and wavy down the body. Fly study: its crease grows out of the edge rounding (from a fan-made scan), but Josh read the real photo as crisp, so the **Crisp fold** (D-121 revised); round-overs stay Strat-like because our body is thicker (D-122); belly cut idea OPEN-30; heel flow OPEN-29; D-114 reworded (never abrupt, not "even"). Diagnosis: **the waviness is in M06 itself**: the crease tool was lofted through 23 dense sections with nothing keeping the crease aligned, so its sharpness pulses at each section. A helper is rebuilding the crease tool (fewer sections, a corner point and a rail), then S8, S9 and S10, unsaved, for Josh to look at in Fusion.
-- 14 Dec, **orchestrator session**: no Wednesday shop pack; keep modelling toward near-final, M06 kept (D-118). Round-overs by industry practice, the Strat as the reference; the sharp tips follow sharp-horn makers (D-119). Research F7 (Strat about 7/16"–1/2", 1/8" at the heel; little published for sharp tips). True-scale sheets of M06's edges (`fusion/shots/2026-12-14_roundover_{plan,sections,tips}.png`). Josh chose to try **option A, "Strat, eased"**: 1/2" top and back, 3/16" into the horn tips, 5/16" at the bass horn's outer corner (3/8" won't build), 3/8" along the low bass side, 1/4" where the crease meets the edge, 1/8" on the back by the neck screws. **Built in Fusion as an unsaved trial** (S9 and S10, healthy); waiting for Josh's look. The S8 cut left a 5.4 mm notch in the top edge, which S10 heals.
-- 14 Dec, **the dome drawn, redrawn and roughed in** (D-108 to D-114): proposals A to G compared in a 3D viewer (artifact "Dome in 3D"); Josh's calls: only the bridge plate flat (D-112), no dip-and-rise (D-113), an even fall (D-114); G roughed into Fusion by `s06b_rough_in.py`, matching the preview within 0.004 mm; saved as M04.
-- 14 Dec, **horn strength** (D-115, after D-111): the strength test reads the project outline and takes carved tops; a mesh check showed the 13 Dec "39 mm" depended on the mesh; Josh's rule is now that every load case breaks at 100 kg or more on the fine mesh. G's weakest case is about 200 kg (face knock); strap pulls at the elbow about 250 kg.
-- 14 Dec, **lessons pass** (Josh: crystallize the learnings before next steps): the last two days' lessons written into the playbooks: presenting shape problems and options (rules 9 and 12), P7, P1, P31, rebuilding stages from scripts, drawn sheets, a tour procedure in P0; new check C-12 (treble horn at the strength bar).
-- 14 Dec, **S6 set up**: "Dome (Form)" in `Body`, 8 × 8 faces, starting heights from the design numbers (edge ring at draft 11's heights, a level spine just under 44 mm from the bridge to the pocket). Healthy, flex passes, and a trial Split crosses. Starting shape: crest 43.9 mm, 23% of the top within 1 mm of it (the Fly about 5%); the armpit edge 33.9 mm against draft 11's 27. Sheet `fusion/shots/2026-12-14_S6_dome_start.png`, views `2026-12-14_S6_dome-start_*.png`. **Not saved** (M03 = version 5).
-- 14 Dec, **the outline**: Josh's bass-horn tip "Quarter, eased wrist" (D-107), smooth lines with no wobbles (D-104), corners sized for cabinet-shop bits (D-106: outside at least 6.5 mm, inside 7). Fusion now holds the drawing's own curve exactly (test T16), and S4–S5 were rebuilt on it: 8 bends as drawn, tightest corner 6.5 mm, all healthy. Checks C-7 and C-11 closed. Saved as **M03** (Fusion version 5), tagged in git; state in `fusion/state/versions/M03/`. Pictures in `fusion/shots/` (2026-12-13 bass-horn sheets, 2026-12-14 comb).
-- 13 Dec, **S5 and M02**: the 44 mm body blank from the outline, probes and flex test pass. The comb picture showed the outline sharper than drawn (18 bends against the drawing's 10, a 1.5 mm corner); retuned to 14 bends, tightest 2.3 mm, 0.76 mm from the drawing. Four corners are still sharper than drawn: check C-11, before S9. Saved as **M02** (Fusion version 4), tagged in git; picture `fusion/shots/2026-12-13_S5_comb_M02.png`.
-- 13 Dec, **S1–S4**: 91 parameters from `parameters.md` (M01 = version 2); nine components; datums `Back`, `Top of blank`, `Centreline`; the seven layout sketches (outline 43 named points, D-044; neck joint, pickups, controls, trem studs, crease), all fully constrained. Claude sets test settings (D-103). Check C-10: five bridge rows are still the Gotoh 510's.
-- 13 Dec, **P34 step 0 done** (log, 13 Dec): names (D-019); reference saved read-only by Josh; project "fusion-luthier" and design "offset-fly" created and saved through the MCP; tests T1–T6 and T8–T11 run and written into the playbooks (T7 skipped by choice; T12–T15 at P36); health checks look inside timeline groups; guard dry run passed; `_template.py` saved with its report path fixed.
+- 22 Dec, **the print model**: ridge below the crease smoothed (C-20), pocket at a provisional depth (C-15), neck, headstock and hardware stand-ins drawn, four H2S plates test-sliced. Nothing printed yet. Pictures: `fusion/shots/2026-12-22_print-model_*.png`.
+- 17 Dec, **D-128**: the first shop is out; the machine is to be chosen. Lessons of 14–16 Dec written into the playbooks.
+- 15 Dec, **M09** saved: curves, routes and holes (provisional). Earlier history: `decisions/log/2026-12.md`.
 
 ## Next three actions
 
-1. **Choose the machine (D-128):** a friend's CNC or the maker space's. For each, ask P19's first-conversation questions, plus the work area (about 360 × 490 mm or more), Z travel (44 mm plus the tool), the controller and CAM, the ball-nose and how they'd flip and register (OPEN-04). Then make that machine's programs (Fusion CAM with its post; `tools/cam/rough_xxl.py` only if it's an SCM). Files to bring: `shop/outbox/2026-12-16/` (STEP, STL, DXF, README).
-2. **Design, at Josh's pace:**
-   - C-20, the scoop's wavy run-out: 2–3 cleaner endings in the 3D viewer;
-   - OPEN-30, the belly cut;
-   - C-15, the pocket depth, once the bridge is measured;
-   - C-16 to C-19;
-   - OPEN-29;
-   - C-13 and C-12 (quick yes or no);
-   - a fresh-eyes review before calling the shape final.
-3. **Lessons pass (P32 step 7):** write 15–16 Dec's lessons into the playbooks: the no-rail crease method and its gates; round-over practice (the tip rule, eases from the armpit, radius points every 5 mm, measure all round); the Fly's armpit; hand-written R12 DXFs with depth layers; Xilog `.xxl`; keeping Josh's real-world dates in every plan; check-ins on long jobs. Also: order wave 1 (the bridge first); fix the cuttability walls check.
+1. **Print and judge (Josh):** files and notes in `shop/outbox/2026-12-22_print-model/`. Look at the headstock's shape, how the crease fades, the heel, and the body's proportions with a neck on.
+2. **Change what he doesn't like** in the print model, get a fresh-eyes review (P16) before calling any shape final, then settle the neck's open choices one at a time (OPEN-05; checks C-21, C-22) (P21).
+3. **Carry the liked changes into Fusion** (P3): the smoothed run-out, the pocket depth once the bridge is measured (OPEN-01), the neck. Alongside: choose the machine (D-128, P19 "A new machine"), and order wave 1, the bridge first.
 
 ## Coming up
 
@@ -38,14 +24,12 @@
 
 ## Blockers
 
-- **Nothing blocks publishing or the rebuild.**
-- **Before cut files go out:**
-  - the parts gate: nothing is bought, so nothing is measured (`<project>/parts/parts-list.md`);
-  - Josh's open calls that set cuts (`<project>/decisions/OPEN.md`), including OPEN-01, pocket depth versus pitch, **deferred until the rebuild models the pocket**;
-  - The shop's answers: finishing ball, 3D licence, technology names (`<project>/shop/answers.md`).
+- **Nothing blocks the print.**
+- **Before cut files go out:** the parts gate (nothing bought, so nothing measured: `parts/parts-list.md`); Josh's open calls that set cuts (`decisions/OPEN.md`), OPEN-01 first; the chosen machine's answers.
 
 ## Fusion state
 
+- **Not running on 22 Dec; nothing in Fusion changed since M09.** The print model's changes are not in it.
 - **Project** "fusion-luthier" (`fusion_project`). **Rebuild design** "offset-fly" (`fusion_doc`): version 13 = **M09** (15 Dec: S11–S13 routes and holes, provisional; healthy; 2851.66 cm³). Version 12 = **M08** (the curves), 11 = **M07**, 10 = **M06**, 9 = **M05**, 8 = **M04**, 5 = **M03**.
 - **Reference:** "ref - prev project import - read-only" in Admin Project, the 12 Dec model (outline, blank, layout sketches, Form carve to draft 11; no parameters, no floor under the neck, Fender-sized trem routes). Never build on it.
 - **Last snapshot:** 15 Dec, M09 (`fusion/state/versions/M09/`: state report and the `.f3d`, git-ignored; top_grid skipped): version 13, saved, healthy; tag `M09`.
@@ -58,10 +42,12 @@
 ## Open, in short
 
 Full list with trade-offs: `<project>/decisions/OPEN.md`.
-- **Deferred or pinned:** OPEN-01 pocket depth versus pitch (until the rebuild); OPEN-04 flip and back cut (raised by Josh 15 Dec: ask the shop how they flip and register).
-- **Before the shop package:** neck CNC or all by hand (OPEN-02), masking list (OPEN-03), heel fit (OPEN-05 #9), cover material (OPEN-06), upper strap button (OPEN-07), jack type (OPEN-08), handover extras (OPEN-17).
-- **Later stages:** finish type, neck details, horn thickness and wood after strength tests (OPEN-09, OPEN-10), weight, float or deck.
-- **Later:** stud inserts before or after finishing (OPEN-24).
+- **Raised:** OPEN-01 pocket depth (final once the bridge is measured); OPEN-04 flip and back cut (ask the chosen machine's owner).
+- **Neck:** OPEN-05 details, C-21 string break at the nut, C-22 slim headstock, OPEN-29 how the back flows into the heel.
+- **Body, at Josh's pace:** OPEN-30 belly cut; C-16 to C-19; C-12 and C-13 (quick yes or no).
+- **Before the shop package:** OPEN-02, 03, 06, 07, 08, 17, and heel fit (OPEN-05 #9).
+- **Later:** OPEN-09 to 12, OPEN-24.
+- **Lessons to write up (P32):** the 3D Builds route (a STEP export in, a neck drawn as formulas, 3MF plates out) has no playbook or index row yet.
 
 ## The plan after the cut
 

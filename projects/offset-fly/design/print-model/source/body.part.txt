@@ -1,0 +1,26 @@
+partdown 2
+part "Body" {
+  material "Red alder" (density: 0.00045 g/mm3)
+  color "#c98f4e"
+  made by cnc_router then drill then grind
+
+  // The carved body from Fusion, version M09. Its scoop surface was reshaped below the crease, so the ridge there
+  // is gone: the crease stays crisp at the armpit, fades out by the bridge pickup, and the scoop then leaves the
+  // dome at the dome's own slope, all the way through the rounded edge.
+  carved = import("offset_fly_body_v2_8d60a7.step")
+
+  // why: 15.9 left the strings about 1.7 to 5.4 too high for the bridge's saddles. 19.5 puts them mid-range.
+  // rough: from the maker's drawing. The bridge must be measured before this is cut in wood.
+  param pocket_d: length = 19.5 in 15.9..21 "Neck pocket depth, from the 44 mm blank"
+  sketch pocket_plan on xy(30) { outline = rect(56, 90, center: [0, 221], corner: [6.35, 6.35, 0, 0]) }
+  deeper_pocket = cut(pocket_plan, depth: pocket_d - 14)
+
+  frame pocket = place(origin: [0, 176, 44 - pocket_d], z: [0, 0, 1], x: [1, 0, 0])
+  // Where the hardware sits: the floors of the pickup routes, the bridge's stud line and the control holes.
+  frame neck_pickup = place(origin: [0, 140, 23], z: [0, 0, 1], x: [1, 0, 0])
+  frame bridge_pickup = place(origin: [0, 44, 25], z: [0, 0, 1], x: [1, 0, 0])
+  frame stud_line = place(origin: [0, 6.35, 43.9], z: [0, 0, 1], x: [1, 0, 0])
+  frame volume_knob = place(origin: [80, -15, 43.7], z: [0, 0, 1], x: [1, 0, 0])
+  frame tone_knob = place(origin: [80, -62, 42.6], z: [0, 0, 1], x: [1, 0, 0])
+  frame selector = place(origin: [114.6, -38.5, 41.4], z: [0, 0, 1], x: [1, 0, 0])
+}

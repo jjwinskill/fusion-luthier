@@ -1,0 +1,10 @@
+partdown 2
+assembly "Scale model for printing" {
+  use body = part("print_body.part")
+  use neck = part("print_neck.part")
+  use head = part("print_head.part")
+  use board = part("print_board.part")
+  joint neck_joint = fixed(body.pocket, neck.seat)
+  joint head_joint = fixed(neck.head_seat, head.seat, same_way: true)
+  joint glue_joint = fixed(neck.glue, board.glue)
+}

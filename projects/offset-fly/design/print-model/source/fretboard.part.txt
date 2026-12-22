@@ -1,0 +1,44 @@
+partdown 2
+part "Fretboard" {
+  // rough: maple or ebony isn't settled. Ebony is drawn, since it needs only oil.
+  material "Ebony" (density: 0.0011 g/mm3)
+  color "#5b4b43"
+  made by saw then router then grind
+
+  use neck = part("neck.part")
+  // Origin: middle of the nut's playing face, on the glue line. The board runs toward -Y.
+  param crown_r: length = 241.3 in 184..406 "Fretboard radius"
+  let end_y = -472
+
+  sketch section on xz(-6.5) {
+    slice = path([-30, 0], line([30, 0]), line([30, neck.board_t - crown_r + sqrt(crown_r * crown_r - 900)]), arc([-30, neck.board_t - crown_r + sqrt(crown_r * crown_r - 900)], through: [0, neck.board_t]))
+  }
+  board = extrude(section, 6.5 - end_y)
+
+  // The edges follow the neck exactly.
+  let y_at = formula(t, is: 6.6 + (end_y - 6.7) * t)
+  let reach_y = formula(y, is: neck.nut_y + min(y, 0))
+  let taper = formula(y, is: min(max(y - 36, 0), 32) * min(max(y - 36, 0), 32) / 64 + max(y - 68, 0))
+  let half = formula(y, is: neck.heel_w / 2 + (neck.nut_w - neck.heel_w) / 2 * taper(reach_y(y)) / taper(neck.nut_y))
+  sketch edges_plan on xy {
+    right_side = path([half(6.6), 7], line([half(0), 0]), line([half(0 - neck.nut_y + 68), 0 - neck.nut_y + 68]), spline([[half(0 - neck.nut_y + 60), 0 - neck.nut_y + 60], [half(0 - neck.nut_y + 52), 0 - neck.nut_y + 52], [half(0 - neck.nut_y + 44), 0 - neck.nut_y + 44], [neck.heel_w / 2, 0 - neck.nut_y + 36]], smooth: both), line([neck.heel_w / 2, end_y - 1]), line([0, end_y - 1]), line([0, 7]))
+    keep_in = right_side + mirror(right_side, across: y)
+  }
+  taper_cut = cut(edges_plan, outside: true)
+
+  // The nut sits in this slot.
+  sketch nut_side on yz { gap = rect(3.18, 8, center: [1.59, 6.9]) }
+  nut_slot = cut(nut_side, both: true, depth: 60)
+
+  // Position dots, halfway between their frets.
+  let dot_y = [-86.9, -148, -202.6, -251.1, -314.2, -367.3, -397.9, -425.1, -449.4]
+  sketch dot_plan on xy(12) {
+    singles = circle(d: 6, center: [0, dot_y[0]]) + circle(d: 6, center: [0, dot_y[1]]) + circle(d: 6, center: [0, dot_y[2]]) + circle(d: 6, center: [0, dot_y[3]]) + circle(d: 6, center: [0, dot_y[5]]) + circle(d: 6, center: [0, dot_y[6]]) + circle(d: 6, center: [0, dot_y[7]]) + circle(d: 6, center: [0, dot_y[8]])
+    pair = circle(d: 6, center: [-10, dot_y[4]]) + circle(d: 6, center: [10, dot_y[4]])
+    dots = singles + pair
+  }
+  dot_recess = cut(dot_plan, depth: 6.6)
+  color dot_recess.floor "#e9e2d2"
+  frame glue = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame top_at = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
