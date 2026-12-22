@@ -14,7 +14,7 @@
 
 ## Next three actions
 
-1. **Print and judge (Josh):** files and notes in `shop/outbox/2026-12-22_print-model/`. Look at the headstock's shape, how the crease fades, the heel, and the body's proportions with a neck on.
+1. **Print and judge (Josh):** he chose the first headstock for the print on 22 Dec (the final shape is still open). Suggested order: neck and headstock plate first. files and notes in `shop/outbox/2026-12-22_print-model/`. Look at the headstock's shape, how the crease fades, the heel, and the body's proportions with a neck on.
 2. **Change what he doesn't like** in the print model, get a fresh-eyes review (P16) before calling any shape final, then settle the neck's open choices one at a time (OPEN-05; checks C-21, C-22) (P21).
 3. **Carry the liked changes into Fusion** (P3): the smoothed run-out, the pocket depth once the bridge is measured (OPEN-01), the neck. Alongside: choose the machine (D-128, P19 "A new machine"), and order wave 1, the bridge first.
 
