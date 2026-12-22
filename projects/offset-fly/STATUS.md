@@ -8,7 +8,7 @@
 
 ## Last thing done
 
-- 22 Dec, **the print model**: ridge below the crease smoothed (C-20), pocket at a provisional depth (C-15), neck, headstock and hardware stand-ins drawn, four H2S plates test-sliced. Nothing printed yet. Pictures: `fusion/shots/2026-12-22_print-model_*.png`.
+- 22 Dec, **the print model**: ridge below the crease smoothed (C-20), pocket at a provisional depth (C-15), neck, headstock and hardware stand-ins drawn, four H2S plates test-sliced. The body plate was later replaced with a finer mesh of the same shape (the first one showed a faint trace of the old ridge line). Nothing printed yet. Pictures: `fusion/shots/2026-12-22_print-model_*.png`.
 - 17 Dec, **D-128**: the first shop is out; the machine is to be chosen. Lessons of 14–16 Dec written into the playbooks.
 - 15 Dec, **M09** saved: curves, routes and holes (provisional). Earlier history: `decisions/log/2026-12.md`.
 
