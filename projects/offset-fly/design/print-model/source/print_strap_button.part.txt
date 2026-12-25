@@ -1,0 +1,12 @@
+partdown 3
+part "Print: strap button" {
+  material "PLA"
+  color "#c6cacf"
+  made by print(walls: 4, infill: 100, supports: false)
+  param size: ratio = 0.8 in 0.5..1 "Scale of the model"
+  // why: the screw is cut short to a peg, 3.2 across and 8 long. The button itself is true to scale.
+  use whole = part("strap_button.part", screw_length: 10 mm)
+  button = import(whole, scale: size)
+  frame print_bed = place(origin: [0, 0, 8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

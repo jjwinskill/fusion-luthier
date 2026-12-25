@@ -5,7 +5,8 @@ part "Print: body" {
   made by print(walls: 3, infill: 12, supports: true, in_place: true)
   // The whole body in one piece, at four fifths of full size, back down on the plate.
   param size: ratio = 0.8 in 0.5..0.84 "Scale of the model"
-  use whole = part("body.part")
+  // why: the holes are wider than true size, so the printed screws, jack and buttons slide in.
+  use whole = part("body.part", claw_pilot: 5 mm, cover_pilot: 3.1 mm, strap_pilot: 4.4 mm, jack_bore: 12.5 mm)
   body = import(whole, scale: size)
   frame pocket = place(origin: [0, 176 mm * size, (44 mm - whole.pocket_d) * size], z: [0, 0, 1], x: [1, 0, 0])
   // why: turned 107.5 degrees, the only way the whole body fits a 340 x 320 plate at this size.

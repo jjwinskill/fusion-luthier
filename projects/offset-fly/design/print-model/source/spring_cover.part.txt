@@ -1,0 +1,20 @@
+partdown 3
+part "Spring cover" {
+  // StewMac's spring cavity cover: 86 × 138, six screws and six oval holes for changing strings.
+  // rough: its thickness isn't given, so this is the usual 3-ply sheet. The holes are placed from StewMac's photo.
+  material "ABS"
+  color "#e9dfc8"
+  bought
+  designation "StewMac spring cavity cover, 86 × 138 mm"
+  param thick = 2.25 mm in 1.5 mm..3 mm "Thickness"
+  param screw_hole = 3.2 mm in 2.9 mm..4 mm "Screw holes"
+  // Origin: on the body's back, in the middle of the cover. The cover lies on the -Z side. +Y runs to the neck.
+  sketch cover_plan on xy(0 mm - thick) { outline = rect(86 mm, 138 mm, corner: 5 mm) }
+  cover = extrude(cover_plan, thick)
+  sketch oval_plan on cover.bottom { ovals = repeat(slot(from: [0, 41.1 mm], to: [0, 46.1 mm], width: 6 mm), at: row(from: [-27.75 mm, 0], to: [27.75 mm, 0], count: 6)) }
+  string_holes = cut(oval_plan)
+  screw_holes = hole(cover.bottom, at: [[-38 mm, 64 mm, 0], [38 mm, 64 mm, 0], [-38 mm, 0, 0], [38 mm, 0, 0], [-38 mm, -64 mm, 0], [38 mm, -64 mm, 0]], d: screw_hole, countersink_d: 6.2 mm)
+  soft_rim = chamfer(edges(cover.bottom, cover.sides), 0.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_spots = axis(screw_holes, at: cover.bottom)
+}

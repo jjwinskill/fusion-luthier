@@ -1,0 +1,18 @@
+partdown 3
+part "Guide: horn button" {
+  // A drilling guide for a printed body that has no holes yet. It caps the bass horn from behind, and its hole marks
+  // the strap button's centre. The outline is measured from the body, with 0.35 to spare. Sizes are the print's own.
+  material "PLA"
+  color "#7fb0d8"
+  made by print(walls: 3, infill: 25, supports: false)
+  let outside_line = [[-53.47 mm, 240.64 mm], [-52.86 mm, 243.03 mm], [-52.57 mm, 245.56 mm], [-52.64 mm, 248.11 mm], [-53.06 mm, 250.60 mm], [-53.81 mm, 252.99 mm], [-54.87 mm, 255.26 mm], [-56.19 mm, 257.32 mm], [-57.71 mm, 259.18 mm], [-59.38 mm, 260.82 mm], [-61.17 mm, 262.25 mm], [-63.04 mm, 263.48 mm], [-64.99 mm, 264.53 mm], [-66.97 mm, 265.39 mm], [-69.03 mm, 266.08 mm], [-71.11 mm, 266.57 mm], [-73.27 mm, 266.87 mm], [-75.48 mm, 266.90 mm], [-77.75 mm, 266.63 mm], [-80.05 mm, 265.90 mm], [-82.28 mm, 264.50 mm], [-83.97 mm, 262.48 mm], [-85.04 mm, 260.85 mm], [-85.96 mm, 259.37 mm], [-86.78 mm, 258.03 mm], [-87.55 mm, 256.76 mm], [-88.25 mm, 255.56 mm], [-88.94 mm, 254.39 mm], [-89.61 mm, 253.22 mm], [-90.28 mm, 252.02 mm], [-90.97 mm, 250.79 mm], [-91.70 mm, 249.49 mm], [-92.47 mm, 248.07 mm], [-93.32 mm, 246.49 mm], [-94.27 mm, 244.71 mm], [-95.39 mm, 242.60 mm], [-96.72 mm, 240.03 mm]]
+  let inside_line = [[-56.13 mm, 232.00 mm], [-55.83 mm, 240.22 mm], [-55.17 mm, 242.33 mm], [-54.76 mm, 244.53 mm], [-54.66 mm, 246.78 mm], [-54.88 mm, 249.01 mm], [-55.40 mm, 251.19 mm], [-56.20 mm, 253.25 mm], [-57.27 mm, 255.18 mm], [-58.55 mm, 256.94 mm], [-60.00 mm, 258.52 mm], [-61.58 mm, 259.92 mm], [-63.26 mm, 261.13 mm], [-65.00 mm, 262.18 mm], [-66.80 mm, 263.05 mm], [-68.66 mm, 263.76 mm], [-70.55 mm, 264.30 mm], [-72.47 mm, 264.67 mm], [-74.41 mm, 264.82 mm], [-76.35 mm, 264.73 mm], [-78.27 mm, 264.33 mm], [-80.07 mm, 263.52 mm], [-81.62 mm, 262.17 mm], [-82.76 mm, 260.48 mm], [-83.74 mm, 258.97 mm], [-84.59 mm, 257.59 mm], [-85.37 mm, 256.31 mm], [-86.09 mm, 255.09 mm], [-86.78 mm, 253.91 mm], [-87.46 mm, 252.75 mm], [-88.12 mm, 251.59 mm], [-88.79 mm, 250.39 mm], [-89.49 mm, 249.13 mm], [-90.24 mm, 247.78 mm], [-91.04 mm, 246.31 mm], [-91.92 mm, 244.65 mm], [-92.95 mm, 242.72 mm], [-94.15 mm, 240.42 mm], [-97.65 mm, 232.00 mm]]
+  sketch plate_plan on xy(-2 mm) { plate = polygon(outside_line) }
+  plate = extrude(plate_plan, 1.95 mm)
+  sketch lip_plan on xy(-2 mm) { lip = polygon(outside_line) - polygon(inside_line) }
+  lip = extrude(lip_plan, 15.5 mm)
+  sketch hole_plan on xy(0) { bore = circle(d: 3.7 mm, center: [-76 mm, 252 mm]) }
+  button_hole = cut(hole_plan, depth: 3 mm)
+  frame print_bed = place(origin: [-74 mm, 253 mm, -2 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

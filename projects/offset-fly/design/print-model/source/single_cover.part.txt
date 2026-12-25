@@ -1,0 +1,22 @@
+partdown 3
+part "One-piece cover" {
+  // The other choice: one thin plate over both hollows, as on a Fly. It lies on the back, with no ledge.
+  // rough: the outline is a first idea, to compare with two separate covers.
+  material "ABS"
+  color "#e9dfc8"
+  made by cnc_router then drill then grind
+  param thick = 2 mm in 1.5 mm..3 mm "Thickness"
+  param screw_hole = 3.2 mm in 2.9 mm..4 mm "Screw holes"
+  // Origin: the same point as the body's. The cover lies on the -Z side.
+  sketch cover_plan on xy(0 mm - thick) {
+    outline = polygon([[-43 mm, 97.5 mm], [43 mm, 97.5 mm], [43 mm, 8.8 mm], [135.8 mm, 8.8 mm], [135.8 mm, -85.6 mm], [63 mm, -85.6 mm], [32 mm, -41 mm], [-43 mm, -41 mm]], corner: [5 mm, 5 mm, 45 mm, 24.7 mm, 24.7 mm, 26 mm, 40 mm, 5 mm])
+  }
+  cover = extrude(cover_plan, thick)
+  sketch oval_plan on cover.bottom { ovals = repeat(slot(from: [0, 13 mm], to: [0, 18 mm], width: 6 mm), at: row(from: [-27.75 mm, 0], to: [27.75 mm, 0], count: 6)) }
+  string_holes = cut(oval_plan)
+  // why: these share the two separate covers' holes in the body, so either choice fits the same body.
+  screw_holes = hole(cover.bottom, at: [[-38 mm, 92.1 mm, 0], [38 mm, 92.1 mm, 0], [-38 mm, 28.1 mm, 0], [38 mm, 28.1 mm, 0], [-38 mm, -35.9 mm, 0], [130.45 mm, -20 mm, 0], [130.45 mm, -57 mm, 0], [96.1 mm, 3.25 mm, 0], [96.1 mm, -80.25 mm, 0]], d: screw_hole, countersink_d: 6.2 mm)
+  soft_rim = chamfer(edges(cover.bottom, cover.sides), 0.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_spots = axis(screw_holes, at: cover.bottom)
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Strap button" {
+  // Schaller's S-Lock button: 12 across and 10 tall, on its size M screw, 4 × 22.
+  // rough: the waist and rims are scaled from Schaller's photo.
+  material "304 stainless"
+  color "#c6cacf"
+  bought
+  designation "Schaller S-Lock button, size M"
+  param screw_length = 18 mm in 6..22 mm "Screw below the button"
+  // Origin: where the button meets the body. +Z points out of the guitar.
+  sketch half_view on xz { half = polygon([[0, 0 mm - screw_length], [0.6 mm, 0 mm - screw_length], [2 mm, 2 mm - screw_length], [2 mm, 0], [5.4 mm, 0], [6 mm, 0.6 mm], [6 mm, 2.4 mm], [5.3 mm, 3.1 mm], [4.1 mm, 4.3 mm], [4.1 mm, 5.4 mm], [5.3 mm, 6.6 mm], [6 mm, 7.3 mm], [6 mm, 9.4 mm], [5.4 mm, 10 mm], [3.6 mm, 10 mm], [3.6 mm, 7.4 mm], [0, 7.4 mm]]) }
+  button = revolve(half_view, axis: y)
+  sketch key_plan on xy(7.4 mm) { key = ngon(6, across: 3 mm) }
+  key = cut(key_plan, depth: 2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

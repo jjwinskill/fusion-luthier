@@ -1,0 +1,12 @@
+partdown 3
+part "Print: cover screw" {
+  material "PLA"
+  color "#c9ccd0"
+  made by print(walls: 3, infill: 100, supports: false)
+  param size: ratio = 0.8 in 0.5..1 "Scale of the model"
+  // why: cut short, so it prints standing up on its head without snapping.
+  use whole = part("cover_screw.part", total: 7.25 mm, shank: 2.7 mm, point: 0.5 mm)
+  screw = import(whole, scale: size)
+  frame print_bed = place(origin: [0, 0, 0.08 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

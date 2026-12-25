@@ -1,0 +1,20 @@
+partdown 3
+part "Control cover" {
+  // Drops into the ledge round the control hollow, flush with the back.
+  // rough: the material isn't chosen. 3 mm is what the body's ledge was drawn for.
+  material "ABS"
+  color "#e9dfc8"
+  made by cnc_router then drill then grind
+  or made by cnc_router, material "Red alder" (density: 450 kg/m3)
+  param thick = 3 mm in 2..3.2 mm "Thickness"
+  param gap = 0.25 mm in 0.1 mm..0.6 mm "Gap to the ledge, each side"
+  param screw_hole = 3.2 mm in 2.9 mm..4 mm "Screw holes"
+  // Origin: the middle of the outside face. +Z goes into the body, +Y runs to the neck.
+  sketch cover_plan on xy { outline = rect(77 mm - 2 * gap, 91.8 mm - 2 * gap, corner: 23.5 mm - gap) }
+  cover = extrude(cover_plan, thick)
+  // why: no screw at the corner by the jack, because its hole would run into the jack's.
+  screw_holes = hole(cover.bottom, at: [[-34.35 mm, 18.5 mm, 0], [-34.35 mm, -18.5 mm, 0], [34.35 mm, 18.5 mm, 0], [34.35 mm, -18.5 mm, 0], [0, 41.75 mm, 0], [0, -41.75 mm, 0]], d: screw_hole, countersink_d: 6.2 mm)
+  soft_rim = chamfer(edges(cover.bottom, cover.sides), 0.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_spots = axis(screw_holes, at: cover.bottom)
+}

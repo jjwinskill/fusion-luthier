@@ -1,0 +1,16 @@
+partdown 3
+part "Print: jack face" {
+  // The jack's rim alone, on a short peg, for a body that was printed without the jack's hole.
+  material "PLA"
+  color "#c6cacf"
+  made by print(walls: 3, infill: 100, supports: false)
+  param size: ratio = 0.8 in 0.5..1 "Scale of the model"
+  use whole = part("jack.part")
+  rim = import(whole, scale: size)
+  no_barrel = cut(below: xy(0))
+  sketch floor_plan on xy(0) { floor = circle(d: 5.6 mm) }
+  back_wall = extrude(floor_plan, 0.6 mm)
+  sketch peg_plan on xy(0.3 mm) { peg = circle(d: 3.2 mm) }
+  peg = extrude(peg_plan, 6.3 mm, down: true)
+  frame print_bed = place(origin: [0, 0, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

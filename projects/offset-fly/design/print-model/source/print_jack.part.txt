@@ -1,0 +1,13 @@
+partdown 3
+part "Print: output jack" {
+  material "PLA"
+  color "#c6cacf"
+  made by print(walls: 3, infill: 100, supports: false)
+  param size: ratio = 0.8 in 0.5..1 "Scale of the model"
+  use whole = part("jack.part")
+  jack = import(whole, scale: size)
+  // why: the thin solder lug at the back would snap, and the cover hides it.
+  no_lug = cut(below: xy(-31.1 mm))
+  frame print_bed = place(origin: [0, 0, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Jack nut" {
+  // The jack's nut and washer, which pull it tight from inside the control hollow.
+  // rough: usual sizes for this thread. The drawing leaves them out.
+  material "360 brass"
+  color "#c6cacf"
+  bought
+  designation ""
+  param bore = 11.95 mm in 11.9 mm..13 mm "Bore"
+  // Origin: the face toward the wood. The nut goes the -Z way.
+  sketch washer_plan on xy { washer = circle(d: 16.5 mm) - circle(d: bore) }
+  washer = extrude(washer_plan, 0.8 mm, down: true)
+  sketch nut_plan on xy(-0.7 mm) { nut = ngon(6, across: 14.3 mm) - circle(d: bore) }
+  nut = extrude(nut_plan, 2.6 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

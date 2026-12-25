@@ -122,12 +122,16 @@ Most of this is the shop's call. Procedure: P28 (`playbooks/shop/export-package.
 **Also:** a separate spring-cavity cover, or one Fly-style cover over both rear cavities (TODO 12 Dec).
 **Fixed by research:** the ledge is 7–8 mm wide where screws go [C2-W4]; rebate depth = `cover_t` + shielding tape + finish if unmasked [C2-W3].
 
+**24 Dec:** both versions are on the print model's plate 6, for Josh to compare by hand: two covers (control cover in its ledge, StewMac-size 86 × 138 spring cover on the surface), or one cover over both. Picture: `fusion/shots/2026-12-24_print-model_covers-two-or-one.png`.
+
 ### OPEN-07. Upper strap-button position
 
 **Raise:** before the shop package, if the spot faces are to be modelled [judgement]. The holes themselves are drilled by hand.
 
 **Proposal:** on the back of the bass horn, between frets 11.7 and 12.5, as the Fly does. C2's balance estimate passes `balance_t_min` comfortably, so no neck dive expected [C2 §2.7, C2-Ba3]. Josh hasn't confirmed it [C2 owner Q4]. The horn carries the strap load there, which bears on OPEN-09.
 **Sizes:** `strap_pilot_d`, `strap_depth` and `strap_spot_d` [C2-Ho7].
+
+**24 Dec:** the print model has a Schaller-size button at the proposed spot; it stands 10 mm proud of the flat back.
 
 ### OPEN-08. Side-jack type
 
@@ -139,6 +143,8 @@ Most of this is the shop's call. Procedure: P28 (`playbooks/shop/export-package.
 - Rejected: an edge plate. A flat plate won't seat on a carved 45° edge.
 
 **Note:** `<project>/design/outline/design.json` still says "Switchcraft #11 jack on an edge plate" (check C-2).
+
+**24 Dec:** the print model uses the recommended barrel jack (Switchcraft 151). Inside the hollow its nut lands on the cavity's curved corner, so the real one needs a small flat spot there. No cover screw goes in the corner beside it: the holes would meet.
 
 ### OPEN-09. Arm or horn thickness after strength testing
 

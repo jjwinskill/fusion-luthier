@@ -1,0 +1,21 @@
+partdown 3
+part "Output jack" {
+  // From Switchcraft's 151 drawing: rim 15.9, thread 15/32 in, bore 6.4, 40.9 long and 58.9 with its lug.
+  // rough: the rim's thickness and the lug are scaled from the drawing. The thread is drawn plain.
+  material "360 brass"
+  color "#c6cacf"
+  bought
+  designation "Switchcraft 151 (Allparts EP-0151)"
+  // Origin: where the rim meets the body. +Z points out of the guitar.
+  sketch half_view on xz { half = polygon([[3.2 mm, 1.5 mm], [3.7 mm, 2 mm], [6.8 mm, 2 mm], [7.95 mm, 1.2 mm], [7.95 mm, 0], [5.95 mm, 0], [5.95 mm, -36.4 mm], [5.2 mm, -37.4 mm], [5.2 mm, -38.9 mm], [3.2 mm, -38.9 mm]]) }
+  barrel = revolve(half_view, axis: y)
+  sketch knurl_plan on xy(3 mm) { knurls = spin(circle(d: 0.8 mm, center: [8.1 mm, 0]), count: 44) }
+  knurls = cut(knurl_plan, depth: 3 mm)
+  sketch end_plan on xy(-36 mm) { plug = circle(d: 7 mm) }
+  end_plug = extrude(end_plan, 2.9 mm, down: true)
+  sketch lug_plan on yz(-2 mm) { lug = polygon([[-2 mm, -38 mm], [2 mm, -38 mm], [2 mm, -46 mm], [3 mm, -48 mm], [3 mm, -56.9 mm], [-3 mm, -56.9 mm], [-3 mm, -48 mm], [-2 mm, -46 mm]]) }
+  lug = extrude(lug_plan, 1 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Where the nut's inner face sits, inside the hollow.
+  frame nut_at = place(origin: [0, 0, -18.9 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

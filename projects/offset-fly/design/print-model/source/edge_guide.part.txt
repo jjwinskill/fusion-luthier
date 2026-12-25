@@ -1,0 +1,27 @@
+partdown 3
+part "Guide: jack and tail button" {
+  // A drilling guide for a printed body that has no holes yet. Its rim drops into the control hollow's ledge, and its two
+  // tabs hang over the edge with a hole at each centre. Sizes are the print's own, at four fifths of the real guitar.
+  material "PLA"
+  color "#7fb0d8"
+  made by print(walls: 3, infill: 25, supports: false)
+  sketch rim_plan on xy(-2 mm) { rim = rect(60.9 mm, 72.7 mm, center: [76.88 mm, -30.8 mm], corner: 18.4 mm) - rect(49.5 mm, 61.3 mm, center: [76.88 mm, -30.8 mm], corner: 12.7 mm) }
+  rim = extrude(rim_plan, 4.3 mm)
+  sketch jack_arm_plan on xy(-2 mm) { arm = rect(15.3 mm, 16 mm, center: [104.2 mm, -63.4 mm], turn: -45 deg) }
+  jack_arm = extrude(jack_arm_plan, 1.9 mm)
+  sketch jack_tab_plan on xy(-2 mm) { tab = rect(2.4 mm, 16 mm, center: [108.763 mm, -67.963 mm], turn: -45 deg) }
+  jack_tab = extrude(jack_tab_plan, 22.5 mm)
+  sketch tail_arm_plan on xy(-2 mm) { arm = rect(14 mm, 44.35 mm, center: [48.8 mm, -67.175 mm]) }
+  tail_arm = extrude(tail_arm_plan, 1.9 mm)
+  sketch tail_tab_plan on xy(-2 mm) { tab = rect(14 mm, 2.4 mm, center: [48.8 mm, -88.15 mm]) }
+  tail_tab = extrude(tail_tab_plan, 22.5 mm)
+  stiff_corners = fillet(edges(jack_tab, jack_arm.end, concave) + edges(tail_tab, tail_arm.end, concave), 3.5 mm)
+  frame jack_mark = place(origin: [110.4 mm, -69.6 mm, 15.2 mm], z: [0.70711, -0.70711, 0], x: [0.70711, 0.70711, 0])
+  sketch jack_hole_plan on jack_mark { bore = circle(d: 3.7 mm) }
+  jack_hole = cut(jack_hole_plan, depth: 6 mm)
+  frame tail_mark = place(origin: [48.8 mm, -90 mm, 16 mm], z: [0, -1, 0], x: [1, 0, 0])
+  sketch tail_hole_plan on tail_mark { bore = circle(d: 3.7 mm) }
+  tail_hole = cut(tail_hole_plan, depth: 5 mm)
+  frame print_bed = place(origin: [76 mm, -42 mm, -2 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

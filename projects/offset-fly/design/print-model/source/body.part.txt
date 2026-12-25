@@ -23,12 +23,43 @@ part "Body" {
   frame volume_knob = place(origin: [80 mm, -15 mm, 43.7 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame tone_knob = place(origin: [80 mm, -62 mm, 42.6 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame selector = place(origin: [114.6 mm, -38.5 mm, 41.4 mm], z: [0, 0, 1], x: [1, 0, 0])
-  // The claw's two pilot holes: 2.8 wide, 11.1 from the back, drilled by hand with a long bit.
-  sketch claw_pilot_plan on xz(-91.85 mm) { pilots = circle(d: 2.8 mm, center: [-17 mm, 11.1 mm]) + circle(d: 2.8 mm, center: [17 mm, 11.1 mm]) }
+  // The holes below are drilled by hand on the real guitar. The print model uses wider ones, to suit printed screws.
+  param claw_pilot = 2.8 mm in 2 mm..6 mm "Claw screw holes"
+  param cover_pilot = 1.8 mm in 1.5 mm..4 mm "Cover screw holes"
+  param strap_pilot = 3 mm in 2.4 mm..5 mm "Strap button holes"
+  param jack_bore = 12 mm in 11.9 mm..13 mm "Jack hole"
+  // The claw's two holes: 11.1 from the back, drilled with a long bit.
+  sketch claw_pilot_plan on xz(-91.85 mm) { pilots = circle(d: claw_pilot, center: [-17 mm, 11.1 mm]) + circle(d: claw_pilot, center: [17 mm, 11.1 mm]) }
   claw_pilots = cut(claw_pilot_plan, depth: 33 mm)
   frame bass_stud = place(origin: [-28 mm, 6.35 mm, 43.9 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame treble_stud = place(origin: [28 mm, 6.35 mm, 43.9 mm], z: [0, 0, 1], x: [1, 0, 0])
   // The bridge rocks about this line, where its knife edge meets the studs' grooves.
   frame knife_edge = place(origin: [0, 4.25 mm, 45.3 mm], z: [-1, 0, 0], x: [0, 1, 0])
   frame claw_seat = place(origin: [0, 66 mm, 2.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  // Six holes for each back cover: the control cover's in its ledge, the spring cover's in the flat back.
+  sketch ledge_pilot_plan on xy(14.2 mm) { pilots = circle(d: cover_pilot, center: [61.75 mm, -20 mm]) + circle(d: cover_pilot, center: [61.75 mm, -57 mm]) + circle(d: cover_pilot, center: [130.45 mm, -20 mm]) + circle(d: cover_pilot, center: [130.45 mm, -57 mm]) + circle(d: cover_pilot, center: [96.1 mm, 3.25 mm]) + circle(d: cover_pilot, center: [96.1 mm, -80.25 mm]) }
+  ledge_pilots = cut(ledge_pilot_plan, depth: 11.2 mm)
+  sketch back_pilot_plan on xy(11 mm) { pilots = circle(d: cover_pilot, center: [-38 mm, 92.1 mm]) + circle(d: cover_pilot, center: [38 mm, 92.1 mm]) + circle(d: cover_pilot, center: [-38 mm, 28.1 mm]) + circle(d: cover_pilot, center: [38 mm, 28.1 mm]) + circle(d: cover_pilot, center: [-38 mm, -35.9 mm]) + circle(d: cover_pilot, center: [38 mm, -35.9 mm]) }
+  back_pilots = cut(back_pilot_plan, depth: 11.5 mm)
+  // The side jack: a flat spot square to its hole, on the lower treble edge, facing out and down at 45 degrees.
+  frame jack = place(origin: [133.99 mm, -82.99 mm, 19 mm], z: [0.70711, -0.70711, 0], x: [0.70711, 0.70711, 0])
+  frame outside_jack = place(origin: [138.23 mm, -87.23 mm, 19 mm], z: [0.70711, -0.70711, 0], x: [0.70711, 0.70711, 0])
+  sketch jack_flat_plan on outside_jack { flat = circle(d: 18.5 mm) }
+  jack_flat = cut(jack_flat_plan, depth: 6 mm)
+  sketch jack_bore_plan on jack { bore = circle(d: jack_bore) }
+  jack_hole = cut(jack_bore_plan, depth: 20 mm)
+  // The strap buttons: one on the tail's edge, one on the back of the bass horn, as on a Fly.
+  // rough: the horn's place is a proposal, to be judged on the print.
+  frame tail_button = place(origin: [61 mm, -107.6 mm, 20 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame outside_tail = place(origin: [61 mm, -111.6 mm, 20 mm], z: [0, -1, 0], x: [1, 0, 0])
+  sketch tail_flat_plan on outside_tail { flat = circle(d: 13.5 mm) }
+  tail_flat = cut(tail_flat_plan, depth: 4 mm)
+  sketch tail_pilot_plan on tail_button { pilot = circle(d: strap_pilot) }
+  tail_pilot = cut(tail_pilot_plan, depth: 24 mm)
+  frame horn_button = place(origin: [-95 mm, 315 mm, 0], z: [0, 0, -1], x: [1, 0, 0])
+  sketch horn_pilot_plan on horn_button { pilot = circle(d: strap_pilot) }
+  horn_pilot = cut(horn_pilot_plan, depth: 24 mm)
+  frame control_cover = place(origin: [96.1 mm, -38.5 mm, 0.1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame spring_cover = place(origin: [0, 28.1 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

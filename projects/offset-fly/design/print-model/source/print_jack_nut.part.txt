@@ -1,0 +1,12 @@
+partdown 3
+part "Print: jack nut" {
+  material "PLA"
+  color "#c6cacf"
+  made by print(walls: 3, infill: 100, supports: false)
+  param size: ratio = 0.8 in 0.5..1 "Scale of the model"
+  // why: it slides onto the plain barrel, with no thread.
+  use whole = part("jack_nut.part", bore: 12.4 mm)
+  nut = import(whole, scale: size)
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
