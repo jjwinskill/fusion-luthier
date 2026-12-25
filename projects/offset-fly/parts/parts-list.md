@@ -26,7 +26,7 @@ Drawings and data sheets go in `<project>/parts/drawings/` when downloaded. Sour
 | Output jack | Side jack, type open (OPEN-08): Allparts EP-0151 (Switchcraft 151 barrel), Tier 2 (one US seller confirmed 13 Dec); backup Switchcraft 152 stereo barrel; the #11 long-thread is a design change [F4-8] | to choose | Switchcraft 151 sheet (C2 §2.5); #11 drawing and spec sheet (H1 §4) | — | | 16.5 g (151) / |
 | Knobs (×2) | Not chosen | to choose | H1 §6 (sizes) | — | | |
 | Strap locks | Schaller S-Lock [D-057]; screw size S, M or L | chosen | Schaller size sheet (H1 §7) | — | | |
-| Control cavity cover | CNC-cut [D-058]; material open (OPEN-06) | to choose | — | — | | in 0.15 kg electronics and cover / |
+| Control cavity cover | CNC-cut [D-058] or 3D printed, curved if needed [D-131]; material open (OPEN-06) | to choose | — | — | | in 0.15 kg electronics and cover / |
 | Spring cavity cover | Separate, or one Fly-style cover over both (OPEN-06) | to choose | StewMac cover 86 × 138 mm (H1 §1) | — | | |
 | Cover screws | #4 (2.8 mm) | to choose | — | — | | — |
 | Shielding | Copper foil tape, conductive adhesive | to choose | C2 §2.4 | — | | — |

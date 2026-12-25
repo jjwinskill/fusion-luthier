@@ -114,7 +114,7 @@ A side jack on the lower treble edge, facing out and down at `jack_facing`, bore
 
 ## Cover (S14)
 
-Cut on the CNC [D-058]; the material is OPEN-06.
+Cut on the CNC [D-058], or 3D printed in a plastic tougher than PLA, with its outer face curved to follow the body where needed [D-131]; the material is OPEN-06.
 - Make it from the ledge sketch, offset inward by `cover_clr` [B2-R3].
 - Its corner radii must be at least the ledge's, or it won't seat [B2-R3].
 - Rebate depth = `cover_t` + shielding foil on the ledge (`foil_t`) + finish if the rebate isn't masked [C2-W3].
@@ -136,7 +136,7 @@ Locating holes, pins and fixtures belong to the blank-and-flip topic, which Josh
 
 ## The back
 
-- **Flat under the control cavity and the spring cavity,** so both covers sit flat [D-042].
+- **Flat under the control cavity and the spring cavity,** so both covers sit flat [D-042]. A printed cover may follow a curve instead [D-131]; the ledge it sits on stays flat.
 - **The back edge round** is its own feature (S9) [B1-R6].
 - **No belly cut or forearm bevel is planned;** P9 adds one.
 - **Back routes:** cavity ledge and cavity, toggle relief, pot lug holes, block pocket, spring cavity, ferrule counterbores.

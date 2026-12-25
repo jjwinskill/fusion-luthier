@@ -69,7 +69,7 @@ None is planned. Fender's Strat dresses away both the arm area of the top and th
    Done when: the plane's definition names only root geometry and parameters.
 5. **Make the cut:**
    - **Forearm bevel:** the tilted plane plus an associative 3-point arc, then a split or an extrude-cut, with the body as the only participant [B1-Md1]. If the contour wraps over the edge, make a separate tool body and Combine-cut [B1-C1].
-   - **Belly cut:** a profile sketch and an angled plane through both faces, then cut [B1-Md2]. Keep it off both cover areas: the back stays flat there [D-042].
+   - **Belly cut:** a profile sketch and an angled plane through both faces, then cut [B1-Md2]. Keep it off both cover areas: the back stays flat there [D-042], unless the cover is printed to follow the curve [D-131].
 
    Done when: the cut exists and is healthy.
 6. **Put it in the right place:** stage S9, after the dome and crease, before the round-overs and routes. Insert it mid-timeline with the insert variant in `script-conventions.md` (untested: first-session test T10), then move the marker to the end [E3·3 p.6].
