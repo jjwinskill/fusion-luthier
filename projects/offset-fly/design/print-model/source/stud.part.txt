@@ -1,0 +1,16 @@
+partdown 3
+part "Stud and insert" {
+  // From Gotoh's drawing: an M6 stud 23.5 long in a 10 by 22.5 insert. The bridge's knife edge rocks in the groove.
+  // rough: the groove's shape is scaled from the drawing.
+  material "1018 steel"
+  color "#c9ccd0"
+  bought
+  designation ""
+  param insert_d = 10 mm in 8.8 mm..10 mm "Insert diameter"
+  // Origin: on the body's top, on the stud's axis.
+  sketch half_view on xz { half = polygon([[0, -22.5 mm], [insert_d / 2 - 0.6 mm, -22.5 mm], [insert_d / 2, -21.5 mm], [insert_d / 2, 0], [3 mm, 0], [3 mm, 0.2 mm], [2.1 mm, 0.6 mm], [2.1 mm, 2.3 mm], [3 mm, 3.7 mm], [3 mm, 5 mm], [2.2 mm, 5.7 mm], [0, 5.7 mm]]) }
+  stud = revolve(half_view, axis: y)
+  sketch key_plan on xy(6 mm) { key = ngon(6, across: 2.5 mm) }
+  key = cut(key_plan, depth: 2.3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -168,6 +168,8 @@ The 6.5 lb target (`target_guitar_kg`) [D-043] is the whole guitar. The body alo
 - **Floating:** a rear gap (`float_gap`), travel both ways, 3 springs; the least stable.
 - **Decked:** the plate rests on the body, dive only, more springs, steadier tuning [E6 Q1, C3 Q3].
 
+**24 Dec:** the print model shows it decked (flat on the top, dive only). Not a decision.
+
 ### OPEN-14. Pickup purchase details
 
 **Raise:** when buying pickups (P11, P17).
@@ -269,6 +271,8 @@ Conflicts found between sources and a settled decision. Work to the decision; co
 - **C-20. A wavy shading line below and beside the crease's lower end (M09).** Josh, 15 Dec (screenshot, shaded mode): "a strong warble of a line on the top". It is not the crease: the crease follows its layout line and ends mid-body. It's the soft edge where the scoop blends back into the dome. The design carries the scoop 90 mm past the crease end (`end_run`) and widens it 45 → 88.7 mm, so that edge has no deliberate path (seen in `design/dome/crease_S10_grid.json`'s bend map). Fix after the shop meeting: give the run-out a smooth, deliberate edge (a steady width, a clean fading curve, or a shorter run), shown in the 3D viewer first. **22 Dec: fixed in the print model, not in Fusion.** Josh asked for "a gradual curve"; `design/print-model/ridge/` moves the scoop so it leaves the dome at the dome's own slope. A break of up to about 2° remains for a few millimetres where the old line crosses the round-over. To carry it into Fusion once Josh likes the print.
 - **C-21. The flat headstock leaves four strings short of `break_min` (22 Dec, print model).** With the face 3 mm below the board line, D, G, B and high E break about 2.4–4.8° over the nut, against 5°. Options for the real neck: Strat-style string guides, or a deeper drop (a thicker neck blank). Goes with OPEN-05 #5 (tuners).
 - **C-22. The headstock is about 22 mm wide at its narrowest,** beside a tuner hole. String load looks minor by a hand estimate; a knock or a fall is the real risk. No strength test run (D-116). Raise when Josh has judged the print.
+- **C-23. The VS-100N's block position is on Gotoh's drawing after all (24 Dec, print model).** `block_y` in `design/parameters.md` says the drawing doesn't place it. Read again: the block starts 16.7 mm behind the plate's front edge and is 11.2 mm thick, with a 3.7 mm step over its first 12 mm; `arm_socket` had taken the 11.2 for the arm nut. Modelled that way, it fits today's routes: at a 12° dive the block clears the wood by 1.7 mm and the plate by only about 0.36 mm. Confirm on the bought bridge (P17) before changing the rows or the routes.
+- **C-24. The knife edge may rest about 2 mm behind the studs' centres (24 Dec, print model).** Scaled off the drawing, it bears in the stud's groove about 2.1 mm back, so the whole bridge sits about 2 mm nearer the tail than the project assumes. The routes still take it, but it shifts the saddles' reach (`stud_y`, `witness_targets`). Measure the bought bridge and stud (P17) before the stud holes are final.
 
 ## Not Josh's calls
 

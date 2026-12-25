@@ -1,15 +1,15 @@
-partdown 2
+partdown 3
 part "Knob" {
   // rough: a plain barrel knob, to stand in for the look.
   material "6061-T6"
   color "#c6cacf"
   bought
   designation "Barrel knob, about 19 × 14 mm"
-  sketch side on xz { half = polygon([[0, 0], [9.5, 0], [9.5, 11.5], [8.2, 14], [0, 14]]) }
+  sketch side on xz { half = polygon([[0, 0], [9.5 mm, 0], [9.5 mm, 11.5 mm], [8.2 mm, 14 mm], [0, 14 mm]]) }
   barrel = revolve(side, axis: y)
-  sketch mark_plan on barrel.top { mark = rect(1.4, 7, center: [0, 4.5]) }
-  mark = cut(mark_plan, depth: 0.6)
-  sketch stem_plan on barrel.bottom { stem = circle(d: 9.6) }
-  stem = extrude(stem_plan, 8)
+  sketch mark_plan on barrel.top { mark = rect(1.4 mm, 7 mm, center: [0, 4.5 mm]) }
+  mark = cut(mark_plan, depth: 0.6 mm)
+  sketch stem_plan on barrel.bottom { stem = circle(d: 9.6 mm) }
+  stem = extrude(stem_plan, 8 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
 }

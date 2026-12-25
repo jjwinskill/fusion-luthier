@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 assembly "Offset fly guitar" {
   use body = part("body.part")
   use neck = part("neck.part")
@@ -20,9 +20,36 @@ assembly "Offset fly guitar" {
   use tuners = part("tuner.part", copies: 6)
   joint neck_pickup_joint = fixed(body.neck_pickup, neck_pickup.foot)
   joint bridge_pickup_joint = fixed(body.bridge_pickup, bridge_pickup.foot)
-  joint bridge_joint = fixed(body.stud_line, bridge.seat)
+  // The bridge rocks on its two studs. 0 is at rest, flat on the top, and 12 is a full dive with the arm.
+  joint dive = revolute(body.knife_edge, bridge.knife_edge, limit: 0..12 deg, at: 0)
   joint volume_joint = fixed(body.volume_knob, volume_knob.seat)
   joint tone_joint = fixed(body.tone_knob, tone_knob.seat)
   joint selector_joint = fixed(body.selector, selector.seat)
   joint tuner_joint = fixed(neck.posts_at, tuners.seat)
+
+  // The rest of the vibrato: studs, block, arm, and the springs and claw in the back.
+  use block = part("block.part")
+  use arm = part("arm.part")
+  use bass_stud = part("stud.part")
+  use treble_stud = part("stud.part")
+  use claw = part("claw.part")
+  use claw_screw_a = part("claw_screw.part")
+  use claw_screw_b = part("claw_screw.part")
+  use bass_spring = part("spring.part")
+  use middle_spring = part("spring.part")
+  use treble_spring = part("spring.part")
+  joint block_joint = fixed(bridge.seat, block.seat, same_way: true)
+  joint arm_swing = revolute(bridge.arm_hole, arm.foot, same_way: true, limit: -100..20 deg, at: -18 deg)
+  joint bass_stud_joint = fixed(body.bass_stud, bass_stud.seat)
+  joint treble_stud_joint = fixed(body.treble_stud, treble_stud.seat)
+  joint claw_joint = fixed(body.claw_seat, claw.seat, same_way: true)
+  joint claw_screw_a_joint = fixed(claw.left_screw, claw_screw_a.head, same_way: true)
+  joint claw_screw_b_joint = fixed(claw.right_screw, claw_screw_b.head, same_way: true)
+  joint bass_spring_joint = fixed(claw.bass_spring, bass_spring.eye, same_way: true)
+  joint middle_spring_joint = fixed(claw.middle_spring, middle_spring.eye, same_way: true)
+  joint treble_spring_joint = fixed(claw.treble_spring, treble_spring.eye, same_way: true)
+  fit bass_insert = pressed(bass_stud, body, by: 0.25 mm)
+  fit treble_insert = pressed(treble_stud, body, by: 0.25 mm)
+  fit claw_thread_a = threaded(claw_screw_a, body, pitch: 2 mm)
+  fit claw_thread_b = threaded(claw_screw_b, body, pitch: 2 mm)
 }

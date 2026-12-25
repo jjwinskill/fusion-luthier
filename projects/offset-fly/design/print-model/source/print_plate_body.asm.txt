@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 assembly "Print plate: body" {
   // why: turned so the whole body clears a 340 x 320 plate by more than 12 all round.
   use body = part("print_body.part")

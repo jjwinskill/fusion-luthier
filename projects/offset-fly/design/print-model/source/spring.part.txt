@@ -1,0 +1,29 @@
+partdown 3
+part "Vibrato spring" {
+  // A usual vibrato spring: 8.6 across, in 1.3 wire, about 68 long at rest and drawn stretched by 9.
+  // rough: the coils are rings on a tube, to keep the model light. They look the same.
+  material "1018 steel"
+  color "#c9ccd0"
+  bought
+  designation ""
+  param wire = 1.3 mm in 1 mm..2.4 mm "Wire of the hook and the loop"
+  param reach = 77.4 mm in 60..90 mm "Length from the claw's hook to the block's hole"
+  // why: 0 on the real spring. A print has the hook low on one side, so it lies on the plate.
+  param aside = 0 mm in 0..3 mm "Hook's offset to the side"
+  param hook_up = 9 mm in 5..10 mm "How far the hook goes into the block"
+  // Origin: the middle of the loop. The spring runs to -Y, and its hook turns up to +Z.
+  let far = 12.5 mm - reach
+  let rings = 40
+  sketch half_view on xy {
+    tube_wall = rect(0.9 mm, 0 - far - 4.2 mm, center: [3.35 mm, (far - 4.2 mm) / 2])
+    end_disc = rect(3.8 mm, 2.2 mm, center: [1.9 mm, -4.3 mm])
+    coils = repeat(circle(d: 1.3 mm), at: row(from: [3.65 mm, far + 0.65 mm], to: [3.65 mm, -4.45 mm], count: rings))
+    outline = tube_wall + end_disc + coils
+  }
+  coil = revolve(half_view, axis: y)
+  let low = wire / 2 - 4.3 mm
+  hook = tube(along: [[0 - aside, far + 3 mm, low], [0 - aside, 0 - reach, low], [0 - aside, 0 - reach, low + hook_up]], d: wire, bend: wire * 0.6)
+  sketch loop_view on xz { loop_wire = circle(d: wire, center: [2.3 mm + wire / 2, 0]) }
+  loop = revolve(loop_view, axis: y)
+  frame eye = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

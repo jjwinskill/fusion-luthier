@@ -1,0 +1,12 @@
+partdown 3
+part "Print: spring claw" {
+  material "PLA"
+  color "#c9ccd0"
+  made by print(walls: 3, infill: 100, supports: false)
+  param size: ratio = 0.8 in 0.5..1 "Scale of the model"
+  // why: the metal is 1.3 thick. 1.6 at full size prints as three clean lines.
+  use whole = part("claw.part", sheet: 1.6 mm, screw_hole: 5.4 mm)
+  claw = import(whole, scale: size)
+  frame print_bed = place(origin: [0, 7 mm, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

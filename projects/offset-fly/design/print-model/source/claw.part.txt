@@ -1,0 +1,25 @@
+partdown 3
+part "Spring claw" {
+  // The holes' 34 spacing and the 12.9 height are Gotoh's. The rest is scaled from a photo by that spacing.
+  material "1018 steel"
+  color "#c9ccd0"
+  bought
+  designation ""
+  param sheet = 1.3 mm in 1 mm..2 mm "Metal thickness"
+  param screw_hole = 5 mm in 4.8 mm..6 mm "Screw holes"
+  // Origin: at the hooks' edge, on the side toward the guitar's back. +Y runs to the neck.
+  sketch side_view on yz { bent = polygon([[0, 0], [17 mm, 0], [17 mm, 12.9 mm], [17 mm - sheet, 12.9 mm], [17 mm - sheet, sheet], [0, sheet]], corner: [0, 1.8 mm, 0, 0, 0.6 mm, 0]) }
+  plate = extrude(side_view, 50 mm, both: true)
+  sketch hook_side on yz { hook = polygon([[0, 0], [0, 3.5 mm], [1.4 mm, 5.8 mm], [1.4 mm + sheet * 0.85, 5.1 mm], [sheet, 2.9 mm], [sheet, 0]]) }
+  hook = extrude(hook_side, 3.5 mm, both: true)
+  right_hooks = repeat(hook, count: 3, by: [11.5 mm, 0, 0])
+  left_hooks = repeat(hook, count: 3, by: [-11.5 mm, 0, 0])
+  sketch screw_plan on xz(-17 mm) { holes = circle(d: screw_hole, center: [-17 mm, 8.9 mm]) + circle(d: screw_hole, center: [17 mm, 8.9 mm]) }
+  screw_holes = cut(screw_plan, both: true, depth: 8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame bass_spring = place(origin: [-23 mm, 0.65 mm, 3.7 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame middle_spring = place(origin: [0, 0.65 mm, 3.7 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame treble_spring = place(origin: [23 mm, 0.65 mm, 3.7 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame left_screw = place(origin: [-17 mm, 17 mm - sheet, 8.9 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame right_screw = place(origin: [17 mm, 17 mm - sheet, 8.9 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

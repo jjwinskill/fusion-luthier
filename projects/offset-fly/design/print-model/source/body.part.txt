@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "Body" {
   material "Red alder" (density: 0.00045 g/mm3)
   color "#c98f4e"
@@ -11,16 +11,24 @@ part "Body" {
 
   // why: 15.9 left the strings about 1.7 to 5.4 too high for the bridge's saddles. 19.5 puts them mid-range.
   // rough: from the maker's drawing. The bridge must be measured before this is cut in wood.
-  param pocket_d: length = 19.5 in 15.9..21 "Neck pocket depth, from the 44 mm blank"
-  sketch pocket_plan on xy(30) { outline = rect(56, 90, center: [0, 221], corner: [6.35, 6.35, 0, 0]) }
-  deeper_pocket = cut(pocket_plan, depth: pocket_d - 14)
+  param pocket_d: length = 19.5 mm in 15.9..21 mm "Neck pocket depth, from the 44 mm blank"
+  sketch pocket_plan on xy(30 mm) { outline = rect(56 mm, 90 mm, center: [0, 221 mm], corner: [6.35 mm, 6.35 mm, 0, 0]) }
+  deeper_pocket = cut(pocket_plan, depth: pocket_d - 14 mm)
 
-  frame pocket = place(origin: [0, 176, 44 - pocket_d], z: [0, 0, 1], x: [1, 0, 0])
+  frame pocket = place(origin: [0, 176 mm, 44 mm - pocket_d], z: [0, 0, 1], x: [1, 0, 0])
   // Where the hardware sits: the floors of the pickup routes, the bridge's stud line and the control holes.
-  frame neck_pickup = place(origin: [0, 140, 23], z: [0, 0, 1], x: [1, 0, 0])
-  frame bridge_pickup = place(origin: [0, 44, 25], z: [0, 0, 1], x: [1, 0, 0])
-  frame stud_line = place(origin: [0, 6.35, 43.9], z: [0, 0, 1], x: [1, 0, 0])
-  frame volume_knob = place(origin: [80, -15, 43.7], z: [0, 0, 1], x: [1, 0, 0])
-  frame tone_knob = place(origin: [80, -62, 42.6], z: [0, 0, 1], x: [1, 0, 0])
-  frame selector = place(origin: [114.6, -38.5, 41.4], z: [0, 0, 1], x: [1, 0, 0])
+  frame neck_pickup = place(origin: [0, 140 mm, 23 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame bridge_pickup = place(origin: [0, 44 mm, 25 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame stud_line = place(origin: [0, 6.35 mm, 43.9 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame volume_knob = place(origin: [80 mm, -15 mm, 43.7 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame tone_knob = place(origin: [80 mm, -62 mm, 42.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame selector = place(origin: [114.6 mm, -38.5 mm, 41.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  // The claw's two pilot holes: 2.8 wide, 11.1 from the back, drilled by hand with a long bit.
+  sketch claw_pilot_plan on xz(-91.85 mm) { pilots = circle(d: 2.8 mm, center: [-17 mm, 11.1 mm]) + circle(d: 2.8 mm, center: [17 mm, 11.1 mm]) }
+  claw_pilots = cut(claw_pilot_plan, depth: 33 mm)
+  frame bass_stud = place(origin: [-28 mm, 6.35 mm, 43.9 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame treble_stud = place(origin: [28 mm, 6.35 mm, 43.9 mm], z: [0, 0, 1], x: [1, 0, 0])
+  // The bridge rocks about this line, where its knife edge meets the studs' grooves.
+  frame knife_edge = place(origin: [0, 4.25 mm, 45.3 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame claw_seat = place(origin: [0, 66 mm, 2.2 mm], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -1,16 +1,16 @@
-partdown 2
+partdown 3
 part "Print: fretboard" {
   material "PLA"
   color "#5b4b43"
-  made by print(walls: 3, infill: 25, layer: 0.12, supports: false)
+  made by print(walls: 3, infill: 25, layer: 0.12 mm, supports: false)
   // Board, frets and nut in one print, flat side down.
   param size: ratio = 0.8 in 0.5..0.8 "Scale of the model"
   use wood = part("fretboard.part")
-  use wires = part("frets.part", sink: 0.3)
+  use wires = part("frets.part", sink: 0.3 mm)
   use bone = part("nut.part")
   board = import(wood, scale: size)
   frets = import(wires, scale: size)
   nut = import(bone, scale: size)
   frame glue = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
-  frame print_bed = place(origin: [0, -190, 0], z: [0, 0, -1], x: [sin(43 deg), cos(43 deg), 0])
+  frame print_bed = place(origin: [0, -190 mm, 0], z: [0, 0, -1], x: [sin(43 deg), cos(43 deg), 0])
 }

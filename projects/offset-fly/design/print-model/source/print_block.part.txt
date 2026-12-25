@@ -1,0 +1,18 @@
+partdown 3
+part "Print: sustain block" {
+  material "PLA"
+  color "#2c2c2f"
+  made by print(walls: 4, infill: 40, supports: false)
+  param size: ratio = 0.8 in 0.5..1 "Scale of the model"
+  // why: printed hooks are 2.2 wire at full size, not 1.3, so the spring holes are wider here.
+  use bridge = part("bridge.part")
+  use whole = part("block.part", hook_hole: 2.7 mm, hook_room: 5 mm)
+  block = import(whole, scale: size)
+  // Four tongues glue up into the bridge plate. It prints lying on its front.
+  let block_y = (bridge.front_y - 16.7 mm) * size
+  sketch tongue_side on yz(-12.96 mm) { tongue = polygon([[block_y, -0.5 mm], [block_y, 4 mm], [block_y - 3.2 mm, 0.8 mm], [block_y - 3.2 mm, -0.5 mm]]) }
+  tongue = extrude(tongue_side, 5.6 mm, both: true)
+  more_tongues = repeat(tongue, count: 4, by: [8.64 mm, 0, 0])
+  frame print_bed = place(origin: [0, block_y, -14.4 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

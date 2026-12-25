@@ -1,47 +1,47 @@
-partdown 2
+partdown 3
 part "Neck" {
   material "Roasted maple" (density: 0.00068 g/mm3)
   color "#b9854f"
   made by cnc_router then carve then drill then grind
 
   // Origin: middle of the heel's body end, on the glue line under the fretboard. +Y runs to the nut.
-  param nut_w: length = 43 in 41..44 "Width at the nut"
-  param heel_w: length = 56 in 54..57 "Width at the heel"
-  param depth_1: length = 21 in 19.5..23 "Depth at fret 1, with the board"
-  param depth_12: length = 22.5 in 21..25 "Depth at fret 12, with the board"
-  param heel_t: length = 19.05 in 17..21 "Heel thickness, wood only"
-  param pitch: angle = 1 in 0..2 "Neck pitch, cut on the heel"
+  param nut_w: length = 43 mm in 41..44 mm "Width at the nut"
+  param heel_w: length = 56 mm in 54..57 mm "Width at the heel"
+  param depth_1: length = 21 mm in 19.5..23 mm "Depth at fret 1, with the board"
+  param depth_12: length = 22.5 mm in 21..25 mm "Depth at fret 12, with the board"
+  param heel_t: length = 19.05 mm in 17..21 mm "Heel thickness, wood only"
+  param pitch: angle = 1 deg in 0..2 deg "Neck pitch, cut on the heel"
   param fullness: ratio = 0.13 in 0..0.6 "Back shape: 0 oval, more is boxier"
-  param head_t: length = 13.7 in 12..15.5 "Headstock thickness"
-  param head_drop: length = 3 in 1..5 "Headstock face below the board"
+  param head_t: length = 13.7 mm in 12..15.5 mm "Headstock thickness"
+  param head_drop: length = 3 mm in 1..5 mm "Headstock face below the board"
   // rough: the board and the tuners aren't bought, so these are the makers' sizes.
-  param board_t: length = 5.95 in 4..7 "Fretboard thickness"
-  param tuner_d: length = 10 in 8..10.5 "Tuner hole"
-  param post_gap: length = 23.5 in 23..26 "Spacing of the tuners"
-  param corner_r: length = 6.35 in 5..8 "Heel corner radius"
-  param rod_deep: length = 9.53 in 0.4..10 "Truss rod channel depth"
-  param access_deep: length = 12.3 in 4..13 "Truss rod access depth, from the glue line"
-  param sweep_len: length = 11.5 in 2.5..14 "Length of the sweep behind the nut"
-  param pilot: length = 3.6 in 2.5..4 "Neck screw pilot holes"
+  param board_t: length = 5.95 mm in 4..7 mm "Fretboard thickness"
+  param tuner_d: length = 10 mm in 8..10.5 mm "Tuner hole"
+  param post_gap: length = 23.5 mm in 23..26 mm "Spacing of the tuners"
+  param corner_r: length = 6.35 mm in 5..8 mm "Heel corner radius"
+  param rod_deep: length = 9.53 mm in 0.4..10 mm "Truss rod channel depth"
+  param access_deep: length = 12.3 mm in 4..13 mm "Truss rod access depth, from the glue line"
+  param sweep_len: length = 11.5 mm in 2.5..14 mm "Length of the sweep behind the nut"
+  param pilot: length = 3.6 mm in 2.5..4 mm "Neck screw pilot holes"
 
-  let scale_length = 647.7
-  let nut_y = (scale_length - 176 - (board_t + 1.45) * sin(pitch)) / cos(pitch)
+  let scale_length = 647.7 mm
+  let nut_y = (scale_length - 176 mm - (board_t + 1.45 mm) * sin(pitch)) / cos(pitch)
   let fret_1 = nut_y - scale_length * (1 - 0.9438743)
   let fret_12 = nut_y - scale_length / 2
-  let side = 1.5
+  let side = 1.5 mm
   let ease = formula(t, is: min(max(t, 0), 1) * min(max(t, 0), 1) * (3 - 2 * min(max(t, 0), 1)))
 // why: the sides stay parallel inside the body's pocket, which is parallel too, so no gap opens at its mouth.
-  let taper = formula(y, is: min(max(y - 36, 0), 32) * min(max(y - 36, 0), 32) / 64 + max(y - 68, 0))
+  let taper = formula(y, is: min(max(y - 36 mm, 0), 32 mm) * min(max(y - 36 mm, 0), 32 mm) / 64 mm + max(y - 68 mm, 0))
   let half = formula(y, is: heel_w / 2 + (nut_w - heel_w) / 2 * taper(min(y, nut_y)) / taper(nut_y))
   let shaft = formula(y, is: depth_12 - board_t + (depth_1 - depth_12) * (y - fret_12) / (fret_1 - fret_12))
 
   // The heel stays full where the body holds it, along the body's own arc, then melts into the back.
   // why: the body's arc ends sooner on the treble side, so the heel is carved away sooner there, for the high frets.
   let bend = formula(c, is: max((c + 0.2) / 1.2, 0))
-  let heel = formula(y, c, is: 1 - ease((y - 75 + 46 * bend(c) * bend(c) * bend(c)) / 66))
+  let heel = formula(y, c, is: 1 - ease((y - 75 mm + 46 mm * bend(c) * bend(c) * bend(c)) / 66 mm))
   // Behind the nut the back squares up into the flat headstock.
-  let squared = formula(y, is: ease((y - nut_y + 24) / 44))
-  let deep = formula(y, c, is: shaft(y) + (heel_t + 0.3 - y * tan(pitch) - shaft(y)) * heel(y, c) + (head_t + head_drop - 0.05 - shaft(y)) * squared(y))
+  let squared = formula(y, is: ease((y - nut_y + 24 mm) / 44 mm))
+  let deep = formula(y, c, is: shaft(y) + (heel_t + 0.3 mm - y * tan(pitch) - shaft(y)) * heel(y, c) + (head_t + head_drop - 0.05 mm - shaft(y)) * squared(y))
   let boxy = formula(y, c, is: max(heel(y, c) * heel(y, c), squared(y) * squared(y)))
 
   // One outline of the back: an oval, a fuller oval and a rounded box, mixed by how boxy it is.
@@ -53,8 +53,8 @@ part "Neck" {
   let box_r = formula(a, is: 1 / sixteen(full16(a)))
   let radius_at = formula(y, a, is: round_r(a) + (box_r(a) - round_r(a)) * boxy(y, cos(a)))
   let past = formula(y, is: max(y - nut_y, 0))
-  let flare = formula(y, is: 10.45 * ease((past(y) - 1) / 19) - 0.02 * max(past(y) - 20, 0) * max(past(y) - 20, 0))
-  let tuck = formula(y, is: 0.04 * max(past(y) - 20, 0) * max(past(y) - 20, 0))
+  let flare = formula(y, is: 10.45 mm * ease((past(y) - 1 mm) / 19 mm) - (0.02 / 1 mm) * max(past(y) - 20 mm, 0) * max(past(y) - 20 mm, 0))
+  let tuck = formula(y, is: (0.04 / 1 mm) * max(past(y) - 20 mm, 0) * max(past(y) - 20 mm, 0))
   let turn_at = formula(v, is: 180 deg * min(max(v, 0), 1))
   let across = formula(y, a, is: (half(y) - tuck(y)) * cos(a) * radius_at(y, a) - flare(y) * (1 - cos(a) * radius_at(y, a)) / 2)
   let down = formula(y, v, is: 0 - side * (1 - max(max(0 - v, v - 1), 0) / 0.05) - (deep(y, cos(turn_at(v))) - side) * sin(turn_at(v)) * radius_at(y, turn_at(v)))
@@ -62,57 +62,57 @@ part "Neck" {
   // Headstock: a slim blade of six tuners, all strings running straight, with a crescent taken out under the
   // high strings, a crisp outer corner and a rounded curl: the body's bass horn again, at a small size.
   let on_head = formula(x, d, is: [x, nut_y + d])
-  let blade = formula(d, is: [-31.3 + (d - 27) * 0.2868, nut_y + d])
+  let blade = formula(d, is: [-31.3 mm + (d - 27 mm) * 0.2868, nut_y + d])
   sketch head_plan on xy(0 - head_drop) {
-    outline = path(on_head(21.5, 20), line(on_head(-31.95, 20)), spline([on_head(-31.4, 26.5), blade(36)], smooth: end), line(blade(165)), spline([on_head(15, 158.3), on_head(24, 152.8), on_head(32.3, 146), on_head(35.8, 136.5), on_head(32.3, 127.5), on_head(25.3, 120.8), on_head(18.7, 110), on_head(13.6, 95), on_head(10.8, 78), on_head(10.6, 61), on_head(13.4, 44), on_head(18.8, 30.5), on_head(21.5, 20)]))
+    outline = path(on_head(21.5 mm, 20 mm), line(on_head(-31.95 mm, 20 mm)), spline([on_head(-31.4 mm, 26.5 mm), blade(36 mm)], smooth: end), line(blade(165 mm)), spline([on_head(15 mm, 158.3 mm), on_head(24 mm, 152.8 mm), on_head(32.3 mm, 146 mm), on_head(35.8 mm, 136.5 mm), on_head(32.3 mm, 127.5 mm), on_head(25.3 mm, 120.8 mm), on_head(18.7 mm, 110 mm), on_head(13.6 mm, 95 mm), on_head(10.8 mm, 78 mm), on_head(10.6 mm, 61 mm), on_head(13.4 mm, 44 mm), on_head(18.8 mm, 30.5 mm), on_head(21.5 mm, 20 mm)]))
   }
   head = extrude(head_plan, head_t, down: true)
-  head_corner = fillet(edges(near: [blade(165)[0], blade(165)[1], 0 - head_drop - head_t / 2]), 2.5)
-  head_back_edge = fillet(edges(head.bottom, head.sides), 2)
-  head_face_edge = fillet(edges(head.top, head.sides), 1)
+  head_corner = fillet(edges(near: [blade(165 mm)[0], blade(165 mm)[1], 0 - head_drop - head_t / 2]), 2.5 mm)
+  head_back_edge = fillet(edges(head.bottom, head.sides), 2 mm)
+  head_face_edge = fillet(edges(head.top, head.sides), 1 mm)
 
   // The back: heel, shaft and the run into the headstock, as one smooth surface.
-  let sections = plot(s, from: 0, to: 1, count: 67, at: plot(v, from: -0.05, to: 1.05, count: 45, at: [across(-1 + (nut_y + 29) * s, turn_at(v)), -1 + (nut_y + 29) * s, down(-1 + (nut_y + 29) * s, v)]))
-  let glue_line = plot(s, from: 0, to: 1, count: 67, at: [[across(-1 + (nut_y + 29) * s, 0 deg), -1 + (nut_y + 29) * s, 0], [across(-1 + (nut_y + 29) * s, 180 deg), -1 + (nut_y + 29) * s, 0]])
+  let sections = plot(s, from: 0, to: 1, count: 67, at: plot(v, from: -0.05, to: 1.05, count: 45, at: [across(-1 mm + (nut_y + 29 mm) * s, turn_at(v)), -1 mm + (nut_y + 29 mm) * s, down(-1 mm + (nut_y + 29 mm) * s, v)]))
+  let glue_line = plot(s, from: 0, to: 1, count: 67, at: [[across(-1 mm + (nut_y + 29 mm) * s, 0 deg), -1 mm + (nut_y + 29 mm) * s, 0], [across(-1 mm + (nut_y + 29 mm) * s, 180 deg), -1 mm + (nut_y + 29 mm) * s, 0]])
   shaft_back = sew([sections, glue_line])
 
   // The face behind the nut sweeps down to the headstock.
   let sweep_r = (sweep_len * sweep_len + head_drop * head_drop) / (2 * head_drop)
   sketch face_side on yz {
-    above = path([nut_y + 5.5, 2], line([nut_y + 5.5, 0]), arc([nut_y + 5.5 + sweep_len, 0 - head_drop], center: [nut_y + 5.5 + sweep_len, sweep_r - head_drop], way: ccw), line([nut_y + 200, 0 - head_drop]), line([nut_y + 200, 2]))
+    above = path([nut_y + 5.5 mm, 2 mm], line([nut_y + 5.5 mm, 0]), arc([nut_y + 5.5 mm + sweep_len, 0 - head_drop], center: [nut_y + 5.5 mm + sweep_len, sweep_r - head_drop], way: ccw), line([nut_y + 200 mm, 0 - head_drop]), line([nut_y + 200 mm, 2 mm]))
   }
-  face_sweep = cut(face_side, both: true, depth: 140)
+  face_sweep = cut(face_side, both: true, depth: 140 mm)
 
   // Heel: a flat bottom and a square end that sit on the pocket's flat floor, so the pitch is all in the neck.
   let floor_at = formula(y, is: 0 - heel_t / cos(pitch) + y * tan(pitch))
   sketch heel_side on yz {
-    under = polygon([[-12, floor_at(-12)], [115, floor_at(115)], [115, -32], [-12, -32]])
-    behind = polygon([[-6 * sin(pitch), 6 * cos(pitch)], [(heel_t + 10) * sin(pitch), 0 - (heel_t + 10) * cos(pitch)], [-12, -32], [-12, 6]])
+    under = polygon([[-12 mm, floor_at(-12 mm)], [115 mm, floor_at(115 mm)], [115 mm, -32 mm], [-12 mm, -32 mm]])
+    behind = polygon([[-6 mm * sin(pitch), 6 mm * cos(pitch)], [(heel_t + 10 mm) * sin(pitch), 0 - (heel_t + 10 mm) * cos(pitch)], [-12 mm, -32 mm], [-12 mm, 6 mm]])
     waste = under + behind
   }
-  heel_flat = cut(heel_side, both: true, depth: 90)
+  heel_flat = cut(heel_side, both: true, depth: 90 mm)
   frame seat = place(origin: [0, heel_t * sin(pitch), 0 - heel_t * cos(pitch)], z: [0, sin(pitch), 0 - cos(pitch)], x: [1, 0, 0])
   sketch heel_corners on seat {
-    treble = rect(9, 9, center: [heel_w / 2 - corner_r + 0.03 + 4.5, 4.53 - corner_r]) - circle(r: corner_r, center: [heel_w / 2 - corner_r + 0.03, 0.03 - corner_r])
-    bass = rect(9, 9, center: [0 - heel_w / 2 + corner_r - 0.03 - 4.5, 4.53 - corner_r]) - circle(r: corner_r, center: [0 - heel_w / 2 + corner_r - 0.03, 0.03 - corner_r])
+    treble = rect(9 mm, 9 mm, center: [heel_w / 2 - corner_r + 0.03 mm + 4.5 mm, 4.53 mm - corner_r]) - circle(r: corner_r, center: [heel_w / 2 - corner_r + 0.03 mm, 0.03 mm - corner_r])
+    bass = rect(9 mm, 9 mm, center: [0 - heel_w / 2 + corner_r - 0.03 mm - 4.5 mm, 4.53 mm - corner_r]) - circle(r: corner_r, center: [0 - heel_w / 2 + corner_r - 0.03 mm, 0.03 mm - corner_r])
     corners = treble + bass
   }
-  heel_rounds = cut(heel_corners, both: true, depth: 80)
+  heel_rounds = cut(heel_corners, both: true, depth: 80 mm)
 
   // Truss rod: a channel under the board, adjusted from the headstock.
   sketch rod_plan on xy {
-    channel = rect(6.35, 457, center: [0, nut_y + 12 - 228.5])
+    channel = rect(6.35 mm, 457 mm, center: [0, nut_y + 12 mm - 228.5 mm])
   }
   rod_channel = cut(rod_plan, depth: rod_deep)
   sketch rod_access on xy {
-    opening = slot(from: [0, nut_y - 22], to: [0, nut_y + 28], width: 9.53)
+    opening = slot(from: [0, nut_y - 22 mm], to: [0, nut_y + 28 mm], width: 9.53 mm)
   }
   rod_slot = cut(rod_access, depth: access_deep)
 
-  let posts = plot(i, from: 0, to: 5, count: 6, at: [(-18 + 7.2 * i) * (1 - 0.000772 * (24 + post_gap * i)) - 3, nut_y + 24 + post_gap * i])
+  let posts = plot(i, from: 0, to: 5, count: 6, at: [(-18 + 7.2 * i) * (1 mm - 0.000772 * (24 mm + post_gap * i)) - 3 mm, nut_y + 24 mm + post_gap * i])
   tuner_holes = hole(head.top, at: posts, d: tuner_d)
   // The four screws come up through the body, two square across and two along its arc.
-  screw_pilots = hole(seat, at: [[19.05, -9.5], [-19.05, -9.5], [-14.5, -56.36], [8.8, -40.7]], d: pilot, depth: 14)
+  screw_pilots = hole(seat, at: [[19.05 mm, -9.5 mm], [-19.05 mm, -9.5 mm], [-14.5 mm, -56.36 mm], [8.8 mm, -40.7 mm]], d: pilot, depth: 14 mm)
 
   frame glue = place(origin: [0, nut_y, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame posts_at = axis(tuner_holes, at: head.top, x: [-0.9613, 0.2757, 0])

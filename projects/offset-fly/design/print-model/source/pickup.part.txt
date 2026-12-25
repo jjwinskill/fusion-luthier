@@ -1,15 +1,18 @@
-partdown 2
+partdown 3
 part "P-90 soapbar pickup" {
-  // rough: a stand-in from the maker's cover size, standing on the floor of its route. Cream or black isn't settled.
+  // rough: a stand-in from the seller's cover size, standing on the floor of its route. Cream or black isn't settled.
   material "ABS"
   color "#e9dfc8"
   bought
   designation "StewMac Modern soapbar P-90"
-  param tall: length = 27.4 in 18..32 "Height above the route's floor"
-  sketch cover_plan on xy { outline = rect(85.6, 34.8, corner: 3.2) }
+  param tall: length = 27.4 mm in 18..32 mm "Height above the route's floor"
+  sketch cover_plan on xy { outline = rect(84.5 mm, 35 mm, corner: 3.2 mm) }
   cover = extrude(cover_plan, tall)
-  soft_top = fillet(edges(cover.top, cover.sides), 1.6)
-  sketch pole_plan on cover.top { poles = repeat(circle(d: 4.8), at: row(from: [-25, 0], to: [25, 0], count: 6)) }
-  poles = extrude(pole_plan, 0.8)
+  soft_top = fillet(edges(cover.top, cover.sides), 1.6 mm)
+  sketch pole_plan on cover.top { poles = repeat(circle(d: 4.8 mm), at: row(from: [-25 mm, 0], to: [25 mm, 0], count: 6)) }
+  poles = extrude(pole_plan, 0.8 mm)
+  // Its two mounting screws sit between the poles, 20 apart.
+  sketch screw_plan on cover.top { screws = circle(d: 5 mm, center: [-10 mm, 0]) + circle(d: 5 mm, center: [10 mm, 0]) }
+  screws = extrude(screw_plan, 0.6 mm)
   frame foot = place(cover.bottom, at: [0, 0])
 }

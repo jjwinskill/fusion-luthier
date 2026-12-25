@@ -1,0 +1,27 @@
+partdown 3
+part "Sustain block" {
+  // From Gotoh's VS-100N drawing: 63 wide, 41 tall, 11.2 thick, with a 3.7 step behind it for the first 12.
+  material "1018 steel"
+  color "#2c2c2f"
+  bought
+  designation ""
+  // Origin: the same point as the bridge's, on the body's top between the studs.
+  use bridge = part("bridge.part")
+  param tall = 41 mm in 37..42 mm "Block length below the plate"
+  let front_y = bridge.front_y - 16.7 mm
+  sketch side_view on yz { side = polygon([[front_y, 0], [front_y, 0 - tall], [front_y - 11.2 mm, 0 - tall], [front_y - 11.2 mm, -12 mm], [front_y - 14.9 mm, -12 mm], [front_y - 14.9 mm, 0]]) }
+  block = extrude(side_view, 63 mm, both: true)
+  soft_foot = chamfer(edges(block.bottom.near([0, front_y - 5 mm, 0 - tall])), 0.5 mm)
+  // The strings come up from the back, and their ball ends sit in the wide part of each hole.
+  // rough: hole sizes and places are usual ones. The drawing leaves them out.
+  sketch ball_plan on xy(9 mm - tall) { balls = repeat(circle(d: 5.6 mm), at: row(from: [-27 mm, front_y - 7.1 mm], to: [27 mm, front_y - 7.1 mm], count: 6)) }
+  ball_ends = cut(ball_plan, depth: 10 mm)
+  sketch string_plan on xy(0) { strings = repeat(circle(d: 3 mm), at: row(from: [-27 mm, front_y - 7.1 mm], to: [27 mm, front_y - 7.1 mm], count: 6)) }
+  string_holes = cut(string_plan, depth: 35 mm)
+  // Five holes for the springs' hooks.
+  param hook_hole = 2.4 mm in 2 mm..3 mm "Spring holes"
+  param hook_room = 0 mm in 0..6 mm "Extra width of the spring holes, for printed hooks"
+  sketch hook_plan on xy(10 mm - tall) { hooks = repeat(slot(from: [-0.01 mm - hook_room / 2, 0], to: [0.01 mm + hook_room / 2, 0], width: hook_hole), at: row(from: [-23 mm, front_y - 2.3 mm], to: [23 mm, front_y - 2.3 mm], count: 5)) }
+  spring_holes = cut(hook_plan, depth: 11 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

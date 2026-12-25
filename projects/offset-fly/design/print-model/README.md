@@ -12,4 +12,6 @@ A reduced-size model of the whole guitar to 3D print and judge before the CNC (c
 
 **What differs from M09:** the pocket is 19.5 mm deep instead of 15.9; the ridge below the crease is gone (the surface moved at most 0.27 mm below the bridge pickup, up to about 0.8 mm near the armpit).
 
-**Placeholders, not decisions:** nut 43 mm; neck depth 21.0 / 22.5 mm; radius 9.5"; heel 25 mm with the board; headstock 13.7 mm thick, 3 mm below the board line; ebony-coloured board; simple hardware stand-ins.
+**Placeholders, not decisions:** nut 43 mm; neck depth 21.0 / 22.5 mm; radius 9.5"; heel 25 mm with the board; headstock 13.7 mm thick, 3 mm below the board line; ebony-coloured board; knobs and tuners (not chosen yet), drawn at typical sizes.
+
+**Hardware is true to size at the body's 80%** [D-129, clarified 24 Dec]. Printed thicker than true scale so it survives: spring hooks and loops 1.76 mm (true 1.04), claw metal 1.28 mm (true 1.04). Claw screws are 17 mm long, not 36; the stud inserts are 7.2 mm across, not 8.0, so they drop in.

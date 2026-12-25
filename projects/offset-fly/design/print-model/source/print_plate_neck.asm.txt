@@ -1,10 +1,10 @@
-partdown 2
+partdown 3
 assembly "Print plate: neck and headstock" {
   // The neck lies across the plate from corner to corner, and the headstock beside it.
   use neck = part("print_neck.part")
   use head = part("print_head.part")
   frame neck_spot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame head_spot = place(origin: [50, 52, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame head_spot = place(origin: [50 mm, 52 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
   joint neck_place = fixed(neck_spot, neck.print_bed)
   joint head_place = fixed(head_spot, head.print_bed)
 }

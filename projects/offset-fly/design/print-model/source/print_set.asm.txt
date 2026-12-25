@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 assembly "Scale model for printing" {
   use body = part("print_body.part")
   use neck = part("print_neck.part")
@@ -7,4 +7,42 @@ assembly "Scale model for printing" {
   joint neck_joint = fixed(body.pocket, neck.seat)
   joint head_joint = fixed(neck.head_seat, head.seat, same_way: true)
   joint glue_joint = fixed(neck.glue, board.glue)
+
+  // The printed vibrato, in its place in the printed body. Every place is the real one times 0.8.
+  use bridge = part("print_bridge.part")
+  use block = part("print_block.part")
+  use socket = part("print_socket.part")
+  use arm = part("print_arm.part")
+  use bass_stud = part("print_stud.part")
+  use treble_stud = part("print_stud.part")
+  use claw = part("print_claw.part")
+  use bass_screw = part("print_claw_screw.part")
+  use treble_screw = part("print_claw_screw.part")
+  // why: the outer springs are mirror images, so both hooks lean to the middle and clear the cavity's corners.
+  use bass_spring = part("print_spring.part", mirror: yz)
+  use middle_spring = part("print_spring.part")
+  use treble_spring = part("print_spring.part")
+  frame rock_line = place(origin: [0, 3.4 mm, 36.24 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame bass_stud_at = place(origin: [-22.4 mm, 5.08 mm, 35.12 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame treble_stud_at = place(origin: [22.4 mm, 5.08 mm, 35.12 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame claw_at = place(origin: [0, 52.8 mm, 1.76 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame bass_screw_at = place(origin: [-13.6 mm, 65.12 mm, 8.88 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame treble_screw_at = place(origin: [13.6 mm, 65.12 mm, 8.88 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame bass_spring_at = place(origin: [-18.4 mm, 53.32 mm, 3.92 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  frame middle_spring_at = place(origin: [0, 53.32 mm, 3.92 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame treble_spring_at = place(origin: [18.4 mm, 53.32 mm, 3.92 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint dive = revolute(rock_line, bridge.knife_edge, limit: 0..12 deg, at: 0)
+  joint block_joint = fixed(bridge.seat, block.seat, same_way: true)
+  joint socket_joint = fixed(bridge.arm_hole, socket.seat, same_way: true)
+  joint arm_swing = revolute(bridge.arm_hole, arm.seat, same_way: true, limit: -100..20 deg, at: -18 deg)
+  joint bass_stud_joint = fixed(bass_stud_at, bass_stud.seat, same_way: true)
+  joint treble_stud_joint = fixed(treble_stud_at, treble_stud.seat, same_way: true)
+  joint claw_joint = fixed(claw_at, claw.seat, same_way: true)
+  joint bass_screw_joint = fixed(bass_screw_at, bass_screw.seat, same_way: true)
+  joint treble_screw_joint = fixed(treble_screw_at, treble_screw.seat, same_way: true)
+  joint bass_spring_joint = fixed(bass_spring_at, bass_spring.seat, same_way: true)
+  joint middle_spring_joint = fixed(middle_spring_at, middle_spring.seat, same_way: true)
+  fit bass_thread = threaded(bass_screw, body, pitch: 1.6 mm)
+  fit treble_thread = threaded(treble_screw, body, pitch: 1.6 mm)
+  joint treble_spring_joint = fixed(treble_spring_at, treble_spring.seat, same_way: true)
 }

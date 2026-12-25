@@ -1,25 +1,88 @@
-partdown 2
+partdown 3
 part "Vibrato bridge" {
-  // rough: a stand-in from the VS-100N drawing. The block's place along the strings isn't published, and the arm is left out.
+  // From Gotoh's VS-100N drawing: plate, saddles, arm socket and where each sits. The saddles' slots and screws are from photos.
   material "360 brass"
-  color "#c6cacf"
+  color "#c3c7cc"
   bought
   designation "Wilkinson/Gotoh VS-100N, chrome"
-  // Origin: on the body, where the line between the two studs crosses the middle. +Y runs to the neck.
-  param block_h: length = 41 in 8..42 "Block length below the plate"
+  // Origin: on the body's top, in the middle, on the line between the two studs. +Y runs to the neck.
+  param lift = 3.6 mm in 0..4 mm "How far the saddles are raised at the front"
+  // why: the plate's knife edge rests in the groove of each stud, 2.1 behind the stud's center.
+  let edge_y = -2.1 mm
+  let front_y = edge_y + 4 mm
+  // why: a real gap of air under each raised saddle can't be printed, so the print fills it: 1 for the print, 0 for the real part.
+  param filled: count = 0 in 0..1 "Fill under the saddles, for printing"
+  param nose_run = 5.6 mm in 3 mm..6 mm "Slope under the front edge"
+
   sketch plate_plan on xy {
-    front_part = rect(72.6, 13, center: [-0.2, -2.5])
-    rear_part = rect(88.8, 25.5, center: [3.2, -21.25], corner: 3)
-    outline = front_part + rear_part - circle(d: 7, center: [-28, 4]) - circle(d: 7, center: [28, 4])
+    nose = rect(17 mm, 8 mm, center: [-28 mm, front_y - 4 mm], corner: [0, 0, 1 mm, 1 mm])
+    front_part = rect(72.6 mm, 12 mm, center: [-0.2 mm, edge_y - 6 mm], corner: [0, 0, 1.5 mm, 1.5 mm])
+    rear_part = rect(88.8 mm, 25.5 mm, center: [3.2 mm, front_y - 25.25 mm], corner: 3 mm)
+    notch = circle(r: 4.76 mm, center: [-28 mm, edge_y + 4.76 mm])
+    outline = nose + front_part + rear_part - notch
   }
-  plate = extrude(plate_plan, 3.2)
-  sketch saddle_side on yz { saddle = polygon([[-6, 3], [-6, 11.6], [-8.5, 12.4], [-13, 11], [-26, 7.6], [-31, 7.6], [-31, 3]], corner: 0.8) }
-  sketch saddle_gaps on xy(20) { gaps = repeat(rect(0.8, 40, center: [0, -18]), at: row(from: [-21.6, 0], to: [21.6, 0], count: 5)) }
-  saddles = extrude(saddle_side, 64, both: true)
-  between = cut(saddle_gaps, depth: 16.8)
-  sketch block_plan on plate.bottom { block_shape = rect(63, 13, center: [0, 20.4]) }
-  block = extrude(block_plan, block_h)
-  sketch stud_plan on xy(0) { studs = circle(d: 10, center: [-28, 4.2]) + circle(d: 10, center: [28, 4.2]) }
-  studs = extrude(stud_plan, 5.2)
+  plate = extrude(plate_plan, 3.2 mm)
+  // The front edge is a knife edge: beveled above and below, so the plate can rock on the studs without touching the wood.
+  sketch nose_slope on yz { under = polygon([[front_y + 0.2 mm, -0.1 mm], [front_y + 0.2 mm, 2.4 mm + 0.2 mm * 2.4 mm / nose_run], [front_y - nose_run, 0], [front_y - nose_run, -0.1 mm]]) }
+  nose_under = cut(nose_slope, both: true, depth: 100 mm)
+  sketch notch_low on xy { ring_low = circle(r: 5.86 mm, center: [-28 mm, edge_y + 4.76 mm]) }
+  sketch notch_edge on xy(1.1 mm) { ring_edge = circle(r: 4.76 mm, center: [-28 mm, edge_y + 4.76 mm]) }
+  notch_under = cut(loft: [notch_low, notch_edge])
+  sketch notch_mid on xy(1.7 mm) { ring_mid = circle(r: 4.76 mm, center: [-28 mm, edge_y + 4.76 mm]) }
+  sketch notch_top on xy(3.3 mm) { ring_top = circle(r: 6.36 mm, center: [-28 mm, edge_y + 4.76 mm]) }
+  notch_over = cut(loft: [notch_mid, notch_top])
+  sketch treble_slope on yz(40 mm) { edge_bevels = polygon([[edge_y + 0.1 mm, -0.1 mm], [edge_y + 0.1 mm, 1.2 mm], [edge_y - 1.1 mm, 0], [edge_y - 1.1 mm, -0.1 mm]]) + polygon([[edge_y + 0.1 mm, 3.3 mm], [edge_y + 0.1 mm, 1.6 mm], [edge_y - 1.6 mm, 3.3 mm]]) }
+  treble_edge = cut(treble_slope, depth: 59.5 mm)
+
+  // Six saddles, 10 wide and 31.8 long, 10.8 apart. The front edges step back as on the drawing, moved to suit a 25.5" scale.
+  param back = 1.8 mm in 0..4 mm "How far back the saddles sit, for tuning up the neck"
+  let tilt = asin(lift / 31.8 mm)
+  let run = 31.8 mm * cos(tilt)
+  let side = formula(y, h, is: polygon([[y - run, 3.2 mm], [y - run + 2 mm + filled * (run - 3 mm), 3.2 mm], [y - run + 2 mm + filled * (run - 3 mm), 3.2 mm + (2 mm + filled * (run - 3 mm)) * tan(tilt)], [y, 3.2 mm + lift], [y - h * sin(tilt), 3.2 mm + lift + h * cos(tilt)], [y - run - h * sin(tilt), 3.2 mm + h * cos(tilt)]], corner: [0, 0, 0, 0.4 mm, 1.6 mm, 1 mm]))
+  let front = formula(set_back, is: front_y - set_back - back)
+  sketch low_e_side on yz(-27 mm) { shape = side(front(9.9 mm), 5.6 mm) }
+  low_e_saddle = extrude(low_e_side, 10 mm, both: true)
+  sketch a_side on yz(-16.2 mm) { shape = side(front(8.8 mm), 6.0 mm) }
+  a_saddle = extrude(a_side, 10 mm, both: true)
+  sketch d_side on yz(-5.4 mm) { shape = side(front(7.7 mm), 6.3 mm) }
+  d_saddle = extrude(d_side, 10 mm, both: true)
+  sketch g_side on yz(5.4 mm) { shape = side(front(8.8 mm), 6.3 mm) }
+  g_saddle = extrude(g_side, 10 mm, both: true)
+  sketch b_side on yz(16.2 mm) { shape = side(front(7.7 mm), 6.0 mm) }
+  b_saddle = extrude(b_side, 10 mm, both: true)
+  sketch high_e_side on yz(27 mm) { shape = side(front(6.5 mm), 5.6 mm) }
+  high_e_saddle = extrude(high_e_side, 10 mm, both: true)
+  let fronts = [[-27 mm, front(9.9 mm)], [-16.2 mm, front(8.8 mm)], [-5.4 mm, front(7.7 mm)], [5.4 mm, front(8.8 mm)], [16.2 mm, front(7.7 mm)], [27 mm, front(6.5 mm)]]
+  // Each saddle's long slot, with the string's channel ahead of it and the locking screw down inside.
+  sketch slot_plan on xy(20 mm) {
+    slots = repeat(slot(from: [0, -7.6 mm], to: [0, -19.2 mm], width: 5.6 mm), at: fronts)
+    channels = repeat(rect(1.6 mm, 9 mm, center: [0, -4 mm]), at: fronts)
+  }
+  slots = cut(slot_plan, depth: 11.6 mm)
+  sketch lock_plan on xy(7 mm) { heads = repeat(circle(d: 4.8 mm) - ngon(6, across: 2.2 mm), at: row(from: [-27 mm, -22.1 mm], to: [27 mm, -22.1 mm], count: 6)) }
+  lock_screws = extrude(lock_plan, 3.2 mm)
+  // The two height screws in each saddle's front corners. Their feet stand on the plate and hold the saddle up.
+  sketch feet_plan on xy(3 mm) { feet = repeat(circle(d: 2.4 mm, center: [-3 mm, -2.4 mm]) + circle(d: 2.4 mm, center: [3 mm, -2.4 mm]), at: fronts) }
+  feet = extrude(feet_plan, 5 mm)
+  sketch key_plan on xy(20 mm) { keys = repeat(circle(d: 2 mm, center: [-3 mm, -3 mm]) + circle(d: 2 mm, center: [3 mm, -3 mm]), at: fronts) }
+  height_screws = cut(key_plan, depth: 9.2 mm)
+
+  // The arm's socket: a collar above the plate, a nut and a closed tube below it, all outside the block.
+  let arm_x = 38.6 mm
+  let arm_y = front_y - 22.85 mm
+  sketch collar_plan on xy(3 mm) { collar = circle(d: 12.5 mm, center: [arm_x, arm_y]) }
+  collar = extrude(collar_plan, 6.8 mm)
+  collar_edge = fillet(edges(collar.end, collar.sides), 1.4 mm)
+  sketch nut_place on xy(0.1 mm) { nut = move(ngon(6, across: 11 mm), by: [arm_x, arm_y]) }
+  nut = extrude(nut_place, 5.2 mm, down: true)
+  sketch tube_plan on xy(0) { tube_wall = circle(d: 8.7 mm, center: [arm_x, arm_y]) }
+  tube = extrude(tube_plan, 28 mm, down: true)
+  tube_end = fillet(edges(tube.end, tube.sides), 3 mm)
+  param socket_d = 5.7 mm in 5.5 mm..6.4 mm "Arm socket's bore"
+  sketch bore_plan on xy(12 mm) { bore = circle(d: socket_d, center: [arm_x, arm_y]) }
+  arm_bore = cut(bore_plan, depth: 37.2 mm)
+
   frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame knife_edge = place(origin: [0, edge_y, 1.4 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame arm_hole = place(origin: [arm_x, arm_y, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

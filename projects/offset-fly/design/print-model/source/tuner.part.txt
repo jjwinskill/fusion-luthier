@@ -1,26 +1,28 @@
-partdown 2
+partdown 3
 part "Locking tuner" {
-  // rough: the model isn't chosen, so this has a usual locking tuner's sizes.
+  // rough: the model isn't chosen. The post has a likely one's sizes, and the case and button are usual ones.
   material "360 brass"
   color "#c6cacf"
   bought
   designation "Locking tuner, 6 in line, 10 mm bushing"
   use neck = part("neck.part")
   // Origin: on the headstock's face, at the string post. +X points to the button.
-  let back_z = 0 - neck.head_t
-  sketch bushing_plan on xy(back_z - 1) { bushing = circle(d: 9.6) }
-  bushing = extrude(bushing_plan, neck.head_t + 2.8)
-  sketch post_plan on bushing.top { post = circle(d: 6) }
-  post = extrude(post_plan, 11)
-  post_edge = chamfer(edges(post.end, post.sides), 0.8)
-  sketch string_hole on xz { eye = circle(d: 1.6, center: [0, 6]) }
+  // From Hipshot's Grip-Lock: a 21 post, measured from the back of the headstock, 6 across in a 9.6 sleeve.
+  param post_len = 21 mm in 17..24 mm "Post length from the back of the headstock"
+  let back_z = 0 mm - neck.head_t
+  sketch bushing_plan on xy(back_z - 1 mm) { bushing = circle(d: 9.6 mm) }
+  bushing = extrude(bushing_plan, neck.head_t + 2.8 mm)
+  sketch post_plan on bushing.top { post = circle(d: 6 mm) }
+  post = extrude(post_plan, post_len - neck.head_t - 1.8 mm)
+  post_edge = chamfer(edges(post.end, post.sides), 0.8 mm)
+  sketch string_hole on xz { eye = circle(d: 1.6 mm, center: [0, 4.4 mm]) }
   string_hole_cut = cut(string_hole)
-  sketch case_plan on xy(back_z) { case_shape = rect(19, 14, center: [0.5, 0], corner: 3) }
-  case_box = extrude(case_plan, 10, down: true)
-  sketch shaft_plan on yz(8) { shaft = circle(d: 4, center: [0, back_z - 5]) }
-  shaft = extrude(shaft_plan, 10)
-  sketch button_plan on yz(16) { button = rect(16, 10, center: [0, back_z - 5], corner: 4) }
-  button = extrude(button_plan, 7)
-  button_edge = fillet(edges(button.end, button.sides), 1.5)
+  sketch case_plan on xy(back_z) { case_shape = rect(19 mm, 14 mm, center: [0.5 mm, 0], corner: 3 mm) }
+  case_box = extrude(case_plan, 10 mm, down: true)
+  sketch shaft_plan on yz(8 mm) { shaft = circle(d: 4 mm, center: [0, back_z - 5 mm]) }
+  shaft = extrude(shaft_plan, 10 mm)
+  sketch button_plan on yz(16 mm) { button = rect(16 mm, 10 mm, center: [0, back_z - 5 mm], corner: 4 mm) }
+  button = extrude(button_plan, 7 mm)
+  button_edge = fillet(edges(button.end, button.sides), 1.5 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
 }

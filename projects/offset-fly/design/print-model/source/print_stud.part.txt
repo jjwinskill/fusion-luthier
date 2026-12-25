@@ -1,0 +1,15 @@
+partdown 3
+part "Print: bridge stud" {
+  material "PLA"
+  color "#c9ccd0"
+  made by print(walls: 4, infill: 100, supports: false)
+  param size: ratio = 0.8 in 0.5..1 "Scale of the model"
+  // why: a printed insert drops into a printed hole, so it is 9 across at full size, not 10.
+  use whole = part("stud.part", insert_d: 9 mm)
+  stud = import(whole, scale: size)
+  // Printed lying down, for a strong neck. The flat faces the guitar's neck, away from the bridge.
+  sketch flat_plan on xz(-1.5 mm) { all = rect(100 mm, 100 mm) }
+  flat = cut(flat_plan, depth: 10 mm)
+  frame print_bed = place(origin: [0, 1.5 mm, -6.7 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

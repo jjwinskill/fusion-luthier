@@ -1,0 +1,20 @@
+partdown 3
+part "Print: arm socket" {
+  material "PLA"
+  color "#c3c7cc"
+  made by print(walls: 4, infill: 40, supports: false)
+  param size: ratio = 0.8 in 0.5..1 "Scale of the model"
+  // The nut and tube under the plate. It stands on its closed end, and its plug glues up into the plate.
+  use whole = part("bridge.part", filled: 1, socket_d: 6 mm)
+  bridge = import(whole, scale: size, origin: [whole.arm_x, whole.arm_y, 0])
+  plate_off = cut(above: xy)
+  sketch plug_plan on xy(-1 mm) { plug = circle(d: 7 mm) }
+  plug = extrude(plug_plan, 5 mm)
+  plug_edge = chamfer(edges(plug.end), 0.6 mm)
+  sketch bore_plan on xy(5 mm) { bore = circle(d: 4.8 mm) }
+  bore = cut(bore_plan, depth: 25.3 mm)
+  // A little off the round end, so it stands on the plate.
+  round_end_off = cut(below: xy(-21.2 mm))
+  frame print_bed = place(origin: [0, 0, -21.2 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

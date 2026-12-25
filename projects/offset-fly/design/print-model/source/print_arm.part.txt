@@ -1,0 +1,14 @@
+partdown 3
+part "Print: vibrato arm" {
+  material "PLA"
+  color "#c9ccd0"
+  made by print(walls: 4, infill: 100, supports: false)
+  param size: ratio = 0.8 in 0.5..1 "Scale of the model"
+  // Printed lying on a narrow flat along one side, so the layers run along the arm.
+  use whole = part("arm.part")
+  arm = import(whole, scale: size)
+  sketch flat_plan on yz(-1.7 mm) { all = rect(400 mm, 400 mm) }
+  flat = cut(flat_plan, depth: 10 mm)
+  frame print_bed = place(origin: [-1.7 mm, 50 mm, 15 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

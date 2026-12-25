@@ -1,0 +1,28 @@
+partdown 3
+part "Print: bridge plate" {
+  material "PLA"
+  color "#c3c7cc"
+  made by print(walls: 4, infill: 40, supports: true)
+  param size: ratio = 0.8 in 0.5..1 "Scale of the model"
+  // Plate and saddles in one piece, flat side down. Only the thin front edge and the saddles' tails need supports.
+  use whole = part("bridge.part", filled: 1, socket_d: 6 mm)
+  bridge = import(whole, scale: size)
+  no_socket = cut(below: xy)
+  // Four sloped pockets take the block's tongues. The slope lets them print with no supports.
+  let block_y = (whole.front_y - 16.7 mm) * size
+  sketch pocket_side on yz(-12.96 mm) { pocket = polygon([[block_y + 0.2 mm, -0.1 mm], [block_y + 0.2 mm, 4.4 mm], [block_y - 3.4 mm, 0.8 mm], [block_y - 3.4 mm, -0.1 mm]]) }
+  pocket = cut(pocket_side, both: true, depth: 6 mm)
+  more_pockets = repeat(pocket, count: 4, by: [8.64 mm, 0, 0])
+  // The arm's socket plugs in from below, up inside the collar.
+  let arm_x = whole.arm_x * size
+  let arm_y = whole.arm_y * size
+  sketch socket_plan on xy(4.4 mm) { socket_hole = circle(d: 7.4 mm, center: [arm_x, arm_y]) }
+  socket_hole = cut(socket_plan, depth: 5 mm)
+  sketch cone_low on xy(4.39 mm) { low_ring = circle(d: 7.4 mm, center: [arm_x, arm_y]) }
+  sketch cone_high on xy(5.7 mm) { high_ring = circle(d: 4.78 mm, center: [arm_x, arm_y]) }
+  socket_cone = cut(loft: [cone_low, cone_high])
+  frame print_bed = place(origin: [0, -14 mm, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame knife_edge = place(origin: [0, whole.edge_y * size, 1.4 mm * size], z: [1, 0, 0], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame arm_hole = place(origin: [arm_x, arm_y, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

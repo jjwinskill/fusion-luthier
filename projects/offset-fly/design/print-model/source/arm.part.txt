@@ -1,0 +1,18 @@
+partdown 3
+part "Vibrato arm" {
+  // The 5.5 rod, its rise and its bend are from Gotoh's drawing.
+  // rough: the reach and the slight kink are scaled from a photo.
+  material "304 stainless"
+  color "#c9ccd0"
+  bought
+  designation ""
+  param rod = 5.5 mm in 5 mm..6 mm "Rod diameter"
+  param reach = 150 mm in 110..180 mm "Reach from the socket to the tip"
+  let kink = reach * 0.6
+  // Origin: on the socket's axis, level with the plate's underside. The arm points to +Y.
+  let bend_z = 24.3 mm
+  let kink_z = bend_z + kink * tan(8 deg)
+  arm = tube(along: [[0, 0, -25 mm], [0, 0, bend_z], [0, kink, kink_z], [0, reach, kink_z + (reach - kink) * tan(13 deg)]], d: rod, bend: 11 mm)
+  tip = fillet(edges(arm.end), rod * 0.45)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

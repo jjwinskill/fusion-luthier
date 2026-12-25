@@ -1,0 +1,14 @@
+partdown 3
+part "Print: vibrato spring" {
+  material "PLA"
+  color "#c9ccd0"
+  made by print(walls: 3, infill: 100, supports: false)
+  param size: ratio = 0.8 in 0.5..1 "Scale of the model"
+  // why: 1.3 wire is too thin to print, so the hook and loop are 2.2 at full size. A narrow flat along one side lies on the plate.
+  use whole = part("spring.part", wire: 2.2 mm, aside: 2.5 mm, hook_up: 8.5 mm)
+  spring = import(whole, scale: size)
+  sketch flat_plan on yz(-2.88 mm) { all = rect(300 mm, 100 mm) }
+  flat = cut(flat_plan, depth: 10 mm)
+  frame print_bed = place(origin: [-2.88 mm, -29 mm, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
