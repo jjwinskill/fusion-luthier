@@ -18,13 +18,17 @@ A reduced-size model of the whole guitar to 3D print and judge before the CNC (c
 | Neck alone, on edge, leaning 30° | about 3% | 8 h 00 / 6 h 33 | supports on the glue face and a strip by the fretboard seam; layers still run along the neck |
 | Fretboard, flat, 0.12 mm | 62% | 2 h 52 / not run | 9.5" radius and frets come out in steps |
 | Fretboard, on edge, leaning 20° | 0% | 3 h 41 / 3 h 18 | supports on the glue face and the lower side edge |
-| **Fretboard, straight up on its bass edge, 0.16 mm (chosen)** | playing face 0%, treble edge stepped | not run / 2 h 28 | no supports; eight snap-off braces on the glue side; the edge is leveled first, because the board tapers 0.9° each side |
+| **Fretboard, straight up on its bass edge, 0.16 mm (chosen)** | playing face 0%, treble edge stepped | not run / 2 h 39 | no supports; eight snap-off braces on the glue side; the edge is leveled first, because the board tapers 0.9° each side |
 | Body, flat, 0.2 mm | 31% | 16 h 01 / 10 h 59 | grid fill was 11 h 17 |
 | Body, flat, 0.12 mm | 26% | 23 h 20 / not run | finer layers barely help |
 | Body, standing, leaning 15°, 0.2 mm | 0% | 16 h 35 / 11 h 49 | 309 mm tall, stands almost entirely on supports: the risky one |
 
-- **Tilting the neck lengthwise** (up to about 55° fits) also removes the steps, but the layers then cut across the neck and it can snap. One team's neck printed that way failed under string tension (HackSpace, via Raspberry Pi magazine).
-- **A fretboard on edge has been done:** a travel-guitar designer on MakerWorld printed theirs upright to get smooth frets.
+- **Tilting the neck lengthwise** (up to about 55° fits) also removes the steps, but the layers then cut across the neck and it can snap. One team's neck with the layers across the strings "broke within minutes" (HackSpace, reprinted by Raspberry Pi magazine; read in full).
+- **Where the fretboard-on-edge set-up comes from** (checked 26 Dec, after Josh asked):
+  - *Sourced:* printing upright for a smooth playing face is reported by two hobby designers (a travel guitar on MakerWorld, its fretboard in two pieces; an all-printed guitar on Printables), but both pages refuse automated reading, so this rests on search summaries. A WPI student thesis (2025, not peer reviewed) says fretboards should be turned to get a consistent surface, which may need supports. Nobody found printing a one-piece board this long on its edge.
+  - *Sourced:* the braces now follow Support Fins' "sway brace" (github.com/gittrahan/support-fins, `docs/FIN-SPEC.md`): edge-on to the part, about 1.2 mm thick plus a little for height, 0.2 mm gap, one-layer tabs every 6 mm. Its maker reports two clean prints of a 249 mm part, in ASA.
+  - *Our own judgment:* straight up instead of leaning (from measuring the shape), eight braces 52 mm apart on one side only (their rule of thumb is one per 100 mm, on sides facing different ways), 19 mm deep at the foot (theirs would be about 6 to 8), the one-sided foot kept off the frets, the filler under the body end.
+  - *No source gives* a safe height for a wall this thin. General guides favor a wide brim over a raft, and slower printing. One warns that long parts lift at the corners first.
 - **Fill:** grid lays two directions in one layer, so its lines cross. Gyroid and rectilinear don't. Checked in the sliced files.
 - **Foot for a tall, thin part:** one layer thick, on the glue side and round both ends, kept off the fret ends (an ordinary brim would fuse to them). A filler up to 0.7 mm thick sits under the body end, where the edge rises off the plate.
 - Pictures: `fusion/shots/2026-12-26_print-model_layout-layers.png`, `…_layout-standing.png` (both show the fretboard at the first idea, a 20° lean), `…_fretboard-on-edge.png` (as set up, with braces).
