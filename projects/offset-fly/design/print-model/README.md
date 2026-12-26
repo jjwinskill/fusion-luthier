@@ -33,16 +33,23 @@ A reduced-size model of the whole guitar to 3D print and judge before the CNC (c
 - **Brim on the standing fretboard:** it touches the lower ends of the frets, so it gets cut there, not pulled. A filler up to 0.7 mm thick sits under the body end, where the edge rises off the plate.
 - Pictures: `fusion/shots/2026-12-26_print-model_layout-layers.png`, `…_layout-standing.png` (both show earlier ideas; the first one draws full-height supports that the slicer doesn't make), `…_fretboard-on-edge.png` (with the braces that were set aside).
 - **Frets, nut and dots on the print:** one piece with the board, so all one color. 22 frets stand 1.16 mm above the board, the nut 1.96 mm. The dots are only dents, 4.8 mm across and 0.43 mm deep. The page draws board, frets and nut as separate parts; `print_board` joins them for printing.
-- **Coloring the frets, nut and dots (compared 26 Dec, test slices only, warm-up included; proposed, not decided):**
+- **Coloring the frets, nut and dots (compared 26 Dec, test slices only, warm-up included). Josh chose separate pieces, on different plates:**
 
 | How | Time | Plastic | Playing face |
 |---|---|---|---|
 | One piece on edge, one color (3b), frets and dots painted by hand | 2 h 53 | 65 g | smooth |
 | One piece flat, the printer changes colors (56 changes, 0.12 mm) | 4 h 04 | 87 g | stepped, and hard to sand between the frets |
 | One piece on edge, the printer changes colors (499 changes) | 19 h 11 | 319 g | smooth |
-| **Separate pieces (recommended):** slotted board on edge, frets on their sides, nut and dots flat | 3 h 13 + 0 h 37 + 0 h 20 | 72 g | smooth |
+| **Separate pieces (chosen):** slotted board on edge, frets on their sides, nut and dots flat | 3 h 20 + 0 h 46 + 0 h 23 | 72 g | smooth |
 
-  - *Trial sizes for separate pieces, never printed:* a fret is a plain bar 2.23 mm wide and 2.16 tall, 1.16 of it showing, in a slot 1.1 mm deep with 0.1 mm to spare each side; at least 2.4 mm of board is left under a slot. The nut gets a slot, the dots 1.2 mm deep pockets. Fit needs a short test piece first.
+  - *How they fit* (`fretboard_pieces.py` draws them, `fretboard_plates.py` lays out the plates; nothing printed yet). Josh: "My biggest concern here is not fitting them too snugly or too loosely so that we can easily glue them in without trying to force or break the parts."
+    - A fret is a crown 2.2 mm wide with a tongue 1.64 mm wide and 1.3 deep. The tongue is flush with one side, so the fret lies flat to print, and on the other side the crown reaches 0.56 mm past it and hides the gap. The crown rests on the board, so slot depth doesn't change fret height; 0.2 mm is left under the tongue for glue.
+    - Slots stop 1.6 mm short of the board's edges: no slot shows from the side, and the brim can't get into them. At least 2.6 mm of board is left under a slot.
+    - The nut's slot runs right across. Dots taper by 0.3 mm so they start easily.
+    - **The gap is set by a test, not by the numbers below.** The test block (`3c_fretboard_fit-test.3mf`) prints standing up like the board, with 0.10, 0.15, 0.20 and 0.25 mm of room each side for frets, 0.10 to 0.25 for the nut and 0.10 to 0.30 for the dots. The board file is drawn at 0.20 (nut 0.17) until then: rerun `fretboard_plates.py` with the winning gaps.
+    - *Read, 26 Dec:* Sovol gives 0.15–0.25 mm each side for PLA parts that slide together, and says a bulged first layer binds first; a University of Florida makerspace guide gives 0.15–0.20 for sliding and 0.20–0.25 for loose (it doesn't say whether that is each side), and advises eased edges. Bambu forum users report holes about 0.2 mm under size, and disagree about slots. No source gives a gap for gluing.
+    - *Caught in the sliced files:* the first frets touched the plate along a strip only about 1 mm wide (now about 1.7); and the board's layer start marks all fell on the playing face, so it is turned half round to put them on the glue side. The earlier `3b` file has that fault too.
+    - The 3D Builds page still joins board, frets and nut for printing (`print_board`). Update it once the gaps are settled.
   - *Sourced:* a 2025 paper on printed acoustic guitars lists about 0.13 mm for a tight fit (arXiv 2510.12823, search summary only). Loose printed frets in slots, tried smaller first and sanded to fit, are reported by one designer (Behance; page refuses automated reading, summary only). Hackaday (2019, read): printed frets never match polished metal. *Our own judgment:* the bar shape, printing the frets on their sides, and the choice itself. No source compares ways of coloring a fretboard.
   - *Real wire is possible after all:* an earlier note to Josh said real fret wire is too wide at 80%. True of jumbo, but the smallest common guitar wire (Dunlop 6230, 1.98 × 1.09 mm on lutherie.net's chart) is close to our 2.23 × 1.16. Not sourced or priced.
   - Picture: `fusion/shots/2026-12-26_print-model_fretboard-pieces.png`.
