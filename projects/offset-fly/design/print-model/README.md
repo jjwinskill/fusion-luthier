@@ -10,6 +10,23 @@ A reduced-size model of the whole guitar to 3D print and judge before the CNC (c
 
 **The line still drawn on the page** along the old ridge is the border between two surface patches, not a ridge. From the armpit to about level with the gap between the pickups it is the crease, a real corner of 5–13°, kept on purpose. Below that the two sides meet within 0.3° (it was 3.3–4.5° in M09), with up to about 1.5° in the last few millimetres at the rounded edge.
 
+**Laying the parts out for printing (researched 26 Dec, all test-sliced, only the flat neck printed).** Steps show on faces that are nearly level, so a gently curved face prints smoother the steeper it stands. "Steps" is the share of the visible face with steps wider than 1 mm.
+
+| Part, layout | Steps | Time, gyroid / rectilinear | Notes |
+|---|---|---|---|
+| Neck alone, flat, 0.12 mm layers | 22% | 5 h 51 / not run | steps on the curved back |
+| Neck alone, on edge, leaning 30° | about 3% | 8 h 00 / 6 h 33 | supports on the glue face and a strip by the fretboard seam; layers still run along the neck |
+| Fretboard, flat, 0.12 mm | 62% | 2 h 52 / not run | 9.5" radius and frets come out in steps |
+| Fretboard, on edge, leaning 20° | 0% | 3 h 41 / 3 h 18 | supports on the glue face and the lower side edge |
+| Body, flat, 0.2 mm | 31% | 16 h 01 / 10 h 59 | grid fill was 11 h 17 |
+| Body, flat, 0.12 mm | 26% | 23 h 20 / not run | finer layers barely help |
+| Body, standing, leaning 15°, 0.2 mm | 0% | 16 h 35 / 11 h 49 | 309 mm tall, stands almost entirely on supports: the risky one |
+
+- **Tilting the neck lengthwise** (up to about 55° fits) also removes the steps, but the layers then cut across the neck and it can snap. One team's neck printed that way failed under string tension (HackSpace, via Raspberry Pi magazine).
+- **A fretboard on edge has been done:** a travel-guitar designer on MakerWorld printed theirs upright to get smooth frets.
+- **Fill:** grid lays two directions in one layer, so its lines cross. Gyroid and rectilinear don't. Checked in the sliced files.
+- Pictures: `fusion/shots/2026-12-26_print-model_layout-layers.png`, `…_layout-standing.png`.
+
 **What differs from M09:** the pocket is 19.5 mm deep instead of 15.9; the ridge below the crease is gone (the surface moved at most 0.27 mm below the bridge pickup, up to about 0.8 mm near the armpit).
 
 **Placeholders, not decisions:** nut 43 mm; neck depth 21.0 / 22.5 mm; radius 9.5"; heel 25 mm with the board; headstock 13.7 mm thick, 3 mm below the board line; ebony-coloured board; knobs and tuners (not chosen yet), drawn at typical sizes.
