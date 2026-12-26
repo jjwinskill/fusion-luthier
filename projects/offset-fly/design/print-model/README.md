@@ -1,4 +1,4 @@
-# The 80% print model (22 Dec 2026, hardware added 24 Dec)
+# The 80% print model (22 Dec 2026, hardware added 24 Dec, control cover curved 26 Dec)
 
 A reduced-size model of the whole guitar to 3D print and judge before the CNC (computer numerical control) model is finished [D-129]. It lives in the private 3D Builds page "Offset fly guitar". Fusion's own design (M09) is unchanged.
 

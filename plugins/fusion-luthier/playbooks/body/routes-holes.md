@@ -114,7 +114,7 @@ A side jack on the lower treble edge, facing out and down at `jack_facing`, bore
 
 ## Cover (S14)
 
-Cut on the CNC [D-058], or 3D printed in a plastic tougher than PLA, with its outer face curved to follow the body where needed [D-131]; the material is OPEN-06.
+Cut on the CNC [D-058], or 3D printed in a plastic tougher than PLA, with its outer face curved to follow the body where needed [D-131]. Print a curved one flat inside face down, or the curve hangs over air. The material is OPEN-06.
 - Make it from the ledge sketch, offset inward by `cover_clr` [B2-R3].
 - Its corner radii must be at least the ledge's, or it won't seat [B2-R3].
 - Rebate depth = `cover_t` + shielding foil on the ledge (`foil_t`) + finish if the rebate isn't masked [C2-W3].

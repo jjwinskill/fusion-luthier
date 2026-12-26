@@ -2,12 +2,12 @@ partdown 3
 part "Print: control cover" {
   material "PLA"
   color "#e9dfc8"
-  made by print(walls: 3, infill: 100, supports: false)
+  made by print(walls: 3, infill: 100, layer: 0.12 mm, supports: false)
   param size: ratio = 0.8 in 0.5..1 "Scale of the model"
   // why: a little more gap than the real one, so it drops into the printed ledge.
   use whole = part("control_cover.part", gap: 0.35 mm, screw_hole: 3.6 mm)
   cover = import(whole, scale: size)
-  // Printed with its outside down, for a smooth face.
-  frame print_bed = place(origin: [0, 0, 0 mm - 0 mm], z: [0, 0, -1], x: [1, 0, 0])
+  // why: printed with its flat inside down. With the curved outside down, that corner would print over thin air.
+  frame print_bed = place(origin: [0, 0, whole.thick * size], z: [0, 0, 1], x: [1, 0, 0])
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

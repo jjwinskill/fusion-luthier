@@ -1,6 +1,6 @@
 partdown 3
 part "Control cover" {
-  // Drops into the ledge round the control hollow, flush with the back.
+  // Drops into the ledge round the control hollow, flush with the back. Its inside is flat, to sit on the ledge.
   // rough: the material isn't chosen. 3 mm is what the body's ledge was drawn for.
   material "ABS"
   color "#e9dfc8"
@@ -12,9 +12,17 @@ part "Control cover" {
   // Origin: the middle of the outside face. +Z goes into the body, +Y runs to the neck.
   sketch cover_plan on xy { outline = rect(77 mm - 2 * gap, 91.8 mm - 2 * gap, corner: 23.5 mm - gap) }
   cover = extrude(cover_plan, thick)
+  // why: the user chose a curved cover. By the jack the back is already rounding over, so a flat one stood proud there.
+  // This is the back's own 12.7 mm rounding, measured from the body: it starts on an arc 47.29 mm from bend_axis.
+  let bend_axis = [-4.41 mm, -3.16 mm]
+  let bend_start = bend_axis[1] - 47.29 mm
+  sketch bend_plan on yz(bend_axis[0]) {
+    outside = path([bend_start, 0], arc([bend_start - 12.7 mm * sin(40 deg), 12.7 mm * (1 - cos(40 deg))], radius: 12.7 mm, way: cw), line([bend_start - 12.7 mm * sin(40 deg), -2 mm]), line([bend_start, -2 mm]))
+  }
+  curved_corner = cut(bend_plan, axis: y, at: bend_axis[1], angle: 90 deg)
   // why: no screw at the corner by the jack, because its hole would run into the jack's.
   screw_holes = hole(cover.bottom, at: [[-34.35 mm, 18.5 mm, 0], [-34.35 mm, -18.5 mm, 0], [34.35 mm, 18.5 mm, 0], [34.35 mm, -18.5 mm, 0], [0, 41.75 mm, 0], [0, -41.75 mm, 0]], d: screw_hole, countersink_d: 6.2 mm)
-  soft_rim = chamfer(edges(cover.bottom, cover.sides), 0.4 mm)
+  soft_rim = chamfer(edges(cover.bottom + curved_corner, cover.sides), 0.4 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame screw_spots = axis(screw_holes, at: cover.bottom)
 }
