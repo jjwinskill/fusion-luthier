@@ -18,6 +18,7 @@ A reduced-size model of the whole guitar to 3D print and judge before the CNC (c
 | Neck alone, on edge, leaning 30° | about 3% | 8 h 00 / 6 h 33 | supports on the glue face and a strip by the fretboard seam; layers still run along the neck |
 | Fretboard, flat, 0.12 mm | 62% | 2 h 52 / not run | 9.5" radius and frets come out in steps |
 | Fretboard, on edge, leaning 20° | 0% | 3 h 41 / 3 h 18 | supports on the glue face and the lower side edge |
+| **Fretboard, straight up on its bass edge, 0.16 mm (chosen)** | playing face 0%, treble edge stepped | not run / 2 h 08 | no supports, clean glue face; the edge is leveled first, because the board tapers 0.9° each side |
 | Body, flat, 0.2 mm | 31% | 16 h 01 / 10 h 59 | grid fill was 11 h 17 |
 | Body, flat, 0.12 mm | 26% | 23 h 20 / not run | finer layers barely help |
 | Body, standing, leaning 15°, 0.2 mm | 0% | 16 h 35 / 11 h 49 | 309 mm tall, stands almost entirely on supports: the risky one |
@@ -25,7 +26,8 @@ A reduced-size model of the whole guitar to 3D print and judge before the CNC (c
 - **Tilting the neck lengthwise** (up to about 55° fits) also removes the steps, but the layers then cut across the neck and it can snap. One team's neck printed that way failed under string tension (HackSpace, via Raspberry Pi magazine).
 - **A fretboard on edge has been done:** a travel-guitar designer on MakerWorld printed theirs upright to get smooth frets.
 - **Fill:** grid lays two directions in one layer, so its lines cross. Gyroid and rectilinear don't. Checked in the sliced files.
-- Pictures: `fusion/shots/2026-12-26_print-model_layout-layers.png`, `…_layout-standing.png`.
+- **Foot for a tall, thin part:** one layer thick, on the glue side and round both ends, kept off the fret ends (an ordinary brim would fuse to them). A filler up to 0.7 mm thick sits under the body end, where the edge rises off the plate.
+- Pictures: `fusion/shots/2026-12-26_print-model_layout-layers.png`, `…_layout-standing.png` (both show the fretboard at the first idea, a 20° lean).
 
 **What differs from M09:** the pocket is 19.5 mm deep instead of 15.9; the ridge below the crease is gone (the surface moved at most 0.27 mm below the bridge pickup, up to about 0.8 mm near the armpit).
 
