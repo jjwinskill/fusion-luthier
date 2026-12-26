@@ -10,7 +10,7 @@ A reduced-size model of the whole guitar to 3D print and judge before the CNC (c
 
 **The line still drawn on the page** along the old ridge is the border between two surface patches, not a ridge. From the armpit to about level with the gap between the pickups it is the crease, a real corner of 5–13°, kept on purpose. Below that the two sides meet within 0.3° (it was 3.3–4.5° in M09), with up to about 1.5° in the last few millimetres at the rounded edge.
 
-**Laying the parts out for printing (researched 26 Dec, all test-sliced, only the flat neck printed).** Steps show on faces that are nearly level, so a gently curved face prints smoother the steeper it stands. "Steps" is the share of the visible face with steps wider than 1 mm.
+**Laying the parts out for printing (researched 26 Dec, all test-sliced, only the flat neck printed; Josh is happy with it, though its back needs filler and sanding to be smooth).** Steps show on faces that are nearly level, so a gently curved face prints smoother the steeper it stands. "Steps" is the share of the visible face with steps wider than 1 mm.
 
 | Part, layout | Steps | Time, gyroid / rectilinear | Notes |
 |---|---|---|---|
@@ -32,7 +32,20 @@ A reduced-size model of the whole guitar to 3D print and judge before the CNC (c
 - **Fill:** grid lays two directions in one layer, so its lines cross. Gyroid and rectilinear don't. Checked in the sliced files.
 - **Brim on the standing fretboard:** it touches the lower ends of the frets, so it gets cut there, not pulled. A filler up to 0.7 mm thick sits under the body end, where the edge rises off the plate.
 - Pictures: `fusion/shots/2026-12-26_print-model_layout-layers.png`, `…_layout-standing.png` (both show earlier ideas; the first one draws full-height supports that the slicer doesn't make), `…_fretboard-on-edge.png` (with the braces that were set aside).
-- **Frets, nut and dots on the print:** one piece with the board, so all one color. 22 frets stand 1.16 mm above the board, the nut 1.96 mm. The dots are only dents, 4.8 mm across and 0.43 mm deep.
+- **Frets, nut and dots on the print:** one piece with the board, so all one color. 22 frets stand 1.16 mm above the board, the nut 1.96 mm. The dots are only dents, 4.8 mm across and 0.43 mm deep. The page draws board, frets and nut as separate parts; `print_board` joins them for printing.
+- **Coloring the frets, nut and dots (compared 26 Dec, test slices only, warm-up included; proposed, not decided):**
+
+| How | Time | Plastic | Playing face |
+|---|---|---|---|
+| One piece on edge, one color (3b), frets and dots painted by hand | 2 h 53 | 65 g | smooth |
+| One piece flat, the printer changes colors (56 changes, 0.12 mm) | 4 h 04 | 87 g | stepped, and hard to sand between the frets |
+| One piece on edge, the printer changes colors (499 changes) | 19 h 11 | 319 g | smooth |
+| **Separate pieces (recommended):** slotted board on edge, frets on their sides, nut and dots flat | 3 h 13 + 0 h 37 + 0 h 20 | 72 g | smooth |
+
+  - *Trial sizes for separate pieces, never printed:* a fret is a plain bar 2.23 mm wide and 2.16 tall, 1.16 of it showing, in a slot 1.1 mm deep with 0.1 mm to spare each side; at least 2.4 mm of board is left under a slot. The nut gets a slot, the dots 1.2 mm deep pockets. Fit needs a short test piece first.
+  - *Sourced:* a 2025 paper on printed acoustic guitars lists about 0.13 mm for a tight fit (arXiv 2510.12823, search summary only). Loose printed frets in slots, tried smaller first and sanded to fit, are reported by one designer (Behance; page refuses automated reading, summary only). Hackaday (2019, read): printed frets never match polished metal. *Our own judgment:* the bar shape, printing the frets on their sides, and the choice itself. No source compares ways of coloring a fretboard.
+  - *Real wire is possible after all:* an earlier note to Josh said real fret wire is too wide at 80%. True of jumbo, but the smallest common guitar wire (Dunlop 6230, 1.98 × 1.09 mm on lutherie.net's chart) is close to our 2.23 × 1.16. Not sourced or priced.
+  - Picture: `fusion/shots/2026-12-26_print-model_fretboard-pieces.png`.
 
 **What differs from M09:** the pocket is 19.5 mm deep instead of 15.9; the ridge below the crease is gone (the surface moved at most 0.27 mm below the bridge pickup, up to about 0.8 mm near the armpit).
 

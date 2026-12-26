@@ -1,6 +1,6 @@
 # Status
 
-**Updated:** 26 Dec 2026: the first print is running: the neck in gold silk, started 3:10 AM, due about 9 AM. Not judged yet. Rewrite this file at the end of every session (P0).
+**Updated:** 26 Dec 2026: the first print, the neck in gold silk, came out and Josh is happy with it. The fretboard is next: one piece or separate pieces is Josh's call. Rewrite this file at the end of every session (P0).
 
 ## Stage
 
@@ -8,7 +8,7 @@
 
 ## Last thing done
 
-- 26 Dec, **the first print started**: neck and headstock in gold silk (`2b_neck_and_headstock_gold-silk.3mf`), on the settings that worked for Josh in the cold garage. Next: Josh judges it (action 1). The other plates now have the same settings and gyroid fill (`…_all-plates_v5.3mf`). Layouts that stand the parts up are tested on paper only (`design/print-model/README.md`); the fretboard on edge is the first trial, ready to print once the neck is off the plate and Josh picks a color, not orange (`3b_fretboard_on_edge.3mf`). The printed bridge stays as drawn, with no string holes (Josh, 26 Dec), so plate 5 is ready to print.
+- 26 Dec, **the first print is done**: neck and headstock in gold silk (`2b_neck_and_headstock_gold-silk.3mf`), on the settings that worked for Josh in the cold garage. Josh: "The neck printed successfully and I'm happy with it for what I've got". Later, no rush: filler and sanding on the back. He hasn't judged the headstock's shape yet. The other plates now have the same settings and gyroid fill (`…_all-plates_v5.3mf`). Layouts that stand the parts up are tested on paper only (`design/print-model/README.md`); the fretboard on edge is the first trial, ready to print once Josh picks a color, not orange (`3b_fretboard_on_edge.3mf`). It is one piece in one color; frets, nut and dots as separate pieces are proposed so they can have their own colors, with a short test piece first for the fit (README, "Coloring the frets"). The printed bridge stays as drawn, with no string holes (Josh, 26 Dec), so plate 5 is ready to print.
 - 26 Dec, **the control cover curves to follow the back** at the corner by the jack (C-17, D-131), in the print model only: plate 6 and the six-plate project replaced (`…_all-plates_v3.3mf`), all six plates test-sliced again. The one-piece cover is still flat and stands off the back at that corner. Picture: `fusion/shots/2026-12-26_print-model_curved-control-cover.png`.
 - 24 Dec, **the hardware for the print model**, every part true to size at 80% (D-129): bridge with block and arm, spring claw and springs; two back covers and a one-piece cover to compare; barrel jack; strap buttons; and a new body file with their holes. Six plates in one Bambu Studio project, all test-sliced, nothing printed. New checks C-23, C-24. Pictures: `fusion/shots/2026-12-24_print-model_*.png`.
 - 22 Dec, **the print model**: ridge below the crease smoothed (C-20), pocket at a provisional depth (C-15), neck, headstock and hardware stand-ins drawn, four H2S plates test-sliced. The body plate was later replaced with a finer mesh of the same shape (the first one showed a faint trace of the old ridge line). Nothing printed yet. Pictures: `fusion/shots/2026-12-22_print-model_*.png`.
@@ -17,7 +17,7 @@
 
 ## Next three actions
 
-1. **Print and judge (Josh):** he chose the first headstock for the print on 22 Dec (the final shape is still open). Suggested order: neck and headstock plate first, then the body with holes. Files and notes in `shop/outbox/2026-12-22_print-model/`. Look at the headstock's shape, how the crease fades, the heel, and the body's proportions with a neck on.
+1. **Print and judge (Josh):** he chose the first headstock for the print on 22 Dec (the final shape is still open). The neck and headstock are printed; next the fretboard, then the body with holes. Files and notes in `shop/outbox/2026-12-22_print-model/`. Look at the headstock's shape, how the crease fades, the heel, and the body's proportions with a neck on.
    - With it in hand, he can settle: two back covers or one (OPEN-06), the strap button on the horn (OPEN-07), the jack (OPEN-08). Still not modelled: neck screws and ferrules, strings, pots, wiring.
 2. **Change what he doesn't like** in the print model, get a fresh-eyes review (P16) before calling any shape final, then settle the neck's open choices one at a time (OPEN-05; checks C-21, C-22) (P21).
 3. **Carry the liked changes into Fusion** (P3): the smoothed run-out, the pocket depth once the bridge is measured (OPEN-01), the neck. Alongside: choose the machine (D-128, P19 "A new machine"), and order wave 1, the bridge first.
